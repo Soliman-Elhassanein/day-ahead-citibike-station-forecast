@@ -1,0 +1,7 @@
+{
+  "schema_version": 4,
+  "tool_version": "0.6.0",
+  "active_study": ".dskit/studies/001-day-ahead-station-rebalancing-forecast",
+  "methodology": "IBM Data Science Methodology",
+  "version_control": "git"
+}

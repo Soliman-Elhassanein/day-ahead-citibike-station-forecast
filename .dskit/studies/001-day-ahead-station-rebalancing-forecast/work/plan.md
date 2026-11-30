@@ -1,0 +1,16 @@
+# Work Plan — Day-ahead station rebalancing forecast
+
+Keep this table current. Use one durable row per independently verifiable unit of
+data-science work. Never erase completed or abandoned work; update its status and
+evidence.
+
+| ID | Status | Depends on | IBM Stage | Work item | Evidence |
+|---|---|---|---|---|---|
+| W-001 | In progress | — | Business Understanding | Record objective, scope, thresholds and success rule; get owner approval | history/003-01-business-understanding.md (approved 2026-11-30; open items remain) |
+| W-002 | In progress | W-001 | Analytic Approach | Approve target, baselines, measures and validation | history/004-02-analytic-approach.md (question, output and inputs approved 2026-11-30; open items remain) |
+| W-003 | In progress | W-002 | Data Requirements | Choose inventory and capacity source and trip data period | history/005-03-data-requirements.md (draft; open items remain) |
+| W-004 | In progress | W-003 | Data Collection | Register and fingerprint trip data (2013–2020 already downloaded, before this study) and any new data | artifacts/manifest.md; history/006-04-data-collection.md (draft; sufficiency open); current NYC archive download in progress, five requested Jersey City archives complete |
+| W-005 | In progress | W-004 | Data Understanding | Review the earlier exploration in notebooks/citibike.ipynb at station-hour level | notebooks/station_status.ipynb; [TODO: stage 05 record] |
+| W-006 | Proposed | W-002 | Analytic Approach | Decide probability cut-off, success criteria, measures, unmet-need definition, model, baselines, data periods and station scope | [TODO: owner decisions] |
+
+Allowed statuses: `Proposed`, `Ready`, `In progress`, `Blocked`, `Done`, `Abandoned`.

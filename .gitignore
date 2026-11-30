@@ -1,0 +1,13 @@
+# DataScienceKit project data and generated event history
+# Raw, intermediate, and processed datasets
+data/
+
+# Local Python environments and tool caches
+.venv/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# DataScienceKit machine-specific event log
+.dskit/logs/machine.jsonl

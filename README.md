@@ -1,0 +1,55 @@
+# Citi Bike Station Availability Forecast
+
+Course project exploring whether Citi Bike trip history and station status data
+can support day-ahead forecasts of station shortages and overflows. The planned
+forecast is made at midnight for each station and hour in the following 24
+hours. A shortage is an hour with at least one reading showing zero available
+bikes; an overflow is an hour with at least one reading showing zero free docks.
+
+The project is still in data collection and exploration. Model choice,
+evaluation periods, baselines, and success criteria have not been decided.
+Forecasts are for coursework and are not intended for live operational use.
+
+## Project contents
+
+- `download_citibike.py` lists and downloads NYC trip archives and the five
+  requested Jersey City archives from Citi Bike's public S3 bucket. Downloads
+  run four at a time by default and resume partial files.
+- `download_station_status.py` downloads the station status archive used in the
+  project.
+- `notebooks/citibike.ipynb` cleans and explores trip records.
+- `notebooks/station_status.ipynb` explores station status history.
+- `.dskit/` records the study plan, decisions, evidence, and handoff.
+
+## Setup
+
+Use Python 3 and install the pinned packages:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+Download the Citi Bike trip archives:
+
+```bash
+.venv/bin/python download_citibike.py --list
+.venv/bin/python download_citibike.py
+```
+
+The downloader saves archives under `data/raw/`. Re-run it to resume an
+interrupted download. The raw archives, derived data, virtual environment, and
+local caches are excluded from Git; users must download the data separately.
+
+Start Jupyter Lab with:
+
+```bash
+.venv/bin/jupyter lab
+```
+
+## Data sources
+
+- Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>
+- Station status archive: Kaggle dataset `rosenthal/citi-bike-stations`
+
+Review each source's current terms and attribution requirements before reuse.
