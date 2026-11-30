@@ -8,6 +8,7 @@ Re-running is safe: finished files are skipped and partial ones are resumed.
     python3 download_citibike.py --list           # show files, download nothing
     python3 download_citibike.py --from 2024      # 2024 onwards
     python3 download_citibike.py --from 2019 --to 2021
+    python3 download_citibike.py --only FILE.zip FILE2.zip
 """
 
 import argparse
@@ -104,9 +105,24 @@ def main():
     )
     parser.add_argument("--jobs", type=int, default=4, help="parallel downloads")
     parser.add_argument("--list", action="store_true", help="list files and exit")
+    parser.add_argument(
+        "--only",
+        nargs="+",
+        metavar="FILENAME",
+        help="download only these exact archive names",
+    )
     args = parser.parse_args()
 
     files = [f for f in list_files() if args.first <= f[2] <= args.last]
+    if args.only:
+        available = {name for name, _, _ in files}
+        unknown = set(args.only) - available
+        if unknown:
+            parser.error(
+                f"archive names are not in the selected listing: {sorted(unknown)}"
+            )
+        selected = set(args.only)
+        files = [f for f in files if f[0] in selected]
     total = sum(size for _, size, _ in files)
     print(f"{len(files)} files, {total / 1e9:.2f} GB", flush=True)
     if args.list:

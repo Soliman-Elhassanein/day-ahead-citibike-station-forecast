@@ -183,3 +183,18 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Stage 03 and 04 iteration-3 records now document the data fields needed, source APIs and landing pages, file coverage/naming, owner-verified NYC scope, five separate Jersey City files, source terms, and post-2020 station-status limitations. The NYC archive downloader has been restarted and is active with four concurrent resumable downloads.
+
+## 2026-11-30T12:01:07+00:00 — iteration — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Record that the owner stopped further archive downloads after the four active NYC files finished; inventory the final files and the remaining unstarted archives.
+
+## 2026-11-30T12:03:52+00:00 — progress — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: The four archives active when the owner requested the stop finished: 202508, 202509, 202510 and 202511. Refreshed DATA_DOWNLOAD_STATUS.md records 39 complete, 0 partial and 11 unstarted archives; no downloader process is active. Added a bounded --only option to the downloader and recorded that the 11 remaining archives must not be resumed unless requested.
+
+## 2026-11-30T12:03:52+00:00 — handoff — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Four active Citi Bike archives finished at the owner request. Snapshot: 39 complete, 0 partial, 11 unstarted; no downloads active. The 11 remaining archives are intentionally untouched. Data collection records and status inventory updated.

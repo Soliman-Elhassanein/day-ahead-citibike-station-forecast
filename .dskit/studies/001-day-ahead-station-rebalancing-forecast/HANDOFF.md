@@ -1,7 +1,7 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-11-30T10:16:55+00:00
-- Git base commit: a81334d7730dd8ff0fd00e66f95c9ed3b63a0872
+- Updated: 2026-11-30T12:03:52+00:00
+- Git base commit: 47e7afe527af66492d5985b3aa26161efc787e8b
 - Git branch: main
 - Working tree at handoff: dirty
 - Current IBM stage: 04 — Data Collection
@@ -9,7 +9,7 @@
 
 ## Current state
 
-Stage 03 and 04 iteration-3 records now document the data fields needed, source APIs and landing pages, file coverage/naming, owner-verified NYC scope, five separate Jersey City files, source terms, and post-2020 station-status limitations. The NYC archive downloader has been restarted and is active with four concurrent resumable downloads.
+Four active Citi Bike archives finished at the owner request. Snapshot: 39 complete, 0 partial, 11 unstarted; no downloads active. The 11 remaining archives are intentionally untouched. Data collection records and status inventory updated.
 
 ## Decisions and evidence
 
@@ -17,7 +17,7 @@ See the numbered IBM artifacts, experiment records, evidence gates, and artifact
 
 ## Blockers and unknowns
 
-The transfer is incomplete; no continuous post-2020 station-status history was found. Several quality and study-period decisions remain open.
+Post-2020 station-status history remains unavailable; data-period and quality decisions remain open.
 
 ## Open work and checks
 
@@ -30,4 +30,4 @@ None recorded
 
 ## Exact next action
 
-After the S3 download completes, refresh DATA_DOWNLOAD_STATUS.md and ART-014, fingerprint the downloaded archives, and then check station-hour coverage. Use the 2016–2020 status overlap for exploration; obtain or approve later historical status before any post-2020 label evaluation.
+Do not start the 11 remaining downloads unless the owner asks. Continue data understanding using existing 2016–2020 inventory status and available trip data; keep post-2020 label gap explicit.
