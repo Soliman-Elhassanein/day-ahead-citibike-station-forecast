@@ -12,9 +12,9 @@ Forecasts are for coursework and are not intended for live operational use.
 
 ## Project contents
 
-- `download_citibike.py` lists and downloads NYC trip archives and the five
-  requested Jersey City archives from Citi Bike's public S3 bucket. Downloads
-  run four at a time by default and resume partial files.
+- `download_citibike.py` lists and downloads all listed NYC and `JC-` trip
+  archives from Citi Bike's public S3 bucket. Downloads run four at a time by
+  default and resume partial files.
 - `download_station_status.py` downloads the station status archive used in the
   project.
 - `notebooks/citibike.ipynb` cleans and explores trip records.
@@ -51,6 +51,8 @@ Start Jupyter Lab with:
 
 - Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>
 - Station status archive: Kaggle dataset `rosenthal/citi-bike-stations`
+- Supplemental March 2024 station status: NYC Comptroller's
+  [`citi-bike-gbfs` sample-data branch](https://github.com/NYCComptroller/citi-bike-gbfs/tree/sample-data)
 
 Review each source's current terms and attribution requirements before reuse.
 
@@ -59,6 +61,6 @@ download inventory. It is a timestamped snapshot; refresh it after any future
 authorized downloads. The downloader's `--only FILENAME ...` option limits a run
 to explicitly named archives.
 
-The study's [data requirements and API endpoints](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/007-03-data-requirements.md)
-and [collection coverage and provenance](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/008-04-data-collection.md)
+The study's [data requirements and API endpoints](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/011-03-data-requirements.md)
+and [collection coverage and provenance](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/012-04-data-collection.md)
 are documented in the DataScienceKit records.

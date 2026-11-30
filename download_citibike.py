@@ -4,7 +4,7 @@
 The file list comes from the S3 ListObjectsV2 API (no key or account needed).
 Re-running is safe: finished files are skipped and partial ones are resumed.
 
-    python3 download_citibike.py                  # NYC files plus requested JC files
+    python3 download_citibike.py                  # all listed NYC and JC archives
     python3 download_citibike.py --list           # show files, download nothing
     python3 download_citibike.py --from 2024      # 2024 onwards
     python3 download_citibike.py --from 2019 --to 2021
@@ -23,15 +23,6 @@ from pathlib import Path
 
 BUCKET = "https://s3.amazonaws.com/tripdata"
 NS = "{http://s3.amazonaws.com/doc/2006-03-01/}"
-# The owner explicitly requested these five Jersey City files in addition to
-# the NYC archives. Keep the default scope limited to that list.
-JERSEY_CITY_FILES = {
-    "JC-201509-citibike-tripdata.csv.zip",
-    "JC-201510-citibike-tripdata.csv.zip",
-    "JC-201511-citibike-tripdata.csv.zip",
-    "JC-201512-citibike-tripdata.csv.zip",
-    "JC-201601-citibike-tripdata.csv.zip",
-}
 NYC_FILE = re.compile(r"(20\d{2})(\d{2})?-citibike-tripdata(\.csv)?\.zip")
 
 
@@ -48,7 +39,12 @@ def list_files():
         for item in root.findall(NS + "Contents"):
             name = item.findtext(NS + "Key")
             match = NYC_FILE.fullmatch(name)
-            if match or name in JERSEY_CITY_FILES:
+            is_jersey_city = (
+                name.startswith("JC-")
+                and "citibike-tripdata" in name
+                and name.endswith(".zip")
+            )
+            if match or is_jersey_city:
                 year = int(match[1]) if match else int(name[3:7])
                 files.append((name, int(item.findtext(NS + "Size")), year))
         if root.findtext(NS + "IsTruncated") != "true":
@@ -81,7 +77,7 @@ def download(name, size, out_dir):
                 "-",
                 "--output",
                 str(part),
-                f"{BUCKET}/{name}",
+                f"{BUCKET}/{urllib.parse.quote(name, safe='-_.')}",
             ],
             check=True,
         )

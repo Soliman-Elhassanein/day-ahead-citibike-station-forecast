@@ -198,3 +198,28 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Four active Citi Bike archives finished at the owner request. Snapshot: 39 complete, 0 partial, 11 unstarted; no downloads active. The 11 remaining archives are intentionally untouched. Data collection records and status inventory updated.
+
+## 2026-11-30T21:02:25+00:00 — iteration — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Owner asked to continue remaining NYC and Jersey City data. Live S3 listing revealed 133 JC trip archives, while earlier project scope included only five; expand data collection to all listed JC files and add the public March 2024 station-status sample.
+
+## 2026-11-30T21:02:37+00:00 — iteration — 03 — Data Requirements
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: The owner asked about remaining NYC and Jersey City data. Live S3 inventory showed 133 JC monthly trip archives, not just the five initially selected. Revise requirements to identify all available NJ archives while keeping the approved analytical population as NYC unless changed.
+
+## 2026-11-30T21:02:37+00:00 — iteration — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Collect the remaining NYC trip files, expand the downloader to the full public JC archive listing, and acquire the available public March 2024 station-status sample.
+
+## 2026-11-30T21:31:29+00:00 — progress — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Completed all 178 trip archives listed in Citi Bike S3: 45 NYC and 133 JC files, every local byte size matching the S3 listing. Expanded download_citibike.py to include all JC-prefixed trip archives and URL-encode names; a source key containing a space downloaded after retry. Added NYCComptroller March 2024 station-status sample locally (1,812,548 rows, 2,212 stations, 820 snapshots), registered ART-015, and regenerated DATA_DOWNLOAD_STATUS.md (ART-014). Ruff 0.16.2 check and format --check passed; the expanded ZIPs have not all been independently tested or fingerprinted. Continuous post-2020 status coverage and sample reuse terms remain unresolved.
+
+## 2026-11-30T21:31:29+00:00 — handoff — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: All 178 trip archives currently listed in S3 are present and size-checked: 45 NYC and 133 JC. Five Kaggle station-status Parquet files (2016–2020) and one March 2024 Comptroller sample are local. No downloads are active; data inventory and collection records are updated.
