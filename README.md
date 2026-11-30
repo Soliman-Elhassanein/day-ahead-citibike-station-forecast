@@ -53,3 +53,7 @@ Start Jupyter Lab with:
 - Station status archive: Kaggle dataset `rosenthal/citi-bike-stations`
 
 Review each source's current terms and attribution requirements before reuse.
+
+See [`DATA_DOWNLOAD_STATUS.md`](DATA_DOWNLOAD_STATUS.md) for the archive-by-archive
+download inventory. It is a timestamped snapshot and must be refreshed after the
+active downloads finish.

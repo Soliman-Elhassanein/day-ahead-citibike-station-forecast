@@ -138,3 +138,13 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Data Collection is in progress: five requested Jersey City archives downloaded and verified; the remaining NYC archives are downloading four at a time, with partial files resumable. Downloader Ruff checks pass.
+
+## 2026-11-30T09:50:08+00:00 — progress — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Added and registered DATA_DOWNLOAD_STATUS.md (ART-014), a timestamped per-file inventory of all 50 Citi Bike archives and the five station-status files. Snapshot 2026-11-30 11:49 Africa/Cairo: 24 trip archives complete, 4 partial, 22 not yet present; all five station-status Parquet files present. The NYC transfer remains active, so refresh the inventory after completion. Linked the inventory from README.md.
+
+## 2026-11-30T09:50:08+00:00 — handoff — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: A timestamped inventory is recorded in DATA_DOWNLOAD_STATUS.md and registered as ART-014. At snapshot time, 24 of 50 Citi Bike archives were complete, 4 partial and 22 not yet downloaded; all five station-status Parquet files were present. The download remains active.
