@@ -148,3 +148,38 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: A timestamped inventory is recorded in DATA_DOWNLOAD_STATUS.md and registered as ART-014. At snapshot time, 24 of 50 Citi Bike archives were complete, 4 partial and 22 not yet downloaded; all five station-status Parquet files were present. The download remains active.
+
+## 2026-11-30T10:10:44+00:00 — iteration — 03 — Data Requirements
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Revise data requirements to document exact source APIs, time and geographic coverage, post-2020 status gaps, and distinguish NYC scope from supplementary Jersey City files.
+
+## 2026-11-30T10:11:53+00:00 — iteration — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Record the actual archive names, API endpoints, current local download state, observed coverage, separate Jersey City files, and verified post-2020 station-status sources after revising requirements.
+
+## 2026-11-30T10:14:48+00:00 — progress — Data Requirements
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Created history/007-03-data-requirements.md with the approved station-hour outcomes and input windows, required fields, S3 ListObjectsV2 and Kaggle dataset API endpoints, GBFS discovery/live feed URLs, data-use/attribution terms, time/geography boundaries, and post-2020 station-status gap. Kept Jersey City as separate supplementary data under the already-approved NYC population.
+
+## 2026-11-30T10:14:48+00:00 — progress — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Created history/008-04-data-collection.md with actual source owners, API URLs, selected file coverage, local archive status, lineage, checks, permissions, and sufficiency limits. Web review found the NYC Comptroller's June-July 2023 status capture and a March 2024 sample branch, but no continuous post-2020 station-status archive. Download status snapshot remains 24 complete, 4 partial, 22 missing across 50 Citi Bike files; last process check found no downloader running.
+
+## 2026-11-30T10:14:48+00:00 — handoff — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Revised data requirements (history/007) and collection record (history/008) now document source APIs, exact NYC/JC file scope, existing historical coverage, permissions and the missing continuous post-2020 station-status labels. DATA_DOWNLOAD_STATUS.md records 24 complete, 4 partial, 22 absent trip archives at its timestamp; all five historical station-status files are present. The interrupted trip download is not currently running.
+
+## 2026-11-30T10:16:55+00:00 — progress — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Updated the stage 03 and 04 records with full source/API paths, scope and coverage, data terms, temporal and geographic limits, and the known post-2020 target-label gap. Re-started the interrupted public S3 archive transfer; 50 targets remain, using four parallel downloads and resumable partial files. Snapshot inventory remains timestamped at DATA_DOWNLOAD_STATUS.md.
+
+## 2026-11-30T10:16:55+00:00 — handoff — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Stage 03 and 04 iteration-3 records now document the data fields needed, source APIs and landing pages, file coverage/naming, owner-verified NYC scope, five separate Jersey City files, source terms, and post-2020 station-status limitations. The NYC archive downloader has been restarted and is active with four concurrent resumable downloads.

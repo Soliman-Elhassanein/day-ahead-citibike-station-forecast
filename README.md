@@ -57,3 +57,7 @@ Review each source's current terms and attribution requirements before reuse.
 See [`DATA_DOWNLOAD_STATUS.md`](DATA_DOWNLOAD_STATUS.md) for the archive-by-archive
 download inventory. It is a timestamped snapshot and must be refreshed after the
 active downloads finish.
+
+The study's [data requirements and API endpoints](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/007-03-data-requirements.md)
+and [collection coverage and provenance](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/008-04-data-collection.md)
+are documented in the DataScienceKit records.

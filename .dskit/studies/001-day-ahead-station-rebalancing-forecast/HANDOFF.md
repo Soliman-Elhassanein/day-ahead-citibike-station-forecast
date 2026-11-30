@@ -1,7 +1,7 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-11-30T09:50:08+00:00
-- Git base commit: 4b654a79adfb82e75d5fe243fc97a7e5403120b7
+- Updated: 2026-11-30T10:16:55+00:00
+- Git base commit: a81334d7730dd8ff0fd00e66f95c9ed3b63a0872
 - Git branch: main
 - Working tree at handoff: dirty
 - Current IBM stage: 04 — Data Collection
@@ -9,7 +9,7 @@
 
 ## Current state
 
-A timestamped inventory is recorded in DATA_DOWNLOAD_STATUS.md and registered as ART-014. At snapshot time, 24 of 50 Citi Bike archives were complete, 4 partial and 22 not yet downloaded; all five station-status Parquet files were present. The download remains active.
+Stage 03 and 04 iteration-3 records now document the data fields needed, source APIs and landing pages, file coverage/naming, owner-verified NYC scope, five separate Jersey City files, source terms, and post-2020 station-status limitations. The NYC archive downloader has been restarted and is active with four concurrent resumable downloads.
 
 ## Decisions and evidence
 
@@ -17,7 +17,7 @@ See the numbered IBM artifacts, experiment records, evidence gates, and artifact
 
 ## Blockers and unknowns
 
-Citi Bike archive transfer is still in progress; current status report is a timestamped snapshot.
+The transfer is incomplete; no continuous post-2020 station-status history was found. Several quality and study-period decisions remain open.
 
 ## Open work and checks
 
@@ -30,4 +30,4 @@ None recorded
 
 ## Exact next action
 
-After the Citi Bike download ends, regenerate DATA_DOWNLOAD_STATUS.md from the source listing and local files, update ART-014 fingerprint, then commit and push the refreshed inventory.
+After the S3 download completes, refresh DATA_DOWNLOAD_STATUS.md and ART-014, fingerprint the downloaded archives, and then check station-hour coverage. Use the 2016–2020 status overlap for exploration; obtain or approve later historical status before any post-2020 label evaluation.
