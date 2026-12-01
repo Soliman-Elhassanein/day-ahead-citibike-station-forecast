@@ -223,3 +223,18 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: All 178 trip archives currently listed in S3 are present and size-checked: 45 NYC and 133 JC. Five Kaggle station-status Parquet files (2016–2020) and one March 2024 Comptroller sample are local. No downloads are active; data inventory and collection records are updated.
+
+## 2026-12-01T08:54:10+00:00 — iteration — 03 — Data Requirements
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Investigate MacWright station-status archive recovery requested by owner; define recovered sample scope and identity checks.
+
+## 2026-12-01T08:54:43+00:00 — iteration — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Recovered MacWright combined Parquet and companion metadata from July 2023 Wayback captures; document actual coverage and limitations.
+
+## 2026-12-01T08:55:37+00:00 — handoff — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Recovered MacWright combined station Parquet via Wayback: 4,938,973 rows, 1,914 station codes, June 29–July 8 2023 UTC; archived metadata and lookup saved locally and fingerprinted. Trip archive count remains 178. Continuous post-2020 coverage remains incomplete.

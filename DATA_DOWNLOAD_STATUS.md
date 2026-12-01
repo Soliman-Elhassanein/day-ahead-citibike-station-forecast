@@ -220,3 +220,14 @@ The five Kaggle Parquet files cover 2016-09-18 through 2020-12-31. The NYC Compt
 The NYC Comptroller report describes a separate June-July 2023 GBFS capture, but no raw capture from that period was collected here. Citi Bike GBFS feeds provide current status, not a past archive. The local station-status history therefore still has large gaps after 2020; the 2024 sample cannot support continuous post-2020 evaluation.
 
 All trip archives and station-status data remain local under `data/` and are excluded from Git. Complete trip archives passed the downloader size check against S3; the expanded archives have not all received independent `unzip -t` checks or SHA-256 fingerprints.
+
+
+## Supplemental recovery — MacWright archive (2026-12-01)
+
+Recovered a public Wayback copy of MacWright's combined station-status Parquet, plus its archived lookup and metadata, under `data/external/macwright_bikesharecharts_2023/`. This is separate from the original trip-size snapshot above.
+
+- Station readings: **4,938,973 rows**, **1,914 exported station codes**, **2023-06-29 13:15 to 2023-07-08 13:05 UTC**, 2,588 snapshot timestamps.
+- Lookup: 1,907 mapped codes; seven observed codes remain unmapped. There are 5,718 duplicate station-time rows and six system timestamp gaps over five minutes.
+- Original file: https://data.bikesharecharts.com/data.parquet (host no longer resolves). Recovered copy: https://web.archive.org/web/20230716190844id_/https://data.bikesharecharts.com/data.parquet .
+- No later per-station Parquet files were found in the queried Wayback index. Continuous coverage through 2026 is not established. Reuse terms and identity/field checks remain open.
+- Full provenance and hashes: `.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/014-04-data-collection.md`. Raw files remain out of Git.

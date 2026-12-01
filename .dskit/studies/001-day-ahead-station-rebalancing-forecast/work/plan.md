@@ -10,6 +10,7 @@ evidence.
 | W-002 | In progress | W-001 | Analytic Approach | Approve target, baselines, measures and validation | history/004-02-analytic-approach.md (question, output and inputs approved 2026-11-30; open items remain) |
 | W-003 | In progress | W-002 | Data Requirements | Specify target data, source APIs, time/geographic coverage, quality and governance | history/007-03-data-requirements.md (draft; station-period, capacity and minimum coverage decisions remain open) |
 | W-004 | In progress | W-003 | Data Collection | Register and fingerprint trip data (2013–2020 already downloaded, before this study) and any new data | history/012-04-data-collection.md; DATA_DOWNLOAD_STATUS.md / ART-014 (178/178 listed trip archives size-checked; five Kaggle station files and one 2024 status sample present); artifacts/manifest.md (13 original raw files plus the supplemental Parquet fingerprinted; expanded ZIPs not all independently fingerprinted) |
+| W-007 | In progress | W-004 | Data Collection | Recover and assess MacWright station-history source | history/014-04-data-collection.md; ART-016–ART-019; short 2023 sample recovered, identity and reuse checks open |
 | W-005 | In progress | W-004 | Data Understanding | Review the earlier exploration in notebooks/citibike.ipynb at station-hour level | notebooks/station_status.ipynb; [TODO: stage 05 record] |
 | W-006 | Proposed | W-002 | Analytic Approach | Decide probability cut-off, success criteria, measures, unmet-need definition, model, baselines, data periods and station scope | [TODO: owner decisions] |
 
