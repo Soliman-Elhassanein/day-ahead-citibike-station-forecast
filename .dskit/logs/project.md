@@ -238,3 +238,18 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Recovered MacWright combined station Parquet via Wayback: 4,938,973 rows, 1,914 station codes, June 29–July 8 2023 UTC; archived metadata and lookup saved locally and fingerprinted. Trip archive count remains 178. Continuous post-2020 coverage remains incomplete.
+
+## 2026-12-01T09:07:57+00:00 — iteration — 03 — Data Requirements
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Broad web, Reddit and GitHub investigation found Kaggle annual station files for 2021–2026; correct prior source-coverage claim using live listing and Parquet footer evidence.
+
+## 2026-12-01T09:08:21+00:00 — iteration — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Record verified Kaggle 2021–2026 footer metadata, Max Halford monthly downloads, and raw GitHub snapshot inventories; distinguish source availability from local downloads.
+
+## 2026-12-01T09:11:39+00:00 — handoff — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Broad source search corrected major error: Kaggle lists station Parquets for 2016–2026; six later files (18.32 GB) omitted by local downloader defaults. Verified all six footer schemas, row counts and fetched_at ranges: calendar years 2021–2025, Jan 1–Sep 27 2026. Max Halford provides working monthly archive through Oct 2026; three samples read. Multiple GitHub raw archives extend into Nov 2026, with gaps. Updated README, inventory, requirements, collection evidence and source report; no full annual transfer started.

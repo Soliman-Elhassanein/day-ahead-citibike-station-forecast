@@ -2,6 +2,9 @@
 
 **Snapshot:** 2026-11-30T23:30:10+02:00 (Africa/Cairo). Trip archive file sizes were compared with the current public S3 listing; no Citi Bike downloader process was active when this snapshot was created.
 
+
+**Station-source correction (2026-12-01):** Kaggle also lists annual station-status files for **2021–2026**, not just the five files downloaded locally. Footer checks span 2021–2025 and 2026-01-01 through 2026-09-27. The six later files total **18.32 GB and are not fully downloaded**. See the new source-verification section below.
+
 ## Summary
 
 | Geography | S3 archives | Complete | Partial | Not downloaded | Size mismatch |
@@ -231,3 +234,28 @@ Recovered a public Wayback copy of MacWright's combined station-status Parquet, 
 - Original file: https://data.bikesharecharts.com/data.parquet (host no longer resolves). Recovered copy: https://web.archive.org/web/20230716190844id_/https://data.bikesharecharts.com/data.parquet .
 - No later per-station Parquet files were found in the queried Wayback index. Continuous coverage through 2026 is not established. Reuse terms and identity/field checks remain open.
 - Full provenance and hashes: `.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/014-04-data-collection.md`. Raw files remain out of Git.
+
+
+## Verified missing station-status files — 2026-12-01
+
+Source: [Ethan Rosenthal / Kaggle](https://www.kaggle.com/datasets/rosenthal/citi-bike-stations). Listing API: `https://www.kaggle.com/api/v1/datasets/list/rosenthal/citi-bike-stations`. The earlier 2016–2020 range describes local files, not the full online source.
+
+| File | Expected bytes | Last fetched_at (UTC, footer statistics) | State |
+|---|---:|---|---|
+| `citi_bike_stations_2021.parquet` | 1765598073 | 2021-12-31 23:58:23+00:00 | Not downloaded in full; footer checked |
+| `citi_bike_stations_2022.parquet` | 2153579269 | 2022-12-31 23:58:22+00:00 | Not downloaded in full; footer checked |
+| `citi_bike_stations_2023.parquet` | 2656215530 | 2023-12-31 23:58:22+00:00 | Not downloaded in full; footer checked |
+| `citi_bike_stations_2024.parquet` | 4234418129 | 2024-12-31 23:58:22+00:00 | Not downloaded in full; footer checked |
+| `citi_bike_stations_2025.parquet` | 4346690749 | 2025-12-31 23:58:22+00:00 | Not downloaded in full; footer checked |
+| `citi_bike_stations_2026.parquet` | 3160953248 | 2026-09-27 23:58:30.172000+00:00 | Not downloaded in full; footer checked |
+
+The existing command `.venv/bin/python download_station_status.py --from 2021 --to 2026` downloads these six files. It was not run in this source investigation. Matching footer min/max dates do not prove gap-free station-hour coverage.
+
+Additional verified sources:
+
+- [Max Halford monthly archive](https://github.com/MaxHalford/bike-sharing-history/blob/main/ARCHIVES.md): 28 NYC objects, 461.03 MB total, for April and August–December 2024, all months of 2025 and January–October 2026. Three monthly samples (April 2024, January 2025, October 2026) were downloaded to `data/external/station_source_checks_20261201/`; other months are not local.
+- [dlevine01/archive-citibike-gbfs](https://github.com/dlevine01/archive-citibike-gbfs) and [archive-citibike-gbfs-1](https://github.com/dlevine01/archive-citibike-gbfs-1): raw 2023 snapshots, combined filename span May 26–September 10; not bulk-downloaded.
+- [Juliariec](https://github.com/juliariec/citibike-data): March 23–August 2, 2024; [C.J. Robinson](https://github.com/cj-robinson/citi-bike-gbfs): October 16, 2024–February 26, 2025; not bulk-downloaded.
+- [J.K. Yeaton](https://github.com/jkyeaton/recording-citi-bike-gbfs): June 26, 2025–November 30, 2026 by filename extrema and endpoint JSON; later months sparse, not bulk-downloaded.
+
+Full verification, source limits and machine-readable evidence: `.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/016-04-data-collection.md` and `artifacts/station-source-search-20261201.json`. Source availability is now much broader than previously recorded; full-file integrity and station-level completeness remain unchecked for the six annual files.

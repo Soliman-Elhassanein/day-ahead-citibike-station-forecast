@@ -1,0 +1,657 @@
+{
+  "checked_on": "2026-12-01",
+  "correction": "Local 2016\u20132020 download range was incorrectly reported as full Kaggle source coverage. Live API lists 2016\u20132026.",
+  "kaggle": {
+    "landing_page": "https://www.kaggle.com/datasets/rosenthal/citi-bike-stations",
+    "listing_api": "https://www.kaggle.com/api/v1/datasets/list/rosenthal/citi-bike-stations",
+    "missing_local_files": [
+      {
+        "name": "citi_bike_stations_2021.parquet",
+        "bytes": 1765598073,
+        "rows": 394010533,
+        "row_groups": 394,
+        "schema": [
+          "station_id",
+          "num_bikes_available",
+          "num_ebikes_available",
+          "num_bikes_disabled",
+          "num_docks_available",
+          "num_docks_disabled",
+          "is_installed",
+          "is_renting",
+          "is_returning",
+          "station_status_last_reported",
+          "station_name",
+          "lat",
+          "lon",
+          "region_id",
+          "capacity",
+          "has_kiosk",
+          "station_information_last_updated",
+          "missing_station_information",
+          "fetched_at",
+          "source",
+          "legacy_id",
+          "current_station_id",
+          "station_information_fetched_at"
+        ],
+        "time_stats": {
+          "station_information_last_updated": {
+            "min": "2020-01-26 00:00:34+00:00",
+            "max": "2021-12-26 00:00:35+00:00"
+          },
+          "station_status_last_reported": {
+            "min": "2020-09-30 13:07:20+00:00",
+            "max": "2021-12-31 23:58:00+00:00"
+          },
+          "fetched_at": {
+            "min": "2021-01-01 00:00:23+00:00",
+            "max": "2021-12-31 23:58:23+00:00"
+          }
+        },
+        "verification": "Parquet footer statistics only; full data not downloaded",
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/rosenthal/citi-bike-stations/citi_bike_stations_2021.parquet",
+        "footer_sha256": "05f45084b74fdbee4870dd374475f31a68531aba781a375e833700c8cae10d9d"
+      },
+      {
+        "name": "citi_bike_stations_2022.parquet",
+        "bytes": 2153579269,
+        "rows": 443907481,
+        "row_groups": 444,
+        "schema": [
+          "station_id",
+          "num_bikes_available",
+          "num_ebikes_available",
+          "num_bikes_disabled",
+          "num_docks_available",
+          "num_docks_disabled",
+          "is_installed",
+          "is_renting",
+          "is_returning",
+          "station_status_last_reported",
+          "station_name",
+          "lat",
+          "lon",
+          "region_id",
+          "capacity",
+          "has_kiosk",
+          "station_information_last_updated",
+          "missing_station_information",
+          "fetched_at",
+          "source",
+          "legacy_id",
+          "current_station_id",
+          "station_information_fetched_at"
+        ],
+        "time_stats": {
+          "station_information_last_updated": {
+            "min": "2019-09-15 00:00:36+00:00",
+            "max": "2022-12-25 00:00:37+00:00"
+          },
+          "station_status_last_reported": {
+            "min": "2021-09-20 08:26:51+00:00",
+            "max": "2022-12-31 23:58:00+00:00"
+          },
+          "fetched_at": {
+            "min": "2022-01-01 00:00:22+00:00",
+            "max": "2022-12-31 23:58:22+00:00"
+          }
+        },
+        "verification": "Parquet footer statistics only; full data not downloaded",
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/rosenthal/citi-bike-stations/citi_bike_stations_2022.parquet",
+        "footer_sha256": "0b5cf1bcb4aae5c02e71d0ac83951a7a1f89316e84c961ed344c1c6fca120d05"
+      },
+      {
+        "name": "citi_bike_stations_2023.parquet",
+        "bytes": 2656215530,
+        "rows": 524126091,
+        "row_groups": 524,
+        "schema": [
+          "station_id",
+          "num_bikes_available",
+          "num_ebikes_available",
+          "num_bikes_disabled",
+          "num_docks_available",
+          "num_docks_disabled",
+          "is_installed",
+          "is_renting",
+          "is_returning",
+          "station_status_last_reported",
+          "station_name",
+          "lat",
+          "lon",
+          "region_id",
+          "capacity",
+          "has_kiosk",
+          "station_information_last_updated",
+          "missing_station_information",
+          "fetched_at",
+          "source",
+          "legacy_id",
+          "current_station_id",
+          "station_information_fetched_at"
+        ],
+        "time_stats": {
+          "station_information_last_updated": {
+            "min": "2022-10-09 00:00:41+00:00",
+            "max": "2023-12-30 23:59:30+00:00"
+          },
+          "station_status_last_reported": {
+            "min": "2022-09-29 18:54:14+00:00",
+            "max": "2023-12-31 23:57:19+00:00"
+          },
+          "fetched_at": {
+            "min": "2023-01-01 00:00:22+00:00",
+            "max": "2023-12-31 23:58:22+00:00"
+          }
+        },
+        "verification": "Parquet footer statistics only; full data not downloaded",
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/rosenthal/citi-bike-stations/citi_bike_stations_2023.parquet",
+        "footer_sha256": "3bceb60f83b37faa93973e3765cd1bdb7661a13c5a3b8070c42d293f14ff301e"
+      },
+      {
+        "name": "citi_bike_stations_2024.parquet",
+        "bytes": 4234418129,
+        "rows": 584142733,
+        "row_groups": 584,
+        "schema": [
+          "station_id",
+          "num_bikes_available",
+          "num_ebikes_available",
+          "num_bikes_disabled",
+          "num_docks_available",
+          "num_docks_disabled",
+          "is_installed",
+          "is_renting",
+          "is_returning",
+          "station_status_last_reported",
+          "station_name",
+          "lat",
+          "lon",
+          "region_id",
+          "capacity",
+          "has_kiosk",
+          "station_information_last_updated",
+          "missing_station_information",
+          "fetched_at",
+          "source",
+          "legacy_id",
+          "current_station_id",
+          "station_information_fetched_at"
+        ],
+        "time_stats": {
+          "station_information_last_updated": {
+            "min": "2023-03-26 00:00:39+00:00",
+            "max": "2024-12-28 23:59:25+00:00"
+          },
+          "station_status_last_reported": {
+            "min": "2023-10-30 13:40:48+00:00",
+            "max": "2024-12-31 23:56:40+00:00"
+          },
+          "fetched_at": {
+            "min": "2024-01-01 00:00:22+00:00",
+            "max": "2024-12-31 23:58:22+00:00"
+          }
+        },
+        "verification": "Parquet footer statistics only; full data not downloaded",
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/rosenthal/citi-bike-stations/citi_bike_stations_2024.parquet",
+        "footer_sha256": "9d0595c19ff7456a0e889ed4010902522d86fdbc4b235ca050858d672c1d081d"
+      },
+      {
+        "name": "citi_bike_stations_2025.parquet",
+        "bytes": 4346690749,
+        "rows": 593469003,
+        "row_groups": 593,
+        "schema": [
+          "station_id",
+          "num_bikes_available",
+          "num_ebikes_available",
+          "num_bikes_disabled",
+          "num_docks_available",
+          "num_docks_disabled",
+          "is_installed",
+          "is_renting",
+          "is_returning",
+          "station_status_last_reported",
+          "station_name",
+          "lat",
+          "lon",
+          "region_id",
+          "capacity",
+          "has_kiosk",
+          "station_information_last_updated",
+          "missing_station_information",
+          "fetched_at",
+          "source",
+          "legacy_id",
+          "current_station_id",
+          "station_information_fetched_at"
+        ],
+        "time_stats": {
+          "station_information_last_updated": {
+            "min": "2024-01-28 00:00:08+00:00",
+            "max": "2025-12-27 23:59:37+00:00"
+          },
+          "station_status_last_reported": {
+            "min": "2020-03-12 19:56:53+00:00",
+            "max": "2025-12-31 23:56:49+00:00"
+          },
+          "fetched_at": {
+            "min": "2025-01-01 00:00:22+00:00",
+            "max": "2025-12-31 23:58:22+00:00"
+          }
+        },
+        "verification": "Parquet footer statistics only; full data not downloaded",
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/rosenthal/citi-bike-stations/citi_bike_stations_2025.parquet",
+        "footer_sha256": "5d05f84f3d80d7bc578e3e03de08d13f2a3019f886fad8fc6fcab97b2d6b593e"
+      },
+      {
+        "name": "citi_bike_stations_2026.parquet",
+        "bytes": 3160953248,
+        "rows": 469086327,
+        "row_groups": 469,
+        "schema": [
+          "station_id",
+          "num_bikes_available",
+          "num_ebikes_available",
+          "num_bikes_disabled",
+          "num_docks_available",
+          "num_docks_disabled",
+          "is_installed",
+          "is_renting",
+          "is_returning",
+          "station_status_last_reported",
+          "station_name",
+          "lat",
+          "lon",
+          "region_id",
+          "capacity",
+          "has_kiosk",
+          "station_information_last_updated",
+          "missing_station_information",
+          "fetched_at",
+          "source",
+          "legacy_id",
+          "current_station_id",
+          "station_information_fetched_at"
+        ],
+        "time_stats": {
+          "station_information_last_updated": {
+            "min": "2023-03-26 00:00:39+00:00",
+            "max": "2026-09-27 00:04:02+00:00"
+          },
+          "station_status_last_reported": {
+            "min": "2020-03-12 19:56:50+00:00",
+            "max": "2026-09-27 23:56:49+00:00"
+          },
+          "fetched_at": {
+            "min": "2026-01-01 00:00:22+00:00",
+            "max": "2026-09-27 23:58:30.172000+00:00"
+          }
+        },
+        "verification": "Parquet footer statistics only; full data not downloaded",
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/rosenthal/citi-bike-stations/citi_bike_stations_2026.parquet",
+        "footer_sha256": "7ea9bca3202011ad75f803092c711b110d7a3c214ac9518ae239f2515c33d1b1"
+      }
+    ],
+    "total_missing_bytes": 18317454998,
+    "full_later_files_downloaded": false,
+    "limitations": "Footer extrema and row counts do not prove continuity, validity, station coverage or complete file integrity."
+  },
+  "maxhalford": {
+    "repo": "https://github.com/MaxHalford/bike-sharing-history",
+    "objects": [
+      {
+        "name": "new-york-city/citibike/2024/Apr.parquet",
+        "size": "1220921",
+        "generation": "1789050641758736",
+        "md5Hash": "vNKpGB91WmuUc0TkWqkYUw==",
+        "updated": "2026-09-10T14:30:41.838Z"
+      },
+      {
+        "name": "new-york-city/citibike/2024/Aug.parquet",
+        "size": "7025736",
+        "generation": "1789050642067673",
+        "md5Hash": "KqkR0hbwoCA2CVs7wIZYGQ==",
+        "updated": "2026-09-10T14:30:42.148Z"
+      },
+      {
+        "name": "new-york-city/citibike/2024/Dec.parquet",
+        "size": "22045156",
+        "generation": "1789050642368259",
+        "md5Hash": "B1ubpqO2P2lHdKeAm1k9Ww==",
+        "updated": "2026-09-10T14:30:42.460Z"
+      },
+      {
+        "name": "new-york-city/citibike/2024/Nov.parquet",
+        "size": "20741633",
+        "generation": "1789050642680872",
+        "md5Hash": "gKTrEo7RkSsTYcQFjTGycg==",
+        "updated": "2026-09-10T14:30:42.760Z"
+      },
+      {
+        "name": "new-york-city/citibike/2024/Oct.parquet",
+        "size": "22248834",
+        "generation": "1789050642974047",
+        "md5Hash": "F0bs0DhzHvGigiLCfeiQug==",
+        "updated": "2026-09-10T14:30:43.057Z"
+      },
+      {
+        "name": "new-york-city/citibike/2024/Sep.parquet",
+        "size": "20977745",
+        "generation": "1789050643272198",
+        "md5Hash": "J6X+mp3FuqBx5ByBw7ru3g==",
+        "updated": "2026-09-10T14:30:43.355Z"
+      },
+      {
+        "name": "new-york-city/citibike/2025/Apr.parquet",
+        "size": "21251945",
+        "generation": "1789050643555240",
+        "md5Hash": "jpmxP1WfOmBeqN9luwOB3w==",
+        "updated": "2026-09-10T14:30:43.635Z"
+      },
+      {
+        "name": "new-york-city/citibike/2025/Aug.parquet",
+        "size": "18753447",
+        "generation": "1789050643847352",
+        "md5Hash": "/2g/aJ7TDggI3vI++Qj2hA==",
+        "updated": "2026-09-10T14:30:43.931Z"
+      },
+      {
+        "name": "new-york-city/citibike/2025/Dec.parquet",
+        "size": "19359488",
+        "generation": "1789050644144147",
+        "md5Hash": "W9edMGhwgNjZFR8RM5ByFw==",
+        "updated": "2026-09-10T14:30:44.226Z"
+      },
+      {
+        "name": "new-york-city/citibike/2025/Feb.parquet",
+        "size": "19591752",
+        "generation": "1789050644437622",
+        "md5Hash": "UzSwAqjiJKU6aVR/ElKrgQ==",
+        "updated": "2026-09-10T14:30:44.517Z"
+      },
+      {
+        "name": "new-york-city/citibike/2025/Jan.parquet",
+        "size": "21159338",
+        "generation": "1789050644740681",
+        "md5Hash": "bIc+TimfIFNJTgCRUEQb2A==",
+        "updated": "2026-09-10T14:30:44.822Z"
+      },
+      {
+        "name": "new-york-city/citibike/2025/Jul.parquet",
+        "size": "9156998",
+        "generation": "1789050645050073",
+        "md5Hash": "K/B1hUZEcl1ZrPWILQC3vg==",
+        "updated": "2026-09-10T14:30:45.131Z"
+      },
+      {
+        "name": "new-york-city/citibike/2025/Jun.parquet",
+        "size": "19357485",
+        "generation": "1789050645350171",
+        "md5Hash": "zZtgYDANS/4U2JZHbOlo2w==",
+        "updated": "2026-09-10T14:30:45.432Z"
+      },
+      {
+        "name": "new-york-city/citibike/2025/Mar.parquet",
+        "size": "21889470",
+        "generation": "1789050645648438",
+        "md5Hash": "tYhUvm/ZA2DC6r7CbOKQNQ==",
+        "updated": "2026-09-10T14:30:45.729Z"
+      },
+      {
+        "name": "new-york-city/citibike/2025/May.parquet",
+        "size": "21057567",
+        "generation": "1789050646140094",
+        "md5Hash": "XbZ505q+Jl1+2GrXtPjVmQ==",
+        "updated": "2026-09-10T14:30:46.221Z"
+      },
+      {
+        "name": "new-york-city/citibike/2025/Nov.parquet",
+        "size": "19385636",
+        "generation": "1789050646522419",
+        "md5Hash": "vG2qLu+2zqUXCgN6zyuJFg==",
+        "updated": "2026-09-10T14:30:46.604Z"
+      },
+      {
+        "name": "new-york-city/citibike/2025/Oct.parquet",
+        "size": "20649301",
+        "generation": "1789050646821594",
+        "md5Hash": "5yu+DATVL7tg1Z+HDSd5gg==",
+        "updated": "2026-09-10T14:30:46.906Z"
+      },
+      {
+        "name": "new-york-city/citibike/2025/Sep.parquet",
+        "size": "19979911",
+        "generation": "1789050647106416",
+        "md5Hash": "VOm9T8Ic10HHeMwCPjkDAw==",
+        "updated": "2026-09-10T14:30:47.190Z"
+      },
+      {
+        "name": "new-york-city/citibike/2026/Apr.parquet",
+        "size": "10229366",
+        "generation": "1789050647401654",
+        "md5Hash": "iEaK/9n9hFPGW6bI1n/hPw==",
+        "updated": "2026-09-10T14:30:47.482Z"
+      },
+      {
+        "name": "new-york-city/citibike/2026/Aug.parquet",
+        "size": "6922165",
+        "generation": "1789050647693087",
+        "md5Hash": "SUUs2IJ/le2yK04SjYRLpQ==",
+        "updated": "2026-09-10T14:30:47.786Z"
+      },
+      {
+        "name": "new-york-city/citibike/2026/Feb.parquet",
+        "size": "13026583",
+        "generation": "1789050647993939",
+        "md5Hash": "kUL1fuZSwqyGJIDasm9/Hg==",
+        "updated": "2026-09-10T14:30:48.075Z"
+      },
+      {
+        "name": "new-york-city/citibike/2026/Jan.parquet",
+        "size": "19466807",
+        "generation": "1789050648319398",
+        "md5Hash": "RktyQYyTiNZYRETEp8kJvw==",
+        "updated": "2026-09-10T14:30:48.399Z"
+      },
+      {
+        "name": "new-york-city/citibike/2026/Jul.parquet",
+        "size": "4162356",
+        "generation": "1789050648614026",
+        "md5Hash": "R6z+Q8pd8GhCo3DvSkvvdQ==",
+        "updated": "2026-09-10T14:30:48.700Z"
+      },
+      {
+        "name": "new-york-city/citibike/2026/Jun.parquet",
+        "size": "6392854",
+        "generation": "1789050648899630",
+        "md5Hash": "50GIzmuokOPbSfx0WCHsPw==",
+        "updated": "2026-09-10T14:30:48.984Z"
+      },
+      {
+        "name": "new-york-city/citibike/2026/Mar.parquet",
+        "size": "14011499",
+        "generation": "1789050649210044",
+        "md5Hash": "QIrDgloF/ODyRLJiC303Aw==",
+        "updated": "2026-09-10T14:30:49.294Z"
+      },
+      {
+        "name": "new-york-city/citibike/2026/May.parquet",
+        "size": "8187909",
+        "generation": "1789050649503700",
+        "md5Hash": "AWZxQWbycRPQEC28Ljybcg==",
+        "updated": "2026-09-10T14:30:49.590Z"
+      },
+      {
+        "name": "new-york-city/citibike/2026/Oct.parquet",
+        "size": "33266121",
+        "generation": "1793888083065323",
+        "md5Hash": "yGCi+3Ksgb1NqjvvuMUkqQ==",
+        "updated": "2026-11-05T14:14:43.106Z"
+      },
+      {
+        "name": "new-york-city/citibike/2026/Sep.parquet",
+        "size": "19512827",
+        "generation": "1791204668352411",
+        "md5Hash": "MTIKNNUA3SP6JhHhDaQJDA==",
+        "updated": "2026-10-05T12:51:08.392Z"
+      }
+    ],
+    "total_bytes": 461030850,
+    "sample_checks": [
+      {
+        "file": "2024-Apr",
+        "rows": 348608,
+        "stations": 2207,
+        "first_utc": "2024-04-10T21:45:34Z",
+        "last_utc": "2024-04-12T14:48:40Z",
+        "local_path": "data/external/station_source_checks_20261201/station-max-2024-Apr.parquet",
+        "sha256": "d6b36e8a05e2d8fca7a7d88d0a57bda2e6983f1148abb7652b07c05e8ca258fe"
+      },
+      {
+        "file": "2025-Jan",
+        "rows": 6151801,
+        "stations": 2237,
+        "first_utc": "2025-01-01T00:27:34Z",
+        "last_utc": "2025-01-31T23:49:15Z",
+        "local_path": "data/external/station_source_checks_20261201/station-max-2025-Jan.parquet",
+        "sha256": "51ca0537a8bc987fcbd1b8da32a7cd77fd268514eefd2eb07e5c651a5a6e1c24"
+      },
+      {
+        "file": "2026-Oct",
+        "rows": 9294593,
+        "stations": 2524,
+        "first_utc": "2026-10-01T00:02:14Z",
+        "last_utc": "2026-10-31T23:49:25Z",
+        "local_path": "data/external/station_source_checks_20261201/station-max-2026-Oct.parquet",
+        "sha256": "b2985df86744132dad8944571ee9f2d3870d29385ca45f11fad877291aaf5fce"
+      }
+    ],
+    "timing_field": "committed_at_utc; commit time rather than GBFS last_reported",
+    "full_collection_downloaded": false
+  },
+  "github": [
+    {
+      "repo": "dlevine01/archive-citibike-gbfs",
+      "source": "https://github.com/dlevine01/archive-citibike-gbfs",
+      "tree_sha": "56588fb6a43e4350cea7f765bcbde5802b356066",
+      "status_files": 7929,
+      "raw_bytes": 8702627567,
+      "first_filename_timestamp_utc": "2023-06-08T14:58:03+00:00",
+      "last_filename_timestamp_utc": "2023-09-10T22:54:05+00:00",
+      "monthly_files": {
+        "2023-06": 1844,
+        "2023-07": 2491,
+        "2023-08": 2731,
+        "2023-09": 863
+      },
+      "verification": "Tree inventory; earliest/latest status JSON bodies checked except archive-citibike-gbfs-1 (inventory only). Not full-series audit."
+    },
+    {
+      "repo": "dlevine01/archive-citibike-gbfs-1",
+      "source": "https://github.com/dlevine01/archive-citibike-gbfs-1",
+      "tree_sha": "2157e3ddf1405d0484fb96eba238df4153abbcaf",
+      "status_files": 8689,
+      "raw_bytes": 8957234417,
+      "first_filename_timestamp_utc": "2023-05-26T02:26:55+00:00",
+      "last_filename_timestamp_utc": "2023-09-07T18:28:52+00:00",
+      "monthly_files": {
+        "2023-05": 480,
+        "2023-06": 2462,
+        "2023-07": 2440,
+        "2023-08": 2719,
+        "2023-09": 588
+      },
+      "verification": "Tree inventory; earliest/latest status JSON bodies checked except archive-citibike-gbfs-1 (inventory only). Not full-series audit."
+    },
+    {
+      "repo": "cj-robinson/citi-bike-gbfs",
+      "source": "https://github.com/cj-robinson/citi-bike-gbfs",
+      "tree_sha": "4fafc6a191148bebd466b2e53189d33c12a5ff21",
+      "status_files": 13122,
+      "raw_bytes": 11290932942,
+      "first_filename_timestamp_utc": "2024-10-16T03:08:57+00:00",
+      "last_filename_timestamp_utc": "2025-02-26T09:53:01+00:00",
+      "monthly_files": {
+        "2024-10": 1565,
+        "2024-11": 2918,
+        "2024-12": 2938,
+        "2025-01": 3154,
+        "2025-02": 2547
+      },
+      "verification": "Tree inventory; earliest/latest status JSON bodies checked except archive-citibike-gbfs-1 (inventory only). Not full-series audit."
+    },
+    {
+      "repo": "juliariec/citibike-data",
+      "source": "https://github.com/juliariec/citibike-data",
+      "tree_sha": "4b44e8b798ba095c0010b0104c1f35957427b268",
+      "status_files": 10116,
+      "raw_bytes": 8627171207,
+      "first_filename_timestamp_utc": "2024-03-23T17:36:43+00:00",
+      "last_filename_timestamp_utc": "2024-08-02T13:01:46+00:00",
+      "monthly_files": {
+        "2024-03": 691,
+        "2024-04": 2399,
+        "2024-05": 2458,
+        "2024-06": 2302,
+        "2024-07": 2172,
+        "2024-08": 94
+      },
+      "verification": "Tree inventory; earliest/latest status JSON bodies checked except archive-citibike-gbfs-1 (inventory only). Not full-series audit."
+    },
+    {
+      "repo": "jkyeaton/recording-citi-bike-gbfs",
+      "source": "https://github.com/jkyeaton/recording-citi-bike-gbfs",
+      "tree_sha": "a8a66d8539c9153b6dfcff2792816ec624df045e",
+      "status_files": 7972,
+      "raw_bytes": 7176571459,
+      "first_filename_timestamp_utc": "2025-06-26T19:25:42+00:00",
+      "last_filename_timestamp_utc": "2026-11-30T22:29:24+00:00",
+      "monthly_files": {
+        "2025-06": 93,
+        "2025-07": 675,
+        "2025-08": 678,
+        "2025-09": 682,
+        "2025-10": 696,
+        "2025-11": 658,
+        "2025-12": 676,
+        "2026-01": 651,
+        "2026-02": 490,
+        "2026-03": 542,
+        "2026-04": 429,
+        "2026-05": 302,
+        "2026-06": 217,
+        "2026-07": 305,
+        "2026-08": 464,
+        "2026-09": 169,
+        "2026-10": 146,
+        "2026-11": 99
+      },
+      "verification": "Tree inventory; earliest/latest status JSON bodies checked except archive-citibike-gbfs-1 (inventory only). Not full-series audit."
+    }
+  ],
+  "other_leads": [
+    {
+      "url": "https://www.reddit.com/r/Citibike/comments/1t5ughp/live_map_w_historical_station_data/",
+      "result": "Links pedal-map.vercel.app and mattbolanos/pedal-map; no bulk archive verified."
+    },
+    {
+      "url": "https://www.reddit.com/r/Citibike/comments/1kmp21n/i_built_a_website_to_visualize_citibike_usage/",
+      "result": "morebikes.nyc moved to bike-stats.city; no bulk historical station dataset verified."
+    },
+    {
+      "url": "https://ctbk.dev/",
+      "result": "Known 2026 collector; coverage API returned HTTP 403 in this check."
+    },
+    {
+      "url": "https://www.mdpi.com/2673-7590/6/4/143",
+      "result": "Historical panels use trips; station JSON is one 2026 snapshot, not historical outcome labels."
+    },
+    {
+      "url": "https://www.ethanrosenthal.com/talks/nyc-open-data-2022/",
+      "result": "Collector already stated Dec 2021 availability in 2022."
+    }
+  ],
+  "next_action": "Download six missing Kaggle annual files with existing --from 2021 --to 2026 command, then audit coverage. Assess later 2026 supplements independently."
+}

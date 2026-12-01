@@ -1,7 +1,7 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-01T08:55:37+00:00
-- Git base commit: 1d66c55f1253540ab8f9e23285b9f11ffc2f490b
+- Updated: 2026-12-01T09:11:39+00:00
+- Git base commit: 48482f038fec9591b7cbe7650da5fe8ae99dddb0
 - Git branch: main
 - Working tree at handoff: dirty
 - Current IBM stage: 04 — Data Collection
@@ -9,7 +9,7 @@
 
 ## Current state
 
-Recovered MacWright combined station Parquet via Wayback: 4,938,973 rows, 1,914 station codes, June 29–July 8 2023 UTC; archived metadata and lookup saved locally and fingerprinted. Trip archive count remains 178. Continuous post-2020 coverage remains incomplete.
+Broad source search corrected major error: Kaggle lists station Parquets for 2016–2026; six later files (18.32 GB) omitted by local downloader defaults. Verified all six footer schemas, row counts and fetched_at ranges: calendar years 2021–2025, Jan 1–Sep 27 2026. Max Halford provides working monthly archive through Oct 2026; three samples read. Multiple GitHub raw archives extend into Nov 2026, with gaps. Updated README, inventory, requirements, collection evidence and source report; no full annual transfer started.
 
 ## Decisions and evidence
 
@@ -17,11 +17,11 @@ See the numbered IBM artifacts, experiment records, evidence gates, and artifact
 
 ## Blockers and unknowns
 
-Seven unmapped station codes; duplicate rows; reuse terms unresolved; no verified MacWright continuous archive through 2026. Existing study scope, coverage and evaluation decisions remain open.
+Later annual files are available online but not fully local. Footer extrema do not prove gap-free coverage. Identity, operability, capacity, geography, forecast splits and success criteria remain unresolved. Alternate-source terms require review.
 
 ## Open work and checks
 
-- Open work items: 7
+- Open work items: 8
 - Unpassed evidence gates: 7
 
 ## Most recent experiment
@@ -30,4 +30,4 @@ None recorded
 
 ## Exact next action
 
-Verify recovered integer station identities and field semantics against matching exporter before trip joins; investigate further public station-history captures.
+Collect six missing annual station files using .venv/bin/python download_station_status.py --from 2021 --to 2026, then verify integrity and station-hour coverage; assess Oct/Nov 2026 supplements separately.
