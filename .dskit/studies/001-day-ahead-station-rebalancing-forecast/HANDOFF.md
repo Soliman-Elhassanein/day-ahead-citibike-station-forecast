@@ -1,15 +1,15 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-01T13:19:13+00:00
-- Git base commit: 081c1d4a8d97da4abd9786507bd5f6abc4a07302
+- Updated: 2026-12-01T13:20:25+00:00
+- Git base commit: 35739fa50ac6726cbf294a4a2973932f868a14ca
 - Git branch: main
 - Working tree at handoff: dirty
-- Current IBM stage: 04 — Data Collection
+- Current IBM stage: 02 — Analytic Approach
 - Next IBM stage: Business Understanding
 
 ## Current state
 
-All six requested Kaggle station archives 2021–2026 downloaded: 18,317,454,998 bytes. All eleven annual files 2016–2026 are now local. New files match expected sizes and PAR1 markers, have readable metadata/expected row counts and full-file SHA-256 fingerprints (ART-024–ART-029). Download service exited successfully; README and inventory updated.
+Owner selected Apache Spark for this large-data project. Principles, README and analytic approach entry 019 record Spark ingestion, quality checks, joins, hourly aggregation and feature preparation. PySpark planned; no dependencies installed, notebooks migrated or models selected. All eleven Kaggle annual station files and 178 trip archives remain local.
 
 ## Decisions and evidence
 
@@ -17,11 +17,11 @@ See the numbered IBM artifacts, experiment records, evidence gates, and artifact
 
 ## Blockers and unknowns
 
-Data quality and sufficiency are not yet audited. Annual 2026 archive ends September 27; later alternate-source snapshots are separate. Forecast periods and success criteria remain open.
+Spark runtime and execution resources are not yet configured. Station-hour completeness, identity, capacity and geography need audit; study periods, baselines and success criteria remain open.
 
 ## Open work and checks
 
-- Open work items: 7
+- Open work items: 8
 - Unpassed evidence gates: 7
 
 ## Most recent experiment
@@ -30,4 +30,4 @@ None recorded
 
 ## Exact next action
 
-Assess station-hour coverage and missingness, station identity and geography, capacity, operability and source timing before preparing labels; retain unknown outcomes for missing observations.
+Inspect CPU/RAM/storage and Java/Python availability, select and pin a compatible PySpark runtime, and verify a bounded station-Parquet read and aggregation before implementing the full Spark coverage audit.

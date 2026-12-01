@@ -273,3 +273,18 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: All six requested Kaggle station archives 2021–2026 downloaded: 18,317,454,998 bytes. All eleven annual files 2016–2026 are now local. New files match expected sizes and PAR1 markers, have readable metadata/expected row counts and full-file SHA-256 fingerprints (ART-024–ART-029). Download service exited successfully; README and inventory updated.
+
+## 2026-12-01T13:19:44+00:00 — iteration — 02 — Analytic Approach
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Owner decided to treat the study as a large-data project using Apache Spark; record the processing constraint in the analytic approach.
+
+## 2026-12-01T13:20:25+00:00 — decision — Principles
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Owner decided on 2026-12-01 to treat the study as a large-data project using Apache Spark. Recorded Spark as the full-scale processing engine, bounded driver extracts and reproducible runtime requirements. PySpark is the planned Python interface; setup, resources and model selection remain open.
+
+## 2026-12-01T13:20:25+00:00 — handoff — 02 — Analytic Approach
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Owner selected Apache Spark for this large-data project. Principles, README and analytic approach entry 019 record Spark ingestion, quality checks, joins, hourly aggregation and feature preparation. PySpark planned; no dependencies installed, notebooks migrated or models selected. All eleven Kaggle annual station files and 178 trip archives remain local.

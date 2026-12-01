@@ -10,6 +10,8 @@ The project is still in data collection and exploration. Model choice,
 evaluation periods, baselines, and success criteria have not been decided.
 Forecasts are for coursework and are not intended for live operational use.
 
+The owner has chosen **Apache Spark** for the large-data pipeline: ingestion, quality checks, joins, hourly aggregation, and feature preparation. PySpark is the planned Python interface. Spark setup and notebook migration are pending; the setup commands below still describe the existing exploration environment.
+
 ## Project contents
 
 - `download_citibike.py` lists and downloads all listed NYC and `JC-` trip
@@ -60,6 +62,8 @@ See [`DATA_DOWNLOAD_STATUS.md`](DATA_DOWNLOAD_STATUS.md) for the archive-by-arch
 download inventory. It is a timestamped snapshot; refresh it after any future
 authorized downloads. The downloader's `--only FILENAME ...` option limits a run
 to explicitly named archives.
+
+The [Spark processing decision](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/019-02-analytic-approach.md) records the intended pipeline and open runtime choices.
 
 The study's [data requirements and API endpoints](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/015-03-data-requirements.md)
 and [collection coverage and provenance](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/018-04-data-collection.md)

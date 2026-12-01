@@ -3,7 +3,7 @@
 These rules govern every study in this project. Replace every `[TODO]` with a
 specific, testable statement.
 
-Rules below were approved by the project owner on 2026-11-30. Items marked
+Rules below include owner decisions from 2026-11-30 and the Spark processing decision from 2026-12-01. Items marked
 `[TODO]` are not decided.
 
 ## Business and Decision Standard
@@ -50,3 +50,13 @@ produces a machine-learning model.
 - Commits exclude credentials, raw/private data, caches, and large generated
   output.
 - Pushing remains an explicit user-authorized action.
+
+## Large-Data Processing Standard
+
+Owner decision, 2026-12-01: treat this as a large-data project and use Apache Spark.
+
+- Apache Spark is the required engine for full-scale ingestion, data-quality aggregation, joins, hourly aggregation and feature preparation. Record Spark execution and row counts when these pipeline stages are implemented.
+- Use explicit schemas, preserve raw inputs, and write reproducible Parquet stages with partitioning justified by the actual queries and data sizes. Avoid unbounded collect() or toPandas() on raw or full-resolution station data; any driver-side extraction must be explicitly bounded or aggregated.
+- Record the Spark, Python and Java versions, resource settings and source fingerprints with pipeline runs. Pin compatible versions when the runtime is selected and tested.
+- Existing pandas/DuckDB exploration remains prior evidence. New full-scale pipeline work follows the Spark decision; small summaries and plots may use local tools.
+- The owner has not selected a cluster, cloud service, paid infrastructure or modeling library. Resolve execution resources during setup; model and evaluation decisions remain open.
