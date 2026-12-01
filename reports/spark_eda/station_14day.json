@@ -1,0 +1,68 @@
+[
+  {
+    "year": 2016,
+    "eligible_calendar_station_days": 60780,
+    "share_at_least_90pct": 0.9921684764725238,
+    "share_all_hours": 0.7199407699901283
+  },
+  {
+    "year": 2017,
+    "eligible_calendar_station_days": 262036,
+    "share_at_least_90pct": 0.6947671312338762,
+    "share_all_hours": 0.5417156421255095
+  },
+  {
+    "year": 2018,
+    "eligible_calendar_station_days": 307608,
+    "share_at_least_90pct": 0.8915665392317494,
+    "share_all_hours": 0.8064874775688539
+  },
+  {
+    "year": 2019,
+    "eligible_calendar_station_days": 322578,
+    "share_at_least_90pct": 0.9543180254078083,
+    "share_all_hours": 0.9163985144678186
+  },
+  {
+    "year": 2020,
+    "eligible_calendar_station_days": 391542,
+    "share_at_least_90pct": 0.9666344862109301,
+    "share_all_hours": 0.9225012897722339
+  },
+  {
+    "year": 2021,
+    "eligible_calendar_station_days": 549186,
+    "share_at_least_90pct": 0.9856624167404122,
+    "share_all_hours": 0.9442483967180518
+  },
+  {
+    "year": 2022,
+    "eligible_calendar_station_days": 618529,
+    "share_at_least_90pct": 0.9909462612100646,
+    "share_all_hours": 0.9902397462366356
+  },
+  {
+    "year": 2023,
+    "eligible_calendar_station_days": 700770,
+    "share_at_least_90pct": 0.9950311799877278,
+    "share_all_hours": 0.9115159039342438
+  },
+  {
+    "year": 2024,
+    "eligible_calendar_station_days": 816265,
+    "share_at_least_90pct": 0.9917784052972993,
+    "share_all_hours": 0.9902335638548756
+  },
+  {
+    "year": 2025,
+    "eligible_calendar_station_days": 827839,
+    "share_at_least_90pct": 0.9936666429100345,
+    "share_all_hours": 0.9545104784867589
+  },
+  {
+    "year": 2026,
+    "eligible_calendar_station_days": 650918,
+    "share_at_least_90pct": 0.9959687702598484,
+    "share_all_hours": 0.9955309270906627
+  }
+]

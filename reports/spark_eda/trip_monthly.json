@@ -1,0 +1,2054 @@
+[
+  {
+    "month": "2015-09",
+    "trips": 6668,
+    "geography": "JC",
+    "source_year": 2015
+  },
+  {
+    "month": "2015-10",
+    "trips": 19264,
+    "geography": "JC",
+    "source_year": 2015
+  },
+  {
+    "month": "2015-11",
+    "trips": 15113,
+    "geography": "JC",
+    "source_year": 2015
+  },
+  {
+    "month": "2015-12",
+    "trips": 11838,
+    "geography": "JC",
+    "source_year": 2015
+  },
+  {
+    "month": "2016-01",
+    "trips": 7479,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-02",
+    "trips": 8250,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-03",
+    "trips": 13511,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-04",
+    "trips": 16342,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-05",
+    "trips": 19488,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-06",
+    "trips": 23947,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-07",
+    "trips": 24436,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-08",
+    "trips": 34149,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-09",
+    "trips": 33425,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-10",
+    "trips": 29611,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-11",
+    "trips": 21832,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-12",
+    "trips": 15114,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "month": "2017-01",
+    "trips": 12926,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-02",
+    "trips": 14026,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-03",
+    "trips": 12201,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-04",
+    "trips": 21186,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-05",
+    "trips": 25966,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-06",
+    "trips": 32060,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-07",
+    "trips": 33573,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-08",
+    "trips": 35472,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-09",
+    "trips": 33119,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-10",
+    "trips": 34919,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-11",
+    "trips": 23582,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-12",
+    "trips": 15898,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "month": "2018-01",
+    "trips": 12677,
+    "geography": "JC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-02",
+    "trips": 15104,
+    "geography": "JC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-03",
+    "trips": 17109,
+    "geography": "JC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-04",
+    "trips": 23634,
+    "geography": "JC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-05",
+    "trips": 34456,
+    "geography": "JC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-06",
+    "trips": 40937,
+    "geography": "JC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-07",
+    "trips": 42268,
+    "geography": "JC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-08",
+    "trips": 44432,
+    "geography": "JC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-09",
+    "trips": 39022,
+    "geography": "JC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-10",
+    "trips": 39138,
+    "geography": "JC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-11",
+    "trips": 24910,
+    "geography": "JC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-12",
+    "trips": 20205,
+    "geography": "JC",
+    "source_year": 2018
+  },
+  {
+    "month": "2019-01",
+    "trips": 19676,
+    "geography": "JC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-02",
+    "trips": 18565,
+    "geography": "JC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-03",
+    "trips": 23606,
+    "geography": "JC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-04",
+    "trips": 33056,
+    "geography": "JC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-05",
+    "trips": 36135,
+    "geography": "JC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-06",
+    "trips": 39430,
+    "geography": "JC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-07",
+    "trips": 43746,
+    "geography": "JC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-08",
+    "trips": 48711,
+    "geography": "JC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-09",
+    "trips": 49244,
+    "geography": "JC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-10",
+    "trips": 42253,
+    "geography": "JC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-11",
+    "trips": 30797,
+    "geography": "JC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-12",
+    "trips": 19728,
+    "geography": "JC",
+    "source_year": 2019
+  },
+  {
+    "month": "2020-01",
+    "trips": 26020,
+    "geography": "JC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-02",
+    "trips": 22962,
+    "geography": "JC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-03",
+    "trips": 17719,
+    "geography": "JC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-04",
+    "trips": 9268,
+    "geography": "JC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-05",
+    "trips": 25077,
+    "geography": "JC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-06",
+    "trips": 36921,
+    "geography": "JC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-07",
+    "trips": 38680,
+    "geography": "JC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-08",
+    "trips": 43267,
+    "geography": "JC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-09",
+    "trips": 40382,
+    "geography": "JC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-10",
+    "trips": 43537,
+    "geography": "JC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-11",
+    "trips": 21275,
+    "geography": "JC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-12",
+    "trips": 11694,
+    "geography": "JC",
+    "source_year": 2020
+  },
+  {
+    "month": "2021-01",
+    "trips": 11624,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-02",
+    "trips": 4881,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-03",
+    "trips": 17123,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-04",
+    "trips": 23774,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-05",
+    "trips": 45043,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-06",
+    "trips": 71442,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-07",
+    "trips": 82578,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-08",
+    "trips": 93821,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-09",
+    "trips": 97313,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-10",
+    "trips": 88762,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-11",
+    "trips": 60061,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-12",
+    "trips": 48021,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "month": "2022-01",
+    "trips": 26762,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-02",
+    "trips": 31911,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-03",
+    "trips": 51671,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-04",
+    "trips": 62528,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-05",
+    "trips": 80482,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-06",
+    "trips": 103299,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-08",
+    "trips": 115231,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-09",
+    "trips": 104247,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-10",
+    "trips": 89558,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-11",
+    "trips": 72709,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-12",
+    "trips": 48585,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "month": "2023-01",
+    "trips": 56075,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-02",
+    "trips": 51213,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-03",
+    "trips": 63072,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-04",
+    "trips": 80688,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-05",
+    "trips": 96002,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-06",
+    "trips": 97023,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-07",
+    "trips": 106608,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-08",
+    "trips": 112027,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-09",
+    "trips": 94233,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-10",
+    "trips": 97584,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-11",
+    "trips": 75646,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-12",
+    "trips": 58680,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "month": "2024-01",
+    "trips": 50661,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-02",
+    "trips": 55613,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-03",
+    "trips": 65581,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-04",
+    "trips": 79116,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-05",
+    "trips": 97503,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-06",
+    "trips": 111104,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-07",
+    "trips": 112440,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-08",
+    "trips": 106456,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-09",
+    "trips": 115554,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-10",
+    "trips": 118309,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-11",
+    "trips": 85285,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-12",
+    "trips": 54829,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-12",
+    "trips": 2,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-01",
+    "trips": 50611,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-02",
+    "trips": 45257,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-03",
+    "trips": 73290,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-04",
+    "trips": 81557,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-05",
+    "trips": 93232,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-06",
+    "trips": 97128,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-07",
+    "trips": 107713,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-08",
+    "trips": 108456,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-09",
+    "trips": 116071,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-10",
+    "trips": 104207,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-11",
+    "trips": 76708,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-12",
+    "trips": 48472,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-12",
+    "trips": 13,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-01",
+    "trips": 40037,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-02",
+    "trips": 25808,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-03",
+    "trips": 62362,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-04",
+    "trips": 82290,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-05",
+    "trips": 95341,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-06",
+    "trips": 109898,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-07",
+    "trips": 109105,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-08",
+    "trips": 111218,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-09",
+    "trips": 106617,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-10",
+    "trips": 111446,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "month": "2013-06",
+    "trips": 577702,
+    "geography": "NYC",
+    "source_year": 2013
+  },
+  {
+    "month": "2013-07",
+    "trips": 843417,
+    "geography": "NYC",
+    "source_year": 2013
+  },
+  {
+    "month": "2013-08",
+    "trips": 1001958,
+    "geography": "NYC",
+    "source_year": 2013
+  },
+  {
+    "month": "2013-09",
+    "trips": 1034359,
+    "geography": "NYC",
+    "source_year": 2013
+  },
+  {
+    "month": "2013-10",
+    "trips": 1037712,
+    "geography": "NYC",
+    "source_year": 2013
+  },
+  {
+    "month": "2013-11",
+    "trips": 675774,
+    "geography": "NYC",
+    "source_year": 2013
+  },
+  {
+    "month": "2013-12",
+    "trips": 443966,
+    "geography": "NYC",
+    "source_year": 2013
+  },
+  {
+    "month": "2014-01",
+    "trips": 300400,
+    "geography": "NYC",
+    "source_year": 2014
+  },
+  {
+    "month": "2014-02",
+    "trips": 224736,
+    "geography": "NYC",
+    "source_year": 2014
+  },
+  {
+    "month": "2014-03",
+    "trips": 439117,
+    "geography": "NYC",
+    "source_year": 2014
+  },
+  {
+    "month": "2014-04",
+    "trips": 670780,
+    "geography": "NYC",
+    "source_year": 2014
+  },
+  {
+    "month": "2014-05",
+    "trips": 866117,
+    "geography": "NYC",
+    "source_year": 2014
+  },
+  {
+    "month": "2014-06",
+    "trips": 936880,
+    "geography": "NYC",
+    "source_year": 2014
+  },
+  {
+    "month": "2014-07",
+    "trips": 968842,
+    "geography": "NYC",
+    "source_year": 2014
+  },
+  {
+    "month": "2014-08",
+    "trips": 963489,
+    "geography": "NYC",
+    "source_year": 2014
+  },
+  {
+    "month": "2014-09",
+    "trips": 953887,
+    "geography": "NYC",
+    "source_year": 2014
+  },
+  {
+    "month": "2014-10",
+    "trips": 828711,
+    "geography": "NYC",
+    "source_year": 2014
+  },
+  {
+    "month": "2014-11",
+    "trips": 529188,
+    "geography": "NYC",
+    "source_year": 2014
+  },
+  {
+    "month": "2014-12",
+    "trips": 399069,
+    "geography": "NYC",
+    "source_year": 2014
+  },
+  {
+    "month": "2015-01",
+    "trips": 285552,
+    "geography": "NYC",
+    "source_year": 2015
+  },
+  {
+    "month": "2015-02",
+    "trips": 196930,
+    "geography": "NYC",
+    "source_year": 2015
+  },
+  {
+    "month": "2015-03",
+    "trips": 341826,
+    "geography": "NYC",
+    "source_year": 2015
+  },
+  {
+    "month": "2015-04",
+    "trips": 652390,
+    "geography": "NYC",
+    "source_year": 2015
+  },
+  {
+    "month": "2015-05",
+    "trips": 961986,
+    "geography": "NYC",
+    "source_year": 2015
+  },
+  {
+    "month": "2015-06",
+    "trips": 941219,
+    "geography": "NYC",
+    "source_year": 2015
+  },
+  {
+    "month": "2015-07",
+    "trips": 1085676,
+    "geography": "NYC",
+    "source_year": 2015
+  },
+  {
+    "month": "2015-08",
+    "trips": 1179044,
+    "geography": "NYC",
+    "source_year": 2015
+  },
+  {
+    "month": "2015-09",
+    "trips": 1289699,
+    "geography": "NYC",
+    "source_year": 2015
+  },
+  {
+    "month": "2015-10",
+    "trips": 1212277,
+    "geography": "NYC",
+    "source_year": 2015
+  },
+  {
+    "month": "2015-11",
+    "trips": 987245,
+    "geography": "NYC",
+    "source_year": 2015
+  },
+  {
+    "month": "2015-12",
+    "trips": 804125,
+    "geography": "NYC",
+    "source_year": 2015
+  },
+  {
+    "month": "2016-01",
+    "trips": 509478,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-02",
+    "trips": 560874,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-03",
+    "trips": 919921,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-04",
+    "trips": 1013149,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-05",
+    "trips": 1212280,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-06",
+    "trips": 1460318,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-07",
+    "trips": 1380110,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-08",
+    "trips": 1557663,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-09",
+    "trips": 1648856,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-10",
+    "trips": 1573872,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-11",
+    "trips": 1196942,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "month": "2016-12",
+    "trips": 812192,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "month": "2017-01",
+    "trips": 726676,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-02",
+    "trips": 791647,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-03",
+    "trips": 727665,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-04",
+    "trips": 1315404,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-05",
+    "trips": 1523268,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-06",
+    "trips": 1731594,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-07",
+    "trips": 1735599,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-08",
+    "trips": 1816498,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-09",
+    "trips": 1878098,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-10",
+    "trips": 1897592,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-11",
+    "trips": 1330649,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "month": "2017-12",
+    "trips": 889967,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "month": "2018-01",
+    "trips": 718994,
+    "geography": "NYC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-02",
+    "trips": 843114,
+    "geography": "NYC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-03",
+    "trips": 976672,
+    "geography": "NYC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-04",
+    "trips": 1307543,
+    "geography": "NYC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-05",
+    "trips": 1824710,
+    "geography": "NYC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-06",
+    "trips": 1953103,
+    "geography": "NYC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-07",
+    "trips": 1913625,
+    "geography": "NYC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-08",
+    "trips": 1977177,
+    "geography": "NYC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-09",
+    "trips": 1877884,
+    "geography": "NYC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-10",
+    "trips": 1878657,
+    "geography": "NYC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-11",
+    "trips": 1260355,
+    "geography": "NYC",
+    "source_year": 2018
+  },
+  {
+    "month": "2018-12",
+    "trips": 1016505,
+    "geography": "NYC",
+    "source_year": 2018
+  },
+  {
+    "month": "2019-01",
+    "trips": 967287,
+    "geography": "NYC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-02",
+    "trips": 943744,
+    "geography": "NYC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-03",
+    "trips": 1327960,
+    "geography": "NYC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-04",
+    "trips": 1766094,
+    "geography": "NYC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-05",
+    "trips": 1924563,
+    "geography": "NYC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-06",
+    "trips": 2125370,
+    "geography": "NYC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-07",
+    "trips": 2181064,
+    "geography": "NYC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-08",
+    "trips": 2344224,
+    "geography": "NYC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-09",
+    "trips": 2444900,
+    "geography": "NYC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-10",
+    "trips": 2092573,
+    "geography": "NYC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-11",
+    "trips": 1478708,
+    "geography": "NYC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-12",
+    "trips": 955210,
+    "geography": "NYC",
+    "source_year": 2019
+  },
+  {
+    "month": "2019-01",
+    "trips": 1,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2019-02",
+    "trips": 1,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2019-03",
+    "trips": 1,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2019-04",
+    "trips": 11,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2019-05",
+    "trips": 12,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2019-06",
+    "trips": 15,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2019-07",
+    "trips": 27,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2019-08",
+    "trips": 36,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2019-09",
+    "trips": 151,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2019-10",
+    "trips": 44,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2019-11",
+    "trips": 27,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2019-12",
+    "trips": 184,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-01",
+    "trips": 1243390,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-02",
+    "trips": 1149562,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-03",
+    "trips": 1071428,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-04",
+    "trips": 684566,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-05",
+    "trips": 1492304,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-06",
+    "trips": 1888512,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-07",
+    "trips": 2112389,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-08",
+    "trips": 2335672,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-09",
+    "trips": 2495313,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-10",
+    "trips": 2255067,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-11",
+    "trips": 1741704,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2020-12",
+    "trips": 1091897,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "month": "2019-04",
+    "trips": 1,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2019-05",
+    "trips": 3,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2019-06",
+    "trips": 1,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2019-07",
+    "trips": 3,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2019-08",
+    "trips": 3,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2019-09",
+    "trips": 5,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2019-10",
+    "trips": 2,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2019-12",
+    "trips": 3,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2020-02",
+    "trips": 4,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2020-03",
+    "trips": 9,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2020-04",
+    "trips": 7,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2020-05",
+    "trips": 31,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2020-06",
+    "trips": 50,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2020-07",
+    "trips": 97,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2020-08",
+    "trips": 87,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2020-09",
+    "trips": 104,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2020-10",
+    "trips": 132,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2020-11",
+    "trips": 114,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2020-12",
+    "trips": 353,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-01",
+    "trips": 1097974,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-02",
+    "trips": 636758,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-03",
+    "trips": 1500032,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-04",
+    "trips": 2026252,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-05",
+    "trips": 2670196,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-06",
+    "trips": 3113404,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-07",
+    "trips": 3021850,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-08",
+    "trips": 3012548,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-09",
+    "trips": 3219815,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-10",
+    "trips": 3010903,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-11",
+    "trips": 2113137,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-12",
+    "trips": 1706244,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "month": "2021-01",
+    "trips": 1,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2021-02",
+    "trips": 1,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2021-03",
+    "trips": 3,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2021-04",
+    "trips": 1,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2021-06",
+    "trips": 1,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2021-07",
+    "trips": 4,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2021-08",
+    "trips": 1,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2021-09",
+    "trips": 3,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2021-10",
+    "trips": 1,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2021-11",
+    "trips": 11,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2021-12",
+    "trips": 613,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-01",
+    "trips": 1024055,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-02",
+    "trips": 1197359,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-03",
+    "trips": 1846035,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-04",
+    "trips": 2261339,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-05",
+    "trips": 2865301,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-06",
+    "trips": 3344145,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-07",
+    "trips": 3397722,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-08",
+    "trips": 3576182,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-09",
+    "trips": 3411909,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-10",
+    "trips": 2935959,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-11",
+    "trips": 2386350,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-12",
+    "trips": 1591810,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "month": "2022-12",
+    "trips": 276,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-01",
+    "trips": 1795329,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-02",
+    "trips": 1696101,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-03",
+    "trips": 2119314,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-04",
+    "trips": 2749360,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-05",
+    "trips": 3453576,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-06",
+    "trips": 3451869,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-07",
+    "trips": 3659372,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-08",
+    "trips": 3964206,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-09",
+    "trips": 3471658,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-10",
+    "trips": 3724615,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-11",
+    "trips": 2816850,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-12",
+    "trips": 2204460,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "month": "2023-12",
+    "trips": 410,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-01",
+    "trips": 1887908,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-02",
+    "trips": 2121506,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-03",
+    "trips": 2663416,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-04",
+    "trips": 3216957,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-05",
+    "trips": 4135049,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-06",
+    "trips": 4782935,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-07",
+    "trips": 4722952,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-08",
+    "trips": 4603942,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-09",
+    "trips": 4997288,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-10",
+    "trips": 5150717,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-11",
+    "trips": 3709229,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-12",
+    "trips": 2310900,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "month": "2024-12",
+    "trips": 207,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-01",
+    "trips": 2124541,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-02",
+    "trips": 2031394,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-03",
+    "trips": 3167962,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-04",
+    "trips": 3725037,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-05",
+    "trips": 4325897,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-06",
+    "trips": 4759239,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-07",
+    "trips": 4987563,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-08",
+    "trips": 5122174,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-09",
+    "trips": 5287155,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-10",
+    "trips": 4732358,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-11",
+    "trips": 3416092,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-12",
+    "trips": 2091483,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "month": "2025-12",
+    "trips": 266,
+    "geography": "NYC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-01",
+    "trips": 1816296,
+    "geography": "NYC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-02",
+    "trips": 1219706,
+    "geography": "NYC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-03",
+    "trips": 2945320,
+    "geography": "NYC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-04",
+    "trips": 3860883,
+    "geography": "NYC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-05",
+    "trips": 4695001,
+    "geography": "NYC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-06",
+    "trips": 5384702,
+    "geography": "NYC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-07",
+    "trips": 4993722,
+    "geography": "NYC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-08",
+    "trips": 5245331,
+    "geography": "NYC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-09",
+    "trips": 4982306,
+    "geography": "NYC",
+    "source_year": 2026
+  },
+  {
+    "month": "2026-10",
+    "trips": 5088365,
+    "geography": "NYC",
+    "source_year": 2026
+  }
+]

@@ -1,0 +1,284 @@
+"""Boundary checks for source extraction, timestamp handling and outcome rules."""
+
+import io
+import json
+import tempfile
+import unittest
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+from pyspark.sql import functions as F
+from pyspark.sql.types import (
+    BooleanType,
+    IntegerType,
+    StringType,
+    StructField,
+    StructType,
+    TimestampType,
+)
+
+from citibike_spark.archives import extract_archive
+from citibike_spark.runtime import bounded_rows, session
+from citibike_spark.stations import station_hour
+from citibike_spark.summaries import expected_prior_hours, merge_source_hours
+from citibike_spark.trips import normalize_trips
+
+
+class ArchiveTests(unittest.TestCase):
+    def test_nested_zip_repeated_copy_and_distinct_parts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            inner = io.BytesIO()
+            with zipfile.ZipFile(inner, "w") as z:
+                z.writestr("month/a.csv", "x,y\n1,2\n")
+                z.writestr("a.csv", "x,y\n1,2\n")
+                z.writestr("part2.csv", "x,y\n3,4\n")
+            outer = root / "trips.zip"
+            with zipfile.ZipFile(outer, "w") as z:
+                z.writestr("nested.zip", inner.getvalue())
+                z.writestr("__MACOSX/junk.csv", "bad")
+            result = extract_archive(outer, root / "out")
+            self.assertEqual(len(result["files"]), 2)
+            self.assertEqual(len(result["packaging_duplicates_skipped"]), 1)
+            self.assertEqual(extract_archive(outer, root / "out"), result)
+
+    def test_flat_month_variant_is_not_counted_twice(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder) / "2013.zip"
+            with zipfile.ZipFile(p, "w") as z:
+                z.writestr("year/201306-data.csv", "x\n1\n2\n")
+                z.writestr("year/6_June/201306-data_1.csv", "x\n1\n")
+                z.writestr("year/6_June/201306-data_2.csv", "x\n2\n")
+            result = extract_archive(p, Path(folder) / "out")
+            self.assertEqual(len(result["files"]), 2)
+            self.assertEqual(len(result["packaging_duplicates_skipped"]), 1)
+
+    def test_old_extraction_cache_selects_split_month_without_reopening_zip(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            archive = root / "2013.zip"
+            output = root / "out"
+            output.mkdir()
+            members = {
+                "year/201306-data.csv": "x\n1\n2\n",
+                "year/6_June/201306-data_1.csv": "x\n1\n",
+                "year/6_June/201306-data_2.csv": "x\n2\n",
+            }
+            with zipfile.ZipFile(archive, "w") as z:
+                for name, value in members.items():
+                    z.writestr(name, value)
+            files = []
+            with zipfile.ZipFile(archive) as z:
+                for info in z.infolist():
+                    target = output / Path(info.filename).name
+                    target.write_bytes(z.read(info))
+                    files.append(
+                        {
+                            "path": str(target),
+                            "member": info.filename,
+                            "bytes": info.file_size,
+                            "crc32": info.CRC,
+                            "header": ["x"],
+                        }
+                    )
+            marker = {
+                "archive": str(archive),
+                "identity": {
+                    "bytes": archive.stat().st_size,
+                    "mtime_ns": archive.stat().st_mtime_ns,
+                },
+                "version": 1,
+                "files": files,
+                "packaging_duplicates_skipped": [],
+            }
+            (output / "manifest.json").write_text(json.dumps(marker))
+            with patch("citibike_spark.archives.zipfile.ZipFile", side_effect=AssertionError):
+                result = extract_archive(archive, output)
+            self.assertEqual(len(result["files"]), 2)
+            self.assertEqual(len(result["packaging_duplicates_skipped"]), 1)
+            self.assertEqual(result["version"], 2)
+
+    def test_conflicting_same_name_fails(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder) / "trips.zip"
+            with zipfile.ZipFile(p, "w") as z:
+                z.writestr("a/x.csv", "x\n1\n")
+                z.writestr("b/x.csv", "x\n2\n")
+            with self.assertRaisesRegex(ValueError, "Conflicting CSV"):
+                extract_archive(p, Path(folder) / "out")
+
+
+class SparkRulesTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.spark = session(2)
+        cls.spark.conf.set("spark.sql.shuffle.partitions", "2")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.spark.stop()
+
+    def test_null_counts_and_unknown_operability_do_not_become_negatives(self):
+        fields = [
+            ("station_id", StringType()),
+            ("fetched_at", TimestampType()),
+            ("num_bikes_available", IntegerType()),
+            ("num_docks_available", IntegerType()),
+            ("num_bikes_disabled", IntegerType()),
+            ("num_docks_disabled", IntegerType()),
+            ("capacity", IntegerType()),
+            ("is_installed", BooleanType()),
+            ("is_renting", BooleanType()),
+            ("is_returning", BooleanType()),
+            ("station_status_last_reported", TimestampType()),
+            ("station_information_fetched_at", TimestampType()),
+            ("source", StringType()),
+        ]
+        schema = StructType([StructField(n, t, True) for n, t in fields])
+        rows = [
+            (
+                "a",
+                datetime(2025, 11, 2, 5, 1, tzinfo=timezone.utc),
+                None,
+                None,
+                None,
+                None,
+                None,
+                None,
+                None,
+                None,
+                None,
+                None,
+                "precise",
+            ),
+            (
+                "a",
+                datetime(2025, 11, 2, 6, 1, tzinfo=timezone.utc),
+                0,
+                4,
+                0,
+                0,
+                4,
+                True,
+                True,
+                True,
+                None,
+                None,
+                "precise",
+            ),
+            (
+                "a",
+                datetime(2025, 11, 2, 6, 2, tzinfo=timezone.utc),
+                1,
+                3,
+                0,
+                0,
+                4,
+                True,
+                True,
+                True,
+                None,
+                None,
+                "precise",
+            ),
+        ]
+        out = station_hour(self.spark.createDataFrame(rows, schema)).orderBy("hour_utc").collect()
+        local_hours = (
+            station_hour(self.spark.createDataFrame(rows, schema))
+            .select(F.hour(F.from_utc_timestamp("hour_utc", "America/New_York")).alias("h"))
+            .collect()
+        )
+        self.assertEqual(sorted(r.h for r in local_hours), [1, 1])
+        self.assertEqual(len(out), 2)  # Both repeated New York 01:00 hours survive.
+        self.assertIsNone(out[0]["shortage"])
+        self.assertIsNone(out[0]["operating_shortage"])
+        self.assertEqual(out[1]["shortage"], 1)
+        self.assertEqual(out[1]["operating_overflow"], 0)
+        self.assertEqual(out[1]["readings"], 2)
+
+    def test_report_instants_have_explicit_utc_suffix(self):
+        frame = self.spark.sql("SELECT timestamp'2020-12-31 23:58:22' AS instant")
+        self.assertEqual(bounded_rows(frame)[0]["instant"], "2020-12-31T23:58:22.000000Z")
+
+    def test_prior_window_uses_dst_calendar_days(self):
+        frame = self.spark.createDataFrame([("2025-03-16",), ("2025-11-09",)], ["day"])
+        result = frame.select(expected_prior_hours(F.to_date("day")).alias("hours")).collect()
+        self.assertEqual([r.hours for r in result], [335.0, 337.0])
+
+    def test_annual_overlap_does_not_duplicate_observed_hours(self):
+        numeric = [
+            "readings",
+            "precise_readings",
+            "distinct_precise_poll_times",
+            "valid_bike_readings",
+            "valid_dock_readings",
+            "shortage",
+            "overflow",
+            "operating_shortage",
+            "operating_overflow",
+            "negative",
+            "both_zero",
+            "not_operating",
+            "unknown_operability",
+            "stale_over_hour",
+            "future_information",
+            "temporary_id",
+        ]
+        a = dict.fromkeys(numeric, 0)
+        a.update(
+            station_id="a",
+            hour_utc="2021-01-01 00:00:00",
+            readings=2,
+            shortage=0,
+            precise_readings=2,
+            distinct_precise_poll_times=2,
+        )
+        b = dict(a, readings=3, shortage=1)
+        frame = self.spark.createDataFrame([a, b]).withColumn(
+            "hour_utc", F.to_timestamp("hour_utc")
+        )
+        result = merge_source_hours(frame).collect()
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0].source_file_hour_groups, 2)
+        self.assertEqual(result[0].readings, 5)
+        self.assertEqual(result[0].shortage, 1)
+
+    def test_legacy_timestamps_and_station_ids_are_preserved(self):
+        fields = [
+            "starttime",
+            "stoptime",
+            "tripduration",
+            "start station id",
+            "end station id",
+            "usertype",
+            "_corrupt_record",
+        ]
+        schema = StructType([StructField(n, StringType(), True) for n in fields])
+        raw = self.spark.createDataFrame(
+            [
+                (
+                    "7/1/2015 1:02:03",
+                    "7/1/2015 1:12:03",
+                    "600",
+                    "001",
+                    "5329.03",
+                    "Subscriber",
+                    None,
+                ),
+                ("not-a-date", None, None, None, None, "Customer", None),
+            ],
+            schema,
+        )
+        rows = normalize_trips(raw).orderBy(F.col("started_local").asc_nulls_last()).collect()
+        self.assertEqual(rows[0]["started_local"], datetime(2015, 7, 1, 1, 2, 3))
+        self.assertEqual(rows[0]["start_station_id"], "001")
+        self.assertEqual(rows[0]["end_station_id"], "5329.03")
+        self.assertEqual(rows[0]["duration_seconds"], 600)
+        self.assertEqual(rows[0]["user_type"], "member")
+        self.assertIsNone(rows[1]["started_local"])
+
+
+if __name__ == "__main__":
+    unittest.main()

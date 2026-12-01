@@ -1,0 +1,706 @@
+[
+  {
+    "prior_shortage": 0,
+    "paired_hours": 1363901,
+    "outcome_rate": 0.03989365797077647,
+    "year": 2016,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 291953,
+    "outcome_rate": 0.8134871023760674,
+    "year": 2016,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 1485230,
+    "outcome_rate": 0.020251408872699852,
+    "year": 2016,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 170624,
+    "outcome_rate": 0.8236121530382595,
+    "year": 2016,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 1349613,
+    "outcome_rate": 0.09476197991572399,
+    "year": 2016,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 290008,
+    "outcome_rate": 0.5558950097928334,
+    "year": 2016,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 1469988,
+    "outcome_rate": 0.04921740857748499,
+    "year": 2016,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 169633,
+    "outcome_rate": 0.5672716983134178,
+    "year": 2016,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 3618982,
+    "outcome_rate": 0.040666408398825966,
+    "year": 2017,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 979318,
+    "outcome_rate": 0.8494850497999629,
+    "year": 2017,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 4149479,
+    "outcome_rate": 0.016283249053676375,
+    "year": 2017,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 448821,
+    "outcome_rate": 0.8489019007577632,
+    "year": 2017,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 3582646,
+    "outcome_rate": 0.1038927652913517,
+    "year": 2017,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 973769,
+    "outcome_rate": 0.6130694240625857,
+    "year": 2017,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 4110933,
+    "outcome_rate": 0.04229964341428089,
+    "year": 2017,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 445482,
+    "outcome_rate": 0.6013037563807292,
+    "year": 2017,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 5500034,
+    "outcome_rate": 0.045667899507530314,
+    "year": 2018,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 1297136,
+    "outcome_rate": 0.8063225444363582,
+    "year": 2018,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 6320992,
+    "outcome_rate": 0.015965848398479227,
+    "year": 2018,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 476178,
+    "outcome_rate": 0.7881401492719109,
+    "year": 2018,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 5449734,
+    "outcome_rate": 0.10833611328552917,
+    "year": 2018,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 1289268,
+    "outcome_rate": 0.5414692678325996,
+    "year": 2018,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 6267260,
+    "outcome_rate": 0.04052680118584517,
+    "year": 2018,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 471742,
+    "outcome_rate": 0.4639294360052741,
+    "year": 2018,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 6256089,
+    "outcome_rate": 0.038312114805272114,
+    "year": 2019,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 1187918,
+    "outcome_rate": 0.7982200791637133,
+    "year": 2019,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 6663422,
+    "outcome_rate": 0.023705237339012898,
+    "year": 2019,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 780585,
+    "outcome_rate": 0.7977222211546469,
+    "year": 2019,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 6236307,
+    "outcome_rate": 0.09115330595495058,
+    "year": 2019,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 1183960,
+    "outcome_rate": 0.5195977904658942,
+    "year": 2019,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 6642441,
+    "outcome_rate": 0.060862715980465616,
+    "year": 2019,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 777826,
+    "outcome_rate": 0.4808389022737733,
+    "year": 2019,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 7932956,
+    "outcome_rate": 0.029081845405420123,
+    "year": 2020,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 1248488,
+    "outcome_rate": 0.8150210494614285,
+    "year": 2020,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 8379868,
+    "outcome_rate": 0.017837512476330177,
+    "year": 2020,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 801576,
+    "outcome_rate": 0.8133589329021828,
+    "year": 2020,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 7903337,
+    "outcome_rate": 0.07732619778202549,
+    "year": 2020,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 1243812,
+    "outcome_rate": 0.5059992989294202,
+    "year": 2020,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 8347763,
+    "outcome_rate": 0.04891921344676412,
+    "year": 2020,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 799386,
+    "outcome_rate": 0.4854525848588792,
+    "year": 2020,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 11501771,
+    "outcome_rate": 0.02305358018343436,
+    "year": 2021,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 1612087,
+    "outcome_rate": 0.8353327084704486,
+    "year": 2021,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 11777301,
+    "outcome_rate": 0.01817903779482243,
+    "year": 2021,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 1336557,
+    "outcome_rate": 0.839706798886991,
+    "year": 2021,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 11465980,
+    "outcome_rate": 0.06382324057777879,
+    "year": 2021,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 1608114,
+    "outcome_rate": 0.5402427937322851,
+    "year": 2021,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 11740761,
+    "outcome_rate": 0.048933369821598446,
+    "year": 2021,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 1333333,
+    "outcome_rate": 0.5650456412614103,
+    "year": 2021,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 12786227,
+    "outcome_rate": 0.024755778229183636,
+    "year": 2022,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 2008596,
+    "outcome_rate": 0.8423535643802935,
+    "year": 2022,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 13014714,
+    "outcome_rate": 0.019917225995131356,
+    "year": 2022,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 1780109,
+    "outcome_rate": 0.8543145391658601,
+    "year": 2022,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 12748989,
+    "outcome_rate": 0.06681965134647147,
+    "year": 2022,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 2002879,
+    "outcome_rate": 0.5739852482351655,
+    "year": 2022,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 12976311,
+    "outcome_rate": 0.05368112709382505,
+    "year": 2022,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 1775557,
+    "outcome_rate": 0.6067419970184004,
+    "year": 2022,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 15354705,
+    "outcome_rate": 0.022698645138411973,
+    "year": 2023,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 2068618,
+    "outcome_rate": 0.8312404706910604,
+    "year": 2023,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 15473733,
+    "outcome_rate": 0.01968697534072741,
+    "year": 2023,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 1949590,
+    "outcome_rate": 0.8435891649013383,
+    "year": 2023,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 15229390,
+    "outcome_rate": 0.06023110577639682,
+    "year": 2023,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 2056725,
+    "outcome_rate": 0.5486747134400564,
+    "year": 2023,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 15350127,
+    "outcome_rate": 0.05426841093888018,
+    "year": 2023,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 1935988,
+    "outcome_rate": 0.5653810870728537,
+    "year": 2023,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 18120226,
+    "outcome_rate": 0.01745176908941423,
+    "year": 2024,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 1348401,
+    "outcome_rate": 0.7654755521539958,
+    "year": 2024,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 17259603,
+    "outcome_rate": 0.02345216167486587,
+    "year": 2024,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 2209024,
+    "outcome_rate": 0.8167883191853054,
+    "year": 2024,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 18068687,
+    "outcome_rate": 0.04078824321877954,
+    "year": 2024,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 1345537,
+    "outcome_rate": 0.4521867477445808,
+    "year": 2024,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 17210771,
+    "outcome_rate": 0.06552983593820405,
+    "year": 2024,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 2203453,
+    "outcome_rate": 0.4887365421454417,
+    "year": 2024,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 18067365,
+    "outcome_rate": 0.019188243554054508,
+    "year": 2025,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 1698087,
+    "outcome_rate": 0.7957825482439945,
+    "year": 2025,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 17415460,
+    "outcome_rate": 0.023441356128405453,
+    "year": 2025,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 2349992,
+    "outcome_rate": 0.8262381318744915,
+    "year": 2025,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 18014149,
+    "outcome_rate": 0.047092427180434666,
+    "year": 2025,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 1692525,
+    "outcome_rate": 0.4992576180558633,
+    "year": 2025,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 17362207,
+    "outcome_rate": 0.06473272666314829,
+    "year": 2025,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 2344467,
+    "outcome_rate": 0.5202013933230879,
+    "year": 2025,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 13923378,
+    "outcome_rate": 0.019900630436091013,
+    "year": 2026,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 1710343,
+    "outcome_rate": 0.8378494839923921,
+    "year": 2026,
+    "lag_hours": 1,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 13284393,
+    "outcome_rate": 0.02566997227498464,
+    "year": 2026,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 2349328,
+    "outcome_rate": 0.8548274229907445,
+    "year": 2026,
+    "lag_hours": 1,
+    "outcome": "overflow"
+  },
+  {
+    "prior_shortage": 0,
+    "paired_hours": 13868734,
+    "outcome_rate": 0.05215450811876556,
+    "year": 2026,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_shortage": 1,
+    "paired_hours": 1705939,
+    "outcome_rate": 0.5725116783190958,
+    "year": 2026,
+    "lag_hours": 24,
+    "outcome": "shortage"
+  },
+  {
+    "prior_overflow": 0,
+    "paired_hours": 13234357,
+    "outcome_rate": 0.07155988009088768,
+    "year": 2026,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  },
+  {
+    "prior_overflow": 1,
+    "paired_hours": 2340316,
+    "outcome_rate": 0.5954520671567429,
+    "year": 2026,
+    "lag_hours": 24,
+    "outcome": "overflow"
+  }
+]

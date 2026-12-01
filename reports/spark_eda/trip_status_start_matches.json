@@ -1,0 +1,233 @@
+[
+  {
+    "trips": 13845655,
+    "uniquely_matched_trips": 13685680,
+    "ambiguous_trips": 0,
+    "year": 2016,
+    "method": "raw_id"
+  },
+  {
+    "trips": 13845655,
+    "uniquely_matched_trips": 13685680,
+    "ambiguous_trips": 0,
+    "year": 2016,
+    "method": "legacy_id"
+  },
+  {
+    "trips": 13845655,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2016,
+    "method": "name"
+  },
+  {
+    "trips": 16364657,
+    "uniquely_matched_trips": 16357443,
+    "ambiguous_trips": 0,
+    "year": 2017,
+    "method": "raw_id"
+  },
+  {
+    "trips": 16364657,
+    "uniquely_matched_trips": 16357443,
+    "ambiguous_trips": 0,
+    "year": 2017,
+    "method": "legacy_id"
+  },
+  {
+    "trips": 16364657,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2017,
+    "method": "name"
+  },
+  {
+    "trips": 17548339,
+    "uniquely_matched_trips": 9534557,
+    "ambiguous_trips": 0,
+    "year": 2018,
+    "method": "raw_id"
+  },
+  {
+    "trips": 17548339,
+    "uniquely_matched_trips": 9534557,
+    "ambiguous_trips": 0,
+    "year": 2018,
+    "method": "legacy_id"
+  },
+  {
+    "trips": 17548339,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2018,
+    "method": "name"
+  },
+  {
+    "trips": 20551697,
+    "uniquely_matched_trips": 12784909,
+    "ambiguous_trips": 0,
+    "year": 2019,
+    "method": "raw_id"
+  },
+  {
+    "trips": 20551697,
+    "uniquely_matched_trips": 12784909,
+    "ambiguous_trips": 0,
+    "year": 2019,
+    "method": "legacy_id"
+  },
+  {
+    "trips": 20551697,
+    "uniquely_matched_trips": 20253787,
+    "ambiguous_trips": 158676,
+    "year": 2019,
+    "method": "name"
+  },
+  {
+    "trips": 19562314,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2020,
+    "method": "raw_id"
+  },
+  {
+    "trips": 19562314,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2020,
+    "method": "legacy_id"
+  },
+  {
+    "trips": 19562314,
+    "uniquely_matched_trips": 19295005,
+    "ambiguous_trips": 82294,
+    "year": 2020,
+    "method": "name"
+  },
+  {
+    "trips": 27130122,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2021,
+    "method": "raw_id"
+  },
+  {
+    "trips": 27130122,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2021,
+    "method": "legacy_id"
+  },
+  {
+    "trips": 27130122,
+    "uniquely_matched_trips": 26927497,
+    "ambiguous_trips": 104523,
+    "year": 2021,
+    "method": "name"
+  },
+  {
+    "trips": 29838806,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2022,
+    "method": "raw_id"
+  },
+  {
+    "trips": 29838806,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2022,
+    "method": "legacy_id"
+  },
+  {
+    "trips": 29838806,
+    "uniquely_matched_trips": 29510056,
+    "ambiguous_trips": 141379,
+    "year": 2022,
+    "method": "name"
+  },
+  {
+    "trips": 35106986,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2023,
+    "method": "raw_id"
+  },
+  {
+    "trips": 35106986,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2023,
+    "method": "legacy_id"
+  },
+  {
+    "trips": 35106986,
+    "uniquely_matched_trips": 1261831,
+    "ambiguous_trips": 33821017,
+    "year": 2023,
+    "method": "name"
+  },
+  {
+    "trips": 44303209,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2024,
+    "method": "raw_id"
+  },
+  {
+    "trips": 44303209,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2024,
+    "method": "legacy_id"
+  },
+  {
+    "trips": 44303209,
+    "uniquely_matched_trips": 43573057,
+    "ambiguous_trips": 690293,
+    "year": 2024,
+    "method": "name"
+  },
+  {
+    "trips": 45771102,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2025,
+    "method": "raw_id"
+  },
+  {
+    "trips": 45771102,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2025,
+    "method": "legacy_id"
+  },
+  {
+    "trips": 45771102,
+    "uniquely_matched_trips": 45494015,
+    "ambiguous_trips": 245882,
+    "year": 2025,
+    "method": "name"
+  },
+  {
+    "trips": 40231898,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2026,
+    "method": "raw_id"
+  },
+  {
+    "trips": 40231898,
+    "uniquely_matched_trips": 0,
+    "ambiguous_trips": 0,
+    "year": 2026,
+    "method": "legacy_id"
+  },
+  {
+    "trips": 40231898,
+    "uniquely_matched_trips": 39962412,
+    "ambiguous_trips": 229035,
+    "year": 2026,
+    "method": "name"
+  }
+]

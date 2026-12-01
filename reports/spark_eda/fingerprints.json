@@ -1,0 +1,22 @@
+{
+  "reports/spark_eda/counts.json": "741caa60f10f6b7d7859300da0557e3f4b1ae4d23616d0292bf7b6786ffe2335",
+  "reports/spark_eda/input_manifest.json": "0364c89687a7ddc8b2e7f3cd0743c56c4477fc7d81e819b845e1e77823a5c06c",
+  "reports/spark_eda/prepared_station_manifest.json": "84e856c433197104221b2735f387958642f86b00b9cbaa8ecda03bd7a553b1a8",
+  "reports/spark_eda/runtime.json": "5b4a543afd8b0e4eb451c076ed75f87fc2e4728ddd8fa5f5cff897349b810493",
+  "reports/spark_eda/station_14day.json": "e22d07c737df891ba217cce61a64f4f954290482261acbe8db732eda45be28ea",
+  "reports/spark_eda/station_coverage.json": "ffc0e4c19923a50fc8cb92ad1eb526463b9ef87dfd70de6b8c4913958b07c34c",
+  "reports/spark_eda/station_local_patterns.json": "649575b2987ccb8fed7a303aa85c4287984becfbe2f6cf1ac3e6e10445dad73b",
+  "reports/spark_eda/station_missing_system_hours.json": "3f975b6c8c2c06324714ecb3b2c239a1095c036832c575b3de23bbfadb23c2bf",
+  "reports/spark_eda/station_monthly.json": "4ac31307eb9b3199a276e8047abaa5068f9224694d58013a0c729436c93e70e5",
+  "reports/spark_eda/station_persistence.json": "5234c66b15996cba4f168a3dab348f57bab0b069749564c307a22c47e71dc755",
+  "reports/spark_eda/station_raw_profiles.json": "c5cdeed0e190d518b6c89b9927b37f061366d2ac5b1c01ac5f337289fb5302ac",
+  "reports/spark_eda/station_yearly.json": "a1c2bbcb450c86c7ba7797625b6395cce8996db51339198aa7e03e5c61d744b1",
+  "reports/spark_eda/supplemental_station_sources.json": "73c53dc590d2effe1e33d19f5c035aad7d24fdaaf00293b72f3b58217d3f365b",
+  "reports/spark_eda/trip_duplicate_ride_ids.json": "4ee26d4ca78ecdca1f7e5f95a13339757897e0b3fe167e205d718da36aae31b4",
+  "reports/spark_eda/trip_local_patterns.json": "ff4baf927c3b9cb15270c9bff7c516d15501e6d76b2a148dfbf5d519361c1d45",
+  "reports/spark_eda/trip_monthly.json": "ee45243f99cb2eef7f604eaa89f6603b5f09671c189d730b66cd229155572d51",
+  "reports/spark_eda/trip_packaging.json": "ce3625d0d803a3e59e318dec34c806a19050ac95381c461f03e736453a36bae1",
+  "reports/spark_eda/trip_status_start_matches.json": "3a2c5e1f3cab40ee7a576ce2a50a1bc87793c1ea63f5b5f6dce1c249430e3ce2",
+  "reports/spark_eda/trip_user_types.json": "962fc4cb11d585177ff321481f9a5835b32a57b7f6a654ecb86e6f0abf8fa324",
+  "reports/spark_eda/trip_yearly.json": "a4ef288b6bd5bdfafd9c12a50a5f5568f703d7e561f583b3196dcc7aa1d9058f"
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "geography": "JC",
+    "source_year": 2015,
+    "extra_rows_with_repeated_ride_id": null
+  },
+  {
+    "geography": "JC",
+    "source_year": 2016,
+    "extra_rows_with_repeated_ride_id": null
+  },
+  {
+    "geography": "JC",
+    "source_year": 2017,
+    "extra_rows_with_repeated_ride_id": null
+  },
+  {
+    "geography": "JC",
+    "source_year": 2018,
+    "extra_rows_with_repeated_ride_id": null
+  },
+  {
+    "geography": "JC",
+    "source_year": 2019,
+    "extra_rows_with_repeated_ride_id": null
+  },
+  {
+    "geography": "JC",
+    "source_year": 2020,
+    "extra_rows_with_repeated_ride_id": null
+  },
+  {
+    "geography": "JC",
+    "source_year": 2021,
+    "extra_rows_with_repeated_ride_id": 0
+  },
+  {
+    "geography": "JC",
+    "source_year": 2022,
+    "extra_rows_with_repeated_ride_id": 0
+  },
+  {
+    "geography": "JC",
+    "source_year": 2023,
+    "extra_rows_with_repeated_ride_id": 0
+  },
+  {
+    "geography": "JC",
+    "source_year": 2024,
+    "extra_rows_with_repeated_ride_id": 24
+  },
+  {
+    "geography": "JC",
+    "source_year": 2025,
+    "extra_rows_with_repeated_ride_id": 0
+  },
+  {
+    "geography": "JC",
+    "source_year": 2026,
+    "extra_rows_with_repeated_ride_id": 18
+  },
+  {
+    "geography": "NYC",
+    "source_year": 2013,
+    "extra_rows_with_repeated_ride_id": null
+  },
+  {
+    "geography": "NYC",
+    "source_year": 2014,
+    "extra_rows_with_repeated_ride_id": null
+  },
+  {
+    "geography": "NYC",
+    "source_year": 2015,
+    "extra_rows_with_repeated_ride_id": null
+  },
+  {
+    "geography": "NYC",
+    "source_year": 2016,
+    "extra_rows_with_repeated_ride_id": null
+  },
+  {
+    "geography": "NYC",
+    "source_year": 2017,
+    "extra_rows_with_repeated_ride_id": null
+  },
+  {
+    "geography": "NYC",
+    "source_year": 2018,
+    "extra_rows_with_repeated_ride_id": null
+  },
+  {
+    "geography": "NYC",
+    "source_year": 2019,
+    "extra_rows_with_repeated_ride_id": null
+  },
+  {
+    "geography": "NYC",
+    "source_year": 2020,
+    "extra_rows_with_repeated_ride_id": 0
+  },
+  {
+    "geography": "NYC",
+    "source_year": 2021,
+    "extra_rows_with_repeated_ride_id": 0
+  },
+  {
+    "geography": "NYC",
+    "source_year": 2022,
+    "extra_rows_with_repeated_ride_id": 0
+  },
+  {
+    "geography": "NYC",
+    "source_year": 2023,
+    "extra_rows_with_repeated_ride_id": 0
+  },
+  {
+    "geography": "NYC",
+    "source_year": 2024,
+    "extra_rows_with_repeated_ride_id": 0
+  },
+  {
+    "geography": "NYC",
+    "source_year": 2025,
+    "extra_rows_with_repeated_ride_id": 0
+  },
+  {
+    "geography": "NYC",
+    "source_year": 2026,
+    "extra_rows_with_repeated_ride_id": 512
+  }
+]

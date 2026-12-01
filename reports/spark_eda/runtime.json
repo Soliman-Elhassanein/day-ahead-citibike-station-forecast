@@ -1,0 +1,84 @@
+{
+  "runtime_diagnostics": {
+    "spark": "4.3.0",
+    "python": "3.14.8",
+    "java": "21.0.13.1",
+    "master": "local[12]",
+    "timezone": "UTC",
+    "shuffle_partitions": "192",
+    "driver_memory": "28g",
+    "local_dir": "/home/soliman/.cache/citibike-spark/shuffle",
+    "arguments": {
+      "stage": "diagnostics",
+      "years": null,
+      "threads": 12,
+      "memory": "28g"
+    }
+  },
+  "runtime_station-summary": {
+    "spark": "4.3.0",
+    "python": "3.14.8",
+    "java": "21.0.13.1",
+    "master": "local[12]",
+    "timezone": "UTC",
+    "shuffle_partitions": "192",
+    "driver_memory": "28g",
+    "local_dir": "/home/soliman/.cache/citibike-spark/shuffle",
+    "arguments": {
+      "stage": "station-summary",
+      "years": null,
+      "threads": 12,
+      "memory": "28g"
+    }
+  },
+  "runtime_stations": {
+    "spark": "4.3.0",
+    "python": "3.14.8",
+    "java": "21.0.13.1",
+    "master": "local[12]",
+    "timezone": "UTC",
+    "shuffle_partitions": "192",
+    "driver_memory": "28g",
+    "local_dir": "/home/soliman/.cache/citibike-spark/shuffle",
+    "arguments": {
+      "stage": "stations",
+      "years": [
+        2026
+      ],
+      "threads": 12,
+      "memory": "28g"
+    }
+  },
+  "runtime_trip-summary": {
+    "spark": "4.3.0",
+    "python": "3.14.8",
+    "java": "21.0.13.1",
+    "master": "local[12]",
+    "timezone": "UTC",
+    "shuffle_partitions": "192",
+    "driver_memory": "28g",
+    "local_dir": "/home/soliman/.cache/citibike-spark/shuffle",
+    "arguments": {
+      "stage": "trip-summary",
+      "years": null,
+      "threads": 12,
+      "memory": "28g"
+    }
+  },
+  "runtime_trips": {
+    "spark": "4.3.0",
+    "python": "3.14.8",
+    "java": "21.0.13.1",
+    "master": "local[6]",
+    "timezone": "UTC",
+    "shuffle_partitions": "192",
+    "driver_memory": "8g",
+    "local_dir": "/home/soliman/.cache/citibike-spark/shuffle",
+    "arguments": {
+      "stage": "trips",
+      "years": null,
+      "threads": 6,
+      "memory": "8g"
+    }
+  }
+}

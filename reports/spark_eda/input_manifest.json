@@ -1,0 +1,4024 @@
+[
+  {
+    "path": "data/raw/JC-201509-citibike-tripdata.csv.zip",
+    "bytes": 127657,
+    "mtime_ns": 1796019145945283900,
+    "selected_csv_members": [
+      {
+        "member": "JC-201509-citibike-tripdata.csv",
+        "bytes": 1063347,
+        "crc32": 721199435
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201510-citibike-tripdata.csv.zip",
+    "bytes": 366062,
+    "mtime_ns": 1796019147753261300,
+    "selected_csv_members": [
+      {
+        "member": "JC-201510-citibike-tripdata.csv",
+        "bytes": 3091167,
+        "crc32": 380516117
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201511-citibike-tripdata.csv.zip",
+    "bytes": 288054,
+    "mtime_ns": 1796019147044270100,
+    "selected_csv_members": [
+      {
+        "member": "JC-201511-citibike-tripdata.csv",
+        "bytes": 2434052,
+        "crc32": 4246535967
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201512-citibike-tripdata.csv.zip",
+    "bytes": 227741,
+    "mtime_ns": 1796019146622275400,
+    "selected_csv_members": [
+      {
+        "member": "JC-201512-citibike-tripdata.csv",
+        "bytes": 1910256,
+        "crc32": 3969016455
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201601-citibike-tripdata.csv.zip",
+    "bytes": 144314,
+    "mtime_ns": 1796019150126232200,
+    "selected_csv_members": [
+      {
+        "member": "JC-20161-citibike-tripdata.csv",
+        "bytes": 1210075,
+        "crc32": 2995082981
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201602-citibike-tripdata.csv.zip",
+    "bytes": 159787,
+    "mtime_ns": 1796073436805701200,
+    "selected_csv_members": [
+      {
+        "member": "JC-20162-citibike-tripdata.csv",
+        "bytes": 1337959,
+        "crc32": 232898735
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201603-citibike-tripdata.csv.zip",
+    "bytes": 259577,
+    "mtime_ns": 1796073437390724200,
+    "selected_csv_members": [
+      {
+        "member": "JC-20163-citibike-tripdata.csv",
+        "bytes": 2184626,
+        "crc32": 324739275
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201604-citibike-tripdata.csv.zip",
+    "bytes": 311199,
+    "mtime_ns": 1796073438617772500,
+    "selected_csv_members": [
+      {
+        "member": "JC-201604-citibike-tripdata.csv",
+        "bytes": 2633246,
+        "crc32": 2122392474
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201605-citibike-tripdata.csv.zip",
+    "bytes": 369535,
+    "mtime_ns": 1796073438904783800,
+    "selected_csv_members": [
+      {
+        "member": "JC-201605-citibike-tripdata.csv",
+        "bytes": 3143120,
+        "crc32": 2122886139
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201606-citibike-tripdata.csv.zip",
+    "bytes": 452907,
+    "mtime_ns": 1796073439915823600,
+    "selected_csv_members": [
+      {
+        "member": "JC-201606-citibike-tripdata.csv",
+        "bytes": 3852948,
+        "crc32": 3607514893
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201607-citibike-tripdata.csv.zip",
+    "bytes": 465773,
+    "mtime_ns": 1796073440115831500,
+    "selected_csv_members": [
+      {
+        "member": "JC-201607-citibike-tripdata.csv",
+        "bytes": 3945894,
+        "crc32": 2044402758
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201608-citibike-tripdata.csv.zip",
+    "bytes": 666337,
+    "mtime_ns": 1796073441374881000,
+    "selected_csv_members": [
+      {
+        "member": "JC-201608-citibike-tripdata.csv",
+        "bytes": 5636581,
+        "crc32": 3870163739
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201609-citibike-tripdata.csv.zip",
+    "bytes": 652630,
+    "mtime_ns": 1796073442008906000,
+    "selected_csv_members": [
+      {
+        "member": "JC-201609-citibike-tripdata.csv",
+        "bytes": 5546876,
+        "crc32": 1960163186
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201610-citibike-tripdata.csv.zip",
+    "bytes": 581361,
+    "mtime_ns": 1796073443135950300,
+    "selected_csv_members": [
+      {
+        "member": "JC-201610-citibike-tripdata.csv",
+        "bytes": 4926901,
+        "crc32": 246869601
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201611-citibike-tripdata.csv.zip",
+    "bytes": 434377,
+    "mtime_ns": 1796073444042985900,
+    "selected_csv_members": [
+      {
+        "member": "JC-201611-citibike-tripdata.csv",
+        "bytes": 3648171,
+        "crc32": 1491692651
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201612-citibike-tripdata.csv.zip",
+    "bytes": 304997,
+    "mtime_ns": 1796073445151029500,
+    "selected_csv_members": [
+      {
+        "member": "JC-201612-citibike-tripdata.csv",
+        "bytes": 2535850,
+        "crc32": 830680825
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201701-citibike-tripdata.csv.zip",
+    "bytes": 260769,
+    "mtime_ns": 1796073445554045300,
+    "selected_csv_members": [
+      {
+        "member": "JC-201701-citibike-tripdata.csv",
+        "bytes": 2164466,
+        "crc32": 281797247
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201702-citibike-tripdata.csv.zip",
+    "bytes": 281945,
+    "mtime_ns": 1796073446320075400,
+    "selected_csv_members": [
+      {
+        "member": "JC-201702-citibike-tripdata.csv",
+        "bytes": 2340187,
+        "crc32": 3723212501
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201703-citibike-tripdata.csv.zip",
+    "bytes": 246627,
+    "mtime_ns": 1796073446572085300,
+    "selected_csv_members": [
+      {
+        "member": "JC-201703-citibike-tripdata.csv",
+        "bytes": 2041876,
+        "crc32": 989522869
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201704-citibike-tripdata.csv.zip",
+    "bytes": 442528,
+    "mtime_ns": 1796073447580124900,
+    "selected_csv_members": [
+      {
+        "member": "JC-201704-citibike-tripdata.csv",
+        "bytes": 3722622,
+        "crc32": 1361939396
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201705-citibike-tripdata.csv.zip",
+    "bytes": 541466,
+    "mtime_ns": 1796073447876136500,
+    "selected_csv_members": [
+      {
+        "member": "JC-201705-citibike-tripdata.csv",
+        "bytes": 4570839,
+        "crc32": 671297619
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201706-citibike-tripdata.csv.zip",
+    "bytes": 662240,
+    "mtime_ns": 1796073448988180200,
+    "selected_csv_members": [
+      {
+        "member": "JC-201706-citibike-tripdata.csv",
+        "bytes": 5636332,
+        "crc32": 761297496
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201707-citibike-tripdata.csv.zip",
+    "bytes": 692715,
+    "mtime_ns": 1796073449099184600,
+    "selected_csv_members": [
+      {
+        "member": "JC-201707-citibike-tripdata.csv",
+        "bytes": 5904497,
+        "crc32": 156601290
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201708 citibike-tripdata.csv.zip",
+    "bytes": 727994,
+    "mtime_ns": 1796073666046507300,
+    "selected_csv_members": [
+      {
+        "member": "JC-201708 citibike-tripdata.csv",
+        "bytes": 6244418,
+        "crc32": 2190169391
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201709-citibike-tripdata.csv.zip",
+    "bytes": 683286,
+    "mtime_ns": 1796073450454237800,
+    "selected_csv_members": [
+      {
+        "member": "JC-201709-citibike-tripdata.csv",
+        "bytes": 5825395,
+        "crc32": 3984571812
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201710-citibike-tripdata.csv.zip",
+    "bytes": 720077,
+    "mtime_ns": 1796073451833291900,
+    "selected_csv_members": [
+      {
+        "member": "JC-201710-citibike-tripdata.csv",
+        "bytes": 6122702,
+        "crc32": 1820158985
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201711-citibike-tripdata.csv.zip",
+    "bytes": 488743,
+    "mtime_ns": 1796073454439394100,
+    "selected_csv_members": [
+      {
+        "member": "JC-201711-citibike-tripdata.csv",
+        "bytes": 4133778,
+        "crc32": 4812401
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201712-citibike-tripdata.csv.zip",
+    "bytes": 331501,
+    "mtime_ns": 1796073455595439400,
+    "selected_csv_members": [
+      {
+        "member": "JC-201712-citibike-tripdata.csv",
+        "bytes": 2791466,
+        "crc32": 3258875163
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201801-citibike-tripdata.csv.zip",
+    "bytes": 335740,
+    "mtime_ns": 1796073456748484600,
+    "selected_csv_members": [
+      {
+        "member": "JC-201801-citibike-tripdata.csv",
+        "bytes": 2353955,
+        "crc32": 273326744
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201802-citibike-tripdata.csv.zip",
+    "bytes": 397953,
+    "mtime_ns": 1796073458022534500,
+    "selected_csv_members": [
+      {
+        "member": "JC-201802-citibike-tripdata.csv",
+        "bytes": 2805463,
+        "crc32": 4269941143
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201803-citibike-tripdata.csv.zip",
+    "bytes": 453590,
+    "mtime_ns": 1796073459268583300,
+    "selected_csv_members": [
+      {
+        "member": "JC-201803-citibike-tripdata.csv",
+        "bytes": 3173972,
+        "crc32": 4254426173
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201804-citibike-tripdata.csv.zip",
+    "bytes": 628954,
+    "mtime_ns": 1796073461074654000,
+    "selected_csv_members": [
+      {
+        "member": "JC-201804-citibike-tripdata.csv",
+        "bytes": 4373757,
+        "crc32": 3802274102
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201805-citibike-tripdata.csv.zip",
+    "bytes": 909305,
+    "mtime_ns": 1796073462722718600,
+    "selected_csv_members": [
+      {
+        "member": "JC-201805-citibike-tripdata.csv",
+        "bytes": 6369183,
+        "crc32": 4137467537
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201806-citibike-tripdata.csv.zip",
+    "bytes": 1078776,
+    "mtime_ns": 1796073464581791300,
+    "selected_csv_members": [
+      {
+        "member": "JC-201806-citibike-tripdata.csv",
+        "bytes": 7556877,
+        "crc32": 2588895726
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201807-citibike-tripdata.csv.zip",
+    "bytes": 1114006,
+    "mtime_ns": 1796073466423863300,
+    "selected_csv_members": [
+      {
+        "member": "JC-201807-citibike-tripdata.csv",
+        "bytes": 7798454,
+        "crc32": 3644440768
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201808-citibike-tripdata.csv.zip",
+    "bytes": 1165898,
+    "mtime_ns": 1796073468183932100,
+    "selected_csv_members": [
+      {
+        "member": "JC-201808-citibike-tripdata.csv",
+        "bytes": 8203443,
+        "crc32": 1587094736
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201809-citibike-tripdata.csv.zip",
+    "bytes": 1029196,
+    "mtime_ns": 1796073477673302600,
+    "selected_csv_members": [
+      {
+        "member": "JC-201809-citibike-tripdata.csv",
+        "bytes": 7204072,
+        "crc32": 653329119
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201810-citibike-tripdata.csv.zip",
+    "bytes": 1025727,
+    "mtime_ns": 1796073480048395200,
+    "selected_csv_members": [
+      {
+        "member": "JC-201810-citibike-tripdata.csv",
+        "bytes": 7242764,
+        "crc32": 1769582307
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201811-citibike-tripdata.csv.zip",
+    "bytes": 655752,
+    "mtime_ns": 1796073483477528800,
+    "selected_csv_members": [
+      {
+        "member": "JC-201811-citibike-tripdata.csv",
+        "bytes": 4618520,
+        "crc32": 1680416585
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201812-citibike-tripdata.csv.zip",
+    "bytes": 533878,
+    "mtime_ns": 1796073484895584000,
+    "selected_csv_members": [
+      {
+        "member": "JC-201812-citibike-tripdata.csv",
+        "bytes": 3751393,
+        "crc32": 2103482114
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201901-citibike-tripdata.csv.zip",
+    "bytes": 517665,
+    "mtime_ns": 1796073486696654100,
+    "selected_csv_members": [
+      {
+        "member": "JC-201901-citibike-tripdata.csv",
+        "bytes": 3653365,
+        "crc32": 31381445
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201902-citibike-tripdata.csv.zip",
+    "bytes": 491166,
+    "mtime_ns": 1796073488155710900,
+    "selected_csv_members": [
+      {
+        "member": "JC-201902-citibike-tripdata.csv",
+        "bytes": 3445190,
+        "crc32": 2740692880
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201903-citibike-tripdata.csv.zip",
+    "bytes": 623509,
+    "mtime_ns": 1796073489602767200,
+    "selected_csv_members": [
+      {
+        "member": "JC-201903-citibike-tripdata.csv",
+        "bytes": 4378406,
+        "crc32": 3720932340
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201904-citibike-tripdata.csv.zip",
+    "bytes": 867370,
+    "mtime_ns": 1796073491069824200,
+    "selected_csv_members": [
+      {
+        "member": "JC-201904-citibike-tripdata.csv",
+        "bytes": 6111308,
+        "crc32": 483760661
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201905-citibike-tripdata.csv.zip",
+    "bytes": 931693,
+    "mtime_ns": 1796073492546881600,
+    "selected_csv_members": [
+      {
+        "member": "JC-201905-citibike-tripdata.csv",
+        "bytes": 6686169,
+        "crc32": 4105586489
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201906-citibike-tripdata.csv.zip",
+    "bytes": 1018935,
+    "mtime_ns": 1796073494310950200,
+    "selected_csv_members": [
+      {
+        "member": "JC-201906-citibike-tripdata.csv",
+        "bytes": 7297384,
+        "crc32": 692658789
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201907-citibike-tripdata.csv.zip",
+    "bytes": 1131502,
+    "mtime_ns": 1796073496051017800,
+    "selected_csv_members": [
+      {
+        "member": "JC-201907-citibike-tripdata.csv",
+        "bytes": 8131547,
+        "crc32": 2610488104
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201908-citibike-tripdata.csv.zip",
+    "bytes": 1258122,
+    "mtime_ns": 1796073497781084900,
+    "selected_csv_members": [
+      {
+        "member": "JC-201908-citibike-tripdata.csv",
+        "bytes": 9054653,
+        "crc32": 1726690640
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201909-citibike-tripdata.csv.zip",
+    "bytes": 1271064,
+    "mtime_ns": 1796073500357184900,
+    "selected_csv_members": [
+      {
+        "member": "JC-201909-citibike-tripdata.csv",
+        "bytes": 9158816,
+        "crc32": 89774049
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201910-citibike-tripdata.csv.zip",
+    "bytes": 1091154,
+    "mtime_ns": 1796073500949207900,
+    "selected_csv_members": [
+      {
+        "member": "JC-201910-citibike-tripdata.csv",
+        "bytes": 7879505,
+        "crc32": 3094056097
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201911-citibike-tripdata.csv.zip",
+    "bytes": 799781,
+    "mtime_ns": 1796073501774239900,
+    "selected_csv_members": [
+      {
+        "member": "JC-201911-citibike-tripdata.csv",
+        "bytes": 5746324,
+        "crc32": 2685387631
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-201912-citibike-tripdata.csv.zip",
+    "bytes": 517583,
+    "mtime_ns": 1796073503300299100,
+    "selected_csv_members": [
+      {
+        "member": "JC-201912-citibike-tripdata.csv",
+        "bytes": 3687231,
+        "crc32": 3805504952
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202001-citibike-tripdata.csv.zip",
+    "bytes": 679086,
+    "mtime_ns": 1796073503156293500,
+    "selected_csv_members": [
+      {
+        "member": "JC-202001-citibike-tripdata.csv",
+        "bytes": 4861189,
+        "crc32": 2986971173
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202002-citibike-tripdata.csv.zip",
+    "bytes": 599276,
+    "mtime_ns": 1796073504847359000,
+    "selected_csv_members": [
+      {
+        "member": "JC-202002-citibike-tripdata.csv",
+        "bytes": 4274782,
+        "crc32": 946162592
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202003-citibike-tripdata.csv.zip",
+    "bytes": 465329,
+    "mtime_ns": 1796073504721354200,
+    "selected_csv_members": [
+      {
+        "member": "JC-202003-citibike-tripdata.csv",
+        "bytes": 3288964,
+        "crc32": 3945121007
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202004-citibike-tripdata.csv.zip",
+    "bytes": 246177,
+    "mtime_ns": 1796073505738393600,
+    "selected_csv_members": [
+      {
+        "member": "JC-202004-citibike-tripdata.csv",
+        "bytes": 1712500,
+        "crc32": 3301967010
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202005-citibike-tripdata.csv.zip",
+    "bytes": 655725,
+    "mtime_ns": 1796073506232412700,
+    "selected_csv_members": [
+      {
+        "member": "JC-202005-citibike-tripdata.csv",
+        "bytes": 4635457,
+        "crc32": 2773335427
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202006-citibike-tripdata.csv.zip",
+    "bytes": 968484,
+    "mtime_ns": 1796073507528462900,
+    "selected_csv_members": [
+      {
+        "member": "JC-202006-citibike-tripdata.csv",
+        "bytes": 6819314,
+        "crc32": 3707691247
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202007-citibike-tripdata.csv.zip",
+    "bytes": 1017946,
+    "mtime_ns": 1796073507897477200,
+    "selected_csv_members": [
+      {
+        "member": "JC-202007-citibike-tripdata.csv",
+        "bytes": 7153264,
+        "crc32": 3279089917
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202008-citibike-tripdata.csv.zip",
+    "bytes": 1137151,
+    "mtime_ns": 1796073510708586100,
+    "selected_csv_members": [
+      {
+        "member": "JC-202008-citibike-tripdata.csv",
+        "bytes": 8009777,
+        "crc32": 4250703254
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202009-citibike-tripdata.csv.zip",
+    "bytes": 1419708,
+    "mtime_ns": 1796073509663545600,
+    "selected_csv_members": [
+      {
+        "member": "JC-202009-citibike-tripdata.csv",
+        "bytes": 9967170,
+        "crc32": 1953769094
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202010-citibike-tripdata.csv.zip",
+    "bytes": 798066,
+    "mtime_ns": 1796073511108601600,
+    "selected_csv_members": [
+      {
+        "member": "JC-202010-citibike-tripdata.csv",
+        "bytes": 5572824,
+        "crc32": 648885471
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202011-citibike-tripdata.csv.zip",
+    "bytes": 569245,
+    "mtime_ns": 1796073512081639200,
+    "selected_csv_members": [
+      {
+        "member": "JC-202011-citibike-tripdata.csv",
+        "bytes": 3947327,
+        "crc32": 2540211754
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202012-citibike-tripdata.csv.zip",
+    "bytes": 315012,
+    "mtime_ns": 1796073512527656500,
+    "selected_csv_members": [
+      {
+        "member": "JC-202012-citibike-tripdata.csv",
+        "bytes": 2170579,
+        "crc32": 3017305349
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202101-citibike-tripdata.csv.zip",
+    "bytes": 313806,
+    "mtime_ns": 1796073513340687900,
+    "selected_csv_members": [
+      {
+        "member": "JC-202101-citibike-tripdata.csv",
+        "bytes": 2159132,
+        "crc32": 2700689903
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202102-citibike-tripdata.csv.zip",
+    "bytes": 145668,
+    "mtime_ns": 1796073513885709000,
+    "selected_csv_members": [
+      {
+        "member": "JC-202102-citibike-tripdata.csv",
+        "bytes": 804177,
+        "crc32": 3056853977
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202103-citibike-tripdata.csv.zip",
+    "bytes": 473774,
+    "mtime_ns": 1796073514587736200,
+    "selected_csv_members": [
+      {
+        "member": "JC-202103-citibike-tripdata.csv",
+        "bytes": 2854187,
+        "crc32": 2668589225
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202104-citibike-tripdata.csv.zip",
+    "bytes": 650251,
+    "mtime_ns": 1796073515314764300,
+    "selected_csv_members": [
+      {
+        "member": "JC-202104-citibike-tripdata.csv",
+        "bytes": 3984581,
+        "crc32": 837862632
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202105-citibike-tripdata.csv.zip",
+    "bytes": 1251415,
+    "mtime_ns": 1796073516465808800,
+    "selected_csv_members": [
+      {
+        "member": "JC-202105-citibike-tripdata.csv",
+        "bytes": 7969936,
+        "crc32": 1779230341
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202106-citibike-tripdata.csv.zip",
+    "bytes": 2040770,
+    "mtime_ns": 1796073517975867200,
+    "selected_csv_members": [
+      {
+        "member": "JC-202106-citibike-tripdata.csv",
+        "bytes": 13204709,
+        "crc32": 267863427
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202107-citibike-tripdata.csv.zip",
+    "bytes": 2433412,
+    "mtime_ns": 1796073518643893000,
+    "selected_csv_members": [
+      {
+        "member": "JC-202107-citibike-tripdata.csv",
+        "bytes": 15864290,
+        "crc32": 3188863322
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202108-citibike-tripdata.csv.zip",
+    "bytes": 2741053,
+    "mtime_ns": 1796073521045985800,
+    "selected_csv_members": [
+      {
+        "member": "JC-202108-citibike-tripdata.csv",
+        "bytes": 18148149,
+        "crc32": 4243422090
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202109-citibike-tripdata.csv.zip",
+    "bytes": 2838400,
+    "mtime_ns": 1796073525900173200,
+    "selected_csv_members": [
+      {
+        "member": "JC-202109-citibike-tripdata.csv",
+        "bytes": 18890516,
+        "crc32": 125473094
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202110-citibike-tripdata.csv.zip",
+    "bytes": 2599580,
+    "mtime_ns": 1796073523748090100,
+    "selected_csv_members": [
+      {
+        "member": "JC-202110-citibike-tripdata.csv",
+        "bytes": 17190311,
+        "crc32": 173467646
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202111-citibike-tripdata.csv.zip",
+    "bytes": 1690220,
+    "mtime_ns": 1796073525850171200,
+    "selected_csv_members": [
+      {
+        "member": "JC-202111-citibike-tripdata.csv",
+        "bytes": 11606114,
+        "crc32": 4251855127
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202112-citibike-tripdata.csv.zip",
+    "bytes": 1428830,
+    "mtime_ns": 1796073527594238500,
+    "selected_csv_members": [
+      {
+        "member": "JC-202112-citibike-tripdata.csv",
+        "bytes": 9224589,
+        "crc32": 2141283459
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202201-citibike-tripdata.csv.zip",
+    "bytes": 761399,
+    "mtime_ns": 1796073528805285200,
+    "selected_csv_members": [
+      {
+        "member": "JC-202201-citibike-tripdata.csv",
+        "bytes": 5116616,
+        "crc32": 2132742705
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202202-citibike-tripdata.csv.zip",
+    "bytes": 941223,
+    "mtime_ns": 1796073533563468600,
+    "selected_csv_members": [
+      {
+        "member": "JC-202202-citibike-tripdata.csv",
+        "bytes": 6153868,
+        "crc32": 2494529473
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202203-citibike-tripdata.csv.zip",
+    "bytes": 1483922,
+    "mtime_ns": 1796073531929405700,
+    "selected_csv_members": [
+      {
+        "member": "JC-202203-citibike-tripdata.csv",
+        "bytes": 9997657,
+        "crc32": 610306870
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202204-citibike-tripdata.csv.zip",
+    "bytes": 1846802,
+    "mtime_ns": 1796073534138490800,
+    "selected_csv_members": [
+      {
+        "member": "JC-202204-citibike-tripdata.csv",
+        "bytes": 12104389,
+        "crc32": 2380088621
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202205-citibike-tripdata.csv.zip",
+    "bytes": 2338499,
+    "mtime_ns": 1796073536184569600,
+    "selected_csv_members": [
+      {
+        "member": "JC-202205-citibike-tripdata.csv",
+        "bytes": 15558878,
+        "crc32": 1642432395
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202206-citibike-tripdata.csv.zip",
+    "bytes": 3049187,
+    "mtime_ns": 1796073537576623200,
+    "selected_csv_members": [
+      {
+        "member": "JC-202206-citibike-tripdata.csv",
+        "bytes": 20005759,
+        "crc32": 3670098630
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202208-citibike-tripdata.csv.zip",
+    "bytes": 3383290,
+    "mtime_ns": 1796073539460695700,
+    "selected_csv_members": [
+      {
+        "member": "JC-202208-citibike-tripdata.csv",
+        "bytes": 22287726,
+        "crc32": 396900505
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202209-citibike-tripdata.csv.zip",
+    "bytes": 3378664,
+    "mtime_ns": 1796073541839787200,
+    "selected_csv_members": [
+      {
+        "member": "JC-202209-citibike-tripdata.csv",
+        "bytes": 22139721,
+        "crc32": 1484007609
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202210-citibike-tripdata.csv.zip",
+    "bytes": 2936981,
+    "mtime_ns": 1796073546290958300,
+    "selected_csv_members": [
+      {
+        "member": "JC-202210-citibike-tripdata.csv",
+        "bytes": 18985667,
+        "crc32": 3476805326
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202211-citibike-tripdata.csv.zip",
+    "bytes": 2297919,
+    "mtime_ns": 1796073544905905000,
+    "selected_csv_members": [
+      {
+        "member": "JC-202211-citibike-tripdata.csv",
+        "bytes": 15325568,
+        "crc32": 877159230
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202212-citibike-tripdata.csv.zip",
+    "bytes": 1669840,
+    "mtime_ns": 1796073546665972700,
+    "selected_csv_members": [
+      {
+        "member": "JC-202212-citibike-tripdata.csv",
+        "bytes": 10234156,
+        "crc32": 4015262956
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202301-citibike-tripdata.csv.zip",
+    "bytes": 1864344,
+    "mtime_ns": 1796073549653087400,
+    "selected_csv_members": [
+      {
+        "member": "JC-202301-citibike-tripdata.csv",
+        "bytes": 11733916,
+        "crc32": 3694737113
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202302-citibike-tripdata.csv.zip",
+    "bytes": 1739162,
+    "mtime_ns": 1796073557279380000,
+    "selected_csv_members": [
+      {
+        "member": "JC-202302-citibike-tripdata.csv",
+        "bytes": 10730824,
+        "crc32": 1092789955
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202303-citibike-tripdata.csv.zip",
+    "bytes": 2012073,
+    "mtime_ns": 1796073552096181200,
+    "selected_csv_members": [
+      {
+        "member": "JC-202303-citibike-tripdata.csv",
+        "bytes": 13213278,
+        "crc32": 732843246
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202304-citibike-tripdata.csv.zip",
+    "bytes": 2519340,
+    "mtime_ns": 1796073554733282300,
+    "selected_csv_members": [
+      {
+        "member": "JC-202304-citibike-tripdata.csv",
+        "bytes": 16919052,
+        "crc32": 3382552137
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202305-citibike-tripdata.csv.zip",
+    "bytes": 3220438,
+    "mtime_ns": 1796073571284916100,
+    "selected_csv_members": [
+      {
+        "member": "JC-202305-citibike-tripdata.csv",
+        "bytes": 20156784,
+        "crc32": 1643105513
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202306-citibike-tripdata.csv.zip",
+    "bytes": 3334811,
+    "mtime_ns": 1796073561506542000,
+    "selected_csv_members": [
+      {
+        "member": "JC-202306-citibike-tripdata.csv",
+        "bytes": 20278281,
+        "crc32": 1569606378
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202307-citibike-tripdata.csv.zip",
+    "bytes": 3477609,
+    "mtime_ns": 1796073564415653400,
+    "selected_csv_members": [
+      {
+        "member": "JC-202307-citibike-tripdata.csv",
+        "bytes": 22219610,
+        "crc32": 2888223298
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202308-citibike-tripdata.csv.zip",
+    "bytes": 3945921,
+    "mtime_ns": 1796073568168797000,
+    "selected_csv_members": [
+      {
+        "member": "JC-202308-citibike-tripdata.csv",
+        "bytes": 23340059,
+        "crc32": 308518062
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202309-citibike-tripdata.csv.zip",
+    "bytes": 3195689,
+    "mtime_ns": 1796073573502000900,
+    "selected_csv_members": [
+      {
+        "member": "JC-202309-citibike-tripdata.csv",
+        "bytes": 19693695,
+        "crc32": 2271529563
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202310-citibike-tripdata.csv.zip",
+    "bytes": 3274658,
+    "mtime_ns": 1796073574715047200,
+    "selected_csv_members": [
+      {
+        "member": "JC-202310-citibike-tripdata.csv",
+        "bytes": 20397187,
+        "crc32": 2840822137
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202311-citibike-tripdata.csv.zip",
+    "bytes": 2764396,
+    "mtime_ns": 1796073577472152500,
+    "selected_csv_members": [
+      {
+        "member": "JC-202311-citibike-tripdata.csv",
+        "bytes": 15756187,
+        "crc32": 3715798684
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202312-citibike-tripdata.csv.zip",
+    "bytes": 2083442,
+    "mtime_ns": 1796073576774125900,
+    "selected_csv_members": [
+      {
+        "member": "JC-202312-citibike-tripdata.csv",
+        "bytes": 12236869,
+        "crc32": 709618378
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202401-citibike-tripdata.csv.zip",
+    "bytes": 1883296,
+    "mtime_ns": 1796073578569194400,
+    "selected_csv_members": [
+      {
+        "member": "JC-202401-citibike-tripdata.csv",
+        "bytes": 10547438,
+        "crc32": 792015787
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202402-citibike-tripdata.csv.zip",
+    "bytes": 1908683,
+    "mtime_ns": 1796073579711238000,
+    "selected_csv_members": [
+      {
+        "member": "JC-202402-citibike-tripdata.csv",
+        "bytes": 11589492,
+        "crc32": 1225128470
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202403-citibike-tripdata.csv.zip",
+    "bytes": 2308314,
+    "mtime_ns": 1796073580591271600,
+    "selected_csv_members": [
+      {
+        "member": "JC-202403-citibike-tripdata.csv",
+        "bytes": 13669442,
+        "crc32": 695929162
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202404-citibike-tripdata.csv.zip",
+    "bytes": 2810050,
+    "mtime_ns": 1796073581934322900,
+    "selected_csv_members": [
+      {
+        "member": "JC-202404-citibike-tripdata.csv",
+        "bytes": 16494655,
+        "crc32": 2855181389
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202405-citibike-tripdata.csv.zip",
+    "bytes": 3238096,
+    "mtime_ns": 1796073585054441900,
+    "selected_csv_members": [
+      {
+        "member": "JC-202405-citibike-tripdata.csv",
+        "bytes": 20299365,
+        "crc32": 3811180028
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202406-citibike-tripdata.csv.zip",
+    "bytes": 4413867,
+    "mtime_ns": 1796073584966438500,
+    "selected_csv_members": [
+      {
+        "member": "JC-202406-citibike-tripdata.csv",
+        "bytes": 24037611,
+        "crc32": 1823300510
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202407-citibike-tripdata.csv.zip",
+    "bytes": 4198201,
+    "mtime_ns": 1796073588850586500,
+    "selected_csv_members": [
+      {
+        "member": "JC-202407-citibike-tripdata.csv",
+        "bytes": 24430797,
+        "crc32": 1904352869
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202408-citibike-tripdata.csv.zip",
+    "bytes": 3530848,
+    "mtime_ns": 1796073588833585900,
+    "selected_csv_members": [
+      {
+        "member": "JC-202408-citibike-tripdata.csv",
+        "bytes": 23215446,
+        "crc32": 3707282959
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202409-citibike-tripdata.csv.zip",
+    "bytes": 4140046,
+    "mtime_ns": 1796073591907703000,
+    "selected_csv_members": [
+      {
+        "member": "JC-202409-citibike-tripdata.csv",
+        "bytes": 25343119,
+        "crc32": 866017537
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202410-citibike-tripdata.csv.zip",
+    "bytes": 4028203,
+    "mtime_ns": 1796073592762735500,
+    "selected_csv_members": [
+      {
+        "member": "JC-202410-citibike-tripdata.csv",
+        "bytes": 26022320,
+        "crc32": 2879408910
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202411-citibike-tripdata.csv.zip",
+    "bytes": 2801836,
+    "mtime_ns": 1796073594557803900,
+    "selected_csv_members": [
+      {
+        "member": "JC-202411-citibike-tripdata.csv",
+        "bytes": 18729380,
+        "crc32": 575777300
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202412-citibike-tripdata.csv.zip",
+    "bytes": 2012198,
+    "mtime_ns": 1796073595534841100,
+    "selected_csv_members": [
+      {
+        "member": "JC-202412-citibike-tripdata.csv",
+        "bytes": 12040085,
+        "crc32": 2075223310
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202501-citibike-tripdata.csv.zip",
+    "bytes": 1742971,
+    "mtime_ns": 1796073596871891900,
+    "selected_csv_members": [
+      {
+        "member": "JC-202501-citibike-tripdata.csv",
+        "bytes": 11081709,
+        "crc32": 1234507692
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202502-citibike-tripdata.csv.zip",
+    "bytes": 1608676,
+    "mtime_ns": 1796073597818928000,
+    "selected_csv_members": [
+      {
+        "member": "JC-202502-citibike-tripdata.csv",
+        "bytes": 9758674,
+        "crc32": 1600543940
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202503-citibike-tripdata.csv.zip",
+    "bytes": 2691428,
+    "mtime_ns": 1796073600492029600,
+    "selected_csv_members": [
+      {
+        "member": "JC-202503-citibike-tripdata.csv",
+        "bytes": 16041520,
+        "crc32": 778628513
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202504-citibike-tripdata.csv.zip",
+    "bytes": 2818397,
+    "mtime_ns": 1796073602192094200,
+    "selected_csv_members": [
+      {
+        "member": "JC-202504-citibike-tripdata.csv",
+        "bytes": 17826013,
+        "crc32": 3427583075
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202505-citibike-tripdata.csv.zip",
+    "bytes": 3096305,
+    "mtime_ns": 1796073603593147500,
+    "selected_csv_members": [
+      {
+        "member": "JC-202505-citibike-tripdata.csv",
+        "bytes": 20382566,
+        "crc32": 1297947284
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202506-citibike-tripdata.csv.zip",
+    "bytes": 3493084,
+    "mtime_ns": 1796073606181245800,
+    "selected_csv_members": [
+      {
+        "member": "JC-202506-citibike-tripdata.csv",
+        "bytes": 21055468,
+        "crc32": 3844282656
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202507-citibike-tripdata.csv.zip",
+    "bytes": 3883467,
+    "mtime_ns": 1796073607723304300,
+    "selected_csv_members": [
+      {
+        "member": "JC-202507-citibike-tripdata.csv",
+        "bytes": 23270404,
+        "crc32": 1960943346
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202508-citibike-tripdata.csv.zip",
+    "bytes": 3654182,
+    "mtime_ns": 1796073613635528700,
+    "selected_csv_members": [
+      {
+        "member": "JC-202508-citibike-tripdata.csv",
+        "bytes": 23406922,
+        "crc32": 519136149
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202509-citibike-tripdata.csv.zip",
+    "bytes": 4251679,
+    "mtime_ns": 1796073613556525700,
+    "selected_csv_members": [
+      {
+        "member": "JC-202509-citibike-tripdata.csv",
+        "bytes": 25166638,
+        "crc32": 376908015
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202510-citibike-tripdata.zip",
+    "bytes": 3599746,
+    "mtime_ns": 1796073623894917400,
+    "selected_csv_members": [
+      {
+        "member": "JC-202510-citibike-tripdata.csv",
+        "bytes": 22646140,
+        "crc32": 2946508555
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202511-citibike-tripdata.csv.zip",
+    "bytes": 2681589,
+    "mtime_ns": 1796073626824028300,
+    "selected_csv_members": [
+      {
+        "member": "JC-202511-citibike-tripdata.csv",
+        "bytes": 16658523,
+        "crc32": 2564636955
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202512-citibike-tripdata.csv.zip",
+    "bytes": 1733900,
+    "mtime_ns": 1796073627195042300,
+    "selected_csv_members": [
+      {
+        "member": "JC-202512-citibike-tripdata.csv",
+        "bytes": 10541264,
+        "crc32": 3843957655
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202601-citibike-tripdata.zip",
+    "bytes": 1441549,
+    "mtime_ns": 1796073629336123300,
+    "selected_csv_members": [
+      {
+        "member": "JC-202601-citibike-tripdata.csv",
+        "bytes": 8672671,
+        "crc32": 100644149
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202602-citibike-tripdata.csv.zip",
+    "bytes": 958731,
+    "mtime_ns": 1796073629079113600,
+    "selected_csv_members": [
+      {
+        "member": "JC-202602-citibike-tripdata.csv",
+        "bytes": 5606126,
+        "crc32": 125241571
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202603-citibike-tripdata.csv.zip",
+    "bytes": 2228453,
+    "mtime_ns": 1796073632688250100,
+    "selected_csv_members": [
+      {
+        "member": "JC-202603-citibike-tripdata.csv",
+        "bytes": 13513870,
+        "crc32": 819747374
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202604-citibike-tripdata.zip",
+    "bytes": 2926810,
+    "mtime_ns": 1796073636276385600,
+    "selected_csv_members": [
+      {
+        "member": "JC-202604-citibike-tripdata.csv",
+        "bytes": 17829039,
+        "crc32": 2155288521
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202605-citibike-tripdata.csv.zip",
+    "bytes": 3446290,
+    "mtime_ns": 1796073636097378900,
+    "selected_csv_members": [
+      {
+        "member": "JC-202605-citibike-tripdata.csv",
+        "bytes": 20697041,
+        "crc32": 3015101173
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202606-citibike-tripdata.csv.zip",
+    "bytes": 3703598,
+    "mtime_ns": 1796073639581510500,
+    "selected_csv_members": [
+      {
+        "member": "JC-202606-citibike-tripdata.csv",
+        "bytes": 23889211,
+        "crc32": 2701200476
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202607-citibike-tripdata.csv.zip",
+    "bytes": 3878108,
+    "mtime_ns": 1796073647166796600,
+    "selected_csv_members": [
+      {
+        "member": "JC-202607-citibike-tripdata.csv",
+        "bytes": 23698769,
+        "crc32": 4036148368
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202608-citibike-tripdata.csv.zip",
+    "bytes": 3994745,
+    "mtime_ns": 1796073643532659600,
+    "selected_csv_members": [
+      {
+        "member": "JC-202608-citibike-tripdata.csv",
+        "bytes": 24108358,
+        "crc32": 2760213109
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202609-citibike-tripdata.csv.zip",
+    "bytes": 3713499,
+    "mtime_ns": 1796073652271989000,
+    "selected_csv_members": [
+      {
+        "member": "JC-202609-citibike-tripdata.csv",
+        "bytes": 23190106,
+        "crc32": 948317990
+      }
+    ]
+  },
+  {
+    "path": "data/raw/JC-202610-citibike-tripdata.zip",
+    "bytes": 4599971,
+    "mtime_ns": 1796073658650229200,
+    "selected_csv_members": [
+      {
+        "member": "JC-202610-citibike-tripdata.csv",
+        "bytes": 24401585,
+        "crc32": 673343133
+      }
+    ]
+  },
+  {
+    "path": "data/raw/2013-citibike-tripdata.zip",
+    "bytes": 329797836,
+    "mtime_ns": 1795976259146266300,
+    "selected_csv_members": [
+      {
+        "member": "2013-citibike-tripdata/10_October/201310-citibike-tripdata_1.csv",
+        "bytes": 164549673,
+        "crc32": 605930728
+      },
+      {
+        "member": "2013-citibike-tripdata/10_October/201310-citibike-tripdata_2.csv",
+        "bytes": 6204540,
+        "crc32": 318651119
+      },
+      {
+        "member": "2013-citibike-tripdata/11_November/201311-citibike-tripdata_1.csv",
+        "bytes": 111030275,
+        "crc32": 3246204146
+      },
+      {
+        "member": "2013-citibike-tripdata/12_December/201312-citibike-tripdata_1.csv",
+        "bytes": 72898156,
+        "crc32": 1803327040
+      },
+      {
+        "member": "2013-citibike-tripdata/6_June/201306-citibike-tripdata_1.csv",
+        "bytes": 95736668,
+        "crc32": 2490973290
+      },
+      {
+        "member": "2013-citibike-tripdata/7_July/201307-citibike-tripdata_1.csv",
+        "bytes": 138642408,
+        "crc32": 971738833
+      },
+      {
+        "member": "2013-citibike-tripdata/8_August/201308-citibike-tripdata_1.csv",
+        "bytes": 164512706,
+        "crc32": 1893188371
+      },
+      {
+        "member": "2013-citibike-tripdata/8_August/201308-citibike-tripdata_2.csv",
+        "bytes": 322017,
+        "crc32": 1221119175
+      },
+      {
+        "member": "2013-citibike-tripdata/9_September/201309-citibike-tripdata_1.csv",
+        "bytes": 164538356,
+        "crc32": 3598630146
+      },
+      {
+        "member": "2013-citibike-tripdata/9_September/201309-citibike-tripdata_2.csv",
+        "bytes": 5652688,
+        "crc32": 1022772634
+      }
+    ]
+  },
+  {
+    "path": "data/raw/2014-citibike-tripdata.zip",
+    "bytes": 224608955,
+    "mtime_ns": 1795975626568134300,
+    "selected_csv_members": [
+      {
+        "member": "2014-citibike-tripdata/10_October/201410-citibike-tripdata_1.csv",
+        "bytes": 137143404,
+        "crc32": 670279708
+      },
+      {
+        "member": "2014-citibike-tripdata/11_November/201411-citibike-tripdata_1.csv",
+        "bytes": 87564769,
+        "crc32": 172449766
+      },
+      {
+        "member": "2014-citibike-tripdata/12_December/201412-citibike-tripdata_1.csv",
+        "bytes": 66014113,
+        "crc32": 3419157290
+      },
+      {
+        "member": "2014-citibike-tripdata/1_January/201401-citibike-tripdata_1.csv",
+        "bytes": 49335913,
+        "crc32": 2117764315
+      },
+      {
+        "member": "2014-citibike-tripdata/2_February/201402-citibike-tripdata_1.csv",
+        "bytes": 36946111,
+        "crc32": 147465460
+      },
+      {
+        "member": "2014-citibike-tripdata/3_March/201403-citibike-tripdata_1.csv",
+        "bytes": 72190478,
+        "crc32": 3197893852
+      },
+      {
+        "member": "2014-citibike-tripdata/4_April/201404-citibike-tripdata_1.csv",
+        "bytes": 110282909,
+        "crc32": 3959208065
+      },
+      {
+        "member": "2014-citibike-tripdata/5_May/201405-citibike-tripdata_1.csv",
+        "bytes": 142558266,
+        "crc32": 477084381
+      },
+      {
+        "member": "2014-citibike-tripdata/6_June/201406-citibike-tripdata_1.csv",
+        "bytes": 154324596,
+        "crc32": 4044006921
+      },
+      {
+        "member": "2014-citibike-tripdata/7_July/201407-citibike-tripdata_1.csv",
+        "bytes": 159457692,
+        "crc32": 1898532867
+      },
+      {
+        "member": "2014-citibike-tripdata/8_August/201408-citibike-tripdata_1.csv",
+        "bytes": 158632885,
+        "crc32": 724887020
+      },
+      {
+        "member": "2014-citibike-tripdata/9_September/201409-citibike-tripdata_1.csv",
+        "bytes": 156002100,
+        "crc32": 3411557569
+      }
+    ]
+  },
+  {
+    "path": "data/raw/2015-citibike-tripdata.zip",
+    "bytes": 276450868,
+    "mtime_ns": 1795976313283344000,
+    "selected_csv_members": [
+      {
+        "member": "2015-citibike-tripdata/10_October/201510-citibike-tripdata_1.csv",
+        "bytes": 166799671,
+        "crc32": 2054778161
+      },
+      {
+        "member": "2015-citibike-tripdata/10_October/201510-citibike-tripdata_2.csv",
+        "bytes": 35563107,
+        "crc32": 330512839
+      },
+      {
+        "member": "2015-citibike-tripdata/11_November/201511-citibike-tripdata_1.csv",
+        "bytes": 164742926,
+        "crc32": 451581538
+      },
+      {
+        "member": "2015-citibike-tripdata/12_December/201512-citibike-tripdata_1.csv",
+        "bytes": 134352061,
+        "crc32": 2907707464
+      },
+      {
+        "member": "2015-citibike-tripdata/1_January/201501-citibike-tripdata_1.csv",
+        "bytes": 44756542,
+        "crc32": 164009682
+      },
+      {
+        "member": "2015-citibike-tripdata/2_February/201502-citibike-tripdata_1.csv",
+        "bytes": 30854165,
+        "crc32": 199316137
+      },
+      {
+        "member": "2015-citibike-tripdata/3_March/201503-citibike-tripdata_1.csv",
+        "bytes": 53609765,
+        "crc32": 2506858566
+      },
+      {
+        "member": "2015-citibike-tripdata/4_April/201504-citibike-tripdata_1.csv",
+        "bytes": 106811315,
+        "crc32": 2684956399
+      },
+      {
+        "member": "2015-citibike-tripdata/5_May/201505-citibike-tripdata_1.csv",
+        "bytes": 157141552,
+        "crc32": 1566640406
+      },
+      {
+        "member": "2015-citibike-tripdata/6_June/201506-citibike-tripdata_1.csv",
+        "bytes": 147321202,
+        "crc32": 1052516137
+      },
+      {
+        "member": "2015-citibike-tripdata/7_July/201507-citibike-tripdata_1.csv",
+        "bytes": 163308400,
+        "crc32": 2833222952
+      },
+      {
+        "member": "2015-citibike-tripdata/7_July/201507-citibike-tripdata_2.csv",
+        "bytes": 14057492,
+        "crc32": 3755476506
+      },
+      {
+        "member": "2015-citibike-tripdata/8_August/201508-citibike-tripdata_1.csv",
+        "bytes": 163298340,
+        "crc32": 410289044
+      },
+      {
+        "member": "2015-citibike-tripdata/8_August/201508-citibike-tripdata_2.csv",
+        "bytes": 29396655,
+        "crc32": 90215465
+      },
+      {
+        "member": "2015-citibike-tripdata/9_September/201509-citibike-tripdata_1.csv",
+        "bytes": 164008769,
+        "crc32": 2668274623
+      },
+      {
+        "member": "2015-citibike-tripdata/9_September/201509-citibike-tripdata_2.csv",
+        "bytes": 47716872,
+        "crc32": 824815249
+      }
+    ]
+  },
+  {
+    "path": "data/raw/2016-citibike-tripdata.zip",
+    "bytes": 435167562,
+    "mtime_ns": 1795976242025305100,
+    "selected_csv_members": [
+      {
+        "member": "2016-citibike-tripdata/10_October/201610-citibike-tripdata_1.csv",
+        "bytes": 169323967,
+        "crc32": 2803448708
+      },
+      {
+        "member": "2016-citibike-tripdata/10_October/201610-citibike-tripdata_2.csv",
+        "bytes": 97163830,
+        "crc32": 2403017516
+      },
+      {
+        "member": "2016-citibike-tripdata/11_November/201611-citibike-tripdata_1.csv",
+        "bytes": 169216674,
+        "crc32": 2518178450
+      },
+      {
+        "member": "2016-citibike-tripdata/11_November/201611-citibike-tripdata_2.csv",
+        "bytes": 33326815,
+        "crc32": 471607256
+      },
+      {
+        "member": "2016-citibike-tripdata/12_December/201612-citibike-tripdata_1.csv",
+        "bytes": 137380842,
+        "crc32": 4267595673
+      },
+      {
+        "member": "2016-citibike-tripdata/1_January/201601-citibike-tripdata_1.csv",
+        "bytes": 84113390,
+        "crc32": 689222324
+      },
+      {
+        "member": "2016-citibike-tripdata/2_February/201602-citibike-tripdata_1.csv",
+        "bytes": 92673795,
+        "crc32": 3385728093
+      },
+      {
+        "member": "2016-citibike-tripdata/3_March/201603-citibike-tripdata_1.csv",
+        "bytes": 152165561,
+        "crc32": 2844992656
+      },
+      {
+        "member": "2016-citibike-tripdata/4_April/201604-citibike-tripdata_1.csv",
+        "bytes": 165722659,
+        "crc32": 1785177068
+      },
+      {
+        "member": "2016-citibike-tripdata/4_April/201604-citibike-tripdata_2.csv",
+        "bytes": 2178664,
+        "crc32": 984521508
+      },
+      {
+        "member": "2016-citibike-tripdata/5_May/201605-citibike-tripdata_1.csv",
+        "bytes": 165661664,
+        "crc32": 612637382
+      },
+      {
+        "member": "2016-citibike-tripdata/5_May/201605-citibike-tripdata_2.csv",
+        "bytes": 35285920,
+        "crc32": 4160086692
+      },
+      {
+        "member": "2016-citibike-tripdata/6_June/201606-citibike-tripdata_1.csv",
+        "bytes": 165629244,
+        "crc32": 3060167410
+      },
+      {
+        "member": "2016-citibike-tripdata/6_June/201606-citibike-tripdata_2.csv",
+        "bytes": 76669488,
+        "crc32": 8052635
+      },
+      {
+        "member": "2016-citibike-tripdata/7_July/201607-citibike-tripdata_1.csv",
+        "bytes": 166162397,
+        "crc32": 2653958918
+      },
+      {
+        "member": "2016-citibike-tripdata/7_July/201607-citibike-tripdata_2.csv",
+        "bytes": 63513425,
+        "crc32": 843347330
+      },
+      {
+        "member": "2016-citibike-tripdata/8_August/201608-citibike-tripdata_1.csv",
+        "bytes": 166198498,
+        "crc32": 2297245417
+      },
+      {
+        "member": "2016-citibike-tripdata/8_August/201608-citibike-tripdata_2.csv",
+        "bytes": 93310301,
+        "crc32": 274223713
+      },
+      {
+        "member": "2016-citibike-tripdata/9_September/201609-citibike-tripdata_1.csv",
+        "bytes": 166701922,
+        "crc32": 4132773636
+      },
+      {
+        "member": "2016-citibike-tripdata/9_September/201609-citibike-tripdata_2.csv",
+        "bytes": 108820650,
+        "crc32": 2679513832
+      }
+    ]
+  },
+  {
+    "path": "data/raw/2017-citibike-tripdata.zip",
+    "bytes": 557126574,
+    "mtime_ns": 1795977035237826500,
+    "selected_csv_members": [
+      {
+        "member": "2017-citibike-tripdata/10_October/201710-citibike-tripdata.csv_1.csv",
+        "bytes": 170661429,
+        "crc32": 184429823
+      },
+      {
+        "member": "2017-citibike-tripdata/10_October/201710-citibike-tripdata.csv_2.csv",
+        "bytes": 153090012,
+        "crc32": 2466534163
+      },
+      {
+        "member": "2017-citibike-tripdata/11_November/201711-citibike-tripdata.csv_1.csv",
+        "bytes": 170493210,
+        "crc32": 2403941057
+      },
+      {
+        "member": "2017-citibike-tripdata/11_November/201711-citibike-tripdata.csv_2.csv",
+        "bytes": 56410518,
+        "crc32": 2950821209
+      },
+      {
+        "member": "2017-citibike-tripdata/12_December/201712-citibike-tripdata.csv_1.csv",
+        "bytes": 151976068,
+        "crc32": 1379872979
+      },
+      {
+        "member": "2017-citibike-tripdata/1_January/201701-citibike-tripdata.csv_1.csv",
+        "bytes": 123001008,
+        "crc32": 2148433267
+      },
+      {
+        "member": "2017-citibike-tripdata/2_February/201702-citibike-tripdata.csv_1.csv",
+        "bytes": 134052156,
+        "crc32": 3413594582
+      },
+      {
+        "member": "2017-citibike-tripdata/3_March/201703-citibike-tripdata.csv_1.csv",
+        "bytes": 123212771,
+        "crc32": 2514768292
+      },
+      {
+        "member": "2017-citibike-tripdata/4_April/201704-citibike-tripdata.csv_1.csv",
+        "bytes": 169750919,
+        "crc32": 98867100
+      },
+      {
+        "member": "2017-citibike-tripdata/4_April/201704-citibike-tripdata.csv_2.csv",
+        "bytes": 53542899,
+        "crc32": 2580343754
+      },
+      {
+        "member": "2017-citibike-tripdata/5_May/201705-citibike-tripdata.csv_1.csv",
+        "bytes": 169880307,
+        "crc32": 3043614914
+      },
+      {
+        "member": "2017-citibike-tripdata/5_May/201705-citibike-tripdata.csv_2.csv",
+        "bytes": 88947607,
+        "crc32": 1619943772
+      },
+      {
+        "member": "2017-citibike-tripdata/6_June/201706-citibike-tripdata.csv_1.csv",
+        "bytes": 170154400,
+        "crc32": 3906008287
+      },
+      {
+        "member": "2017-citibike-tripdata/6_June/201706-citibike-tripdata.csv_2.csv",
+        "bytes": 124490896,
+        "crc32": 565828454
+      },
+      {
+        "member": "2017-citibike-tripdata/7_July/201707-citibike-tripdata.csv_1.csv",
+        "bytes": 170250468,
+        "crc32": 2136883744
+      },
+      {
+        "member": "2017-citibike-tripdata/7_July/201707-citibike-tripdata.csv_2.csv",
+        "bytes": 125191256,
+        "crc32": 1921278501
+      },
+      {
+        "member": "2017-citibike-tripdata/8_August/201708-citibike-tripdata.csv_1.csv",
+        "bytes": 170266422,
+        "crc32": 2113768294
+      },
+      {
+        "member": "2017-citibike-tripdata/8_August/201708-citibike-tripdata.csv_2.csv",
+        "bytes": 139063874,
+        "crc32": 2983025378
+      },
+      {
+        "member": "2017-citibike-tripdata/9_September/201709-citibike-tripdata.csv_1.csv",
+        "bytes": 170394989,
+        "crc32": 1904733203
+      },
+      {
+        "member": "2017-citibike-tripdata/9_September/201709-citibike-tripdata.csv_2.csv",
+        "bytes": 149686080,
+        "crc32": 3501555750
+      }
+    ]
+  },
+  {
+    "path": "data/raw/2018-citibike-tripdata.zip",
+    "bytes": 1337685504,
+    "mtime_ns": 1795978177408682400,
+    "selected_csv_members": [
+      {
+        "member": "2018-citibike-tripdata/10_October/201810-citibike-tripdata_1.csv",
+        "bytes": 184387865,
+        "crc32": 673234625
+      },
+      {
+        "member": "2018-citibike-tripdata/10_October/201810-citibike-tripdata_2.csv",
+        "bytes": 161844682,
+        "crc32": 3168571131
+      },
+      {
+        "member": "2018-citibike-tripdata/11_November/201811-citibike-tripdata_1.csv",
+        "bytes": 184104175,
+        "crc32": 3454459088
+      },
+      {
+        "member": "2018-citibike-tripdata/11_November/201811-citibike-tripdata_2.csv",
+        "bytes": 47905288,
+        "crc32": 834069834
+      },
+      {
+        "member": "2018-citibike-tripdata/12_December/201812-citibike-tripdata_1.csv",
+        "bytes": 184209148,
+        "crc32": 237035783
+      },
+      {
+        "member": "2018-citibike-tripdata/12_December/201812-citibike-tripdata_2.csv",
+        "bytes": 3045747,
+        "crc32": 2698090787
+      },
+      {
+        "member": "2018-citibike-tripdata/1_January/201801-citibike-tripdata_1.csv",
+        "bytes": 128744321,
+        "crc32": 559750214
+      },
+      {
+        "member": "2018-citibike-tripdata/2_February/201802-citibike-tripdata_1.csv",
+        "bytes": 151244495,
+        "crc32": 3912263440
+      },
+      {
+        "member": "2018-citibike-tripdata/3_March/201803-citibike-tripdata_1.csv",
+        "bytes": 175238901,
+        "crc32": 4178284701
+      },
+      {
+        "member": "2018-citibike-tripdata/4_April/201804-citibike-tripdata_1.csv",
+        "bytes": 178639303,
+        "crc32": 2287352178
+      },
+      {
+        "member": "2018-citibike-tripdata/4_April/201804-citibike-tripdata_2.csv",
+        "bytes": 56631067,
+        "crc32": 1373632477
+      },
+      {
+        "member": "2018-citibike-tripdata/5_May/201805-citibike-tripdata_1.csv",
+        "bytes": 177392967,
+        "crc32": 1953002697
+      },
+      {
+        "member": "2018-citibike-tripdata/5_May/201805-citibike-tripdata_2.csv",
+        "bytes": 151076702,
+        "crc32": 3554685185
+      },
+      {
+        "member": "2018-citibike-tripdata/6_June/201806-citibike-tripdata_1.csv",
+        "bytes": 177683563,
+        "crc32": 2181812991
+      },
+      {
+        "member": "2018-citibike-tripdata/6_June/201806-citibike-tripdata_2.csv",
+        "bytes": 174186327,
+        "crc32": 3607028842
+      },
+      {
+        "member": "2018-citibike-tripdata/7_July/201807-citibike-tripdata_1.csv",
+        "bytes": 177626130,
+        "crc32": 3252968930
+      },
+      {
+        "member": "2018-citibike-tripdata/7_July/201807-citibike-tripdata_2.csv",
+        "bytes": 167346952,
+        "crc32": 2346746924
+      },
+      {
+        "member": "2018-citibike-tripdata/8_August/201808-citibike-tripdata_1.csv",
+        "bytes": 184373675,
+        "crc32": 4206616752
+      },
+      {
+        "member": "2018-citibike-tripdata/8_August/201808-citibike-tripdata_2.csv",
+        "bytes": 180275051,
+        "crc32": 1187171235
+      },
+      {
+        "member": "2018-citibike-tripdata/9_September/201809-citibike-tripdata_1.csv",
+        "bytes": 184520007,
+        "crc32": 1787936808
+      },
+      {
+        "member": "2018-citibike-tripdata/9_September/201809-citibike-tripdata_2.csv",
+        "bytes": 161913535,
+        "crc32": 2286981122
+      }
+    ]
+  },
+  {
+    "path": "data/raw/2019-citibike-tripdata.zip",
+    "bytes": 858704099,
+    "mtime_ns": 1795978129069655700,
+    "selected_csv_members": [
+      {
+        "member": "2019-citibike-tripdata/10_October/201910-citibike-tripdata_1.csv",
+        "bytes": 179732299,
+        "crc32": 3339867736
+      },
+      {
+        "member": "2019-citibike-tripdata/10_October/201910-citibike-tripdata_2.csv",
+        "bytes": 179522780,
+        "crc32": 2767560780
+      },
+      {
+        "member": "2019-citibike-tripdata/10_October/201910-citibike-tripdata_3.csv",
+        "bytes": 16607685,
+        "crc32": 1105243954
+      },
+      {
+        "member": "2019-citibike-tripdata/11_November/201911-citibike-tripdata_1.csv",
+        "bytes": 179392575,
+        "crc32": 1530706893
+      },
+      {
+        "member": "2019-citibike-tripdata/11_November/201911-citibike-tripdata_2.csv",
+        "bytes": 85840249,
+        "crc32": 668529526
+      },
+      {
+        "member": "2019-citibike-tripdata/12_December/201912-citibike-tripdata_1.csv",
+        "bytes": 171247300,
+        "crc32": 1139321922
+      },
+      {
+        "member": "2019-citibike-tripdata/1_January/201901-citibike-tripdata_1.csv",
+        "bytes": 178079592,
+        "crc32": 256178421
+      },
+      {
+        "member": "2019-citibike-tripdata/2_February/201902-citibike-tripdata_1.csv",
+        "bytes": 173854205,
+        "crc32": 2031583191
+      },
+      {
+        "member": "2019-citibike-tripdata/3_March/201903-citibike-tripdata_1.csv",
+        "bytes": 184441211,
+        "crc32": 2689989811
+      },
+      {
+        "member": "2019-citibike-tripdata/3_March/201903-citibike-tripdata_2.csv",
+        "bytes": 60518983,
+        "crc32": 4076230399
+      },
+      {
+        "member": "2019-citibike-tripdata/4_April/201904-citibike-tripdata_1.csv",
+        "bytes": 180553113,
+        "crc32": 294793025
+      },
+      {
+        "member": "2019-citibike-tripdata/4_April/201904-citibike-tripdata_2.csv",
+        "bytes": 138335737,
+        "crc32": 838856073
+      },
+      {
+        "member": "2019-citibike-tripdata/5_May/201905-citibike-tripdata_1.csv",
+        "bytes": 180474740,
+        "crc32": 4133920948
+      },
+      {
+        "member": "2019-citibike-tripdata/5_May/201905-citibike-tripdata_2.csv",
+        "bytes": 167167644,
+        "crc32": 77040801
+      },
+      {
+        "member": "2019-citibike-tripdata/6_June/201906-citibike-tripdata_1.csv",
+        "bytes": 180682497,
+        "crc32": 448584758
+      },
+      {
+        "member": "2019-citibike-tripdata/6_June/201906-citibike-tripdata_2.csv",
+        "bytes": 180589498,
+        "crc32": 473861828
+      },
+      {
+        "member": "2019-citibike-tripdata/6_June/201906-citibike-tripdata_3.csv",
+        "bytes": 22719550,
+        "crc32": 2312150409
+      },
+      {
+        "member": "2019-citibike-tripdata/7_July/201907-citibike-tripdata_1.csv",
+        "bytes": 184501451,
+        "crc32": 533965195
+      },
+      {
+        "member": "2019-citibike-tripdata/7_July/201907-citibike-tripdata_2.csv",
+        "bytes": 184244928,
+        "crc32": 1206300743
+      },
+      {
+        "member": "2019-citibike-tripdata/7_July/201907-citibike-tripdata_3.csv",
+        "bytes": 33321993,
+        "crc32": 1286909938
+      },
+      {
+        "member": "2019-citibike-tripdata/8_August/201908-citibike-tripdata_1.csv",
+        "bytes": 184319912,
+        "crc32": 2785276066
+      },
+      {
+        "member": "2019-citibike-tripdata/8_August/201908-citibike-tripdata_2.csv",
+        "bytes": 184130960,
+        "crc32": 22115126
+      },
+      {
+        "member": "2019-citibike-tripdata/8_August/201908-citibike-tripdata_3.csv",
+        "bytes": 63287709,
+        "crc32": 3990925828
+      },
+      {
+        "member": "2019-citibike-tripdata/9_September/201909-citibike-tripdata_1.csv",
+        "bytes": 179837782,
+        "crc32": 2628464454
+      },
+      {
+        "member": "2019-citibike-tripdata/9_September/201909-citibike-tripdata_2.csv",
+        "bytes": 179942782,
+        "crc32": 2700216556
+      },
+      {
+        "member": "2019-citibike-tripdata/9_September/201909-citibike-tripdata_3.csv",
+        "bytes": 80073400,
+        "crc32": 165205600
+      }
+    ]
+  },
+  {
+    "path": "data/raw/2020-citibike-tripdata.zip",
+    "bytes": 751199232,
+    "mtime_ns": 1795978013738714300,
+    "selected_csv_members": [
+      {
+        "member": "2020-citibike-tripdata/202001-citibike-tripdata.zip!202001-citibike-tripdata_1.csv",
+        "bytes": 183255393,
+        "crc32": 3240471308
+      },
+      {
+        "member": "2020-citibike-tripdata/202001-citibike-tripdata.zip!202001-citibike-tripdata_2.csv",
+        "bytes": 44594351,
+        "crc32": 3436166748
+      },
+      {
+        "member": "2020-citibike-tripdata/202002-citibike-tripdata.zip!202002-citibike-tripdata_1.csv",
+        "bytes": 183403063,
+        "crc32": 812301301
+      },
+      {
+        "member": "2020-citibike-tripdata/202002-citibike-tripdata.zip!202002-citibike-tripdata_2.csv",
+        "bytes": 27332243,
+        "crc32": 4054345195
+      },
+      {
+        "member": "2020-citibike-tripdata/202003-citibike-tripdata.zip!202003-citibike-tripdata_1.csv",
+        "bytes": 183834501,
+        "crc32": 1192102874
+      },
+      {
+        "member": "2020-citibike-tripdata/202003-citibike-tripdata.zip!202003-citibike-tripdata_2.csv",
+        "bytes": 13157832,
+        "crc32": 1951162908
+      },
+      {
+        "member": "2020-citibike-tripdata/202004-citibike-tripdata.zip!202004-citibike-tripdata_1.csv",
+        "bytes": 126390320,
+        "crc32": 2761788504
+      },
+      {
+        "member": "2020-citibike-tripdata/202005-citibike-tripdata.zip!202005-citibike-tripdata_1.csv",
+        "bytes": 184694949,
+        "crc32": 1851892677
+      },
+      {
+        "member": "2020-citibike-tripdata/202005-citibike-tripdata.zip!202005-citibike-tripdata_2.csv",
+        "bytes": 91248330,
+        "crc32": 3026242125
+      },
+      {
+        "member": "2020-citibike-tripdata/202006-citibike-tripdata.zip!202006-citibike-tripdata_1.csv",
+        "bytes": 185033113,
+        "crc32": 1408453936
+      },
+      {
+        "member": "2020-citibike-tripdata/202006-citibike-tripdata.zip!202006-citibike-tripdata_2.csv",
+        "bytes": 164017938,
+        "crc32": 2000137603
+      },
+      {
+        "member": "2020-citibike-tripdata/202007-citibike-tripdata.zip!202007-citibike-tripdata_1.csv",
+        "bytes": 184245650,
+        "crc32": 925288285
+      },
+      {
+        "member": "2020-citibike-tripdata/202007-citibike-tripdata.zip!202007-citibike-tripdata_2.csv",
+        "bytes": 184760255,
+        "crc32": 1419814865
+      },
+      {
+        "member": "2020-citibike-tripdata/202007-citibike-tripdata.zip!202007-citibike-tripdata_3.csv",
+        "bytes": 20601299,
+        "crc32": 2664223622
+      },
+      {
+        "member": "2020-citibike-tripdata/202008-citibike-tripdata.zip!202008-citibike-tripdata_1.csv",
+        "bytes": 185220405,
+        "crc32": 1146178782
+      },
+      {
+        "member": "2020-citibike-tripdata/202008-citibike-tripdata.zip!202008-citibike-tripdata_2.csv",
+        "bytes": 184402609,
+        "crc32": 1405578726
+      },
+      {
+        "member": "2020-citibike-tripdata/202008-citibike-tripdata.zip!202008-citibike-tripdata_3.csv",
+        "bytes": 61884132,
+        "crc32": 4146003490
+      },
+      {
+        "member": "2020-citibike-tripdata/202009-citibike-tripdata.zip!202009-citibike-tripdata_1.csv",
+        "bytes": 185339506,
+        "crc32": 647847646
+      },
+      {
+        "member": "2020-citibike-tripdata/202009-citibike-tripdata.zip!202009-citibike-tripdata_2.csv",
+        "bytes": 184200388,
+        "crc32": 2833507585
+      },
+      {
+        "member": "2020-citibike-tripdata/202009-citibike-tripdata.zip!202009-citibike-tripdata_3.csv",
+        "bytes": 91438191,
+        "crc32": 3216231714
+      },
+      {
+        "member": "2020-citibike-tripdata/202010-citibike-tripdata.zip!202010-citibike-tripdata_1.csv",
+        "bytes": 184865627,
+        "crc32": 2244031689
+      },
+      {
+        "member": "2020-citibike-tripdata/202010-citibike-tripdata.zip!202010-citibike-tripdata_2.csv",
+        "bytes": 184617494,
+        "crc32": 1883989841
+      },
+      {
+        "member": "2020-citibike-tripdata/202010-citibike-tripdata.zip!202010-citibike-tripdata_3.csv",
+        "bytes": 47114310,
+        "crc32": 150682179
+      },
+      {
+        "member": "2020-citibike-tripdata/202011-citibike-tripdata.zip!202011-citibike-tripdata_1.csv",
+        "bytes": 185079598,
+        "crc32": 3678775496
+      },
+      {
+        "member": "2020-citibike-tripdata/202011-citibike-tripdata.zip!202011-citibike-tripdata_2.csv",
+        "bytes": 136924322,
+        "crc32": 3537411794
+      },
+      {
+        "member": "2020-citibike-tripdata/202012-citibike-tripdata.zip!202012-citibike-tripdata_1.csv",
+        "bytes": 184508340,
+        "crc32": 3369350508
+      },
+      {
+        "member": "2020-citibike-tripdata/202012-citibike-tripdata.zip!202012-citibike-tripdata_2.csv",
+        "bytes": 17008354,
+        "crc32": 2157812525
+      }
+    ]
+  },
+  {
+    "path": "data/raw/2021-citibike-tripdata.zip",
+    "bytes": 1074415437,
+    "mtime_ns": 1796022237720826900,
+    "selected_csv_members": [
+      {
+        "member": "2021-citibike-tripdata/202101-citibike-tripdata.zip!202101-citibike-tripdata_1.csv",
+        "bytes": 184470548,
+        "crc32": 2236943789
+      },
+      {
+        "member": "2021-citibike-tripdata/202101-citibike-tripdata.zip!202101-citibike-tripdata_2.csv",
+        "bytes": 18168713,
+        "crc32": 1965037777
+      },
+      {
+        "member": "2021-citibike-tripdata/202102-citibike-tripdata.zip!202102-citibike-tripdata_1.csv",
+        "bytes": 119444241,
+        "crc32": 3714088821
+      },
+      {
+        "member": "2021-citibike-tripdata/202103-citibike-tripdata.zip!202103-citibike-tripdata_1.csv",
+        "bytes": 188833899,
+        "crc32": 1563383419
+      },
+      {
+        "member": "2021-citibike-tripdata/202103-citibike-tripdata.zip!202103-citibike-tripdata_2.csv",
+        "bytes": 94071429,
+        "crc32": 1748457461
+      },
+      {
+        "member": "2021-citibike-tripdata/202104-citibike-tripdata.zip!202104-citibike-tripdata_1.csv",
+        "bytes": 188843286,
+        "crc32": 1720718375
+      },
+      {
+        "member": "2021-citibike-tripdata/202104-citibike-tripdata.zip!202104-citibike-tripdata_2.csv",
+        "bytes": 189636843,
+        "crc32": 670440453
+      },
+      {
+        "member": "2021-citibike-tripdata/202104-citibike-tripdata.zip!202104-citibike-tripdata_3.csv",
+        "bytes": 4877925,
+        "crc32": 2982824919
+      },
+      {
+        "member": "2021-citibike-tripdata/202105-citibike-tripdata.zip!202105-citibike-tripdata_1.csv",
+        "bytes": 189790609,
+        "crc32": 5506357
+      },
+      {
+        "member": "2021-citibike-tripdata/202105-citibike-tripdata.zip!202105-citibike-tripdata_2.csv",
+        "bytes": 189955297,
+        "crc32": 2167651694
+      },
+      {
+        "member": "2021-citibike-tripdata/202105-citibike-tripdata.zip!202105-citibike-tripdata_3.csv",
+        "bytes": 126329447,
+        "crc32": 2518011285
+      },
+      {
+        "member": "2021-citibike-tripdata/202106-citibike-tripdata.zip!202106-citibike-tripdata_1.csv",
+        "bytes": 191129704,
+        "crc32": 698244513
+      },
+      {
+        "member": "2021-citibike-tripdata/202106-citibike-tripdata.zip!202106-citibike-tripdata_2.csv",
+        "bytes": 192045111,
+        "crc32": 1969107001
+      },
+      {
+        "member": "2021-citibike-tripdata/202106-citibike-tripdata.zip!202106-citibike-tripdata_3.csv",
+        "bytes": 190880947,
+        "crc32": 338729461
+      },
+      {
+        "member": "2021-citibike-tripdata/202106-citibike-tripdata.zip!202106-citibike-tripdata_4.csv",
+        "bytes": 21482904,
+        "crc32": 3252628107
+      },
+      {
+        "member": "2021-citibike-tripdata/202107-citibike-tripdata.zip!202107-citibike-tripdata_1.csv",
+        "bytes": 194283763,
+        "crc32": 1520716387
+      },
+      {
+        "member": "2021-citibike-tripdata/202107-citibike-tripdata.zip!202107-citibike-tripdata_2.csv",
+        "bytes": 194444133,
+        "crc32": 287758853
+      },
+      {
+        "member": "2021-citibike-tripdata/202107-citibike-tripdata.zip!202107-citibike-tripdata_3.csv",
+        "bytes": 194500374,
+        "crc32": 458702425
+      },
+      {
+        "member": "2021-citibike-tripdata/202107-citibike-tripdata.zip!202107-citibike-tripdata_4.csv",
+        "bytes": 4186710,
+        "crc32": 2433863099
+      },
+      {
+        "member": "2021-citibike-tripdata/202108-citibike-tripdata.zip!202108-citibike-tripdata_1.csv",
+        "bytes": 194110536,
+        "crc32": 2334351526
+      },
+      {
+        "member": "2021-citibike-tripdata/202108-citibike-tripdata.zip!202108-citibike-tripdata_2.csv",
+        "bytes": 195303047,
+        "crc32": 2345282817
+      },
+      {
+        "member": "2021-citibike-tripdata/202108-citibike-tripdata.zip!202108-citibike-tripdata_3.csv",
+        "bytes": 193972911,
+        "crc32": 361193154
+      },
+      {
+        "member": "2021-citibike-tripdata/202108-citibike-tripdata.zip!202108-citibike-tripdata_4.csv",
+        "bytes": 2551926,
+        "crc32": 4229164860
+      },
+      {
+        "member": "2021-citibike-tripdata/202109-citibike-tripdata.zip!202109-citibike-tripdata_1.csv",
+        "bytes": 195453996,
+        "crc32": 3482736426
+      },
+      {
+        "member": "2021-citibike-tripdata/202109-citibike-tripdata.zip!202109-citibike-tripdata_2.csv",
+        "bytes": 193773253,
+        "crc32": 2591440643
+      },
+      {
+        "member": "2021-citibike-tripdata/202109-citibike-tripdata.zip!202109-citibike-tripdata_3.csv",
+        "bytes": 194154392,
+        "crc32": 4165753950
+      },
+      {
+        "member": "2021-citibike-tripdata/202109-citibike-tripdata.zip!202109-citibike-tripdata_4.csv",
+        "bytes": 43162054,
+        "crc32": 2005275320
+      },
+      {
+        "member": "2021-citibike-tripdata/202110-citibike-tripdata.zip!202110-citibike-tripdata_1.csv",
+        "bytes": 195118114,
+        "crc32": 2650024361
+      },
+      {
+        "member": "2021-citibike-tripdata/202110-citibike-tripdata.zip!202110-citibike-tripdata_2.csv",
+        "bytes": 193816026,
+        "crc32": 1935068128
+      },
+      {
+        "member": "2021-citibike-tripdata/202110-citibike-tripdata.zip!202110-citibike-tripdata_3.csv",
+        "bytes": 194829624,
+        "crc32": 2937259635
+      },
+      {
+        "member": "2021-citibike-tripdata/202110-citibike-tripdata.zip!202110-citibike-tripdata_4.csv",
+        "bytes": 2130719,
+        "crc32": 1885588766
+      },
+      {
+        "member": "2021-citibike-tripdata/202111-citibike-tripdata.zip!202111-citibike-tripdata_1.csv",
+        "bytes": 194222747,
+        "crc32": 155973286
+      },
+      {
+        "member": "2021-citibike-tripdata/202111-citibike-tripdata.zip!202111-citibike-tripdata_2.csv",
+        "bytes": 194777150,
+        "crc32": 118855725
+      },
+      {
+        "member": "2021-citibike-tripdata/202111-citibike-tripdata.zip!202111-citibike-tripdata_3.csv",
+        "bytes": 22106491,
+        "crc32": 667765239
+      },
+      {
+        "member": "2021-citibike-tripdata/202112-citibike-tripdata.zip!202112-citibike-tripdata_1.csv",
+        "bytes": 194772867,
+        "crc32": 416961988
+      },
+      {
+        "member": "2021-citibike-tripdata/202112-citibike-tripdata.zip!202112-citibike-tripdata_2.csv",
+        "bytes": 137274818,
+        "crc32": 2589138830
+      }
+    ]
+  },
+  {
+    "path": "data/raw/2022-citibike-tripdata.zip",
+    "bytes": 1231367136,
+    "mtime_ns": 1796021188507985200,
+    "selected_csv_members": [
+      {
+        "member": "2022-citibike-tripdata/202201-citibike-tripdata.zip!202201-citibike-tripdata_1.csv",
+        "bytes": 194571711,
+        "crc32": 1668413072
+      },
+      {
+        "member": "2022-citibike-tripdata/202201-citibike-tripdata.zip!202201-citibike-tripdata_2.csv",
+        "bytes": 4719069,
+        "crc32": 1999162076
+      },
+      {
+        "member": "2022-citibike-tripdata/202202-citibike-tripdata.zip!202202-citibike-tripdata_1.csv",
+        "bytes": 194988061,
+        "crc32": 3548273655
+      },
+      {
+        "member": "2022-citibike-tripdata/202202-citibike-tripdata.zip!202202-citibike-tripdata_2.csv",
+        "bytes": 38628032,
+        "crc32": 2813231326
+      },
+      {
+        "member": "2022-citibike-tripdata/202203-citibike-tripdata.zip!202203-citibike-tripdata_1.csv",
+        "bytes": 195314852,
+        "crc32": 591546179
+      },
+      {
+        "member": "2022-citibike-tripdata/202203-citibike-tripdata.zip!202203-citibike-tripdata_2.csv",
+        "bytes": 165146157,
+        "crc32": 2374888882
+      },
+      {
+        "member": "2022-citibike-tripdata/202204-citibike-tripdata.zip!202204-citibike-tripdata_1.csv",
+        "bytes": 195466527,
+        "crc32": 868821722
+      },
+      {
+        "member": "2022-citibike-tripdata/202204-citibike-tripdata.zip!202204-citibike-tripdata_2.csv",
+        "bytes": 195548723,
+        "crc32": 1800963021
+      },
+      {
+        "member": "2022-citibike-tripdata/202204-citibike-tripdata.zip!202204-citibike-tripdata_3.csv",
+        "bytes": 51068235,
+        "crc32": 642858727
+      },
+      {
+        "member": "2022-citibike-tripdata/202205-citibike-tripdata.zip!202205-citibike-tripdata_1.csv",
+        "bytes": 195910701,
+        "crc32": 2509071741
+      },
+      {
+        "member": "2022-citibike-tripdata/202205-citibike-tripdata.zip!202205-citibike-tripdata_2.csv",
+        "bytes": 195841534,
+        "crc32": 1118638837
+      },
+      {
+        "member": "2022-citibike-tripdata/202205-citibike-tripdata.zip!202205-citibike-tripdata_3.csv",
+        "bytes": 168857678,
+        "crc32": 1074596797
+      },
+      {
+        "member": "2022-citibike-tripdata/202206-citibike-tripdata.zip!202206-citibike-tripdata_1.csv",
+        "bytes": 195841298,
+        "crc32": 393266353
+      },
+      {
+        "member": "2022-citibike-tripdata/202206-citibike-tripdata.zip!202206-citibike-tripdata_2.csv",
+        "bytes": 195810505,
+        "crc32": 4126300959
+      },
+      {
+        "member": "2022-citibike-tripdata/202206-citibike-tripdata.zip!202206-citibike-tripdata_3.csv",
+        "bytes": 195836098,
+        "crc32": 1255074152
+      },
+      {
+        "member": "2022-citibike-tripdata/202206-citibike-tripdata.zip!202206-citibike-tripdata_4.csv",
+        "bytes": 67513097,
+        "crc32": 3023165640
+      },
+      {
+        "member": "2022-citibike-tripdata/202207-citibike-tripdata.zip!202207-citibike-tripdata_1.csv",
+        "bytes": 195663477,
+        "crc32": 3248875071
+      },
+      {
+        "member": "2022-citibike-tripdata/202207-citibike-tripdata.zip!202207-citibike-tripdata_2.csv",
+        "bytes": 195557716,
+        "crc32": 1403541146
+      },
+      {
+        "member": "2022-citibike-tripdata/202207-citibike-tripdata.zip!202207-citibike-tripdata_3.csv",
+        "bytes": 196741427,
+        "crc32": 136798723
+      },
+      {
+        "member": "2022-citibike-tripdata/202207-citibike-tripdata.zip!202207-citibike-tripdata_4.csv",
+        "bytes": 77853330,
+        "crc32": 2512344334
+      },
+      {
+        "member": "2022-citibike-tripdata/202208-citibike-tripdata.zip!202208-citibike-tripdata_1.csv",
+        "bytes": 196820590,
+        "crc32": 2618616772
+      },
+      {
+        "member": "2022-citibike-tripdata/202208-citibike-tripdata.zip!202208-citibike-tripdata_2.csv",
+        "bytes": 196067062,
+        "crc32": 4024272814
+      },
+      {
+        "member": "2022-citibike-tripdata/202208-citibike-tripdata.zip!202208-citibike-tripdata_3.csv",
+        "bytes": 194783052,
+        "crc32": 1952201088
+      },
+      {
+        "member": "2022-citibike-tripdata/202208-citibike-tripdata.zip!202208-citibike-tripdata_4.csv",
+        "bytes": 113174958,
+        "crc32": 118731140
+      },
+      {
+        "member": "2022-citibike-tripdata/202209-citibike-tripdata.zip!202209-citibike-tripdata_1.csv",
+        "bytes": 195501759,
+        "crc32": 3524836761
+      },
+      {
+        "member": "2022-citibike-tripdata/202209-citibike-tripdata.zip!202209-citibike-tripdata_2.csv",
+        "bytes": 195838414,
+        "crc32": 4042849365
+      },
+      {
+        "member": "2022-citibike-tripdata/202209-citibike-tripdata.zip!202209-citibike-tripdata_3.csv",
+        "bytes": 196480293,
+        "crc32": 2567804646
+      },
+      {
+        "member": "2022-citibike-tripdata/202209-citibike-tripdata.zip!202209-citibike-tripdata_4.csv",
+        "bytes": 80508418,
+        "crc32": 3270456186
+      },
+      {
+        "member": "2022-citibike-tripdata/202210-citibike-tripdata.zip!202210-citibike-tripdata_1.csv",
+        "bytes": 195359655,
+        "crc32": 2125849195
+      },
+      {
+        "member": "2022-citibike-tripdata/202210-citibike-tripdata.zip!202210-citibike-tripdata_2.csv",
+        "bytes": 196279373,
+        "crc32": 565572813
+      },
+      {
+        "member": "2022-citibike-tripdata/202210-citibike-tripdata.zip!202210-citibike-tripdata_3.csv",
+        "bytes": 183987983,
+        "crc32": 336651267
+      },
+      {
+        "member": "2022-citibike-tripdata/202211-citibike-tripdata.zip!202211-citibike-tripdata_1.csv",
+        "bytes": 195900795,
+        "crc32": 899844039
+      },
+      {
+        "member": "2022-citibike-tripdata/202211-citibike-tripdata.zip!202211-citibike-tripdata_2.csv",
+        "bytes": 195677707,
+        "crc32": 1112246087
+      },
+      {
+        "member": "2022-citibike-tripdata/202211-citibike-tripdata.zip!202211-citibike-tripdata_3.csv",
+        "bytes": 75725717,
+        "crc32": 2648345851
+      },
+      {
+        "member": "2022-citibike-tripdata/202212-citibike-tripdata.zip!202212-citibike-tripdata_1.csv",
+        "bytes": 195430495,
+        "crc32": 2915577309
+      },
+      {
+        "member": "2022-citibike-tripdata/202212-citibike-tripdata.zip!202212-citibike-tripdata_2.csv",
+        "bytes": 116428817,
+        "crc32": 1702866374
+      }
+    ]
+  },
+  {
+    "path": "data/raw/2023-citibike-tripdata.zip",
+    "bytes": 1602415356,
+    "mtime_ns": 1796024230764679100,
+    "selected_csv_members": [
+      {
+        "member": "2023-citibike-tripdata/202301-citibike-tripdata.zip!202301-citibike-tripdata_1.csv",
+        "bytes": 195546500,
+        "crc32": 4178399919
+      },
+      {
+        "member": "2023-citibike-tripdata/202301-citibike-tripdata.zip!202301-citibike-tripdata_2.csv",
+        "bytes": 155603759,
+        "crc32": 2572612610
+      },
+      {
+        "member": "2023-citibike-tripdata/202302-citibike-tripdata.zip!202302-citibike-tripdata_1.csv",
+        "bytes": 195500327,
+        "crc32": 438360763
+      },
+      {
+        "member": "2023-citibike-tripdata/202302-citibike-tripdata.zip!202302-citibike-tripdata_2.csv",
+        "bytes": 136165036,
+        "crc32": 1763602969
+      },
+      {
+        "member": "2023-citibike-tripdata/202303-citibike-tripdata.zip!202303-citibike-tripdata_1.csv",
+        "bytes": 195519558,
+        "crc32": 2631047975
+      },
+      {
+        "member": "2023-citibike-tripdata/202303-citibike-tripdata.zip!202303-citibike-tripdata_2.csv",
+        "bytes": 195506286,
+        "crc32": 707715148
+      },
+      {
+        "member": "2023-citibike-tripdata/202303-citibike-tripdata.zip!202303-citibike-tripdata_3.csv",
+        "bytes": 23264426,
+        "crc32": 3680633184
+      },
+      {
+        "member": "2023-citibike-tripdata/202304-citibike-tripdata.zip!202304-citibike-tripdata_1.csv",
+        "bytes": 195458863,
+        "crc32": 2679307618
+      },
+      {
+        "member": "2023-citibike-tripdata/202304-citibike-tripdata.zip!202304-citibike-tripdata_2.csv",
+        "bytes": 195699033,
+        "crc32": 472984237
+      },
+      {
+        "member": "2023-citibike-tripdata/202304-citibike-tripdata.zip!202304-citibike-tripdata_3.csv",
+        "bytes": 146959262,
+        "crc32": 822810511
+      },
+      {
+        "member": "2023-citibike-tripdata/202305-citibike-tripdata.zip!202305-citibike-tripdata_1.csv",
+        "bytes": 195530590,
+        "crc32": 2776869314
+      },
+      {
+        "member": "2023-citibike-tripdata/202305-citibike-tripdata.zip!202305-citibike-tripdata_2.csv",
+        "bytes": 195590194,
+        "crc32": 3820960454
+      },
+      {
+        "member": "2023-citibike-tripdata/202305-citibike-tripdata.zip!202305-citibike-tripdata_3.csv",
+        "bytes": 195612295,
+        "crc32": 963537056
+      },
+      {
+        "member": "2023-citibike-tripdata/202305-citibike-tripdata.zip!202305-citibike-tripdata_4.csv",
+        "bytes": 88949434,
+        "crc32": 3603832219
+      },
+      {
+        "member": "2023-citibike-tripdata/202306-citibike-tripdata.zip!202306-citibike-tripdata_1.csv",
+        "bytes": 195859996,
+        "crc32": 844107157
+      },
+      {
+        "member": "2023-citibike-tripdata/202306-citibike-tripdata.zip!202306-citibike-tripdata_2.csv",
+        "bytes": 195577168,
+        "crc32": 1388053345
+      },
+      {
+        "member": "2023-citibike-tripdata/202306-citibike-tripdata.zip!202306-citibike-tripdata_3.csv",
+        "bytes": 195991405,
+        "crc32": 1983892218
+      },
+      {
+        "member": "2023-citibike-tripdata/202306-citibike-tripdata.zip!202306-citibike-tripdata_4.csv",
+        "bytes": 88173150,
+        "crc32": 2623125433
+      },
+      {
+        "member": "2023-citibike-tripdata/202307-citibike-tripdata.zip!202307-citibike-tripdata_1.csv",
+        "bytes": 195875627,
+        "crc32": 3493429433
+      },
+      {
+        "member": "2023-citibike-tripdata/202307-citibike-tripdata.zip!202307-citibike-tripdata_2.csv",
+        "bytes": 195801492,
+        "crc32": 466476404
+      },
+      {
+        "member": "2023-citibike-tripdata/202307-citibike-tripdata.zip!202307-citibike-tripdata_3.csv",
+        "bytes": 195613520,
+        "crc32": 4018145145
+      },
+      {
+        "member": "2023-citibike-tripdata/202307-citibike-tripdata.zip!202307-citibike-tripdata_4.csv",
+        "bytes": 129539807,
+        "crc32": 1124261555
+      },
+      {
+        "member": "2023-citibike-tripdata/202308-citibike-tripdata.zip!202308-citibike-tripdata_1.csv",
+        "bytes": 195548228,
+        "crc32": 3140501542
+      },
+      {
+        "member": "2023-citibike-tripdata/202308-citibike-tripdata.zip!202308-citibike-tripdata_2.csv",
+        "bytes": 195915111,
+        "crc32": 3797924827
+      },
+      {
+        "member": "2023-citibike-tripdata/202308-citibike-tripdata.zip!202308-citibike-tripdata_3.csv",
+        "bytes": 195755881,
+        "crc32": 2597814054
+      },
+      {
+        "member": "2023-citibike-tripdata/202308-citibike-tripdata.zip!202308-citibike-tripdata_4.csv",
+        "bytes": 189129948,
+        "crc32": 1237621670
+      },
+      {
+        "member": "2023-citibike-tripdata/202309-citibike-tripdata.zip!202309-citibike-tripdata_1.csv",
+        "bytes": 195865808,
+        "crc32": 2614762373
+      },
+      {
+        "member": "2023-citibike-tripdata/202309-citibike-tripdata.zip!202309-citibike-tripdata_2.csv",
+        "bytes": 196001255,
+        "crc32": 1565740520
+      },
+      {
+        "member": "2023-citibike-tripdata/202309-citibike-tripdata.zip!202309-citibike-tripdata_3.csv",
+        "bytes": 195572267,
+        "crc32": 643395216
+      },
+      {
+        "member": "2023-citibike-tripdata/202309-citibike-tripdata.zip!202309-citibike-tripdata_4.csv",
+        "bytes": 92375815,
+        "crc32": 3202701539
+      },
+      {
+        "member": "2023-citibike-tripdata/202310-citibike-tripdata.zip!202310-citibike-tripdata_1.csv",
+        "bytes": 195466420,
+        "crc32": 222088980
+      },
+      {
+        "member": "2023-citibike-tripdata/202310-citibike-tripdata.zip!202310-citibike-tripdata_2.csv",
+        "bytes": 196407392,
+        "crc32": 1923856637
+      },
+      {
+        "member": "2023-citibike-tripdata/202310-citibike-tripdata.zip!202310-citibike-tripdata_3.csv",
+        "bytes": 195228529,
+        "crc32": 1231068605
+      },
+      {
+        "member": "2023-citibike-tripdata/202310-citibike-tripdata.zip!202310-citibike-tripdata_4.csv",
+        "bytes": 142312108,
+        "crc32": 4209992104
+      },
+      {
+        "member": "2023-citibike-tripdata/202311-citibike-tripdata.zip!202311-citibike-tripdata_1.csv",
+        "bytes": 195573204,
+        "crc32": 2282944949
+      },
+      {
+        "member": "2023-citibike-tripdata/202311-citibike-tripdata.zip!202311-citibike-tripdata_2.csv",
+        "bytes": 195810919,
+        "crc32": 4271605079
+      },
+      {
+        "member": "2023-citibike-tripdata/202311-citibike-tripdata.zip!202311-citibike-tripdata_3.csv",
+        "bytes": 159693761,
+        "crc32": 3155355308
+      },
+      {
+        "member": "2023-citibike-tripdata/202312-citibike-tripdata.zip!202312-citibike-tripdata_1.csv",
+        "bytes": 195694355,
+        "crc32": 1466149545
+      },
+      {
+        "member": "2023-citibike-tripdata/202312-citibike-tripdata.zip!202312-citibike-tripdata_2.csv",
+        "bytes": 195232942,
+        "crc32": 1535983742
+      },
+      {
+        "member": "2023-citibike-tripdata/202312-citibike-tripdata.zip!202312-citibike-tripdata_3.csv",
+        "bytes": 40226501,
+        "crc32": 3801790244
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202401-citibike-tripdata.zip",
+    "bytes": 369035302,
+    "mtime_ns": 1796019445924659000,
+    "selected_csv_members": [
+      {
+        "member": "202401-citibike-tripdata_1.csv",
+        "bytes": 195372814,
+        "crc32": 2462667217
+      },
+      {
+        "member": "202401-citibike-tripdata_2.csv",
+        "bytes": 173662194,
+        "crc32": 1164244839
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202402-citibike-tripdata.zip",
+    "bytes": 414712349,
+    "mtime_ns": 1796019755399524800,
+    "selected_csv_members": [
+      {
+        "member": "202402-citibike-tripdata_1.csv",
+        "bytes": 195625178,
+        "crc32": 1825232590
+      },
+      {
+        "member": "202402-citibike-tripdata_2.csv",
+        "bytes": 195431964,
+        "crc32": 2036863136
+      },
+      {
+        "member": "202402-citibike-tripdata_3.csv",
+        "bytes": 23654777,
+        "crc32": 1578280570
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202403-citibike-tripdata.zip",
+    "bytes": 520746126,
+    "mtime_ns": 1796020413107704100,
+    "selected_csv_members": [
+      {
+        "member": "202403-citibike-tripdata_1.csv",
+        "bytes": 195361411,
+        "crc32": 4098697357
+      },
+      {
+        "member": "202403-citibike-tripdata_2.csv",
+        "bytes": 195542945,
+        "crc32": 3846270508
+      },
+      {
+        "member": "202403-citibike-tripdata_3.csv",
+        "bytes": 129841340,
+        "crc32": 3340299181
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202404-citibike-tripdata.zip",
+    "bytes": 629567797,
+    "mtime_ns": 1796021421374755100,
+    "selected_csv_members": [
+      {
+        "member": "202404-citibike-tripdata_1.csv",
+        "bytes": 195586925,
+        "crc32": 3883446050
+      },
+      {
+        "member": "202404-citibike-tripdata_2.csv",
+        "bytes": 195446641,
+        "crc32": 295173768
+      },
+      {
+        "member": "202404-citibike-tripdata_3.csv",
+        "bytes": 196071259,
+        "crc32": 3417251839
+      },
+      {
+        "member": "202404-citibike-tripdata_4.csv",
+        "bytes": 42462406,
+        "crc32": 1857530849
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202405-citibike-tripdata.zip",
+    "bytes": 809097529,
+    "mtime_ns": 1796024648612755600,
+    "selected_csv_members": [
+      {
+        "member": "202405-citibike-tripdata_1.csv",
+        "bytes": 195645459,
+        "crc32": 1353911429
+      },
+      {
+        "member": "202405-citibike-tripdata_2.csv",
+        "bytes": 195951437,
+        "crc32": 3045578400
+      },
+      {
+        "member": "202405-citibike-tripdata_3.csv",
+        "bytes": 195776754,
+        "crc32": 293000166
+      },
+      {
+        "member": "202405-citibike-tripdata_4.csv",
+        "bytes": 195804862,
+        "crc32": 600743613
+      },
+      {
+        "member": "202405-citibike-tripdata_5.csv",
+        "bytes": 25918315,
+        "crc32": 2921357413
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202406-citibike-tripdata.zip",
+    "bytes": 936046329,
+    "mtime_ns": 1796022228848548500,
+    "selected_csv_members": [
+      {
+        "member": "202406-citibike-tripdata_1.csv",
+        "bytes": 195851921,
+        "crc32": 3484479731
+      },
+      {
+        "member": "202406-citibike-tripdata_2.csv",
+        "bytes": 195319463,
+        "crc32": 1261496999
+      },
+      {
+        "member": "202406-citibike-tripdata_3.csv",
+        "bytes": 195503715,
+        "crc32": 3046713323
+      },
+      {
+        "member": "202406-citibike-tripdata_4.csv",
+        "bytes": 195796832,
+        "crc32": 2810899858
+      },
+      {
+        "member": "202406-citibike-tripdata_5.csv",
+        "bytes": 153573696,
+        "crc32": 2792933440
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202407-citibike-tripdata.zip",
+    "bytes": 923324464,
+    "mtime_ns": 1796033823411711600,
+    "selected_csv_members": [
+      {
+        "member": "202407-citibike-tripdata_1.csv",
+        "bytes": 195621496,
+        "crc32": 2791231951
+      },
+      {
+        "member": "202407-citibike-tripdata_2.csv",
+        "bytes": 195310134,
+        "crc32": 3676622505
+      },
+      {
+        "member": "202407-citibike-tripdata_3.csv",
+        "bytes": 196286320,
+        "crc32": 2480534251
+      },
+      {
+        "member": "202407-citibike-tripdata_4.csv",
+        "bytes": 195297424,
+        "crc32": 1342668590
+      },
+      {
+        "member": "202407-citibike-tripdata_5.csv",
+        "bytes": 140808388,
+        "crc32": 3539523312
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202408-citibike-tripdata.zip",
+    "bytes": 900042686,
+    "mtime_ns": 1796023012642005000,
+    "selected_csv_members": [
+      {
+        "member": "202408-citibike-tripdata_1.csv",
+        "bytes": 195619626,
+        "crc32": 2046850757
+      },
+      {
+        "member": "202408-citibike-tripdata_2.csv",
+        "bytes": 195229575,
+        "crc32": 2978746497
+      },
+      {
+        "member": "202408-citibike-tripdata_3.csv",
+        "bytes": 195504717,
+        "crc32": 2755723701
+      },
+      {
+        "member": "202408-citibike-tripdata_4.csv",
+        "bytes": 195792634,
+        "crc32": 880602959
+      },
+      {
+        "member": "202408-citibike-tripdata_5.csv",
+        "bytes": 117895432,
+        "crc32": 469737252
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202409-citibike-tripdata.zip",
+    "bytes": 976527118,
+    "mtime_ns": 1796023940764649200,
+    "selected_csv_members": [
+      {
+        "member": "202409-citibike-tripdata_1.csv",
+        "bytes": 195190131,
+        "crc32": 2045003525
+      },
+      {
+        "member": "202409-citibike-tripdata_2.csv",
+        "bytes": 195780759,
+        "crc32": 1918972175
+      },
+      {
+        "member": "202409-citibike-tripdata_3.csv",
+        "bytes": 195682575,
+        "crc32": 2050992077
+      },
+      {
+        "member": "202409-citibike-tripdata_4.csv",
+        "bytes": 195482499,
+        "crc32": 3567710580
+      },
+      {
+        "member": "202409-citibike-tripdata_5.csv",
+        "bytes": 194390452,
+        "crc32": 1951732786
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202410-citibike-tripdata.zip",
+    "bytes": 1006602893,
+    "mtime_ns": 1796033888236586200,
+    "selected_csv_members": [
+      {
+        "member": "202410-citibike-tripdata_1.csv",
+        "bytes": 195490020,
+        "crc32": 959404297
+      },
+      {
+        "member": "202410-citibike-tripdata_2.csv",
+        "bytes": 195724586,
+        "crc32": 1871581551
+      },
+      {
+        "member": "202410-citibike-tripdata_3.csv",
+        "bytes": 195204001,
+        "crc32": 2611713948
+      },
+      {
+        "member": "202410-citibike-tripdata_4.csv",
+        "bytes": 195695538,
+        "crc32": 3552248304
+      },
+      {
+        "member": "202410-citibike-tripdata_5.csv",
+        "bytes": 195184918,
+        "crc32": 451423160
+      },
+      {
+        "member": "202410-citibike-tripdata_6.csv",
+        "bytes": 29302992,
+        "crc32": 361707064
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202411-citibike-tripdata.zip",
+    "bytes": 724347545,
+    "mtime_ns": 1796034826627445400,
+    "selected_csv_members": [
+      {
+        "member": "202411-citibike-tripdata_1.csv",
+        "bytes": 195290496,
+        "crc32": 3003616488
+      },
+      {
+        "member": "202411-citibike-tripdata_2.csv",
+        "bytes": 195153264,
+        "crc32": 2779501042
+      },
+      {
+        "member": "202411-citibike-tripdata_3.csv",
+        "bytes": 195052931,
+        "crc32": 2463220336
+      },
+      {
+        "member": "202411-citibike-tripdata_4.csv",
+        "bytes": 138850288,
+        "crc32": 155925019
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202412-citibike-tripdata.zip",
+    "bytes": 450806412,
+    "mtime_ns": 1796034485916228300,
+    "selected_csv_members": [
+      {
+        "member": "202412-citibike-tripdata_1.csv",
+        "bytes": 194853553,
+        "crc32": 3153706315
+      },
+      {
+        "member": "202412-citibike-tripdata_2.csv",
+        "bytes": 195110078,
+        "crc32": 3366871020
+      },
+      {
+        "member": "202412-citibike-tripdata_3.csv",
+        "bytes": 60842351,
+        "crc32": 1868560306
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202501-citibike-tripdata.zip",
+    "bytes": 414213312,
+    "mtime_ns": 1796035236783178100,
+    "selected_csv_members": [
+      {
+        "member": "202501-citibike-tripdata_1.csv",
+        "bytes": 195009639,
+        "crc32": 1927109614
+      },
+      {
+        "member": "202501-citibike-tripdata_2.csv",
+        "bytes": 194993655,
+        "crc32": 2568868129
+      },
+      {
+        "member": "202501-citibike-tripdata_3.csv",
+        "bytes": 24209588,
+        "crc32": 3914090542
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202502-citibike-tripdata.zip",
+    "bytes": 396008433,
+    "mtime_ns": 1796034780961928900,
+    "selected_csv_members": [
+      {
+        "member": "202502-citibike-tripdata_1.csv",
+        "bytes": 194948428,
+        "crc32": 2502894812
+      },
+      {
+        "member": "202502-citibike-tripdata_2.csv",
+        "bytes": 194996994,
+        "crc32": 2367282341
+      },
+      {
+        "member": "202502-citibike-tripdata_3.csv",
+        "bytes": 6062581,
+        "crc32": 2897298719
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202503-citibike-tripdata.zip",
+    "bytes": 618260276,
+    "mtime_ns": 1796036139122984500,
+    "selected_csv_members": [
+      {
+        "member": "202503-citibike-tripdata_1.csv",
+        "bytes": 195172791,
+        "crc32": 2887787056
+      },
+      {
+        "member": "202503-citibike-tripdata_2.csv",
+        "bytes": 195338194,
+        "crc32": 425792531
+      },
+      {
+        "member": "202503-citibike-tripdata_3.csv",
+        "bytes": 194900564,
+        "crc32": 423720361
+      },
+      {
+        "member": "202503-citibike-tripdata_4.csv",
+        "bytes": 32848161,
+        "crc32": 245350899
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202504-citibike-tripdata.zip",
+    "bytes": 727249076,
+    "mtime_ns": 1796035603556222000,
+    "selected_csv_members": [
+      {
+        "member": "202504-citibike-tripdata_1.csv",
+        "bytes": 195355405,
+        "crc32": 2257839333
+      },
+      {
+        "member": "202504-citibike-tripdata_2.csv",
+        "bytes": 195165927,
+        "crc32": 2035522595
+      },
+      {
+        "member": "202504-citibike-tripdata_3.csv",
+        "bytes": 195183204,
+        "crc32": 4250225342
+      },
+      {
+        "member": "202504-citibike-tripdata_4.csv",
+        "bytes": 141543974,
+        "crc32": 2037336150
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202505-citibike-tripdata.zip",
+    "bytes": 844446636,
+    "mtime_ns": 1796037006767906000,
+    "selected_csv_members": [
+      {
+        "member": "202505-citibike-tripdata_1.csv",
+        "bytes": 194910355,
+        "crc32": 506568303
+      },
+      {
+        "member": "202505-citibike-tripdata_2.csv",
+        "bytes": 195701524,
+        "crc32": 3018466946
+      },
+      {
+        "member": "202505-citibike-tripdata_3.csv",
+        "bytes": 194785495,
+        "crc32": 411269918
+      },
+      {
+        "member": "202505-citibike-tripdata_4.csv",
+        "bytes": 195431519,
+        "crc32": 3899931126
+      },
+      {
+        "member": "202505-citibike-tripdata_5.csv",
+        "bytes": 63617041,
+        "crc32": 944304977
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202506-citibike-tripdata.zip",
+    "bytes": 929043436,
+    "mtime_ns": 1796039021502977400,
+    "selected_csv_members": [
+      {
+        "member": "202506-citibike-tripdata_1.csv",
+        "bytes": 194684816,
+        "crc32": 248724951
+      },
+      {
+        "member": "202506-citibike-tripdata_2.csv",
+        "bytes": 195582904,
+        "crc32": 49013630
+      },
+      {
+        "member": "202506-citibike-tripdata_3.csv",
+        "bytes": 195525210,
+        "crc32": 542676525
+      },
+      {
+        "member": "202506-citibike-tripdata_4.csv",
+        "bytes": 195677574,
+        "crc32": 754016577
+      },
+      {
+        "member": "202506-citibike-tripdata_5.csv",
+        "bytes": 147572230,
+        "crc32": 4193146250
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202507-citibike-tripdata.zip",
+    "bytes": 973875638,
+    "mtime_ns": 1796036754312876600,
+    "selected_csv_members": [
+      {
+        "member": "202507-citibike-tripdata_1.csv",
+        "bytes": 194805356,
+        "crc32": 2970530101
+      },
+      {
+        "member": "202507-citibike-tripdata_2.csv",
+        "bytes": 195598814,
+        "crc32": 1126573037
+      },
+      {
+        "member": "202507-citibike-tripdata_3.csv",
+        "bytes": 195432459,
+        "crc32": 1133127794
+      },
+      {
+        "member": "202507-citibike-tripdata_4.csv",
+        "bytes": 194923791,
+        "crc32": 4275673300
+      },
+      {
+        "member": "202507-citibike-tripdata_5.csv",
+        "bytes": 193114516,
+        "crc32": 1324743716
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202508-citibike-tripdata.zip",
+    "bytes": 1000258641,
+    "mtime_ns": 1796039564838777600,
+    "selected_csv_members": [
+      {
+        "member": "202508-citibike-tripdata_1.csv",
+        "bytes": 195192199,
+        "crc32": 3865652390
+      },
+      {
+        "member": "202508-citibike-tripdata_2.csv",
+        "bytes": 195757493,
+        "crc32": 3718290367
+      },
+      {
+        "member": "202508-citibike-tripdata_3.csv",
+        "bytes": 195237802,
+        "crc32": 2628696096
+      },
+      {
+        "member": "202508-citibike-tripdata_4.csv",
+        "bytes": 195371692,
+        "crc32": 2044457528
+      },
+      {
+        "member": "202508-citibike-tripdata_5.csv",
+        "bytes": 194655743,
+        "crc32": 3058475433
+      },
+      {
+        "member": "202508-citibike-tripdata_6.csv",
+        "bytes": 24042874,
+        "crc32": 16522213
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202509-citibike-tripdata.zip",
+    "bytes": 1032411368,
+    "mtime_ns": 1796039866442714200,
+    "selected_csv_members": [
+      {
+        "member": "202509-citibike-tripdata_1.csv",
+        "bytes": 194907255,
+        "crc32": 2762841109
+      },
+      {
+        "member": "202509-citibike-tripdata_2.csv",
+        "bytes": 195301083,
+        "crc32": 4520073
+      },
+      {
+        "member": "202509-citibike-tripdata_3.csv",
+        "bytes": 195735022,
+        "crc32": 2810235845
+      },
+      {
+        "member": "202509-citibike-tripdata_4.csv",
+        "bytes": 195222673,
+        "crc32": 3440138419
+      },
+      {
+        "member": "202509-citibike-tripdata_5.csv",
+        "bytes": 195147722,
+        "crc32": 1569846665
+      },
+      {
+        "member": "202509-citibike-tripdata_6.csv",
+        "bytes": 56096775,
+        "crc32": 1599632540
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202510-citibike-tripdata.zip",
+    "bytes": 924115389,
+    "mtime_ns": 1796039991249015300,
+    "selected_csv_members": [
+      {
+        "member": "202510-citibike-tripdata_1.csv",
+        "bytes": 195798650,
+        "crc32": 3844107607
+      },
+      {
+        "member": "202510-citibike-tripdata_2.csv",
+        "bytes": 194885005,
+        "crc32": 3451179206
+      },
+      {
+        "member": "202510-citibike-tripdata_3.csv",
+        "bytes": 194478507,
+        "crc32": 3999148543
+      },
+      {
+        "member": "202510-citibike-tripdata_4.csv",
+        "bytes": 195978684,
+        "crc32": 3972181496
+      },
+      {
+        "member": "202510-citibike-tripdata_5.csv",
+        "bytes": 142973841,
+        "crc32": 2468862795
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202511-citibike-tripdata.zip",
+    "bytes": 667113932,
+    "mtime_ns": 1796039981727205600,
+    "selected_csv_members": [
+      {
+        "member": "202511-citibike-tripdata_1.csv",
+        "bytes": 195669806,
+        "crc32": 3406111374
+      },
+      {
+        "member": "202511-citibike-tripdata_2.csv",
+        "bytes": 194881617,
+        "crc32": 2986803358
+      },
+      {
+        "member": "202511-citibike-tripdata_3.csv",
+        "bytes": 195045439,
+        "crc32": 75465404
+      },
+      {
+        "member": "202511-citibike-tripdata_4.csv",
+        "bytes": 81516504,
+        "crc32": 1441338072
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202512-citibike-tripdata.zip",
+    "bytes": 407790791,
+    "mtime_ns": 1796072693655235700,
+    "selected_csv_members": [
+      {
+        "member": "202512-citibike-tripdata_1.csv",
+        "bytes": 194916912,
+        "crc32": 1729154855
+      },
+      {
+        "member": "202512-citibike-tripdata_2.csv",
+        "bytes": 195026164,
+        "crc32": 3636631214
+      },
+      {
+        "member": "202512-citibike-tripdata_3.csv",
+        "bytes": 17847285,
+        "crc32": 1738232169
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202601-citibike-tripdata.zip",
+    "bytes": 353829139,
+    "mtime_ns": 1796072330979053400,
+    "selected_csv_members": [
+      {
+        "member": "202601-citibike-tripdata_1.csv",
+        "bytes": 194843701,
+        "crc32": 2869165779
+      },
+      {
+        "member": "202601-citibike-tripdata_2.csv",
+        "bytes": 158985144,
+        "crc32": 1271287866
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202602-citibike-tripdata.zip",
+    "bytes": 237639864,
+    "mtime_ns": 1796072471867645900,
+    "selected_csv_members": [
+      {
+        "member": "202602-citibike-tripdata_1.csv",
+        "bytes": 194851286,
+        "crc32": 2691890228
+      },
+      {
+        "member": "202602-citibike-tripdata_2.csv",
+        "bytes": 42788284,
+        "crc32": 2485428551
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202603-citibike-tripdata.zip",
+    "bytes": 574841304,
+    "mtime_ns": 1796073010653932800,
+    "selected_csv_members": [
+      {
+        "member": "202603-citibike-tripdata_1.csv",
+        "bytes": 195280721,
+        "crc32": 2734072644
+      },
+      {
+        "member": "202603-citibike-tripdata_2.csv",
+        "bytes": 194737028,
+        "crc32": 2280412724
+      },
+      {
+        "member": "202603-citibike-tripdata_3.csv",
+        "bytes": 184823125,
+        "crc32": 1782937452
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202604-citibike-tripdata.zip",
+    "bytes": 164592563,
+    "mtime_ns": 1796072438639049500,
+    "selected_csv_members": [
+      {
+        "member": "202604-citibike-tripdata-part1.csv",
+        "bytes": 188712300,
+        "crc32": 2299937603
+      },
+      {
+        "member": "202604-citibike-tripdata-part2.csv",
+        "bytes": 188279572,
+        "crc32": 498833072
+      },
+      {
+        "member": "202604-citibike-tripdata-part3.csv",
+        "bytes": 187986980,
+        "crc32": 3920150499
+      },
+      {
+        "member": "202604-citibike-tripdata-part4.csv",
+        "bytes": 188564748,
+        "crc32": 3672496223
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202605-citibike-tripdata.zip",
+    "bytes": 916981226,
+    "mtime_ns": 1796072990566161600,
+    "selected_csv_members": [
+      {
+        "member": "202605-citibike-tripdata_1.csv",
+        "bytes": 195154599,
+        "crc32": 4122212866
+      },
+      {
+        "member": "202605-citibike-tripdata_2.csv",
+        "bytes": 195312557,
+        "crc32": 1822883392
+      },
+      {
+        "member": "202605-citibike-tripdata_3.csv",
+        "bytes": 195494608,
+        "crc32": 1612127314
+      },
+      {
+        "member": "202605-citibike-tripdata_4.csv",
+        "bytes": 194980612,
+        "crc32": 1778646536
+      },
+      {
+        "member": "202605-citibike-tripdata_5.csv",
+        "bytes": 136038148,
+        "crc32": 1906934888
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202606-citibike-tripdata.zip",
+    "bytes": 1051241498,
+    "mtime_ns": 1796074053733710500,
+    "selected_csv_members": [
+      {
+        "member": "202606-citibike-tripdata_1.csv",
+        "bytes": 195286928,
+        "crc32": 3719541281
+      },
+      {
+        "member": "202606-citibike-tripdata_2.csv",
+        "bytes": 195064488,
+        "crc32": 3804524882
+      },
+      {
+        "member": "202606-citibike-tripdata_3.csv",
+        "bytes": 195416226,
+        "crc32": 2961608538
+      },
+      {
+        "member": "202606-citibike-tripdata_4.csv",
+        "bytes": 194964600,
+        "crc32": 278352469
+      },
+      {
+        "member": "202606-citibike-tripdata_5.csv",
+        "bytes": 195251733,
+        "crc32": 2923852301
+      },
+      {
+        "member": "202606-citibike-tripdata_6.csv",
+        "bytes": 75256685,
+        "crc32": 850727726
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202607-citibike-tripdata.zip",
+    "bytes": 974302094,
+    "mtime_ns": 1796074121212126500,
+    "selected_csv_members": [
+      {
+        "member": "202607-citibike-tripdata_1.csv",
+        "bytes": 195353531,
+        "crc32": 1531028462
+      },
+      {
+        "member": "202607-citibike-tripdata_2.csv",
+        "bytes": 194991077,
+        "crc32": 1136561577
+      },
+      {
+        "member": "202607-citibike-tripdata_3.csv",
+        "bytes": 195132448,
+        "crc32": 2868262937
+      },
+      {
+        "member": "202607-citibike-tripdata_4.csv",
+        "bytes": 194789289,
+        "crc32": 2635963533
+      },
+      {
+        "member": "202607-citibike-tripdata_5.csv",
+        "bytes": 194035047,
+        "crc32": 1856720118
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202608-citibike-tripdata.zip",
+    "bytes": 1024034405,
+    "mtime_ns": 1796074166051725400,
+    "selected_csv_members": [
+      {
+        "member": "202608-citibike-tripdata_1.csv",
+        "bytes": 195478065,
+        "crc32": 1590048046
+      },
+      {
+        "member": "202608-citibike-tripdata_2.csv",
+        "bytes": 195150488,
+        "crc32": 4093566412
+      },
+      {
+        "member": "202608-citibike-tripdata_3.csv",
+        "bytes": 194775838,
+        "crc32": 2328527997
+      },
+      {
+        "member": "202608-citibike-tripdata_4.csv",
+        "bytes": 195112950,
+        "crc32": 2848705933
+      },
+      {
+        "member": "202608-citibike-tripdata_5.csv",
+        "bytes": 195263207,
+        "crc32": 2625612891
+      },
+      {
+        "member": "202608-citibike-tripdata_6.csv",
+        "bytes": 48253019,
+        "crc32": 3932549118
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202609-citibike-tripdata.zip",
+    "bytes": 972151835,
+    "mtime_ns": 1796073706239013000,
+    "selected_csv_members": [
+      {
+        "member": "202609-citibike-tripdata_1.csv",
+        "bytes": 195316280,
+        "crc32": 1102237251
+      },
+      {
+        "member": "202609-citibike-tripdata_2.csv",
+        "bytes": 194829358,
+        "crc32": 2679735299
+      },
+      {
+        "member": "202609-citibike-tripdata_3.csv",
+        "bytes": 194957065,
+        "crc32": 2727571656
+      },
+      {
+        "member": "202609-citibike-tripdata_4.csv",
+        "bytes": 195271896,
+        "crc32": 2056022013
+      },
+      {
+        "member": "202609-citibike-tripdata_5.csv",
+        "bytes": 191776534,
+        "crc32": 2885185879
+      }
+    ]
+  },
+  {
+    "path": "data/raw/202610-citibike-tripdata.zip",
+    "bytes": 314905579,
+    "mtime_ns": 1796074086575887900,
+    "selected_csv_members": [
+      {
+        "member": "202610-citibike-tripdata-part1.csv",
+        "bytes": 252046392,
+        "crc32": 463447419
+      },
+      {
+        "member": "202610-citibike-tripdata-part2.csv",
+        "bytes": 251810964,
+        "crc32": 2372133630
+      },
+      {
+        "member": "202610-citibike-tripdata-part3.csv",
+        "bytes": 251903245,
+        "crc32": 934508754
+      },
+      {
+        "member": "202610-citibike-tripdata-part4.csv",
+        "bytes": 251674130,
+        "crc32": 17346748
+      }
+    ]
+  },
+  {
+    "path": "data/raw/station_status/citi_bike_stations_2016.parquet",
+    "bytes": 145211571,
+    "mtime_ns": 1795981783006826400,
+    "code_sha256": "75d3cccd6830aa63ff8d6928d324b7ab4e3cade5471f43253cdb49cef82747b1"
+  },
+  {
+    "path": "data/raw/station_status/citi_bike_stations_2017.parquet",
+    "bytes": 419879831,
+    "mtime_ns": 1795982187720690000,
+    "code_sha256": "75d3cccd6830aa63ff8d6928d324b7ab4e3cade5471f43253cdb49cef82747b1"
+  },
+  {
+    "path": "data/raw/station_status/citi_bike_stations_2018.parquet",
+    "bytes": 676240148,
+    "mtime_ns": 1795982481211680600,
+    "code_sha256": "75d3cccd6830aa63ff8d6928d324b7ab4e3cade5471f43253cdb49cef82747b1"
+  },
+  {
+    "path": "data/raw/station_status/citi_bike_stations_2019.parquet",
+    "bytes": 746390275,
+    "mtime_ns": 1795982657560507200,
+    "code_sha256": "75d3cccd6830aa63ff8d6928d324b7ab4e3cade5471f43253cdb49cef82747b1"
+  },
+  {
+    "path": "data/raw/station_status/citi_bike_stations_2020.parquet",
+    "bytes": 1250342395,
+    "mtime_ns": 1795982987272189400,
+    "code_sha256": "75d3cccd6830aa63ff8d6928d324b7ab4e3cade5471f43253cdb49cef82747b1"
+  },
+  {
+    "path": "data/raw/station_status/citi_bike_stations_2021.parquet",
+    "bytes": 1765598073,
+    "mtime_ns": 1796118674575917300,
+    "code_sha256": "75d3cccd6830aa63ff8d6928d324b7ab4e3cade5471f43253cdb49cef82747b1"
+  },
+  {
+    "path": "data/raw/station_status/citi_bike_stations_2022.parquet",
+    "bytes": 2153579269,
+    "mtime_ns": 1796119198759887500,
+    "code_sha256": "75d3cccd6830aa63ff8d6928d324b7ab4e3cade5471f43253cdb49cef82747b1"
+  },
+  {
+    "path": "data/raw/station_status/citi_bike_stations_2023.parquet",
+    "bytes": 2656215530,
+    "mtime_ns": 1796117979994648700,
+    "code_sha256": "75d3cccd6830aa63ff8d6928d324b7ab4e3cade5471f43253cdb49cef82747b1"
+  },
+  {
+    "path": "data/raw/station_status/citi_bike_stations_2024.parquet",
+    "bytes": 4234418129,
+    "mtime_ns": 1796121019990857800,
+    "code_sha256": "75d3cccd6830aa63ff8d6928d324b7ab4e3cade5471f43253cdb49cef82747b1"
+  },
+  {
+    "path": "data/raw/station_status/citi_bike_stations_2025.parquet",
+    "bytes": 4346690749,
+    "mtime_ns": 1796121411423170100,
+    "code_sha256": "75d3cccd6830aa63ff8d6928d324b7ab4e3cade5471f43253cdb49cef82747b1"
+  },
+  {
+    "path": "data/raw/station_status/citi_bike_stations_2026.parquet",
+    "bytes": 3160953248,
+    "mtime_ns": 1796120514183449700,
+    "code_sha256": "75d3cccd6830aa63ff8d6928d324b7ab4e3cade5471f43253cdb49cef82747b1"
+  }
+]

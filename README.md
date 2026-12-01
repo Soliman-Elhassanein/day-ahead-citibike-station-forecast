@@ -10,7 +10,7 @@ The project is still in data collection and exploration. Model choice,
 evaluation periods, baselines, and success criteria have not been decided.
 Forecasts are for coursework and are not intended for live operational use.
 
-The owner has chosen **Apache Spark** for the large-data pipeline: ingestion, quality checks, joins, hourly aggregation, and feature preparation. PySpark is the planned Python interface. Spark setup and notebook migration are pending; the setup commands below still describe the existing exploration environment.
+The large-data exploration uses **Apache Spark / PySpark** for full scans, parsing, quality checks, joins, hourly aggregation and coverage diagnostics. The notebooks display bounded aggregates; raw tables remain in Spark. This is local Spark execution on one machine, with no cloud deployment.
 
 ## Project contents
 
@@ -19,17 +19,44 @@ The owner has chosen **Apache Spark** for the large-data pipeline: ingestion, qu
   default and resume partial files.
 - `download_station_status.py` downloads the station status archive used in the
   project.
-- `notebooks/citibike.ipynb` cleans and explores trip records.
-- `notebooks/station_status.ipynb` explores station status history.
+- `src/citibike_spark/` contains the reusable Spark ingestion and exploration code.
+- `notebooks/citibike.ipynb` explores all downloaded 2013–2026 trip records, with NYC and Jersey City separate.
+- `notebooks/station_status.ipynb` explores the 2016–2026 annual station archive and separate supplemental sources.
+- `reports/spark_eda/` holds the bounded, reproducible exploration evidence and figures.
 - `.dskit/` records the study plan, decisions, evidence, and handoff.
 
-## Setup
+Read the [expanded-data exploration report](reports/spark_eda/README.md) for measured coverage, missingness, outcomes and limitations.
 
-Use Python 3 and install the pinned packages:
+## Setup and Spark exploration
+
+Use Python 3.11 or newer (tested here with 3.14.8):
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
+PYTHONPATH=src .venv/bin/python -m citibike_spark.bootstrap
+```
+
+The bootstrap installs a checksum-pinned Eclipse Temurin Java 21 runtime under ignored `data/tools/`; it does not change system Java. The exact release and checksum are in `spark-runtime.json`. Spark is pinned to 4.3.0 and pandas to 2.3.3 for compatibility with Spark's current pandas integration. See the [official Spark installation requirements](https://spark.apache.org/docs/4.3.0/api/python/getting_started/install.html).
+
+Run the full exploration after downloading the raw data:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m citibike_spark.eda --stage all --threads 12 --memory 28g
+PYTHONPATH=src .venv/bin/python -m citibike_spark.presentation
+```
+
+`all` runs source profiling, station summaries, trip profiles, trip/status matching and supplementary diagnostics. You can resume individual stages with `--stage stations`, `station-summary`, `trips`, `trip-summary` or `diagnostics`. Matching successful caches are reused; incomplete years are rebuilt. `--years` bounds the annual raw-file profiling stages for development; a published full report requires all eleven station years and all 26 trip geography/year groups.
+
+The defaults were selected for a 62 GiB RAM / 24 logical CPU machine. Lower `--threads` and `--memory` for smaller machines. Run full stages sequentially unless the combined memory budget is known. Extraction and Spark products are stored under ignored `data/interim/spark_eda/`; raw source files are preserved. Temporary shuffle uses `~/.cache/citibike-spark/shuffle` on the native Linux filesystem to avoid NTFS contention. Override it with `CITIBIKE_SPARK_LOCAL_DIR` on other machines/clusters. Keep several hundred GB free for extracted CSVs and Parquet products, plus room on the shuffle filesystem.
+
+For verification:
+
+```bash
+.venv/bin/pip install -r requirements-dev.txt
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
+.venv/bin/ruff check --config .dskit/quality/ruff.toml src tests notebooks
+.venv/bin/ruff format --check --config .dskit/quality/ruff.toml src tests notebooks
 ```
 
 Download the Citi Bike trip archives:
@@ -63,7 +90,7 @@ download inventory. It is a timestamped snapshot; refresh it after any future
 authorized downloads. The downloader's `--only FILENAME ...` option limits a run
 to explicitly named archives.
 
-The [Spark processing decision](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/019-02-analytic-approach.md) records the intended pipeline and open runtime choices.
+The [Spark processing decision](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/019-02-analytic-approach.md) records the owner's processing requirement; setup and execution details are above.
 
 The study's [data requirements and API endpoints](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/015-03-data-requirements.md)
 and [collection coverage and provenance](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/018-04-data-collection.md)
@@ -75,4 +102,4 @@ The station downloader defaults to 2016–2020. The six later annual files (18.3
 .venv/bin/python download_station_status.py --from 2021 --to 2026
 ```
 
-The six later files passed size, Parquet marker and metadata checks, and full-file SHA-256 fingerprints are recorded. Station-hour completeness still needs validation. [Max Halford's monthly archive](https://github.com/MaxHalford/bike-sharing-history/blob/main/ARCHIVES.md) also offers later 2026 data, with an October sample verified locally.
+The six later files passed size, Parquet marker and metadata checks, and full-file SHA-256 fingerprints are recorded. The Spark exploration report measures observed station-hour completeness; source availability does not imply uninterrupted history. [Max Halford's monthly archive](https://github.com/MaxHalford/bike-sharing-history/blob/main/ARCHIVES.md) also offers later 2026 data, with an October sample checked separately.

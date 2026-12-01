@@ -1,7 +1,7 @@
 {
   "title": "Day-ahead station rebalancing forecast",
-  "current_step": 2,
+  "current_step": 6,
   "iteration": 7,
-  "current_entry": "history/019-02-analytic-approach.md",
-  "updated_at": "2026-12-01T13:19:44+00:00"
+  "current_entry": "history/021-06-data-preparation.md",
+  "updated_at": "2026-12-01T15:21:27+00:00"
 }

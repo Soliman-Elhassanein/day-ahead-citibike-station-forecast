@@ -1,0 +1,57 @@
+[
+  {
+    "rows": 1812548,
+    "station_codes": 2212,
+    "first": "2024-03-12T21:40:49.000000Z",
+    "last": "2024-03-23T14:49:01.000000Z",
+    "missing_bikes": 0,
+    "missing_docks": 0,
+    "path": "data/external/citi_bike_gbfs_sample_202403.parquet",
+    "clock": "last_updated",
+    "station_field": "station_id"
+  },
+  {
+    "rows": 4938973,
+    "station_codes": 1914,
+    "first": "2023-06-29 13:15:00",
+    "last": "2023-07-08 13:05:00",
+    "missing_bikes": 0,
+    "missing_docks": 0,
+    "path": "data/external/macwright_bikesharecharts_2023/station_status_20230629_20230708.parquet",
+    "clock": "times",
+    "station_field": "station_ids"
+  },
+  {
+    "rows": 348608,
+    "station_codes": 2207,
+    "first": "2024-04-10T21:45:34.000000Z",
+    "last": "2024-04-12T14:48:40.000000Z",
+    "missing_bikes": 0,
+    "missing_docks": 0,
+    "path": "data/external/station_source_checks_20261201/station-max-2024-Apr.parquet",
+    "clock": "committed_at_utc",
+    "station_field": "station_id"
+  },
+  {
+    "rows": 6151801,
+    "station_codes": 2237,
+    "first": "2025-01-01T00:27:34.000000Z",
+    "last": "2025-01-31T23:49:15.000000Z",
+    "missing_bikes": 0,
+    "missing_docks": 0,
+    "path": "data/external/station_source_checks_20261201/station-max-2025-Jan.parquet",
+    "clock": "committed_at_utc",
+    "station_field": "station_id"
+  },
+  {
+    "rows": 9294593,
+    "station_codes": 2524,
+    "first": "2026-10-01T00:02:14.000000Z",
+    "last": "2026-10-31T23:49:25.000000Z",
+    "missing_bikes": 0,
+    "missing_docks": 0,
+    "path": "data/external/station_source_checks_20261201/station-max-2026-Oct.parquet",
+    "clock": "committed_at_utc",
+    "station_field": "station_id"
+  }
+]

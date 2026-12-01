@@ -288,3 +288,28 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Owner selected Apache Spark for this large-data project. Principles, README and analytic approach entry 019 record Spark ingestion, quality checks, joins, hourly aggregation and feature preparation. PySpark planned; no dependencies installed, notebooks migrated or models selected. All eleven Kaggle annual station files and 178 trip archives remain local.
+
+## 2026-12-01T14:44:13+00:00 — iteration — 05 — Data Understanding
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Owner requested a fresh exploration of all downloaded trip and station data using Spark; build reproducible full-data diagnostics and updated notebooks.
+
+## 2026-12-01T15:19:19+00:00 — progress — Data Understanding
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-001 running: pinned local Spark/Java installed; reusable all-source profiling modules and rebuilt notebooks written; eight boundary tests and Ruff checks pass. Full scans are active. Initial NTFS shuffle bottleneck was resolved by native Linux scratch; narrow distinct-poll aggregation preserves outcome rules. Explicit UTC serialization fixes host display offsets. Final counts, report packaging and clean-kernel notebook execution remain pending.
+
+## 2026-12-01T15:21:27+00:00 — iteration — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Spark exploration materializes schema-normalized trip rows and observed station-hour tables; document these reversible exploration derivations and their limits.
+
+## 2026-12-01T18:04:31+00:00 — progress — Data Understanding and Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-001 completed with Spark 4.3.0: all 178 trip archives and eleven station files scanned; 340909461 trip rows and 3900245113 station records; 129925403 canonical observed station-hours. Counts reconcile to independent station footers and retained source-reading totals. Both notebooks executed cleanly; six figures reviewed/exported; nine boundary tests and Ruff check/format passed. ART-030–ART-033 register prepared snapshot, aggregate fingerprints and notebooks. Geography/identity, source terms, measurement rules, splits and success criteria remain open. GPU and feature candidates recorded as proposals, not implemented.
+
+## 2026-12-01T18:04:31+00:00 — handoff — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Completed expanded-data Spark exploration EXP-001. Pinned local Spark/Java runtime and reusable pipeline; all trip/station sources scanned, 3.900B station records and 340.909M trip source rows, 129.925M canonical station-hours. Both notebooks executed; six figures and aggregate report under reports/spark_eda. Nine boundary tests, Ruff and full-data reconciliation/fingerprints passed. Stage 05–06 evidence and ART-030–ART-033 current.

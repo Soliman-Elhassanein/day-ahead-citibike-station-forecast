@@ -1,0 +1,618 @@
+[
+  {
+    "user_type": "casual",
+    "bike_type": null,
+    "trips": 5628,
+    "geography": "JC",
+    "source_year": 2015
+  },
+  {
+    "user_type": "member",
+    "bike_type": null,
+    "trips": 47255,
+    "geography": "JC",
+    "source_year": 2015
+  },
+  {
+    "user_type": null,
+    "bike_type": null,
+    "trips": 380,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "user_type": "casual",
+    "bike_type": null,
+    "trips": 15521,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "user_type": "member",
+    "bike_type": null,
+    "trips": 231683,
+    "geography": "JC",
+    "source_year": 2016
+  },
+  {
+    "user_type": "casual",
+    "bike_type": null,
+    "trips": 16030,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "user_type": "member",
+    "bike_type": null,
+    "trips": 278781,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "user_type": null,
+    "bike_type": null,
+    "trips": 117,
+    "geography": "JC",
+    "source_year": 2017
+  },
+  {
+    "user_type": "casual",
+    "bike_type": null,
+    "trips": 22167,
+    "geography": "JC",
+    "source_year": 2018
+  },
+  {
+    "user_type": "member",
+    "bike_type": null,
+    "trips": 331725,
+    "geography": "JC",
+    "source_year": 2018
+  },
+  {
+    "user_type": "casual",
+    "bike_type": null,
+    "trips": 43026,
+    "geography": "JC",
+    "source_year": 2019
+  },
+  {
+    "user_type": "member",
+    "bike_type": null,
+    "trips": 361921,
+    "geography": "JC",
+    "source_year": 2019
+  },
+  {
+    "user_type": "casual",
+    "bike_type": null,
+    "trips": 105271,
+    "geography": "JC",
+    "source_year": 2020
+  },
+  {
+    "user_type": "member",
+    "bike_type": null,
+    "trips": 231531,
+    "geography": "JC",
+    "source_year": 2020
+  },
+  {
+    "user_type": "member",
+    "bike_type": "electric_bike",
+    "trips": 65220,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "classic_bike",
+    "trips": 133080,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "docked_bike",
+    "trips": 55621,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "user_type": "member",
+    "bike_type": "classic_bike",
+    "trips": 232102,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "electric_bike",
+    "trips": 69752,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "user_type": "member",
+    "bike_type": "docked_bike",
+    "trips": 77044,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "user_type": "casual",
+    "bike_type": null,
+    "trips": 1976,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "user_type": "member",
+    "bike_type": null,
+    "trips": 9648,
+    "geography": "JC",
+    "source_year": 2021
+  },
+  {
+    "user_type": "member",
+    "bike_type": "electric_bike",
+    "trips": 130705,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "classic_bike",
+    "trips": 161125,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "docked_bike",
+    "trips": 6319,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "user_type": "member",
+    "bike_type": "classic_bike",
+    "trips": 393343,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "electric_bike",
+    "trips": 95491,
+    "geography": "JC",
+    "source_year": 2022
+  },
+  {
+    "user_type": "member",
+    "bike_type": "electric_bike",
+    "trips": 86612,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "classic_bike",
+    "trips": 208945,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "docked_bike",
+    "trips": 2152,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "user_type": "member",
+    "bike_type": "classic_bike",
+    "trips": 645171,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "electric_bike",
+    "trips": 45971,
+    "geography": "JC",
+    "source_year": 2023
+  },
+  {
+    "user_type": "member",
+    "bike_type": "electric_bike",
+    "trips": 444233,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "classic_bike",
+    "trips": 78110,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "user_type": "member",
+    "bike_type": "classic_bike",
+    "trips": 353047,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "electric_bike",
+    "trips": 177061,
+    "geography": "JC",
+    "source_year": 2024
+  },
+  {
+    "user_type": "member",
+    "bike_type": "electric_bike",
+    "trips": 482564,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "classic_bike",
+    "trips": 60008,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "user_type": "member",
+    "bike_type": "classic_bike",
+    "trips": 297831,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "electric_bike",
+    "trips": 162301,
+    "geography": "JC",
+    "source_year": 2025
+  },
+  {
+    "user_type": "member",
+    "bike_type": "electric_bike",
+    "trips": 386489,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "classic_bike",
+    "trips": 64259,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "user_type": "member",
+    "bike_type": "classic_bike",
+    "trips": 256863,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "electric_bike",
+    "trips": 146524,
+    "geography": "JC",
+    "source_year": 2026
+  },
+  {
+    "user_type": "casual",
+    "bike_type": null,
+    "trips": 907259,
+    "geography": "NYC",
+    "source_year": 2013
+  },
+  {
+    "user_type": "member",
+    "bike_type": null,
+    "trips": 4707629,
+    "geography": "NYC",
+    "source_year": 2013
+  },
+  {
+    "user_type": "casual",
+    "bike_type": null,
+    "trips": 793495,
+    "geography": "NYC",
+    "source_year": 2014
+  },
+  {
+    "user_type": "member",
+    "bike_type": null,
+    "trips": 7287721,
+    "geography": "NYC",
+    "source_year": 2014
+  },
+  {
+    "user_type": "casual",
+    "bike_type": null,
+    "trips": 1311331,
+    "geography": "NYC",
+    "source_year": 2015
+  },
+  {
+    "user_type": "member",
+    "bike_type": null,
+    "trips": 8626638,
+    "geography": "NYC",
+    "source_year": 2015
+  },
+  {
+    "user_type": null,
+    "bike_type": null,
+    "trips": 35871,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "user_type": "casual",
+    "bike_type": null,
+    "trips": 1508073,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "user_type": "member",
+    "bike_type": null,
+    "trips": 12301711,
+    "geography": "NYC",
+    "source_year": 2016
+  },
+  {
+    "user_type": "casual",
+    "bike_type": null,
+    "trips": 1769423,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "user_type": "member",
+    "bike_type": null,
+    "trips": 14579325,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "user_type": null,
+    "bike_type": null,
+    "trips": 15909,
+    "geography": "NYC",
+    "source_year": 2017
+  },
+  {
+    "user_type": "casual",
+    "bike_type": null,
+    "trips": 1933514,
+    "geography": "NYC",
+    "source_year": 2018
+  },
+  {
+    "user_type": "member",
+    "bike_type": null,
+    "trips": 15614825,
+    "geography": "NYC",
+    "source_year": 2018
+  },
+  {
+    "user_type": "casual",
+    "bike_type": null,
+    "trips": 2872176,
+    "geography": "NYC",
+    "source_year": 2019
+  },
+  {
+    "user_type": "member",
+    "bike_type": null,
+    "trips": 17679521,
+    "geography": "NYC",
+    "source_year": 2019
+  },
+  {
+    "user_type": "member",
+    "bike_type": "electric_bike",
+    "trips": 2007569,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "classic_bike",
+    "trips": 3763132,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "user_type": "member",
+    "bike_type": "classic_bike",
+    "trips": 13048420,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "electric_bike",
+    "trips": 743193,
+    "geography": "NYC",
+    "source_year": 2020
+  },
+  {
+    "user_type": "member",
+    "bike_type": "electric_bike",
+    "trips": 5994538,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "classic_bike",
+    "trips": 4623619,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "user_type": "member",
+    "bike_type": "classic_bike",
+    "trips": 13870745,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "electric_bike",
+    "trips": 2641220,
+    "geography": "NYC",
+    "source_year": 2021
+  },
+  {
+    "user_type": "member",
+    "bike_type": "electric_bike",
+    "trips": 9277438,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "classic_bike",
+    "trips": 4125145,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "user_type": "member",
+    "bike_type": "classic_bike",
+    "trips": 13980347,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "electric_bike",
+    "trips": 2455876,
+    "geography": "NYC",
+    "source_year": 2022
+  },
+  {
+    "user_type": "member",
+    "bike_type": "electric_bike",
+    "trips": 14160178,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "classic_bike",
+    "trips": 3147549,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "user_type": "member",
+    "bike_type": "classic_bike",
+    "trips": 14353613,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "electric_bike",
+    "trips": 3445646,
+    "geography": "NYC",
+    "source_year": 2023
+  },
+  {
+    "user_type": "member",
+    "bike_type": "electric_bike",
+    "trips": 23143604,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "classic_bike",
+    "trips": 2405283,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "user_type": "member",
+    "bike_type": "classic_bike",
+    "trips": 12602674,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "electric_bike",
+    "trips": 6151648,
+    "geography": "NYC",
+    "source_year": 2024
+  },
+  {
+    "user_type": "member",
+    "bike_type": "electric_bike",
+    "trips": 26237379,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "classic_bike",
+    "trips": 1977900,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "user_type": "member",
+    "bike_type": "classic_bike",
+    "trips": 11545599,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "electric_bike",
+    "trips": 6010224,
+    "geography": "NYC",
+    "source_year": 2025
+  },
+  {
+    "user_type": "member",
+    "bike_type": "electric_bike",
+    "trips": 23677488,
+    "geography": "NYC",
+    "source_year": 2026
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "classic_bike",
+    "trips": 1684152,
+    "geography": "NYC",
+    "source_year": 2026
+  },
+  {
+    "user_type": "member",
+    "bike_type": "classic_bike",
+    "trips": 9300497,
+    "geography": "NYC",
+    "source_year": 2026
+  },
+  {
+    "user_type": "casual",
+    "bike_type": "electric_bike",
+    "trips": 5569761,
+    "geography": "NYC",
+    "source_year": 2026
+  }
+]
