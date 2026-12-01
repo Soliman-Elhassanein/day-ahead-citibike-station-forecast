@@ -3,7 +3,7 @@
 **Snapshot:** 2026-11-30T23:30:10+02:00 (Africa/Cairo). Trip archive file sizes were compared with the current public S3 listing; no Citi Bike downloader process was active when this snapshot was created.
 
 
-**Station-source correction (2026-12-01):** Kaggle also lists annual station-status files for **2021–2026**, not just the five files downloaded locally. Footer checks span 2021–2025 and 2026-01-01 through 2026-09-27. The six later files total **18.32 GB and are not fully downloaded**. See the new source-verification section below.
+**Latest station download check (2026-12-01T13:19:13.084693+00:00): all eleven Kaggle annual files for 2016–2026 are local. The six later files finished (18.32 GB), matching expected sizes and Parquet markers; metadata and full-file SHA-256 checks are recorded. The 2026 annual file ends September 27. Earlier progress sections below are historical snapshots.**
 
 ## Summary
 
@@ -275,3 +275,19 @@ The owner requested the six missing 2021–2026 Kaggle annual files. Downloading
 | citi_bike_stations_2026.parquet | 3160953248 | 0 | Queued |
 
 Log: `/tmp/citibike-station-download-2021-2026.log`. No full-transfer completion is claimed. Refresh after the service finishes; raw files remain out of Git.
+
+
+## Station-history transfer complete
+
+Verified 2026-12-01T13:19:13.084693+00:00. All six requested annual files are complete, with no partial files remaining for this batch. Service exited successfully.
+
+| File | Expected and local bytes | State |
+|---|---:|---|
+| `citi_bike_stations_2021.parquet` | 1765598073 | Complete |
+| `citi_bike_stations_2022.parquet` | 2153579269 | Complete |
+| `citi_bike_stations_2023.parquet` | 2656215530 | Complete |
+| `citi_bike_stations_2024.parquet` | 4234418129 | Complete |
+| `citi_bike_stations_2025.parquet` | 4346690749 | Complete |
+| `citi_bike_stations_2026.parquet` | 3160953248 | Complete |
+
+All eleven Kaggle annual files (2016–2026) are now present. Size, PAR1 marker, metadata and SHA-256 evidence are recorded in `.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/018-04-data-collection.md` and artifact manifest entries ART-024–ART-029. The annual 2026 file ends September 27; full station-hour coverage is not yet audited. Alternative sources remain separate from this completed download batch.

@@ -263,3 +263,13 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Owner-requested 2021–2026 Kaggle annual station downloads are running in user service citibike-station-status-download.service, four files concurrently, 18.32 GB total. Partials retained and resumable; downloader verifies final size and Parquet markers. Full transfer completion is not yet claimed.
+
+## 2026-12-01T13:18:34+00:00 — iteration — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Six owner-requested Kaggle station archives for 2021–2026 finished successfully; verify files and record completion.
+
+## 2026-12-01T13:19:13+00:00 — handoff — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: All six requested Kaggle station archives 2021–2026 downloaded: 18,317,454,998 bytes. All eleven annual files 2016–2026 are now local. New files match expected sizes and PAR1 markers, have readable metadata/expected row counts and full-file SHA-256 fingerprints (ART-024–ART-029). Download service exited successfully; README and inventory updated.

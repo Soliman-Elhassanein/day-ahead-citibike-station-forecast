@@ -1,7 +1,7 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-01T09:13:58+00:00
-- Git base commit: 175be5bd94bcf1d0b5c9d52b365f152c969f6b31
+- Updated: 2026-12-01T13:19:13+00:00
+- Git base commit: 081c1d4a8d97da4abd9786507bd5f6abc4a07302
 - Git branch: main
 - Working tree at handoff: dirty
 - Current IBM stage: 04 — Data Collection
@@ -9,7 +9,7 @@
 
 ## Current state
 
-Owner-requested 2021–2026 Kaggle annual station downloads are running in user service citibike-station-status-download.service, four files concurrently, 18.32 GB total. Partials retained and resumable; downloader verifies final size and Parquet markers. Full transfer completion is not yet claimed.
+All six requested Kaggle station archives 2021–2026 downloaded: 18,317,454,998 bytes. All eleven annual files 2016–2026 are now local. New files match expected sizes and PAR1 markers, have readable metadata/expected row counts and full-file SHA-256 fingerprints (ART-024–ART-029). Download service exited successfully; README and inventory updated.
 
 ## Decisions and evidence
 
@@ -17,11 +17,11 @@ See the numbered IBM artifacts, experiment records, evidence gates, and artifact
 
 ## Blockers and unknowns
 
-Transfer still in progress. Full integrity fingerprints and station-hour completeness remain pending; 2026 annual archive ends September 27.
+Data quality and sufficiency are not yet audited. Annual 2026 archive ends September 27; later alternate-source snapshots are separate. Forecast periods and success criteria remain open.
 
 ## Open work and checks
 
-- Open work items: 8
+- Open work items: 7
 - Unpassed evidence gates: 7
 
 ## Most recent experiment
@@ -30,4 +30,4 @@ None recorded
 
 ## Exact next action
 
-Check systemctl --user status citibike-station-status-download and /tmp/citibike-station-download-2021-2026.log; after completion verify six file sizes, metadata and SHA-256, register full snapshots and refresh inventory.
+Assess station-hour coverage and missingness, station identity and geography, capacity, operability and source timing before preparing labels; retain unknown outcomes for missing observations.

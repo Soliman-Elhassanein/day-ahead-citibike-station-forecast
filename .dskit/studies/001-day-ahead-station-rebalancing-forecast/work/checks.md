@@ -6,7 +6,7 @@ record. `Passed` without evidence fails validation.
 | ID | Gate | Status | Evidence |
 |---|---|---|---|
 | CHK-001 | Business success threshold declared | Pending | [TODO: success criteria not decided; see history/003-01-business-understanding.md] |
-| CHK-002 | Data snapshot fingerprint recorded | Passed | artifacts/manifest.md (SHA-256 for 8 trip zips and 5 station status files; ART-015 and ART-016–ART-019 cover supplemental files, with unresolved quality/reuse checks) |
+| CHK-002 | Data snapshot fingerprint recorded | Passed | artifacts/manifest.md (SHA-256 for 8 trip zips and 5 station status files; ART-015 and ART-016–ART-019 cover supplemental files; ART-024–ART-029 fingerprint completed 2021–2026 annual files, with unresolved quality/reuse checks) |
 | CHK-003 | Leakage audit completed | Pending | [TODO] |
 | CHK-004 | Baseline evaluated | Pending | [TODO] |
 | CHK-005 | Uncertainty reported | Pending | [TODO] |

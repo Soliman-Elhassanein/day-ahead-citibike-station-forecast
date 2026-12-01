@@ -50,7 +50,7 @@ Start Jupyter Lab with:
 ## Data sources
 
 - Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>
-- Station status archive: [Ethan Rosenthal / Kaggle](https://www.kaggle.com/datasets/rosenthal/citi-bike-stations), annual files 2016–2026. Only 2016–2020 are fully downloaded locally; the available 2026 file ends September 27 by footer statistics.
+- Station status archive: [Ethan Rosenthal / Kaggle](https://www.kaggle.com/datasets/rosenthal/citi-bike-stations), annual files 2016–2026. All eleven files are downloaded locally; the available 2026 file ends September 27 by footer statistics.
 - Supplemental March 2024 station status: NYC Comptroller's
   [`citi-bike-gbfs` sample-data branch](https://github.com/NYCComptroller/citi-bike-gbfs/tree/sample-data)
 
@@ -62,13 +62,13 @@ authorized downloads. The downloader's `--only FILENAME ...` option limits a run
 to explicitly named archives.
 
 The study's [data requirements and API endpoints](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/015-03-data-requirements.md)
-and [collection coverage and provenance](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/016-04-data-collection.md)
+and [collection coverage and provenance](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/018-04-data-collection.md)
 are documented in the DataScienceKit records.
 
-The station downloader defaults to 2016–2020. To collect the six later annual files (18.32 GB):
+The station downloader defaults to 2016–2020. The six later annual files (18.32 GB) are now complete locally. To reproduce that download:
 
 ```bash
 .venv/bin/python download_station_status.py --from 2021 --to 2026
 ```
 
-Source availability has been checked with the listing API and Parquet footer statistics; later annual-file contents and station-hour completeness still need validation. [Max Halford's monthly archive](https://github.com/MaxHalford/bike-sharing-history/blob/main/ARCHIVES.md) also offers later 2026 data, with an October sample verified locally.
+The six later files passed size, Parquet marker and metadata checks, and full-file SHA-256 fingerprints are recorded. Station-hour completeness still needs validation. [Max Halford's monthly archive](https://github.com/MaxHalford/bike-sharing-history/blob/main/ARCHIVES.md) also offers later 2026 data, with an October sample verified locally.
