@@ -253,3 +253,13 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Broad source search corrected major error: Kaggle lists station Parquets for 2016–2026; six later files (18.32 GB) omitted by local downloader defaults. Verified all six footer schemas, row counts and fetched_at ranges: calendar years 2021–2025, Jan 1–Sep 27 2026. Max Halford provides working monthly archive through Oct 2026; three samples read. Multiple GitHub raw archives extend into Nov 2026, with gaps. Updated README, inventory, requirements, collection evidence and source report; no full annual transfer started.
+
+## 2026-12-01T09:13:58+00:00 — iteration — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Owner requested download of six missing Kaggle station-history files (2021–2026); resumable background transfer started.
+
+## 2026-12-01T09:13:58+00:00 — handoff — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Owner-requested 2021–2026 Kaggle annual station downloads are running in user service citibike-station-status-download.service, four files concurrently, 18.32 GB total. Partials retained and resumable; downloader verifies final size and Parquet markers. Full transfer completion is not yet claimed.

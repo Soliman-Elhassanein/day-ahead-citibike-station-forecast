@@ -259,3 +259,19 @@ Additional verified sources:
 - [J.K. Yeaton](https://github.com/jkyeaton/recording-citi-bike-gbfs): June 26, 2025–November 30, 2026 by filename extrema and endpoint JSON; later months sparse, not bulk-downloaded.
 
 Full verification, source limits and machine-readable evidence: `.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/016-04-data-collection.md` and `artifacts/station-source-search-20261201.json`. Source availability is now much broader than previously recorded; full-file integrity and station-level completeness remain unchecked for the six annual files.
+
+
+## Active station-history transfer — 2026-12-01T09:13:58.534467+00:00
+
+The owner requested the six missing 2021–2026 Kaggle annual files. Downloading with four concurrent, resumable transfers under user service `citibike-station-status-download.service`. Total target size: 18.32 GB. The source-check table above records their previously absent state; this newer snapshot records the active run.
+
+| File | Expected bytes | Bytes at snapshot | State |
+|---|---:|---:|---|
+| citi_bike_stations_2021.parquet | 1765598073 | 67133440 | Partial / transferring |
+| citi_bike_stations_2022.parquet | 2153579269 | 50831360 | Partial / transferring |
+| citi_bike_stations_2023.parquet | 2656215530 | 101261312 | Partial / transferring |
+| citi_bike_stations_2024.parquet | 4234418129 | 68923392 | Partial / transferring |
+| citi_bike_stations_2025.parquet | 4346690749 | 0 | Queued |
+| citi_bike_stations_2026.parquet | 3160953248 | 0 | Queued |
+
+Log: `/tmp/citibike-station-download-2021-2026.log`. No full-transfer completion is claimed. Refresh after the service finishes; raw files remain out of Git.
