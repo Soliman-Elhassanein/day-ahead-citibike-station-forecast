@@ -343,3 +343,18 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Stage 2 now records the owner’s hourly departure and arrival targets, no station ID as an input, calendar distances, and four-week trip statistics. Observed empty and full remain evaluation fields.
+
+## 2026-12-02T19:39:33+00:00 — iteration — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Validate the station-hour join for the revised departure and arrival dataset
+
+## 2026-12-02T19:40:58+00:00 — progress — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-004 reconciled mapped departures and arrivals, counted unmatched endpoints, and verified the four-week same-slot join preserves target keys. Ruff lint and format and 11 unit tests passed.
+
+## 2026-12-02T19:40:58+00:00 — handoff — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-004 completed the development join audit and registered official calendar sources. The final NYC-only dataset and split manifest are pending.

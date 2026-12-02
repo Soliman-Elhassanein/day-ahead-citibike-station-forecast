@@ -1,15 +1,15 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-02T14:48:56+00:00
-- Git base commit: 535bfa4f96b1571cb1d57af1815430b86aae82da
+- Updated: 2026-12-02T19:40:58+00:00
+- Git base commit: a2b902f98a08ed207a7ebb5bdce853e16d9c419e
 - Git branch: main
 - Working tree at handoff: dirty
-- Current IBM stage: 02 — Analytic Approach
+- Current IBM stage: 06 — Data Preparation
 - Next IBM stage: Business Understanding
 
 ## Current state
 
-Stage 2 now records the owner’s hourly departure and arrival targets, no station ID as an input, calendar distances, and four-week trip statistics. Observed empty and full remain evaluation fields.
+EXP-004 completed the development join audit and registered official calendar sources. The final NYC-only dataset and split manifest are pending.
 
 ## Decisions and evidence
 
@@ -17,17 +17,17 @@ See the numbered IBM artifacts, experiment records, evidence gates, and artifact
 
 ## Blockers and unknowns
 
-Calendar scope, actual trip data availability, evaluation periods and success criteria remain open.
+The monthly archive cannot establish a true midnight-as-of four-week snapshot. Retrospective data must identify this limitation. Dated identity and zero coverage rules are still open.
 
 ## Open work and checks
 
-- Open work items: 6
+- Open work items: 7
 - Unpassed evidence gates: 7
 
 ## Most recent experiment
 
-EXP-003
+EXP-004
 
 ## Exact next action
 
-Choose the holiday and vacation calendars and define break categories. Test a historical mapping and cutoff-safe four-week feature sample in Spark.
+Build the dated NYC station population and endpoint crosswalk, verify coverage before filling zero counts, normalize the official calendars, and publish the retrospective Spark Parquet splits.

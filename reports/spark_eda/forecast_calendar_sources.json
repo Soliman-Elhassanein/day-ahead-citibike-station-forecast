@@ -1,0 +1,38 @@
+[
+  {
+    "path": "data/external/forecast-calendars/nycps-2022-23.pdf",
+    "url": "https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/parent-facing-calendar-2022-23.pdf",
+    "bytes": 186710,
+    "sha256": "06ef7f98d86d6336f5b4ab90ea3b56775461be8bb9bba50a3bc73cda917fb4bb"
+  },
+  {
+    "path": "data/external/forecast-calendars/nycps-2023-24.pdf",
+    "url": "https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2023-24-calendar-corrected.pdf",
+    "bytes": 197538,
+    "sha256": "151c3c7ee1b965f30dc32d1ada758dc5cbebd5a3b366dee4f71b3976797d84fc"
+  },
+  {
+    "path": "data/external/forecast-calendars/nycps-2024-25.pdf",
+    "url": "https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2024-25-calendar-updated.pdf",
+    "bytes": 323523,
+    "sha256": "e9c3897609a818c6ac541bdae5085697f2b208f57a661fdd49d463bf54d09ec7"
+  },
+  {
+    "path": "data/external/forecast-calendars/nycps-2025-26.html",
+    "url": "https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar",
+    "bytes": 678091,
+    "sha256": "7fae66c8cf924cded63c1aaa5bb7b795bed147e67490537be31b9fa60c37f224"
+  },
+  {
+    "path": "data/external/forecast-calendars/nycps-2026-27.pdf",
+    "url": "https://www.schools.nyc.gov/docs/default-source/sections/calendar/2026-27-school-year-calendar.pdf",
+    "bytes": 160732,
+    "sha256": "aed1d3afe7de0b379a42d1b04886484eba425b905fe2ece41a9b1e19bd7ae297"
+  },
+  {
+    "path": "data/external/forecast-calendars/opm.html",
+    "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+    "bytes": 152457,
+    "sha256": "d1b08173e028983252e3cb0c09154b1236767448606b99cb62da01e987ec01b0"
+  }
+]

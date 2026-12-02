@@ -1,0 +1,68 @@
+{
+  "mapping_start": "2024-07-01",
+  "target_date_ny": "2024-07-29",
+  "coverage": [
+    {
+      "geography": "JC",
+      "flow": -1,
+      "events": 104442,
+      "mapped": 104433
+    },
+    {
+      "geography": "JC",
+      "flow": 1,
+      "events": 104441,
+      "mapped": 103974
+    },
+    {
+      "geography": "NYC",
+      "flow": -1,
+      "events": 4387381,
+      "mapped": 4383278
+    },
+    {
+      "geography": "NYC",
+      "flow": 1,
+      "events": 4387322,
+      "mapped": 4372769
+    }
+  ],
+  "target_departure_events": {
+    "events": 153668,
+    "mapped": 153533
+  },
+  "target_arrival_events": {
+    "events": 153761,
+    "mapped": 153261
+  },
+  "history_coverage": [
+    {
+      "weeks_with_mapped_trips": 0,
+      "count": 6045
+    },
+    {
+      "weeks_with_mapped_trips": 1,
+      "count": 6370
+    },
+    {
+      "weeks_with_mapped_trips": 2,
+      "count": 6757
+    },
+    {
+      "weeks_with_mapped_trips": 3,
+      "count": 8744
+    },
+    {
+      "weeks_with_mapped_trips": 4,
+      "count": 25351
+    }
+  ],
+  "station_hours": 53267,
+  "hours_with_mapped_trips": 36800,
+  "hours_with_status": 53267,
+  "hours_with_both": 36800,
+  "departures": 153533,
+  "arrivals": 153261,
+  "observed_empty_hours": 4737,
+  "observed_full_hours": 6726
+}

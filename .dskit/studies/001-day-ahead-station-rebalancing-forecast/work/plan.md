@@ -20,5 +20,6 @@ evidence.
 | W-012 | Done | W-005 | Data Understanding | Search operator records and estimate candidate addition/removal intervals | EXP-002, ART-034, notebooks/rebalancing.ipynb |
 
 | W-013 | Done | W-012 | Data Understanding | Extend rebalancing tests across downloaded years and check official totals | EXP-003, ART-035–ART-039, notebooks/rebalancing.ipynb |
+| W-014 | In progress | W-005 | Data Preparation | Build retrospective hourly departures and arrivals dataset | EXP-004 completed development join audit. Calendar snapshots verified. Dated NYC coverage, normalized calendars and split publication pending. |
 
 Allowed statuses: `Proposed`, `Ready`, `In progress`, `Blocked`, `Done`, `Abandoned`.
