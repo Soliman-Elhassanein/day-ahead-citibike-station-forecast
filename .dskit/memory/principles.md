@@ -14,7 +14,7 @@ Rules below include owner decisions from 2026-11-30 and the Spark processing dec
 
 ## Data Governance
 
-- Allowed data sources and purposes: Public Citi Bike trip data and the downloaded station status archive (Kaggle `rosenthal/citi-bike-stations`), with sources credited. Coursework only.
+- Allowed data sources and purposes: Public Citi Bike trip data and the downloaded station status archives (Kaggle `rosenthal/citi-bike-stations` and The Open Bus), with sources credited. Coursework only.
 - Sensitive-data handling and retention: Keep raw data out of Git. [TODO: retention not decided]
 - Prohibited uses or features: Do not use rider details. No live operational use.
 

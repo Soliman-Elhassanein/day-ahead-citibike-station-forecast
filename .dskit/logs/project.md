@@ -378,3 +378,23 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Version 002 assigns existing station-hour rows to seeded random-date splits across all four available dataset years.
+
+## 2026-12-02T20:41:11+00:00 — iteration — 03 — Data Requirements
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Record requirements for the authorized Open Bus early station archive
+
+## 2026-12-02T20:41:21+00:00 — iteration — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Download and verify published Open Bus station snapshot files
+
+## 2026-12-02T21:08:08+00:00 — progress — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Downloaded and independently verified 45 files and 2,738,319,636 bytes for the Open Bus archive. December 2015 has only two dates.
+
+## 2026-12-02T21:08:08+00:00 — handoff — 04 — Data Collection
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: The Open Bus station snapshot download is complete and verified. Version 002 remains the latest prepared dataset.

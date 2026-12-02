@@ -22,4 +22,6 @@ evidence.
 | W-013 | Done | W-012 | Data Understanding | Extend rebalancing tests across downloaded years and check official totals | EXP-003, ART-035–ART-039, notebooks/rebalancing.ipynb |
 | W-014 | Done | W-005 | Data Preparation | Build retrospective hourly departures and arrivals dataset | EXP-005 published and verified version 001. See reports/spark_eda/training_data_v001.json. |
 
+| W-015 | Done | W-008 | Data Collection | Download Open Bus raw NYC station data for March 2015 through November 2018 | 45 files and 2,738,319,636 bytes verified. See history/025-04-data-collection.md and reports/open_bus_station_archive.json. |
+
 Allowed statuses: `Proposed`, `Ready`, `In progress`, `Blocked`, `Done`, `Abandoned`.

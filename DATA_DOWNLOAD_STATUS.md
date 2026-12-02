@@ -291,3 +291,11 @@ Verified 2026-12-01T13:19:13.084693+00:00. All six requested annual files are co
 | `citi_bike_stations_2026.parquet` | 3160953248 | Complete |
 
 All eleven Kaggle annual files (2016–2026) are now present. Size, PAR1 marker, metadata and SHA-256 evidence are recorded in `.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/018-04-data-collection.md` and artifact manifest entries ART-024–ART-029. The annual 2026 file ends September 27; full station-hour coverage is not yet audited. Alternative sources remain separate from this completed download batch.
+
+## The Open Bus station snapshots
+
+All 45 published raw monthly station files from March 2015 through November 2018
+are downloaded and verified, totaling 2,738,319,636 bytes. The raw tables are in
+`data/external/the_open_bus/bikeshare_nyc/`. The [file manifest](reports/open_bus_station_archive.json)
+records each source URL, size, and SHA-256. The December 2015 file contains
+readings for December 30 and 31 only. [Source archive](https://www.theopenbus.com/raw-data.html)

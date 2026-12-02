@@ -1,0 +1,330 @@
+{
+  "source": "https://www.theopenbus.com/raw-data.html",
+  "scope": "Published NYC bike-share raw station files, 2015-03 through 2018-11",
+  "source_bytes": 2738319636,
+  "verified_file_count": 45,
+  "known_partial_month": {
+    "month": "2015-12",
+    "dates_in_file": [
+      "2015-12-30",
+      "2015-12-31"
+    ]
+  },
+  "files": [
+    {
+      "month": "2015-03",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-rWHZCU09Wd2xwakU/view?usp=drive_web&resourcekey=0-ttvQEVQnWJBVw4e-M6ZQgQ",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2015-03.csv",
+      "bytes": 107016361,
+      "sha256": "52801142adbfcc2a91eb5edd675495446a489aa922a6e4d384154a5a218a77db"
+    },
+    {
+      "month": "2015-04",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-reUxPLUI4SUkyNG8/view?usp=drive_web&resourcekey=0-MGnZmB7oqoK-LVP6vRtzDg",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2015-04.csv",
+      "bytes": 105008291,
+      "sha256": "b86df997cc8506ec809a6ef8ec9d764cfae6c68a7bbde07eb989f085e9ba7e57"
+    },
+    {
+      "month": "2015-05",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-rcEhjN191VnY0b1U/view?usp=drive_web&resourcekey=0--4YEPVewUj-cghvAE0EB7w",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2015-05.csv",
+      "bytes": 122103327,
+      "sha256": "a602eea4265af7a89dce4758c370226e88ea7e2d387036b08d1a8eadaa38b676"
+    },
+    {
+      "month": "2015-06",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-rU3dqb05aMmZkYnM/view?usp=drive_web&resourcekey=0--2JxIvXqrQ8iFdQ-d5gEMQ",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2015-06.csv",
+      "bytes": 113033549,
+      "sha256": "a32dfa0e84749cd686cde945990863ea46e52d7e12fecc8cfbd7d9ab777041e7"
+    },
+    {
+      "month": "2015-07",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-rc2Z0cnVKVDdnR1E/view?usp=drive_web&resourcekey=0-3cb0DQEkclec7HzVxJ0cdA",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2015-07.csv",
+      "bytes": 77977976,
+      "sha256": "e9f07b4f7325fff87686b83468bf8b876e5af66337515fc0f44e2b2514a2faa4"
+    },
+    {
+      "month": "2015-08",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-rdTN1U19VMktVS1E/view?usp=drive_web&resourcekey=0-kJQl0hxs73OjGBctJJlBbA",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2015-08.csv",
+      "bytes": 91017250,
+      "sha256": "29d3a56c235f6c93727e5964f857251f9c1484fc98fa06f07a6daf5bb5c44875"
+    },
+    {
+      "month": "2015-09",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-rSDNfdjlMWUhZUlU/view?usp=drive_web&resourcekey=0-RC36c7akpo7TQa0tgk3DaA",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2015-09.csv",
+      "bytes": 93920187,
+      "sha256": "3474c8173e5379aa1f06688121da93b519d97010784b0a8d2dac68cc5679c3b3"
+    },
+    {
+      "month": "2015-10",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-rakdGWkMwaHNUY2c/view?usp=drive_web&resourcekey=0-J6b3LgjaWNbGp7rvRqugWQ",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2015-10.csv",
+      "bytes": 121798761,
+      "sha256": "0b6074de9c5b988359945f7dfb55aa8ccc90e2cdb8b48ac5e40de1a9bac4c462"
+    },
+    {
+      "month": "2015-11",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-rRDdCRmlaOXl5MjA/view?usp=drive_web&resourcekey=0-0e7VykcUiV4uj9X0wdUCdw",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2015-11.csv",
+      "bytes": 137934778,
+      "sha256": "900d3e19969f852e79a13758e7aa54033670c26e492b3dd3da50653045d13f1c"
+    },
+    {
+      "month": "2015-12",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-rblF0QUJhMFBBSlk/view?usp=drive_web&resourcekey=0-icAotHdWg_3mzVA3dhCmSQ",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2015-12.csv",
+      "bytes": 5428650,
+      "sha256": "e39928e0f5c34c54951092f93d7d8fee34a0e92adbc7f8d18dddc756c939a318"
+    },
+    {
+      "month": "2016-01",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-rdVRMZzllR3lvZjg/view?usp=drive_web&resourcekey=0-AM6TuceQoRAYbH0cQ5sihA",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2016-01.csv",
+      "bytes": 129588634,
+      "sha256": "c7453b0f42c8e012687f743f736da98c2ddbb2aac1a85ce861713502bec64e33"
+    },
+    {
+      "month": "2016-02",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-rZ1ZmTFhac1R2UDQ/view?usp=drive_web&resourcekey=0-rNDx8CWY7Zs10_DIGJTiEg",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2016-02.csv",
+      "bytes": 87344836,
+      "sha256": "cec8a3b59542b233e818f6d44ce1337ad7c477069f0c58917727fdae423a3a66"
+    },
+    {
+      "month": "2016-03",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-rY1d2MjVWSXZoc1U/view?usp=drive_web&resourcekey=0-iWVfaqMy9VrvZkBOowi8sQ",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2016-03.csv",
+      "bytes": 129794125,
+      "sha256": "d60697756379d71fd08dea70e156da853b238b33c3b0ef03bc05b6fe6545f49d"
+    },
+    {
+      "month": "2016-04",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-rcFFibzFwaGE2a1U/view?usp=drive_web&resourcekey=0-QtWaYh5Mh0nDpbCM11p5oA",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2016-04.csv",
+      "bytes": 143542469,
+      "sha256": "409c757d217006d2e2c1a03188d5ba67592dcaa5f474c08d42006fd460abfdce"
+    },
+    {
+      "month": "2016-05",
+      "url": "https://drive.google.com/file/d/0B5bVaQ5pgJ-rb19BbXMyZ21IeEk/view?usp=drive_web&resourcekey=0-IC0_rj9xSDkXJULHASANgA",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2016-05.csv",
+      "bytes": 45639995,
+      "sha256": "fff623e27a1e28e528a99681cfb101bce522447cd7c02bdc9a59bd8c19cf7e28"
+    },
+    {
+      "month": "2016-06",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98uX0h0cldHVjdFTDA/view?usp=drive_web&resourcekey=0-4MPQEBZd6sMblnBWve14qg",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2016-06.csv",
+      "bytes": 84257289,
+      "sha256": "697c5f1af31d531f45d043316ce88754204d1db8e83086f0f5c2cd3bfe75c5d5"
+    },
+    {
+      "month": "2016-07",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98uTlVzS0hKZDVXVFU/view?usp=drive_web&resourcekey=0-_9TVQnrD0KDVxwrsXB9_5g",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2016-07.csv",
+      "bytes": 56246823,
+      "sha256": "38ed1e5c81ae4afde6e6d8f24169bebe544f79f2293b6fe38b1669a626c9ea3c"
+    },
+    {
+      "month": "2016-08",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98uWmpDUXVSYjhzVzQ/view?usp=drive_web&resourcekey=0-zSTIoEsrcBrMQg0OxzphZw",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2016-08.csv",
+      "bytes": 31761757,
+      "sha256": "b9cda2c7665f2fd5d24728d93d65d53d1826415f45653c3933d81f4863a7144e"
+    },
+    {
+      "month": "2016-09",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98uTUJqSHhrOHJmOFk/view?usp=drive_web&resourcekey=0-OueKwpgps7vqMYu_HerVaw",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2016-09.csv",
+      "bytes": 29631360,
+      "sha256": "79b91c7818c37004dcf097897626969888bf5cc8efc05fd771d7915085f588dc"
+    },
+    {
+      "month": "2016-10",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98uazk0S2dLckRkZEE/view?usp=drive_web&resourcekey=0-_lA63WOZ7KcCSyBowp5A5w",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2016-10.csv",
+      "bytes": 27751479,
+      "sha256": "905be5c6d0ab7bb053cafef74ba1f3fd2573d60fadb7f84305a7f65954dabcdf"
+    },
+    {
+      "month": "2016-11",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98ucF9DaC11TFQ0Tkk/view?usp=drive_web&resourcekey=0-ZrbjPty2jK8Le591kBFsxA",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2016-11.csv",
+      "bytes": 29056762,
+      "sha256": "0b500d5cff43cb32b0b5ae3fcce9ab77388fe34501b86cd0dc036bcf6ab4a24c"
+    },
+    {
+      "month": "2016-12",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98uVGlUQUw2TlFfSXc/view?usp=drive_web&resourcekey=0-WM9sQ1IUuu_mPBzEm7JsNA",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2016-12.csv",
+      "bytes": 22332809,
+      "sha256": "9d5510a6efd9a264e709c738d3364fad344566b26eed6324f54eac4dda3576ab"
+    },
+    {
+      "month": "2017-01",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98uUGswVFEtMUhJNVE/view?usp=drive_web&resourcekey=0-3Z9EgqwO2nRWbCdZ3PQn1A",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2017-01.csv",
+      "bytes": 31464548,
+      "sha256": "333ae89a1b2613594e72ad75c8e78e6acab8c0949fa41b1e57f6e7996325e385"
+    },
+    {
+      "month": "2017-02",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98uaU91cEpBbFIxR0E/view?usp=drive_web&resourcekey=0-XJNlBwsvgjY0SV4-zwLfng",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2017-02.csv",
+      "bytes": 23508763,
+      "sha256": "d91e8e3ebc7d51b09785d34747b86717dbd9b5272a51fd5c78efac36f060ee43"
+    },
+    {
+      "month": "2017-03",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98udGRnRC00X0hBb1E/view?usp=drive_web&resourcekey=0-n_Ai4SK6FZ0j39eAVgdagA",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2017-03.csv",
+      "bytes": 28776866,
+      "sha256": "26218d5ed77417344b6dd6a8447acda88de6eb8d1783cd0e7987800c0a415a58"
+    },
+    {
+      "month": "2017-04",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98uSnZIaExmTTYySzg/view?usp=drive_web&resourcekey=0-7fI5u6X_gdBZ3_pnlqly5w",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2017-04.csv",
+      "bytes": 24854453,
+      "sha256": "d22eabbd1829f07b8247b7c42d5635c513ea1c7dfaccb473ddf2425dfe9002dc"
+    },
+    {
+      "month": "2017-05",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98uR3Z1d24xa1JxcHM/view?usp=drive_web&resourcekey=0-aDHosj2-6JScpQdbC-qwdg",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2017-05.csv",
+      "bytes": 24337989,
+      "sha256": "30e32e50e71aa33a865237f6a0fe49d8adf5790fb71900addc1363c145711ca5"
+    },
+    {
+      "month": "2017-06",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98uQUVpNnlrRmNkUzA/view?usp=drive_web&resourcekey=0-VWvJPjgnEnaM47HeqY-LTQ",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2017-06.csv",
+      "bytes": 27242180,
+      "sha256": "022b578d2ce3df03a106761be7a911800cd0fa577b06812f50c47e2217d1b9ce"
+    },
+    {
+      "month": "2017-07",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98uZ1VicEg5a194VnM/view?usp=drive_web&resourcekey=0-hbsyMUkzT7MysmFQzw4LqA",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2017-07.csv",
+      "bytes": 41973562,
+      "sha256": "4dd3b6ca43cc72c15e5cef2ed168455614fde25307046a2154ab03c2a715cf50"
+    },
+    {
+      "month": "2017-08",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98uTUFZMElsdlpjY00/view?usp=drive_web&resourcekey=0-3O19RpVabj2EMK1O2TgYKQ",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2017-08.csv",
+      "bytes": 34420923,
+      "sha256": "d6b920c6b2187e9955d066d1e1edf5643e00b64187d82156b755a7697210075b"
+    },
+    {
+      "month": "2017-09",
+      "url": "https://drive.google.com/file/d/0B6H9nKo1G98uNGxqZ25wMmY3WWM/view?usp=drive_web&resourcekey=0-37D3Fs4wThXbTLN8HNNY8Q",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2017-09.csv",
+      "bytes": 45876166,
+      "sha256": "c70b805756d259c47d5f18964a0a30ae5f2d3d49ef0ff7824b3db71e8d43b1c8"
+    },
+    {
+      "month": "2017-10",
+      "url": "https://drive.google.com/file/d/1d_uWqn9UeZmpRmx38gVvsPKzN8oSqoID/view?usp=drive_web",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2017-10.csv",
+      "bytes": 48118580,
+      "sha256": "cb5e41f5f3fc4cc5a40ab79f935981d887c0def3354fe39667a540b263574da1"
+    },
+    {
+      "month": "2017-11",
+      "url": "https://drive.google.com/file/d/1elZOJwFLYWw0E9SLEnOKojpPb8j57oG3/view?usp=drive_web",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2017-11.csv",
+      "bytes": 47780847,
+      "sha256": "353457e9d039bee80ddb551e1fef51c6845d6d5f4566ef586ae295d74bc78a41"
+    },
+    {
+      "month": "2017-12",
+      "url": "https://drive.google.com/file/d/1zaCFUppBTGtPtXaImxiJTRHwTDa2kwqx/view?usp=drive_web",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2017-12.csv",
+      "bytes": 39537487,
+      "sha256": "01c55b68fe9fcb77a3cf77e68c82ffe543700ee60df0e2f1a673add1ce00adf8"
+    },
+    {
+      "month": "2018-01",
+      "url": "https://drive.google.com/file/d/1SKOEvHulxywIl-464KVmLiCaWSc3MTP2/view?usp=drive_web",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2018-01.csv",
+      "bytes": 53684812,
+      "sha256": "7ef9cbb8f7a22b30c62f2d7c7b9620df43711053232f1df8139d9f82712ebd90"
+    },
+    {
+      "month": "2018-02",
+      "url": "https://drive.google.com/file/d/1RdsbYjSBa-liaq2y2wYSsVwKMriqFzH2/view?usp=drive_web",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2018-02.csv",
+      "bytes": 55300463,
+      "sha256": "f6e9ddac55d2dddcb2006fa4cfc9cd5544291e6f3595c5239589e242716ea550"
+    },
+    {
+      "month": "2018-03",
+      "url": "https://drive.google.com/file/d/1jALXAJjE0MgJy94-qeHekS5kz4P-4N3m/view?usp=drive_web",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2018-03.csv",
+      "bytes": 49671384,
+      "sha256": "aafeb6b6e42737e822de8fd24c6bd192f3d9ba6605c60d08e9c35e49a1d82196"
+    },
+    {
+      "month": "2018-04",
+      "url": "https://drive.google.com/file/d/1JlwrF8jxYoBBj4qsHUe3wvkUoI-8-s1n/view?usp=drive_web",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2018-04.csv",
+      "bytes": 48532501,
+      "sha256": "899aace8dc42e7cf28487f8687bcc408ad6412461cef6f5d33cbbdeadf1899d4"
+    },
+    {
+      "month": "2018-05",
+      "url": "https://drive.google.com/file/d/1Z_Dwb4M80mIfApL90t8kGZ7TulcBbpRS/view?usp=drive_web",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2018-05.csv",
+      "bytes": 49585275,
+      "sha256": "0868e5f86eee258be7be6d17dec20c3f2383fb311ce0bb97b729c2d6fab75f1c"
+    },
+    {
+      "month": "2018-06",
+      "url": "https://drive.google.com/file/d/1Kck44PLj-tl-XE4QhZCZyIizj39O6LBo/view?usp=drive_web",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2018-06.csv",
+      "bytes": 50497558,
+      "sha256": "8201ec84e4232ff34eee41af08c78913b915e377f7427d76877be71fafb746eb"
+    },
+    {
+      "month": "2018-07",
+      "url": "https://drive.google.com/file/d/1SL5g4KVkAikzub3C2jgyU1M6v4JNNNxp/view?usp=drive_web",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2018-07.csv",
+      "bytes": 41458015,
+      "sha256": "4475997b83a222a3ff33132f70971062f5d53802d102a10463b82ce5b86bfbc8"
+    },
+    {
+      "month": "2018-08",
+      "url": "https://drive.google.com/file/d/1uYi12jGLyK-ODg8yGkLZZqxFy2-BRWm7/view?usp=drive_web",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2018-08.csv",
+      "bytes": 47038152,
+      "sha256": "bafc2f874463286465b8bb4fd9e934078e59cd3a8c40900f9e0eccd35bb46455"
+    },
+    {
+      "month": "2018-09",
+      "url": "https://drive.google.com/file/d/1qcBeGSLRnmX-3aNkK8XqrD3f5FGP7WNn/view?usp=drive_web",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2018-09.csv",
+      "bytes": 40632208,
+      "sha256": "c24046ab42cb724a711ba154039fbc59ffce404be6adf5080f6846fe4009136e"
+    },
+    {
+      "month": "2018-10",
+      "url": "https://drive.google.com/file/d/1wwuPiNP7PZsDzJdZ086ZwASMXVG7vjwR/view?usp=drive_web",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2018-10.csv",
+      "bytes": 55052961,
+      "sha256": "73610da702434d6e531d78a8fe84d11a94075468889589ddbeb707a66ddb5eb0"
+    },
+    {
+      "month": "2018-11",
+      "url": "https://drive.google.com/file/d/1dhKUdKqEmh7IZzncwYPpHiG4Fk6Zh2zc/view?usp=drive_web",
+      "path": "data/external/the_open_bus/bikeshare_nyc/2018-11.csv",
+      "bytes": 36786475,
+      "sha256": "f19fcf544aa0c96285210032a86f56ff6a713adc560e89c94cdc7312c08ac9f0"
+    }
+  ]
+}

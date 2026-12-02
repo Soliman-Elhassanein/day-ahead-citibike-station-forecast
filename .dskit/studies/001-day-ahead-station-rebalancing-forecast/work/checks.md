@@ -6,7 +6,7 @@ record. `Passed` without evidence fails validation.
 | ID | Gate | Status | Evidence |
 |---|---|---|---|
 | CHK-001 | Business success threshold declared | Pending | [TODO: success criteria not decided; see history/003-01-business-understanding.md and history/022-02-analytic-approach.md] |
-| CHK-002 | Data snapshot fingerprint recorded | Passed | artifacts/manifest.md (SHA-256 for 8 trip zips and 5 station status files; ART-015 and ART-016–ART-019 cover supplemental files; ART-024–ART-029 fingerprint completed 2021–2026 annual files, with unresolved quality/reuse checks; ART-030 fingerprints the prepared exploratory snapshot; ART-031 fingerprints full-run aggregate evidence; ART-034 pins the pilot; ART-035–ART-039 pin the archive-wide evidence) |
+| CHK-002 | Data snapshot fingerprint recorded | Passed | artifacts/manifest.md (SHA-256 for 8 trip zips and 5 station status files; ART-015 and ART-016–ART-019 cover supplemental files; ART-024–ART-029 fingerprint completed 2021–2026 annual files, with unresolved quality/reuse checks; ART-030 fingerprints the prepared exploratory snapshot; ART-031 fingerprints full-run aggregate evidence; ART-034 pins the pilot; ART-035–ART-039 pin the archive-wide evidence); ART-045 pins the verified Open Bus monthly source snapshot. |
 | CHK-003 | Leakage audit completed | Pending | EXP-005 verified split isolation and four-week history timing for the retrospective dataset. Public archive release times and the retrospective station crosswalk cannot establish a midnight-as-of evaluation. |
 | CHK-004 | Baseline evaluated | Pending | [TODO] |
 | CHK-005 | Uncertainty reported | Pending | [TODO] |

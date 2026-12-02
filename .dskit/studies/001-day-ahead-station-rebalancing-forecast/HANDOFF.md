@@ -1,15 +1,15 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-02T19:57:05+00:00
-- Git base commit: 89e7459ab9d8f37dbbc5d07aad81e6fac281fad1
+- Updated: 2026-12-02T21:08:08+00:00
+- Git base commit: 446d95856bb57ebf2a937acbbec402a731fb7e10
 - Git branch: main
 - Working tree at handoff: dirty
-- Current IBM stage: 06 — Data Preparation
+- Current IBM stage: 04 — Data Collection
 - Next IBM stage: Business Understanding
 
 ## Current state
 
-Version 002 assigns existing station-hour rows to seeded random-date splits across all four available dataset years.
+The Open Bus station snapshot download is complete and verified. Version 002 remains the latest prepared dataset.
 
 ## Decisions and evidence
 
@@ -17,7 +17,7 @@ See the numbered IBM artifacts, experiment records, evidence gates, and artifact
 
 ## Blockers and unknowns
 
-Random-date split retains cross-split historical observations. Earlier source years have not been added to the feature table.
+Monthly file presence does not establish continuous station-hour coverage. December 2015 has readings for December 30 and 31 only.
 
 ## Open work and checks
 
@@ -30,4 +30,4 @@ EXP-006
 
 ## Exact next action
 
-Establish the evaluation protocol before fitting models. Assess prior-week feature overlap when interpreting random-date validation or test results.
+Audit October 2016 station ID, timestamp, and empty/full agreement against the annual status archive before preparing extended history.
