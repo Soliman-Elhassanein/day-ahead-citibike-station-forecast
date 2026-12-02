@@ -1,0 +1,138 @@
+{
+  "dataset": "data/processed/training_data/v002",
+  "manifest_sha256": "c8c5a929d88c49280380abd4621f5f05c32f9c24dff71347f0562cb56aa1cd6b",
+  "parquet_tree_sha256": "74f6b4edded5c0a5ef0f7342f07263cccf69e8c79cee8755e5b906452e44d66c",
+  "parquet_bytes": 730272549,
+  "row_content_checks": {
+    "rows": 65600025,
+    "xor": 10494839855318741949,
+    "sum": 605093347767897925756049741
+  },
+  "splits": [
+    {
+      "split": "train",
+      "rows": 46005550,
+      "unique_keys": 46005550,
+      "first_date": "2023-01-01",
+      "last_date": "2026-09-27",
+      "dates": 956,
+      "invalid_rows": 0,
+      "missing_departures": 1387023,
+      "missing_arrivals": 1387023,
+      "zero_departures": 21537328,
+      "zero_arrivals": 21643095,
+      "observed_empty": 4260867,
+      "observed_full": 5484442,
+      "departures": 108038669,
+      "arrivals": 107767128
+    },
+    {
+      "split": "test",
+      "rows": 9924840,
+      "unique_keys": 9924840,
+      "first_date": "2023-01-02",
+      "last_date": "2026-09-26",
+      "dates": 206,
+      "invalid_rows": 0,
+      "missing_departures": 250104,
+      "missing_arrivals": 250104,
+      "zero_departures": 4708064,
+      "zero_arrivals": 4728975,
+      "observed_empty": 946596,
+      "observed_full": 1213062,
+      "departures": 23147738,
+      "arrivals": 23097121
+    },
+    {
+      "split": "validation",
+      "rows": 9669635,
+      "unique_keys": 9669635,
+      "first_date": "2023-01-05",
+      "last_date": "2026-09-13",
+      "dates": 204,
+      "invalid_rows": 0,
+      "missing_departures": 175029,
+      "missing_arrivals": 175029,
+      "zero_departures": 4517930,
+      "zero_arrivals": 4540772,
+      "observed_empty": 931633,
+      "observed_full": 1150799,
+      "departures": 23074882,
+      "arrivals": 23019734
+    }
+  ],
+  "split_years": [
+    {
+      "split": "test",
+      "year": 2023,
+      "dates": 58,
+      "rows": 2473800
+    },
+    {
+      "split": "test",
+      "year": 2024,
+      "dates": 50,
+      "rows": 2182032
+    },
+    {
+      "split": "test",
+      "year": 2025,
+      "dates": 47,
+      "rows": 2441496
+    },
+    {
+      "split": "test",
+      "year": 2026,
+      "dates": 51,
+      "rows": 2827512
+    },
+    {
+      "split": "train",
+      "year": 2023,
+      "dates": 248,
+      "rows": 10612438
+    },
+    {
+      "split": "train",
+      "year": 2024,
+      "dates": 257,
+      "rows": 11390819
+    },
+    {
+      "split": "train",
+      "year": 2025,
+      "dates": 264,
+      "rows": 13718064
+    },
+    {
+      "split": "train",
+      "year": 2026,
+      "dates": 187,
+      "rows": 10284229
+    },
+    {
+      "split": "validation",
+      "year": 2023,
+      "dates": 59,
+      "rows": 2514528
+    },
+    {
+      "split": "validation",
+      "year": 2024,
+      "dates": 59,
+      "rows": 2587272
+    },
+    {
+      "split": "validation",
+      "year": 2025,
+      "dates": 54,
+      "rows": 2801507
+    },
+    {
+      "split": "validation",
+      "year": 2026,
+      "dates": 32,
+      "rows": 1766328
+    }
+  ]
+}

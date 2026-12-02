@@ -92,6 +92,19 @@ The most recent four matching weeks use recorded trips. Public archive
 publication timing does not establish whether those trips were known at
 midnight. See the [data preparation record](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/023-06-data-preparation.md) for the coverage rule and split dates.
 
+Version 002 assigns whole New York forecast dates at random, with seed 42
+and a 70% / 15% / 15% target by date. It reuses all rows from version 001:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m citibike_spark.random_split \
+  data/processed/training_data/v001 data/processed/training_data/v002
+```
+
+The version 002 manifest holds the exact date assignments. Its split is for
+random-date retrospective testing. A training row's historical features can
+reuse trip counts from a date assigned to validation or test. Version 001
+retains the chronological split for forward-in-time evaluation.
+
 ## Data sources
 
 - Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>

@@ -1,7 +1,7 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-02T19:53:26+00:00
-- Git base commit: 9b4eadaaf9ec006f59d36593f80be0da80cd2640
+- Updated: 2026-12-02T19:57:05+00:00
+- Git base commit: 89e7459ab9d8f37dbbc5d07aad81e6fac281fad1
 - Git branch: main
 - Working tree at handoff: dirty
 - Current IBM stage: 06 — Data Preparation
@@ -9,7 +9,7 @@
 
 ## Current state
 
-Version 001 of the retrospective Citi Bike station-hour dataset is published and verified. It contains 65,600,025 rows across train, validation and test.
+Version 002 assigns existing station-hour rows to seeded random-date splits across all four available dataset years.
 
 ## Decisions and evidence
 
@@ -17,7 +17,7 @@ See the numbered IBM artifacts, experiment records, evidence gates, and artifact
 
 ## Blockers and unknowns
 
-The public trip files and retrospective mapping cannot establish an operational midnight-as-of evaluation. Business success criteria remain open.
+Random-date split retains cross-split historical observations. Earlier source years have not been added to the feature table.
 
 ## Open work and checks
 
@@ -26,8 +26,8 @@ The public trip files and retrospective mapping cannot establish an operational 
 
 ## Most recent experiment
 
-EXP-005
+EXP-006
 
 ## Exact next action
 
-When modeling resumes, agree on count-error metrics and a same-slot historical baseline before using the validation split. Keep model inputs separate from station keys and target-hour status metadata.
+Establish the evaluation protocol before fitting models. Assess prior-week feature overlap when interpreting random-date validation or test results.

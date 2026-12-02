@@ -368,3 +368,13 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Version 001 of the retrospective Citi Bike station-hour dataset is published and verified. It contains 65,600,025 rows across train, validation and test.
+
+## 2026-12-02T19:57:05+00:00 — progress — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-006 wrote the seeded random-date Parquet allocation and verified date isolation and row contents.
+
+## 2026-12-02T19:57:05+00:00 — handoff — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Version 002 assigns existing station-hour rows to seeded random-date splits across all four available dataset years.

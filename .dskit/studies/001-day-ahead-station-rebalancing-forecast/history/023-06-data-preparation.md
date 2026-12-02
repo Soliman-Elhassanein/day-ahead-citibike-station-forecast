@@ -30,3 +30,7 @@ The calendar source manifest at `reports/spark_eda/forecast_calendar_sources.jso
 Version 001 contains 65,600,025 unique station-hour rows across 1,366 dates, in 276 Snappy Parquet files totaling 871,887,091 bytes. The local public-archive run took about 8 minutes on the prepared inputs. Spark reconciled each annual flow through the matched endpoint aggregation and checked every persisted split's keys, date bounds, and row counts. DuckDB independently checked the persisted date bounds and totals, all seven daylight-saving transitions, and 4,352 prior-week feature rows across split boundaries. The run retains 1,812,156 unknown trip-count pairs. The report and local manifest contain the split counts and provenance.
 
 The trip import counts records in the normalized source snapshot. It retains the small number of repeated ride IDs noted in the upstream archive audit, including 512 extra NYC-archive records on April 30, 2026, eight with conflicting endpoint fields. The dataset also cannot attribute unresolved trips to stations or prove that historical counts were available at the issue time.
+
+## Version 002 random allocation
+
+The owner changed the split rule to random allocation across years. EXP-006 assigns whole forecast dates with seed 42 and a 70% / 15% / 15% target. Version 002 preserves the schema, features, labels and 2023–September 2026 date range of version 001. This allocation allows training-row history to use counts from held-out dates, so it is a retrospective mixed-date experiment.
