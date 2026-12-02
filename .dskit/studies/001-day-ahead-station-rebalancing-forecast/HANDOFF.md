@@ -1,15 +1,15 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-02T14:13:04+00:00
-- Git base commit: 37d5e78ea0b02e8e3fe69a07fabafbc72d8e6661
+- Updated: 2026-12-02T14:48:56+00:00
+- Git base commit: 535bfa4f96b1571cb1d57af1815430b86aae82da
 - Git branch: main
 - Working tree at handoff: dirty
-- Current IBM stage: 06 — Data Preparation
+- Current IBM stage: 02 — Analytic Approach
 - Next IBM stage: Business Understanding
 
 ## Current state
 
-EXP-003 completed archive-wide rebalancing review. 55,020 strict short-window candidates and separate legacy and supplemental evidence. All candidate rows checked independently and all 76 pilot examples reproduced. Updated rebalancing notebook includes exact candidate windows, exposure and official July totals.
+Stage 2 now records the owner’s hourly departure and arrival targets, no station ID as an input, calendar distances, and four-week trip statistics. Observed empty and full remain evaluation fields.
 
 ## Decisions and evidence
 
@@ -17,7 +17,7 @@ See the numbered IBM artifacts, experiment records, evidence gates, and artifact
 
 ## Blockers and unknowns
 
-Timestamped staff logs remain unavailable in the public sources checked. Candidate inference is sensitive to observation cadence and threshold, and public trip delivery and retrospective station mapping limit predictive use.
+Calendar scope, actual trip data availability, evaluation periods and success criteria remain open.
 
 ## Open work and checks
 
@@ -30,4 +30,4 @@ EXP-003
 
 ## Exact next action
 
-Discuss whether to retain measured inventory recovery as a proposed feature, or prioritize obtaining an operator action sample. Keep the approved shortage and overflow outcome definitions while discussing the options.
+Choose the holiday and vacation calendars and define break categories. Test a historical mapping and cutoff-safe four-week feature sample in Spark.

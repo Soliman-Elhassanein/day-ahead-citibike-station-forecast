@@ -333,3 +333,13 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: EXP-003 completed archive-wide rebalancing review. 55,020 strict short-window candidates and separate legacy and supplemental evidence. All candidate rows checked independently and all 76 pilot examples reproduced. Updated rebalancing notebook includes exact candidate windows, exposure and official July totals.
+
+## 2026-12-02T14:48:34+00:00 — iteration — 02 — Analytic Approach
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Owner specified station-ID-free hourly departure and arrival count forecasts, holiday and break distances, and four-week same-slot trip statistics.
+
+## 2026-12-02T14:48:56+00:00 — handoff — 02 — Analytic Approach
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Stage 2 now records the owner’s hourly departure and arrival targets, no station ID as an input, calendar distances, and four-week trip statistics. Observed empty and full remain evaluation fields.
