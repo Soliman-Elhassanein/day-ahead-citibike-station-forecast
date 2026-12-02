@@ -358,3 +358,13 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: EXP-004 completed the development join audit and registered official calendar sources. The final NYC-only dataset and split manifest are pending.
+
+## 2026-12-02T19:53:26+00:00 — progress — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-005 published 65,600,025 unique station-hours in three verified Parquet splits. DuckDB checked saved totals, daylight saving and cross-split history. Thirteen tests and Ruff lint and format passed.
+
+## 2026-12-02T19:53:26+00:00 — handoff — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Version 001 of the retrospective Citi Bike station-hour dataset is published and verified. It contains 65,600,025 rows across train, validation and test.

@@ -1,14 +1,9 @@
-# Citi Bike Station Availability Forecast
+# Citi Bike Station-Hour Forecast
 
-Course project exploring whether Citi Bike trip history and station status data
-can support day-ahead forecasts of station shortages and overflows. The planned
-forecast is made at midnight for each station and hour in the following 24
-hours. A shortage is an hour with at least one reading showing zero available
-bikes; an overflow is an hour with at least one reading showing zero free docks.
-
-The project is still in data collection and exploration. Model choice,
-evaluation periods, baselines, and success criteria have not been decided.
-Forecasts are for coursework and are not intended for live operational use.
+Course project to forecast hourly departures and arrivals for Citi Bike
+stations from New York midnight. The preparation pipeline also records whether
+an observed station hour reached zero available bikes or zero free docks. Those
+flags are evaluation fields. Forecasts are for coursework.
 
 The large-data exploration uses **Apache Spark / PySpark** for full scans, parsing, quality checks, joins, hourly aggregation and coverage diagnostics. The notebooks display bounded aggregates; raw tables remain in Spark. This is local Spark execution on one machine, with no cloud deployment.
 
@@ -76,6 +71,26 @@ Start Jupyter Lab with:
 ```bash
 .venv/bin/jupyter lab
 ```
+
+## Retrospective station-hour dataset
+
+After Spark exploration has built the normalized trip and station-hour inputs,
+run:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m citibike_spark.training_data \
+  --output data/processed/training_data/v001
+```
+
+The builder resumes from completed annual stages beside the destination. It
+checks the written dataset before publishing one Snappy Parquet directory with
+`split=train`, `split=validation`, and `split=test`. The manifest holds the
+schema, split checks, and source and calendar fingerprints. For a small July
+2024 development run, add `--development` and use an unused output path.
+
+The most recent four matching weeks use recorded trips. Public archive
+publication timing does not establish whether those trips were known at
+midnight. See the [data preparation record](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/023-06-data-preparation.md) for the coverage rule and split dates.
 
 ## Data sources
 

@@ -10,4 +10,6 @@ ones. Create records with `dskit experiment "<title>"`.
 | EXP-003 | Completed | Test inventory residuals and legacy bike gaps across the archives | Counts and coverage by year | 55,020 strict intervals; eight July reports checked; pilot reproduced | [EXP-003.md](EXP-003.md) |
 | EXP-004 | Completed | Reconcile mapped trip endpoints with hourly status | Count conservation and mapping coverage | 53,267 station-hour keys and 306,794 matched endpoints reconciled | [EXP-004.md](EXP-004.md) |
 
+| EXP-005 | Completed | Publish the retrospective NYC station-hour Parquet splits | Key, date, flow and history checks | 65,600,025 unique keys, three verified splits and independent DuckDB checks | [EXP-005.md](EXP-005.md) |
+
 Allowed statuses: `Planned`, `Running`, `Completed`, `Failed`, `Abandoned`.

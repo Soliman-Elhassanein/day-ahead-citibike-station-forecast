@@ -1,0 +1,123 @@
+{
+  "dataset": "data/processed/training_data/v001",
+  "manifest_sha256": "e38ac192a4b9c16fce33448e480215d33ee3acf10485b1ef7d3b8efef809d63d",
+  "parquet_tree_sha256": "c422f657468821d4f60c49f569918e9ec0e9f563d9ae9982417ad1f02a28b18f",
+  "parquet_files": 276,
+  "parquet_bytes": 871887091,
+  "duckdb_version": "2.0.1",
+  "splits": [
+    {
+      "split": "train",
+      "rows": 31760889,
+      "first_date": "2023-01-01",
+      "last_date": "2024-12-31",
+      "departures": 74401791,
+      "arrivals": 74217872,
+      "missing_departures": 1283209,
+      "missing_arrivals": 1283209,
+      "zero_departures": 14229998,
+      "zero_arrivals": 14326255,
+      "no_status_readings": 91848,
+      "invalid_missing_status": 0,
+      "complete_history": 28891744
+    },
+    {
+      "split": "validation",
+      "rows": 18961067,
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-31",
+      "departures": 45493270,
+      "arrivals": 45382704,
+      "missing_departures": 204021,
+      "missing_arrivals": 204021,
+      "zero_departures": 9129836,
+      "zero_arrivals": 9168983,
+      "no_status_readings": 10242,
+      "invalid_missing_status": 0,
+      "complete_history": 18653817
+    },
+    {
+      "split": "test",
+      "rows": 14878069,
+      "first_date": "2026-01-01",
+      "last_date": "2026-09-27",
+      "departures": 34366228,
+      "arrivals": 34283407,
+      "missing_departures": 324926,
+      "missing_arrivals": 324926,
+      "zero_departures": 7403488,
+      "zero_arrivals": 7417604,
+      "no_status_readings": 12766,
+      "invalid_missing_status": 0,
+      "complete_history": 14369348
+    }
+  ],
+  "daylight_saving_checks": [
+    {
+      "forecast_date_ny": "2023-03-12",
+      "min_hours": 23,
+      "max_hours": 23,
+      "local_ones": 1352,
+      "station_days": 1813
+    },
+    {
+      "forecast_date_ny": "2023-11-05",
+      "min_hours": 25,
+      "max_hours": 25,
+      "local_ones": 3526,
+      "station_days": 1763
+    },
+    {
+      "forecast_date_ny": "2024-03-10",
+      "min_hours": 23,
+      "max_hours": 23,
+      "local_ones": 6,
+      "station_days": 1744
+    },
+    {
+      "forecast_date_ny": "2024-11-03",
+      "min_hours": 25,
+      "max_hours": 25,
+      "local_ones": 4278,
+      "station_days": 2139
+    },
+    {
+      "forecast_date_ny": "2025-03-09",
+      "min_hours": 23,
+      "max_hours": 23,
+      "local_ones": 5,
+      "station_days": 2146
+    },
+    {
+      "forecast_date_ny": "2025-11-02",
+      "min_hours": 25,
+      "max_hours": 25,
+      "local_ones": 4410,
+      "station_days": 2205
+    },
+    {
+      "forecast_date_ny": "2026-03-08",
+      "min_hours": 23,
+      "max_hours": 23,
+      "local_ones": 34,
+      "station_days": 2243
+    }
+  ],
+  "cross_split_history_rows_checked": 4352,
+  "endpoint_reconciliation": {
+    "departures": {
+      "events": 163625800,
+      "mapped_events": 162100159,
+      "mapped_nyc_events": 154271625,
+      "published": 154261289,
+      "masked_matched_events": 10336
+    },
+    "arrivals": {
+      "events": 163625938,
+      "mapped_events": 161714085,
+      "mapped_nyc_events": 153895283,
+      "published": 153883983,
+      "masked_matched_events": 11300
+    }
+  }
+}

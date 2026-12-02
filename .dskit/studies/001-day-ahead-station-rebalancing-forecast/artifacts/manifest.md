@@ -47,3 +47,5 @@ Do not place secrets or private/raw data in this manifest.
 | ART-039 | exploration-evidence | reports/spark_eda/rebalancing_reconciliation.json | sha256:199f4619c18b4fc9dc52a7e62bf62ed6614d085960a209afc8d2780ad256301b | EXP-003 | 2026-12-02T14:13:04+00:00 | Independent candidate row counts, July quantities and pilot overlap |
 | ART-040 | audit | reports/spark_eda/dataset_pilot.json | 6b8c94ebafcc89a53cacbab1b14b592e90aa65443c7ecca55335385018a75bc7 | EXP-004 | 2026-12-02T19:40:58+00:00 | — |
 | ART-041 | manifest | reports/spark_eda/forecast_calendar_sources.json | 76a4b5c50a2cb46b9c716fe82fab3f752720fe3735f19d93810943ffac768790 | OPM and NYC Public Schools | 2026-12-02T19:40:58+00:00 | — |
+| ART-042 | dataset | data/processed/training_data/v001 | c422f657468821d4f60c49f569918e9ec0e9f563d9ae9982417ad1f02a28b18f | EXP-005 | 2026-12-02T19:53:26+00:00 | Local SNAPPY Parquet dataset. Split counts, integrity checks and manifest fingerprint in reports/spark_eda/training_data_v001.json. |
+| ART-043 | audit | reports/spark_eda/training_data_v001.json | 0e33f27084aacb38242ff5450cbda1d7a678f648b1cade0b0dbd68c2ca7ed12d | EXP-005 | 2026-12-02T19:53:26+00:00 | — |

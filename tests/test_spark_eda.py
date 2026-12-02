@@ -5,7 +5,7 @@ import json
 import tempfile
 import unittest
 import zipfile
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -20,11 +20,13 @@ from pyspark.sql.types import (
 )
 
 from citibike_spark.archives import extract_archive
+from citibike_spark.forecast_calendar import features
 from citibike_spark.rebalancing import inventory_intervals
 from citibike_spark.rebalancing_history import add_trip_counts
 from citibike_spark.runtime import bounded_rows, session
 from citibike_spark.stations import station_hour
 from citibike_spark.summaries import expected_prior_hours, merge_source_hours
+from citibike_spark.training_data import with_history
 from citibike_spark.trips import normalize_trips
 
 
@@ -112,7 +114,46 @@ class ArchiveTests(unittest.TestCase):
                 extract_archive(p, Path(folder) / "out")
 
 
+class ForecastCalendarTests(unittest.TestCase):
+    def test_holidays_and_breaks_include_boundaries(self):
+        january = list(features(date(2023, 1, 2), date(2023, 1, 4)))
+        self.assertTrue(january[0]["is_holiday"])
+        self.assertEqual(january[0]["days_until_next_holiday"], 0)
+        self.assertEqual(january[0]["days_since_previous_large_break"], 0)
+        self.assertEqual(january[1]["days_since_previous_large_break"], 1)
+        fall = list(features(date(2026, 9, 9), date(2026, 9, 11)))
+        self.assertTrue(fall[0]["is_summer_break"])
+        self.assertFalse(fall[1]["is_summer_break"])
+        self.assertEqual(fall[1]["days_until_next_small_break"], 11)
+
+
 class SparkRulesTests(unittest.TestCase):
+    def test_history_uses_exact_matching_weeks_and_known_zero(self):
+        target = date(2025, 1, 29)
+        data = self.spark.createDataFrame(
+            [
+                ("s", target - timedelta(days=days), 9, departures, arrivals)
+                for days, departures, arrivals in [
+                    (35, 100, 100),
+                    (28, 0, 4),
+                    (21, None, None),
+                    (14, 4, 2),
+                    (7, 2, 3),
+                    (6, 100, 100),
+                    (0, 100, 100),
+                ]
+            ],
+            "station_id string, forecast_date_ny date, target_hour_ny int, "
+            "departures long, arrivals long",
+        )
+        row = with_history(data).where(F.col("forecast_date_ny") == target).first()
+        self.assertEqual(row.departure_weeks_observed, 3)
+        self.assertEqual(row.arrival_weeks_observed, 3)
+        self.assertEqual(row.departures_mean_4w, 2.0)
+        self.assertEqual(row.departures_variance_4w, 4.0)
+        self.assertEqual(row.arrivals_mean_4w, 3.0)
+        self.assertEqual(row.arrivals_variance_4w, 1.0)
+
     def test_rebalance_residual_and_poll_boundary(self):
         start = datetime(2025, 7, 14, tzinfo=timezone.utc)
         polls = self.spark.createDataFrame(
