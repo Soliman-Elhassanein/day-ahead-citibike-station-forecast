@@ -1,15 +1,15 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-02T21:08:08+00:00
-- Git base commit: 446d95856bb57ebf2a937acbbec402a731fb7e10
+- Updated: 2026-12-02T21:23:07+00:00
+- Git base commit: 9de0368d59a4d00b85ef1e8b4526c931c6a9c870
 - Git branch: main
 - Working tree at handoff: dirty
-- Current IBM stage: 04 — Data Collection
+- Current IBM stage: 06 — Data Preparation
 - Next IBM stage: Business Understanding
 
 ## Current state
 
-The Open Bus station snapshot download is complete and verified. Version 002 remains the latest prepared dataset.
+The Open Bus station-hour Parquet is built and verified. It contains 14,911,351 observed rows and 5,043,501 pre-September-2016 rows.
 
 ## Decisions and evidence
 
@@ -17,7 +17,7 @@ See the numbered IBM artifacts, experiment records, evidence gates, and artifact
 
 ## Blockers and unknowns
 
-Monthly file presence does not establish continuous station-hour coverage. December 2015 has readings for December 30 and 31 only.
+Repeated wall-clock hours have no unique UTC key. A trip-source crosswalk and source precedence rule are still needed.
 
 ## Open work and checks
 
@@ -26,8 +26,8 @@ Monthly file presence does not establish continuous station-hour coverage. Decem
 
 ## Most recent experiment
 
-EXP-006
+EXP-007
 
 ## Exact next action
 
-Audit October 2016 station ID, timestamp, and empty/full agreement against the annual status archive before preparing extended history.
+Check dated identity against early NYC trip endpoints and choose an overlap source rule before expanding the feature table.

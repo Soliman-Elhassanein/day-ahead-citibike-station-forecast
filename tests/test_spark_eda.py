@@ -21,6 +21,7 @@ from pyspark.sql.types import (
 
 from citibike_spark.archives import extract_archive
 from citibike_spark.forecast_calendar import features
+from citibike_spark.open_bus import hourly, normalize
 from citibike_spark.rebalancing import inventory_intervals
 from citibike_spark.rebalancing_history import add_trip_counts
 from citibike_spark.runtime import bounded_rows, session
@@ -128,6 +129,29 @@ class ForecastCalendarTests(unittest.TestCase):
 
 
 class SparkRulesTests(unittest.TestCase):
+    def test_open_bus_observed_outcomes_and_wall_clock(self):
+        raw = self.spark.createDataFrame(
+            [
+                ("72", "A", day, "1", minute, pm, bikes, docks, "10", "40", "-74", "1", month)
+                for day, minute, pm, bikes, docks, month in [
+                    ("16-10-02", "15", "0", "0", "-1", "2016-10"),
+                    ("16-10-02", "45", "0", "3", "-1", "2016-10"),
+                    ("16-10-02", "30", "1", "4", "0", "2016-10"),
+                    ("16-11-06", "30", "0", "8", "2", "2016-11"),
+                ]
+            ],
+            "dock_id string, dock_name string, date string, hour string, minute string, pm string, "
+            "avail_bikes string, avail_docks string, tot_docks string, _lat string, _long string, "
+            "in_service string, source_month string",
+        )
+        rows = bounded_rows(hourly(normalize(raw)).orderBy("hour_local"))
+        self.assertEqual([row["status_readings"] for row in rows], [2, 1, 1])
+        self.assertEqual([row["was_empty"] for row in rows], [True, False, False])
+        self.assertEqual([row["was_full"] for row in rows], [None, True, False])
+        self.assertEqual(rows[0]["hour_utc"], "2016-10-02T05:00:00.000000Z")
+        self.assertEqual(rows[1]["hour_utc"], "2016-10-02T17:00:00.000000Z")
+        self.assertIsNone(rows[2]["hour_utc"])
+
     def test_history_uses_exact_matching_weeks_and_known_zero(self):
         target = date(2025, 1, 29)
         data = self.spark.createDataFrame(

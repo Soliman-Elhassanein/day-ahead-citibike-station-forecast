@@ -398,3 +398,23 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: The Open Bus station snapshot download is complete and verified. Version 002 remains the latest prepared dataset.
+
+## 2026-12-02T21:21:38+00:00 — iteration — 05 — Data Understanding
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Validate the Open Bus source clock and station-hour coverage
+
+## 2026-12-02T21:22:05+00:00 — iteration — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Materialize the audited Open Bus station-hour observations
+
+## 2026-12-02T21:23:07+00:00 — progress — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-007 generated 14,911,351 unique observed Open Bus station-hours. Spark and DuckDB totals reconcile. Fourteen tests and Ruff checks passed.
+
+## 2026-12-02T21:23:07+00:00 — handoff — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: The Open Bus station-hour Parquet is built and verified. It contains 14,911,351 observed rows and 5,043,501 pre-September-2016 rows.

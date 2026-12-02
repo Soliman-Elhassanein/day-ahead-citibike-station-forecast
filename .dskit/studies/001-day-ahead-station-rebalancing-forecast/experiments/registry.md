@@ -13,4 +13,6 @@ ones. Create records with `dskit experiment "<title>"`.
 | EXP-005 | Completed | Publish the retrospective NYC station-hour Parquet splits | Key, date, flow and history checks | 65,600,025 unique keys, three verified splits and independent DuckDB checks | [EXP-005.md](EXP-005.md) |
 | EXP-006 | Completed | Randomize whole forecast dates across years | Date isolation and content checks | 65,600,025 rows retained across three random splits | [EXP-006.md](EXP-006.md) |
 
+| EXP-007 | Completed | Aggregate Open Bus station observations and check overlap | Count conservation, station-hour uniqueness and clock alignment | 14,911,351 unique station-hours. | [EXP-007.md](EXP-007.md) |
+
 Allowed statuses: `Planned`, `Running`, `Completed`, `Failed`, `Abandoned`.

@@ -1,0 +1,1030 @@
+{
+  "input_manifest_sha256": "dd9f2d70ea1974f07c87510380a42ba74208b3afbccca0dfb64f580bb9fe1694",
+  "output": "data/processed/open_bus_station_hourly",
+  "spark_version": "4.3.0",
+  "schema": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "station_id",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "hour_local",
+        "type": "timestamp_ntz",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "hour_utc",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "station_name",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "latitude",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "longitude",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "status_readings",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "distinct_poll_minutes",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "in_service_readings",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "valid_bike_readings",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "valid_dock_readings",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "was_empty",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "was_full",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "avg_available_bikes",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "avg_free_docks",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "reported_docks_min",
+        "type": "integer",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "reported_docks_max",
+        "type": "integer",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "station_metadata_variants",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "source_month",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      }
+    ]
+  },
+  "source": [
+    {
+      "source_month": "2015-03",
+      "raw_rows": 1372284,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2015-04",
+      "raw_rows": 1224579,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2015-05",
+      "raw_rows": 1391704,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2015-06",
+      "raw_rows": 1262373,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2015-07",
+      "raw_rows": 952788,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2015-08",
+      "raw_rows": 1090066,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2015-09",
+      "raw_rows": 1149323,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2015-10",
+      "raw_rows": 1410572,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2015-11",
+      "raw_rows": 1514268,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2015-12",
+      "raw_rows": 69374,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2016-01",
+      "raw_rows": 1597492,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2016-02",
+      "raw_rows": 1116434,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2016-03",
+      "raw_rows": 1599235,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2016-04",
+      "raw_rows": 1083489,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2016-05",
+      "raw_rows": 576843,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2016-06",
+      "raw_rows": 1078789,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2016-07",
+      "raw_rows": 688796,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2016-08",
+      "raw_rows": 384030,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2016-09",
+      "raw_rows": 363677,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2016-10",
+      "raw_rows": 354575,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2016-11",
+      "raw_rows": 371499,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2016-12",
+      "raw_rows": 285520,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2017-01",
+      "raw_rows": 402384,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2017-02",
+      "raw_rows": 300792,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2017-03",
+      "raw_rows": 368516,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2017-04",
+      "raw_rows": 318034,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2017-05",
+      "raw_rows": 311416,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2017-06",
+      "raw_rows": 348599,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2017-07",
+      "raw_rows": 537176,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2017-08",
+      "raw_rows": 440232,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2017-09",
+      "raw_rows": 586976,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2017-10",
+      "raw_rows": 615528,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2017-11",
+      "raw_rows": 610880,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2017-12",
+      "raw_rows": 505304,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2018-01",
+      "raw_rows": 685912,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2018-02",
+      "raw_rows": 706496,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2018-03",
+      "raw_rows": 634784,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2018-04",
+      "raw_rows": 619512,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2018-05",
+      "raw_rows": 632792,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2018-06",
+      "raw_rows": 644744,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2018-07",
+      "raw_rows": 529208,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2018-08",
+      "raw_rows": 600256,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2018-09",
+      "raw_rows": 518584,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2018-10",
+      "raw_rows": 702512,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    },
+    {
+      "source_month": "2018-11",
+      "raw_rows": 469448,
+      "unkeyed_rows": 0,
+      "negative_bike_counts": 0,
+      "negative_dock_counts": 0
+    }
+  ],
+  "months": [
+    {
+      "source_month": "2015-03",
+      "station_hours": 242211,
+      "unique_keys": 242211,
+      "stations": 333,
+      "observed_dates": 31,
+      "readings": 1372284,
+      "empty_hours": 28770,
+      "full_hours": 1849,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 2
+    },
+    {
+      "source_month": "2015-04",
+      "station_hours": 211151,
+      "unique_keys": 211151,
+      "stations": 397,
+      "observed_dates": 29,
+      "readings": 1224579,
+      "empty_hours": 36513,
+      "full_hours": 3784,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 1
+    },
+    {
+      "source_month": "2015-05",
+      "station_hours": 238786,
+      "unique_keys": 238786,
+      "stations": 330,
+      "observed_dates": 31,
+      "readings": 1391704,
+      "empty_hours": 57304,
+      "full_hours": 10011,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 8
+    },
+    {
+      "source_month": "2015-06",
+      "station_hours": 227059,
+      "unique_keys": 227059,
+      "stations": 411,
+      "observed_dates": 30,
+      "readings": 1262373,
+      "empty_hours": 39571,
+      "full_hours": 16072,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2015-07",
+      "station_hours": 214181,
+      "unique_keys": 214181,
+      "stations": 329,
+      "observed_dates": 30,
+      "readings": 952788,
+      "empty_hours": 28307,
+      "full_hours": 20853,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 2
+    },
+    {
+      "source_month": "2015-08",
+      "station_hours": 305068,
+      "unique_keys": 305068,
+      "stations": 517,
+      "observed_dates": 28,
+      "readings": 1090066,
+      "empty_hours": 115642,
+      "full_hours": 101328,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 79
+    },
+    {
+      "source_month": "2015-09",
+      "station_hours": 332228,
+      "unique_keys": 332228,
+      "stations": 517,
+      "observed_dates": 30,
+      "readings": 1149323,
+      "empty_hours": 84438,
+      "full_hours": 51533,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 44
+    },
+    {
+      "source_month": "2015-10",
+      "station_hours": 334757,
+      "unique_keys": 334757,
+      "stations": 513,
+      "observed_dates": 29,
+      "readings": 1410572,
+      "empty_hours": 58827,
+      "full_hours": 24421,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 16
+    },
+    {
+      "source_month": "2015-11",
+      "station_hours": 358639,
+      "unique_keys": 358639,
+      "stations": 512,
+      "observed_dates": 30,
+      "readings": 1514268,
+      "empty_hours": 57955,
+      "full_hours": 19705,
+      "ambiguous_or_invalid_utc_hours": 511,
+      "mixed_metadata_hours": 12
+    },
+    {
+      "source_month": "2015-12",
+      "station_hours": 14686,
+      "unique_keys": 14686,
+      "stations": 508,
+      "observed_dates": 2,
+      "readings": 69374,
+      "empty_hours": 1621,
+      "full_hours": 282,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2016-01",
+      "station_hours": 376049,
+      "unique_keys": 376049,
+      "stations": 511,
+      "observed_dates": 31,
+      "readings": 1597492,
+      "empty_hours": 101240,
+      "full_hours": 12153,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 7
+    },
+    {
+      "source_month": "2016-02",
+      "station_hours": 282579,
+      "unique_keys": 282579,
+      "stations": 510,
+      "observed_dates": 26,
+      "readings": 1116434,
+      "empty_hours": 26696,
+      "full_hours": 9047,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 1
+    },
+    {
+      "source_month": "2016-03",
+      "station_hours": 368730,
+      "unique_keys": 368730,
+      "stations": 511,
+      "observed_dates": 31,
+      "readings": 1599235,
+      "empty_hours": 60440,
+      "full_hours": 15008,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 5
+    },
+    {
+      "source_month": "2016-04",
+      "station_hours": 263510,
+      "unique_keys": 263510,
+      "stations": 510,
+      "observed_dates": 25,
+      "readings": 1083489,
+      "empty_hours": 49926,
+      "full_hours": 6920,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 2
+    },
+    {
+      "source_month": "2016-05",
+      "station_hours": 151999,
+      "unique_keys": 151999,
+      "stations": 511,
+      "observed_dates": 14,
+      "readings": 576843,
+      "empty_hours": 22274,
+      "full_hours": 6263,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 5
+    },
+    {
+      "source_month": "2016-06",
+      "station_hours": 349615,
+      "unique_keys": 349615,
+      "stations": 513,
+      "observed_dates": 30,
+      "readings": 1078789,
+      "empty_hours": 61989,
+      "full_hours": 18641,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 1
+    },
+    {
+      "source_month": "2016-07",
+      "station_hours": 388223,
+      "unique_keys": 388223,
+      "stations": 666,
+      "observed_dates": 31,
+      "readings": 688796,
+      "empty_hours": 67571,
+      "full_hours": 37366,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 72
+    },
+    {
+      "source_month": "2016-08",
+      "station_hours": 384030,
+      "unique_keys": 384030,
+      "stations": 668,
+      "observed_dates": 30,
+      "readings": 384030,
+      "empty_hours": 92246,
+      "full_hours": 69174,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2016-09",
+      "station_hours": 363013,
+      "unique_keys": 363013,
+      "stations": 669,
+      "observed_dates": 29,
+      "readings": 363677,
+      "empty_hours": 59050,
+      "full_hours": 36169,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2016-10",
+      "station_hours": 354575,
+      "unique_keys": 354575,
+      "stations": 666,
+      "observed_dates": 30,
+      "readings": 354575,
+      "empty_hours": 42622,
+      "full_hours": 27482,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2016-11",
+      "station_hours": 371499,
+      "unique_keys": 371499,
+      "stations": 666,
+      "observed_dates": 30,
+      "readings": 371499,
+      "empty_hours": 41476,
+      "full_hours": 28796,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2016-12",
+      "station_hours": 284856,
+      "unique_keys": 284856,
+      "stations": 665,
+      "observed_dates": 25,
+      "readings": 285520,
+      "empty_hours": 30395,
+      "full_hours": 13911,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2017-01",
+      "station_hours": 402384,
+      "unique_keys": 402384,
+      "stations": 667,
+      "observed_dates": 31,
+      "readings": 402384,
+      "empty_hours": 45625,
+      "full_hours": 16640,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2017-02",
+      "station_hours": 300128,
+      "unique_keys": 300128,
+      "stations": 669,
+      "observed_dates": 26,
+      "readings": 300792,
+      "empty_hours": 59022,
+      "full_hours": 14591,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2017-03",
+      "station_hours": 367852,
+      "unique_keys": 367852,
+      "stations": 671,
+      "observed_dates": 31,
+      "readings": 368516,
+      "empty_hours": 93330,
+      "full_hours": 21700,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2017-04",
+      "station_hours": 318034,
+      "unique_keys": 318034,
+      "stations": 670,
+      "observed_dates": 28,
+      "readings": 318034,
+      "empty_hours": 36591,
+      "full_hours": 23905,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2017-05",
+      "station_hours": 311416,
+      "unique_keys": 311416,
+      "stations": 669,
+      "observed_dates": 26,
+      "readings": 311416,
+      "empty_hours": 38816,
+      "full_hours": 20616,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2017-06",
+      "station_hours": 277552,
+      "unique_keys": 277552,
+      "stations": 668,
+      "observed_dates": 22,
+      "readings": 348599,
+      "empty_hours": 44151,
+      "full_hours": 15347,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2017-07",
+      "station_hours": 338641,
+      "unique_keys": 338641,
+      "stations": 669,
+      "observed_dates": 23,
+      "readings": 537176,
+      "empty_hours": 48611,
+      "full_hours": 24291,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 1
+    },
+    {
+      "source_month": "2017-08",
+      "station_hours": 278217,
+      "unique_keys": 278217,
+      "stations": 668,
+      "observed_dates": 19,
+      "readings": 440232,
+      "empty_hours": 39633,
+      "full_hours": 20683,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 1
+    },
+    {
+      "source_month": "2017-09",
+      "station_hours": 403052,
+      "unique_keys": 403052,
+      "stations": 670,
+      "observed_dates": 26,
+      "readings": 586976,
+      "empty_hours": 59066,
+      "full_hours": 33854,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2017-10",
+      "station_hours": 389768,
+      "unique_keys": 389768,
+      "stations": 667,
+      "observed_dates": 26,
+      "readings": 615528,
+      "empty_hours": 56027,
+      "full_hours": 24014,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 1
+    },
+    {
+      "source_month": "2017-11",
+      "station_hours": 418985,
+      "unique_keys": 418985,
+      "stations": 669,
+      "observed_dates": 30,
+      "readings": 610880,
+      "empty_hours": 49247,
+      "full_hours": 24969,
+      "ambiguous_or_invalid_utc_hours": 664,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2017-12",
+      "station_hours": 351920,
+      "unique_keys": 351920,
+      "stations": 664,
+      "observed_dates": 30,
+      "readings": 505304,
+      "empty_hours": 36255,
+      "full_hours": 12904,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2018-01",
+      "station_hours": 417659,
+      "unique_keys": 417659,
+      "stations": 670,
+      "observed_dates": 29,
+      "readings": 685912,
+      "empty_hours": 43741,
+      "full_hours": 9833,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2018-02",
+      "station_hours": 435585,
+      "unique_keys": 435585,
+      "stations": 665,
+      "observed_dates": 28,
+      "readings": 706496,
+      "empty_hours": 50185,
+      "full_hours": 8565,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2018-03",
+      "station_hours": 432930,
+      "unique_keys": 432930,
+      "stations": 667,
+      "observed_dates": 29,
+      "readings": 634784,
+      "empty_hours": 52026,
+      "full_hours": 17064,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2018-04",
+      "station_hours": 401728,
+      "unique_keys": 401728,
+      "stations": 677,
+      "observed_dates": 27,
+      "readings": 619512,
+      "empty_hours": 39414,
+      "full_hours": 25119,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2018-05",
+      "station_hours": 389113,
+      "unique_keys": 389113,
+      "stations": 671,
+      "observed_dates": 27,
+      "readings": 632792,
+      "empty_hours": 50312,
+      "full_hours": 26736,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2018-06",
+      "station_hours": 420978,
+      "unique_keys": 420978,
+      "stations": 669,
+      "observed_dates": 28,
+      "readings": 644744,
+      "empty_hours": 64355,
+      "full_hours": 33349,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2018-07",
+      "station_hours": 353252,
+      "unique_keys": 353252,
+      "stations": 671,
+      "observed_dates": 24,
+      "readings": 529208,
+      "empty_hours": 56045,
+      "full_hours": 16471,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2018-08",
+      "station_hours": 391100,
+      "unique_keys": 391100,
+      "stations": 671,
+      "observed_dates": 28,
+      "readings": 600256,
+      "empty_hours": 58122,
+      "full_hours": 20795,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 1
+    },
+    {
+      "source_month": "2018-09",
+      "station_hours": 335322,
+      "unique_keys": 335322,
+      "stations": 668,
+      "observed_dates": 23,
+      "readings": 518584,
+      "empty_hours": 61076,
+      "full_hours": 16988,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 0
+    },
+    {
+      "source_month": "2018-10",
+      "station_hours": 456833,
+      "unique_keys": 456833,
+      "stations": 668,
+      "observed_dates": 30,
+      "readings": 702512,
+      "empty_hours": 83791,
+      "full_hours": 20314,
+      "ambiguous_or_invalid_utc_hours": 0,
+      "mixed_metadata_hours": 1
+    },
+    {
+      "source_month": "2018-11",
+      "station_hours": 301458,
+      "unique_keys": 301458,
+      "stations": 668,
+      "observed_dates": 21,
+      "readings": 469448,
+      "empty_hours": 35258,
+      "full_hours": 17737,
+      "ambiguous_or_invalid_utc_hours": 664,
+      "mixed_metadata_hours": 0
+    }
+  ],
+  "october_2016_overlap": [
+    {
+      "offset_hours": 3,
+      "matched_hours": 354575,
+      "matched_station_ids": 666,
+      "mean_abs_bike_difference": 1.7166337106099119,
+      "mean_abs_dock_difference": 1.7273514137953339,
+      "empty_disagreements": 31218,
+      "full_disagreements": 17769,
+      "empty_compared": 354575,
+      "full_compared": 354575
+    },
+    {
+      "offset_hours": 4,
+      "matched_hours": 354575,
+      "matched_station_ids": 666,
+      "mean_abs_bike_difference": 0.6916644671480116,
+      "mean_abs_dock_difference": 0.6969543860923629,
+      "empty_disagreements": 22526,
+      "full_disagreements": 13189,
+      "empty_compared": 354575,
+      "full_compared": 354575
+    },
+    {
+      "offset_hours": 5,
+      "matched_hours": 354575,
+      "matched_station_ids": 666,
+      "mean_abs_bike_difference": 1.7193068187856906,
+      "mean_abs_dock_difference": 1.7294476662584035,
+      "empty_disagreements": 31381,
+      "full_disagreements": 17725,
+      "empty_compared": 354575,
+      "full_compared": 354575
+    },
+    {
+      "offset_hours": 6,
+      "matched_hours": 354573,
+      "matched_station_ids": 666,
+      "mean_abs_bike_difference": 2.8458430342925434,
+      "mean_abs_dock_difference": 2.8623822960023975,
+      "empty_disagreements": 40501,
+      "full_disagreements": 22625,
+      "empty_compared": 354573,
+      "full_compared": 354573
+    }
+  ],
+  "parquet_bytes": 105745869
+}
