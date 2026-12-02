@@ -1,0 +1,6745 @@
+[
+  {
+    "year": 2016,
+    "raw_readings": 49750413,
+    "raw_first_utc": "2016-09-18T20:00:00.000000Z",
+    "raw_last_utc": "2016-12-31T23:00:00.000000Z",
+    "hourly_rounded_readings": 49750413,
+    "status": "ineligible",
+    "reason": "No capacity or operating flags; rounded poll times"
+  },
+  {
+    "year": 2017,
+    "raw_readings": 138254931,
+    "raw_first_utc": "2017-01-01T00:00:00.000000Z",
+    "raw_last_utc": "2017-12-31T23:00:00.000000Z",
+    "hourly_rounded_readings": 138254931,
+    "status": "ineligible",
+    "reason": "No capacity or operating flags; rounded poll times"
+  },
+  {
+    "year": 2018,
+    "raw_readings": 204527987,
+    "raw_first_utc": "2018-01-01T00:00:00.000000Z",
+    "raw_last_utc": "2018-12-31T23:00:00.000000Z",
+    "hourly_rounded_readings": 204527987,
+    "status": "ineligible",
+    "reason": "No capacity or operating flags; rounded poll times"
+  },
+  {
+    "year": 2019,
+    "raw_readings": 223257093,
+    "raw_first_utc": "2019-01-01T00:00:00.000000Z",
+    "raw_last_utc": "2019-12-31T23:58:23.000000Z",
+    "hourly_rounded_readings": 127450693,
+    "status": "scanned",
+    "exposure": {
+      "intervals": 94915101,
+      "eligible_intervals": 6134025
+    },
+    "coverage": [
+      {
+        "month": "2019-01",
+        "geography": "JC",
+        "endpoints": 39353,
+        "mapped": 0
+      },
+      {
+        "month": "2019-01",
+        "geography": "NYC",
+        "endpoints": 1934579,
+        "mapped": 0
+      },
+      {
+        "month": "2019-02",
+        "geography": "JC",
+        "endpoints": 37130,
+        "mapped": 0
+      },
+      {
+        "month": "2019-02",
+        "geography": "NYC",
+        "endpoints": 1887435,
+        "mapped": 0
+      },
+      {
+        "month": "2019-03",
+        "geography": "JC",
+        "endpoints": 47211,
+        "mapped": 0
+      },
+      {
+        "month": "2019-03",
+        "geography": "NYC",
+        "endpoints": 2655822,
+        "mapped": 0
+      },
+      {
+        "month": "2019-04",
+        "geography": "JC",
+        "endpoints": 66110,
+        "mapped": 0
+      },
+      {
+        "month": "2019-04",
+        "geography": "NYC",
+        "endpoints": 3532196,
+        "mapped": 0
+      },
+      {
+        "month": "2019-05",
+        "geography": "JC",
+        "endpoints": 72264,
+        "mapped": 0
+      },
+      {
+        "month": "2019-05",
+        "geography": "NYC",
+        "endpoints": 3848698,
+        "mapped": 0
+      },
+      {
+        "month": "2019-06",
+        "geography": "JC",
+        "endpoints": 78861,
+        "mapped": 0
+      },
+      {
+        "month": "2019-06",
+        "geography": "NYC",
+        "endpoints": 4250929,
+        "mapped": 0
+      },
+      {
+        "month": "2019-07",
+        "geography": "JC",
+        "endpoints": 87494,
+        "mapped": 0
+      },
+      {
+        "month": "2019-07",
+        "geography": "NYC",
+        "endpoints": 4362286,
+        "mapped": 0
+      },
+      {
+        "month": "2019-08",
+        "geography": "JC",
+        "endpoints": 97413,
+        "mapped": 97403
+      },
+      {
+        "month": "2019-08",
+        "geography": "NYC",
+        "endpoints": 4688350,
+        "mapped": 4669534
+      },
+      {
+        "month": "2019-09",
+        "geography": "JC",
+        "endpoints": 98503,
+        "mapped": 98487
+      },
+      {
+        "month": "2019-09",
+        "geography": "NYC",
+        "endpoints": 4890128,
+        "mapped": 4878665
+      },
+      {
+        "month": "2019-10",
+        "geography": "JC",
+        "endpoints": 84504,
+        "mapped": 84491
+      },
+      {
+        "month": "2019-10",
+        "geography": "NYC",
+        "endpoints": 4185184,
+        "mapped": 4183058
+      },
+      {
+        "month": "2019-11",
+        "geography": "JC",
+        "endpoints": 61592,
+        "mapped": 61590
+      },
+      {
+        "month": "2019-11",
+        "geography": "NYC",
+        "endpoints": 2957613,
+        "mapped": 2956453
+      },
+      {
+        "month": "2019-12",
+        "geography": "JC",
+        "endpoints": 39456,
+        "mapped": 39456
+      },
+      {
+        "month": "2019-12",
+        "geography": "NYC",
+        "endpoints": 1910605,
+        "mapped": 1905033
+      }
+    ],
+    "counts": [
+      {
+        "month": "2019-08",
+        "direction": "addition",
+        "residual_intervals": 11444,
+        "quiet": 5280,
+        "buffered": 3043,
+        "from_empty_or_full": 21,
+        "threshold": 3
+      },
+      {
+        "month": "2019-08",
+        "direction": "removal",
+        "residual_intervals": 7898,
+        "quiet": 3398,
+        "buffered": 1748,
+        "from_empty_or_full": 8,
+        "threshold": 3
+      },
+      {
+        "month": "2019-09",
+        "direction": "addition",
+        "residual_intervals": 12408,
+        "quiet": 5295,
+        "buffered": 3099,
+        "from_empty_or_full": 31,
+        "threshold": 3
+      },
+      {
+        "month": "2019-09",
+        "direction": "removal",
+        "residual_intervals": 8417,
+        "quiet": 2895,
+        "buffered": 1276,
+        "from_empty_or_full": 16,
+        "threshold": 3
+      },
+      {
+        "month": "2019-10",
+        "direction": "addition",
+        "residual_intervals": 13174,
+        "quiet": 6526,
+        "buffered": 3991,
+        "from_empty_or_full": 32,
+        "threshold": 3
+      },
+      {
+        "month": "2019-10",
+        "direction": "removal",
+        "residual_intervals": 8645,
+        "quiet": 3791,
+        "buffered": 2003,
+        "from_empty_or_full": 11,
+        "threshold": 3
+      },
+      {
+        "month": "2019-11",
+        "direction": "addition",
+        "residual_intervals": 10719,
+        "quiet": 6298,
+        "buffered": 4190,
+        "from_empty_or_full": 33,
+        "threshold": 3
+      },
+      {
+        "month": "2019-11",
+        "direction": "removal",
+        "residual_intervals": 6902,
+        "quiet": 3747,
+        "buffered": 2252,
+        "from_empty_or_full": 12,
+        "threshold": 3
+      },
+      {
+        "month": "2019-12",
+        "direction": "addition",
+        "residual_intervals": 6572,
+        "quiet": 4956,
+        "buffered": 3919,
+        "from_empty_or_full": 11,
+        "threshold": 3
+      },
+      {
+        "month": "2019-12",
+        "direction": "removal",
+        "residual_intervals": 4866,
+        "quiet": 3490,
+        "buffered": 2646,
+        "from_empty_or_full": 5,
+        "threshold": 3
+      },
+      {
+        "month": "2019-08",
+        "direction": "addition",
+        "residual_intervals": 5181,
+        "quiet": 1967,
+        "buffered": 1202,
+        "from_empty_or_full": 8,
+        "threshold": 5
+      },
+      {
+        "month": "2019-08",
+        "direction": "removal",
+        "residual_intervals": 2540,
+        "quiet": 806,
+        "buffered": 439,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2019-09",
+        "direction": "addition",
+        "residual_intervals": 5742,
+        "quiet": 1965,
+        "buffered": 1217,
+        "from_empty_or_full": 14,
+        "threshold": 5
+      },
+      {
+        "month": "2019-09",
+        "direction": "removal",
+        "residual_intervals": 3024,
+        "quiet": 641,
+        "buffered": 291,
+        "from_empty_or_full": 5,
+        "threshold": 5
+      },
+      {
+        "month": "2019-10",
+        "direction": "addition",
+        "residual_intervals": 5556,
+        "quiet": 2223,
+        "buffered": 1469,
+        "from_empty_or_full": 12,
+        "threshold": 5
+      },
+      {
+        "month": "2019-10",
+        "direction": "removal",
+        "residual_intervals": 2780,
+        "quiet": 749,
+        "buffered": 407,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2019-11",
+        "direction": "addition",
+        "residual_intervals": 4591,
+        "quiet": 2315,
+        "buffered": 1594,
+        "from_empty_or_full": 17,
+        "threshold": 5
+      },
+      {
+        "month": "2019-11",
+        "direction": "removal",
+        "residual_intervals": 2052,
+        "quiet": 782,
+        "buffered": 462,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2019-12",
+        "direction": "addition",
+        "residual_intervals": 2629,
+        "quiet": 1863,
+        "buffered": 1506,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2019-12",
+        "direction": "removal",
+        "residual_intervals": 1189,
+        "quiet": 664,
+        "buffered": 499,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2019-08",
+        "direction": "addition",
+        "residual_intervals": 195,
+        "quiet": 41,
+        "buffered": 27,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2019-08",
+        "direction": "removal",
+        "residual_intervals": 178,
+        "quiet": 89,
+        "buffered": 49,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2019-09",
+        "direction": "addition",
+        "residual_intervals": 219,
+        "quiet": 61,
+        "buffered": 39,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2019-09",
+        "direction": "removal",
+        "residual_intervals": 140,
+        "quiet": 47,
+        "buffered": 31,
+        "from_empty_or_full": 3,
+        "threshold": 10
+      },
+      {
+        "month": "2019-10",
+        "direction": "addition",
+        "residual_intervals": 188,
+        "quiet": 66,
+        "buffered": 47,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2019-10",
+        "direction": "removal",
+        "residual_intervals": 149,
+        "quiet": 61,
+        "buffered": 30,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2019-11",
+        "direction": "addition",
+        "residual_intervals": 143,
+        "quiet": 74,
+        "buffered": 49,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2019-11",
+        "direction": "removal",
+        "residual_intervals": 131,
+        "quiet": 68,
+        "buffered": 43,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2019-12",
+        "direction": "addition",
+        "residual_intervals": 55,
+        "quiet": 37,
+        "buffered": 31,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2019-12",
+        "direction": "removal",
+        "residual_intervals": 47,
+        "quiet": 42,
+        "buffered": 35,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      }
+    ],
+    "candidate_total": 9086,
+    "examples": [
+      {
+        "month": "2019-08",
+        "station_id": "3163",
+        "prev_time": "2019-08-12T15:38:22.000000Z",
+        "time": "2019-08-12T15:40:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 6,
+        "dock_change": -6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 6,
+        "bikes_before": 0,
+        "docks_before": 41,
+        "bikes_after": 6,
+        "docks_after": 35
+      },
+      {
+        "month": "2019-08",
+        "station_id": "3295",
+        "prev_time": "2019-08-12T17:30:23.000000Z",
+        "time": "2019-08-12T17:32:22.000000Z",
+        "seconds": 119.0,
+        "bike_change": 6,
+        "dock_change": -6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 6,
+        "bikes_before": 0,
+        "docks_before": 57,
+        "bikes_after": 6,
+        "docks_after": 51
+      },
+      {
+        "month": "2019-08",
+        "station_id": "3164",
+        "prev_time": "2019-08-13T13:38:23.000000Z",
+        "time": "2019-08-13T13:40:23.000000Z",
+        "seconds": 120.0,
+        "bike_change": 5,
+        "dock_change": -5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 5,
+        "bikes_before": 0,
+        "docks_before": 65,
+        "bikes_after": 5,
+        "docks_after": 60
+      },
+      {
+        "month": "2019-08",
+        "station_id": "3209",
+        "prev_time": "2019-08-15T00:04:23.000000Z",
+        "time": "2019-08-15T00:06:22.000000Z",
+        "seconds": 119.0,
+        "bike_change": -7,
+        "dock_change": 7,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -7,
+        "bikes_before": 22,
+        "docks_before": 0,
+        "bikes_after": 15,
+        "docks_after": 7
+      },
+      {
+        "month": "2019-08",
+        "station_id": "456",
+        "prev_time": "2019-08-19T11:38:23.000000Z",
+        "time": "2019-08-19T11:40:22.000000Z",
+        "seconds": 119.0,
+        "bike_change": -5,
+        "dock_change": 5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -5,
+        "bikes_before": 35,
+        "docks_before": 0,
+        "bikes_after": 30,
+        "docks_after": 5
+      },
+      {
+        "month": "2019-08",
+        "station_id": "3341",
+        "prev_time": "2019-08-22T06:42:22.000000Z",
+        "time": "2019-08-22T06:44:23.000000Z",
+        "seconds": 121.0,
+        "bike_change": 18,
+        "dock_change": -18,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 18,
+        "bikes_before": 0,
+        "docks_before": 40,
+        "bikes_after": 18,
+        "docks_after": 22
+      }
+    ]
+  },
+  {
+    "year": 2020,
+    "raw_readings": 275712521,
+    "raw_first_utc": "2020-01-01T00:00:22.000000Z",
+    "raw_last_utc": "2020-12-31T23:58:22.000000Z",
+    "hourly_rounded_readings": 845600,
+    "status": "scanned",
+    "exposure": {
+      "intervals": 272947623,
+      "eligible_intervals": 12493602
+    },
+    "coverage": [
+      {
+        "month": "2020-01",
+        "geography": "JC",
+        "endpoints": 52043,
+        "mapped": 52034
+      },
+      {
+        "month": "2020-01",
+        "geography": "NYC",
+        "endpoints": 2486933,
+        "mapped": 2478874
+      },
+      {
+        "month": "2020-02",
+        "geography": "JC",
+        "endpoints": 45922,
+        "mapped": 45918
+      },
+      {
+        "month": "2020-02",
+        "geography": "NYC",
+        "endpoints": 2299155,
+        "mapped": 2294110
+      },
+      {
+        "month": "2020-03",
+        "geography": "JC",
+        "endpoints": 35434,
+        "mapped": 35434
+      },
+      {
+        "month": "2020-03",
+        "geography": "NYC",
+        "endpoints": 2142858,
+        "mapped": 2139444
+      },
+      {
+        "month": "2020-04",
+        "geography": "JC",
+        "endpoints": 18541,
+        "mapped": 18540
+      },
+      {
+        "month": "2020-04",
+        "geography": "NYC",
+        "endpoints": 1369094,
+        "mapped": 1367393
+      },
+      {
+        "month": "2020-05",
+        "geography": "JC",
+        "endpoints": 50141,
+        "mapped": 50141
+      },
+      {
+        "month": "2020-05",
+        "geography": "NYC",
+        "endpoints": 2983889,
+        "mapped": 2979604
+      },
+      {
+        "month": "2020-06",
+        "geography": "JC",
+        "endpoints": 73839,
+        "mapped": 73839
+      },
+      {
+        "month": "2020-06",
+        "geography": "NYC",
+        "endpoints": 3776878,
+        "mapped": 3769405
+      },
+      {
+        "month": "2020-07",
+        "geography": "JC",
+        "endpoints": 77358,
+        "mapped": 77350
+      },
+      {
+        "month": "2020-07",
+        "geography": "NYC",
+        "endpoints": 4224437,
+        "mapped": 4216749
+      },
+      {
+        "month": "2020-08",
+        "geography": "JC",
+        "endpoints": 86544,
+        "mapped": 86543
+      },
+      {
+        "month": "2020-08",
+        "geography": "NYC",
+        "endpoints": 4671855,
+        "mapped": 4655211
+      },
+      {
+        "month": "2020-09",
+        "geography": "JC",
+        "endpoints": 80769,
+        "mapped": 80765
+      },
+      {
+        "month": "2020-09",
+        "geography": "NYC",
+        "endpoints": 4990937,
+        "mapped": 4977436
+      },
+      {
+        "month": "2020-10",
+        "geography": "JC",
+        "endpoints": 87073,
+        "mapped": 87064
+      },
+      {
+        "month": "2020-10",
+        "geography": "NYC",
+        "endpoints": 4510424,
+        "mapped": 4498958
+      },
+      {
+        "month": "2020-11",
+        "geography": "JC",
+        "endpoints": 42551,
+        "mapped": 42550
+      },
+      {
+        "month": "2020-11",
+        "geography": "NYC",
+        "endpoints": 3484116,
+        "mapped": 3474359
+      },
+      {
+        "month": "2020-12",
+        "geography": "JC",
+        "endpoints": 23389,
+        "mapped": 23387
+      },
+      {
+        "month": "2020-12",
+        "geography": "NYC",
+        "endpoints": 2184666,
+        "mapped": 2179039
+      }
+    ],
+    "counts": [
+      {
+        "month": "2020-01",
+        "direction": "addition",
+        "residual_intervals": 6850,
+        "quiet": 4501,
+        "buffered": 3335,
+        "from_empty_or_full": 16,
+        "threshold": 3
+      },
+      {
+        "month": "2020-01",
+        "direction": "removal",
+        "residual_intervals": 4731,
+        "quiet": 2781,
+        "buffered": 1916,
+        "from_empty_or_full": 10,
+        "threshold": 3
+      },
+      {
+        "month": "2020-02",
+        "direction": "addition",
+        "residual_intervals": 4686,
+        "quiet": 3042,
+        "buffered": 2213,
+        "from_empty_or_full": 9,
+        "threshold": 3
+      },
+      {
+        "month": "2020-02",
+        "direction": "removal",
+        "residual_intervals": 3147,
+        "quiet": 1837,
+        "buffered": 1222,
+        "from_empty_or_full": 11,
+        "threshold": 3
+      },
+      {
+        "month": "2020-03",
+        "direction": "addition",
+        "residual_intervals": 4372,
+        "quiet": 3101,
+        "buffered": 2490,
+        "from_empty_or_full": 9,
+        "threshold": 3
+      },
+      {
+        "month": "2020-03",
+        "direction": "removal",
+        "residual_intervals": 2827,
+        "quiet": 1794,
+        "buffered": 1392,
+        "from_empty_or_full": 7,
+        "threshold": 3
+      },
+      {
+        "month": "2020-04",
+        "direction": "addition",
+        "residual_intervals": 2274,
+        "quiet": 1911,
+        "buffered": 1612,
+        "from_empty_or_full": 11,
+        "threshold": 3
+      },
+      {
+        "month": "2020-04",
+        "direction": "removal",
+        "residual_intervals": 1639,
+        "quiet": 1316,
+        "buffered": 1078,
+        "from_empty_or_full": 14,
+        "threshold": 3
+      },
+      {
+        "month": "2020-05",
+        "direction": "addition",
+        "residual_intervals": 3118,
+        "quiet": 2226,
+        "buffered": 1673,
+        "from_empty_or_full": 9,
+        "threshold": 3
+      },
+      {
+        "month": "2020-05",
+        "direction": "removal",
+        "residual_intervals": 1893,
+        "quiet": 1223,
+        "buffered": 868,
+        "from_empty_or_full": 6,
+        "threshold": 3
+      },
+      {
+        "month": "2020-06",
+        "direction": "addition",
+        "residual_intervals": 3639,
+        "quiet": 2308,
+        "buffered": 1588,
+        "from_empty_or_full": 17,
+        "threshold": 3
+      },
+      {
+        "month": "2020-06",
+        "direction": "removal",
+        "residual_intervals": 2022,
+        "quiet": 1248,
+        "buffered": 869,
+        "from_empty_or_full": 3,
+        "threshold": 3
+      },
+      {
+        "month": "2020-07",
+        "direction": "addition",
+        "residual_intervals": 5164,
+        "quiet": 3701,
+        "buffered": 2716,
+        "from_empty_or_full": 19,
+        "threshold": 3
+      },
+      {
+        "month": "2020-07",
+        "direction": "removal",
+        "residual_intervals": 2657,
+        "quiet": 1742,
+        "buffered": 1234,
+        "from_empty_or_full": 7,
+        "threshold": 3
+      },
+      {
+        "month": "2020-08",
+        "direction": "addition",
+        "residual_intervals": 4892,
+        "quiet": 3259,
+        "buffered": 2333,
+        "from_empty_or_full": 14,
+        "threshold": 3
+      },
+      {
+        "month": "2020-08",
+        "direction": "removal",
+        "residual_intervals": 2674,
+        "quiet": 1678,
+        "buffered": 1171,
+        "from_empty_or_full": 8,
+        "threshold": 3
+      },
+      {
+        "month": "2020-09",
+        "direction": "addition",
+        "residual_intervals": 4647,
+        "quiet": 2963,
+        "buffered": 2110,
+        "from_empty_or_full": 14,
+        "threshold": 3
+      },
+      {
+        "month": "2020-09",
+        "direction": "removal",
+        "residual_intervals": 2200,
+        "quiet": 1278,
+        "buffered": 863,
+        "from_empty_or_full": 3,
+        "threshold": 3
+      },
+      {
+        "month": "2020-10",
+        "direction": "addition",
+        "residual_intervals": 4216,
+        "quiet": 2906,
+        "buffered": 2305,
+        "from_empty_or_full": 10,
+        "threshold": 3
+      },
+      {
+        "month": "2020-10",
+        "direction": "removal",
+        "residual_intervals": 1812,
+        "quiet": 1168,
+        "buffered": 884,
+        "from_empty_or_full": 3,
+        "threshold": 3
+      },
+      {
+        "month": "2020-11",
+        "direction": "addition",
+        "residual_intervals": 2913,
+        "quiet": 2114,
+        "buffered": 1680,
+        "from_empty_or_full": 9,
+        "threshold": 3
+      },
+      {
+        "month": "2020-11",
+        "direction": "removal",
+        "residual_intervals": 1265,
+        "quiet": 902,
+        "buffered": 686,
+        "from_empty_or_full": 3,
+        "threshold": 3
+      },
+      {
+        "month": "2020-12",
+        "direction": "addition",
+        "residual_intervals": 1976,
+        "quiet": 1611,
+        "buffered": 1346,
+        "from_empty_or_full": 1,
+        "threshold": 3
+      },
+      {
+        "month": "2020-12",
+        "direction": "removal",
+        "residual_intervals": 872,
+        "quiet": 695,
+        "buffered": 561,
+        "from_empty_or_full": 2,
+        "threshold": 3
+      },
+      {
+        "month": "2020-01",
+        "direction": "addition",
+        "residual_intervals": 2927,
+        "quiet": 1720,
+        "buffered": 1270,
+        "from_empty_or_full": 4,
+        "threshold": 5
+      },
+      {
+        "month": "2020-01",
+        "direction": "removal",
+        "residual_intervals": 1191,
+        "quiet": 467,
+        "buffered": 311,
+        "from_empty_or_full": 4,
+        "threshold": 5
+      },
+      {
+        "month": "2020-02",
+        "direction": "addition",
+        "residual_intervals": 2143,
+        "quiet": 1240,
+        "buffered": 896,
+        "from_empty_or_full": 4,
+        "threshold": 5
+      },
+      {
+        "month": "2020-02",
+        "direction": "removal",
+        "residual_intervals": 934,
+        "quiet": 370,
+        "buffered": 235,
+        "from_empty_or_full": 6,
+        "threshold": 5
+      },
+      {
+        "month": "2020-03",
+        "direction": "addition",
+        "residual_intervals": 1854,
+        "quiet": 1170,
+        "buffered": 952,
+        "from_empty_or_full": 4,
+        "threshold": 5
+      },
+      {
+        "month": "2020-03",
+        "direction": "removal",
+        "residual_intervals": 807,
+        "quiet": 325,
+        "buffered": 248,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2020-04",
+        "direction": "addition",
+        "residual_intervals": 981,
+        "quiet": 813,
+        "buffered": 694,
+        "from_empty_or_full": 8,
+        "threshold": 5
+      },
+      {
+        "month": "2020-04",
+        "direction": "removal",
+        "residual_intervals": 471,
+        "quiet": 354,
+        "buffered": 283,
+        "from_empty_or_full": 6,
+        "threshold": 5
+      },
+      {
+        "month": "2020-05",
+        "direction": "addition",
+        "residual_intervals": 1257,
+        "quiet": 906,
+        "buffered": 718,
+        "from_empty_or_full": 5,
+        "threshold": 5
+      },
+      {
+        "month": "2020-05",
+        "direction": "removal",
+        "residual_intervals": 484,
+        "quiet": 313,
+        "buffered": 229,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2020-06",
+        "direction": "addition",
+        "residual_intervals": 1406,
+        "quiet": 900,
+        "buffered": 651,
+        "from_empty_or_full": 9,
+        "threshold": 5
+      },
+      {
+        "month": "2020-06",
+        "direction": "removal",
+        "residual_intervals": 471,
+        "quiet": 288,
+        "buffered": 196,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2020-07",
+        "direction": "addition",
+        "residual_intervals": 1729,
+        "quiet": 1189,
+        "buffered": 930,
+        "from_empty_or_full": 9,
+        "threshold": 5
+      },
+      {
+        "month": "2020-07",
+        "direction": "removal",
+        "residual_intervals": 541,
+        "quiet": 319,
+        "buffered": 242,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2020-08",
+        "direction": "addition",
+        "residual_intervals": 1696,
+        "quiet": 1077,
+        "buffered": 826,
+        "from_empty_or_full": 4,
+        "threshold": 5
+      },
+      {
+        "month": "2020-08",
+        "direction": "removal",
+        "residual_intervals": 535,
+        "quiet": 326,
+        "buffered": 249,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2020-09",
+        "direction": "addition",
+        "residual_intervals": 1580,
+        "quiet": 978,
+        "buffered": 744,
+        "from_empty_or_full": 5,
+        "threshold": 5
+      },
+      {
+        "month": "2020-09",
+        "direction": "removal",
+        "residual_intervals": 484,
+        "quiet": 303,
+        "buffered": 212,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2020-10",
+        "direction": "addition",
+        "residual_intervals": 1468,
+        "quiet": 986,
+        "buffered": 804,
+        "from_empty_or_full": 5,
+        "threshold": 5
+      },
+      {
+        "month": "2020-10",
+        "direction": "removal",
+        "residual_intervals": 454,
+        "quiet": 333,
+        "buffered": 280,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2020-11",
+        "direction": "addition",
+        "residual_intervals": 1152,
+        "quiet": 842,
+        "buffered": 668,
+        "from_empty_or_full": 7,
+        "threshold": 5
+      },
+      {
+        "month": "2020-11",
+        "direction": "removal",
+        "residual_intervals": 325,
+        "quiet": 229,
+        "buffered": 189,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2020-12",
+        "direction": "addition",
+        "residual_intervals": 721,
+        "quiet": 596,
+        "buffered": 512,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2020-12",
+        "direction": "removal",
+        "residual_intervals": 174,
+        "quiet": 134,
+        "buffered": 108,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2020-01",
+        "direction": "addition",
+        "residual_intervals": 136,
+        "quiet": 57,
+        "buffered": 37,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2020-01",
+        "direction": "removal",
+        "residual_intervals": 99,
+        "quiet": 54,
+        "buffered": 43,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2020-02",
+        "direction": "addition",
+        "residual_intervals": 88,
+        "quiet": 42,
+        "buffered": 32,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2020-02",
+        "direction": "removal",
+        "residual_intervals": 91,
+        "quiet": 58,
+        "buffered": 41,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2020-03",
+        "direction": "addition",
+        "residual_intervals": 75,
+        "quiet": 28,
+        "buffered": 19,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2020-03",
+        "direction": "removal",
+        "residual_intervals": 92,
+        "quiet": 52,
+        "buffered": 43,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2020-04",
+        "direction": "addition",
+        "residual_intervals": 127,
+        "quiet": 97,
+        "buffered": 70,
+        "from_empty_or_full": 2,
+        "threshold": 10
+      },
+      {
+        "month": "2020-04",
+        "direction": "removal",
+        "residual_intervals": 133,
+        "quiet": 106,
+        "buffered": 85,
+        "from_empty_or_full": 2,
+        "threshold": 10
+      },
+      {
+        "month": "2020-05",
+        "direction": "addition",
+        "residual_intervals": 131,
+        "quiet": 103,
+        "buffered": 73,
+        "from_empty_or_full": 2,
+        "threshold": 10
+      },
+      {
+        "month": "2020-05",
+        "direction": "removal",
+        "residual_intervals": 97,
+        "quiet": 71,
+        "buffered": 49,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2020-06",
+        "direction": "addition",
+        "residual_intervals": 91,
+        "quiet": 62,
+        "buffered": 48,
+        "from_empty_or_full": 3,
+        "threshold": 10
+      },
+      {
+        "month": "2020-06",
+        "direction": "removal",
+        "residual_intervals": 75,
+        "quiet": 45,
+        "buffered": 31,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2020-07",
+        "direction": "addition",
+        "residual_intervals": 65,
+        "quiet": 51,
+        "buffered": 42,
+        "from_empty_or_full": 3,
+        "threshold": 10
+      },
+      {
+        "month": "2020-07",
+        "direction": "removal",
+        "residual_intervals": 71,
+        "quiet": 53,
+        "buffered": 40,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2020-08",
+        "direction": "addition",
+        "residual_intervals": 93,
+        "quiet": 58,
+        "buffered": 43,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2020-08",
+        "direction": "removal",
+        "residual_intervals": 89,
+        "quiet": 60,
+        "buffered": 54,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2020-09",
+        "direction": "addition",
+        "residual_intervals": 72,
+        "quiet": 45,
+        "buffered": 39,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2020-09",
+        "direction": "removal",
+        "residual_intervals": 97,
+        "quiet": 70,
+        "buffered": 45,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2020-10",
+        "direction": "addition",
+        "residual_intervals": 59,
+        "quiet": 44,
+        "buffered": 34,
+        "from_empty_or_full": 2,
+        "threshold": 10
+      },
+      {
+        "month": "2020-10",
+        "direction": "removal",
+        "residual_intervals": 106,
+        "quiet": 86,
+        "buffered": 73,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2020-11",
+        "direction": "addition",
+        "residual_intervals": 41,
+        "quiet": 31,
+        "buffered": 25,
+        "from_empty_or_full": 3,
+        "threshold": 10
+      },
+      {
+        "month": "2020-11",
+        "direction": "removal",
+        "residual_intervals": 70,
+        "quiet": 59,
+        "buffered": 48,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2020-12",
+        "direction": "addition",
+        "residual_intervals": 11,
+        "quiet": 10,
+        "buffered": 9,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2020-12",
+        "direction": "removal",
+        "residual_intervals": 37,
+        "quiet": 29,
+        "buffered": 22,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      }
+    ],
+    "candidate_total": 12447,
+    "examples": [
+      {
+        "month": "2020-01",
+        "station_id": "3184",
+        "prev_time": "2020-01-03T13:46:22.000000Z",
+        "time": "2020-01-03T13:48:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": -6,
+        "dock_change": 6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -6,
+        "bikes_before": 13,
+        "docks_before": 0,
+        "bikes_after": 7,
+        "docks_after": 6
+      },
+      {
+        "month": "2020-01",
+        "station_id": "3186",
+        "prev_time": "2020-01-10T14:02:22.000000Z",
+        "time": "2020-01-10T14:04:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": -6,
+        "dock_change": 6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -6,
+        "bikes_before": 42,
+        "docks_before": 0,
+        "bikes_after": 36,
+        "docks_after": 6
+      },
+      {
+        "month": "2020-01",
+        "station_id": "259",
+        "prev_time": "2020-01-13T10:44:22.000000Z",
+        "time": "2020-01-13T10:46:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": -7,
+        "dock_change": 7,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -7,
+        "bikes_before": 39,
+        "docks_before": 0,
+        "bikes_after": 32,
+        "docks_after": 7
+      },
+      {
+        "month": "2020-01",
+        "station_id": "461",
+        "prev_time": "2020-01-16T16:28:22.000000Z",
+        "time": "2020-01-16T16:30:23.000000Z",
+        "seconds": 121.0,
+        "bike_change": 6,
+        "dock_change": -6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 6,
+        "bikes_before": 0,
+        "docks_before": 55,
+        "bikes_after": 6,
+        "docks_after": 49
+      },
+      {
+        "month": "2020-01",
+        "station_id": "3309",
+        "prev_time": "2020-01-22T07:24:22.000000Z",
+        "time": "2020-01-22T07:26:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 5,
+        "dock_change": -5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 5,
+        "bikes_before": 0,
+        "docks_before": 30,
+        "bikes_after": 5,
+        "docks_after": 25
+      },
+      {
+        "month": "2020-01",
+        "station_id": "3293",
+        "prev_time": "2020-01-22T17:14:22.000000Z",
+        "time": "2020-01-22T17:16:23.000000Z",
+        "seconds": 121.0,
+        "bike_change": 6,
+        "dock_change": -6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 6,
+        "bikes_before": 0,
+        "docks_before": 24,
+        "bikes_after": 6,
+        "docks_after": 18
+      }
+    ]
+  },
+  {
+    "year": 2021,
+    "raw_readings": 394010533,
+    "raw_first_utc": "2021-01-01T00:00:23.000000Z",
+    "raw_last_utc": "2021-12-31T23:58:23.000000Z",
+    "hourly_rounded_readings": 819408,
+    "status": "scanned",
+    "exposure": {
+      "intervals": 388199319,
+      "eligible_intervals": 17915482
+    },
+    "coverage": [
+      {
+        "month": "2021-01",
+        "geography": "JC",
+        "endpoints": 23251,
+        "mapped": 23251
+      },
+      {
+        "month": "2021-01",
+        "geography": "NYC",
+        "endpoints": 2196275,
+        "mapped": 2191186
+      },
+      {
+        "month": "2021-02",
+        "geography": "JC",
+        "endpoints": 9760,
+        "mapped": 9691
+      },
+      {
+        "month": "2021-02",
+        "geography": "NYC",
+        "endpoints": 1273548,
+        "mapped": 1271616
+      },
+      {
+        "month": "2021-03",
+        "geography": "JC",
+        "endpoints": 34246,
+        "mapped": 34169
+      },
+      {
+        "month": "2021-03",
+        "geography": "NYC",
+        "endpoints": 2999952,
+        "mapped": 2996180
+      },
+      {
+        "month": "2021-04",
+        "geography": "JC",
+        "endpoints": 47544,
+        "mapped": 47451
+      },
+      {
+        "month": "2021-04",
+        "geography": "NYC",
+        "endpoints": 4052245,
+        "mapped": 4047694
+      },
+      {
+        "month": "2021-05",
+        "geography": "JC",
+        "endpoints": 90074,
+        "mapped": 89980
+      },
+      {
+        "month": "2021-05",
+        "geography": "NYC",
+        "endpoints": 5340244,
+        "mapped": 5333333
+      },
+      {
+        "month": "2021-06",
+        "geography": "JC",
+        "endpoints": 142876,
+        "mapped": 142648
+      },
+      {
+        "month": "2021-06",
+        "geography": "NYC",
+        "endpoints": 6226810,
+        "mapped": 6211368
+      },
+      {
+        "month": "2021-07",
+        "geography": "JC",
+        "endpoints": 165115,
+        "mapped": 164538
+      },
+      {
+        "month": "2021-07",
+        "geography": "NYC",
+        "endpoints": 6043363,
+        "mapped": 6023479
+      },
+      {
+        "month": "2021-08",
+        "geography": "JC",
+        "endpoints": 187687,
+        "mapped": 187130
+      },
+      {
+        "month": "2021-08",
+        "geography": "NYC",
+        "endpoints": 6025747,
+        "mapped": 6010802
+      },
+      {
+        "month": "2021-09",
+        "geography": "JC",
+        "endpoints": 194632,
+        "mapped": 194008
+      },
+      {
+        "month": "2021-09",
+        "geography": "NYC",
+        "endpoints": 6439752,
+        "mapped": 6423097
+      },
+      {
+        "month": "2021-10",
+        "geography": "JC",
+        "endpoints": 177499,
+        "mapped": 177132
+      },
+      {
+        "month": "2021-10",
+        "geography": "NYC",
+        "endpoints": 6021890,
+        "mapped": 6009531
+      },
+      {
+        "month": "2021-11",
+        "geography": "JC",
+        "endpoints": 120154,
+        "mapped": 119673
+      },
+      {
+        "month": "2021-11",
+        "geography": "NYC",
+        "endpoints": 4226691,
+        "mapped": 4215553
+      },
+      {
+        "month": "2021-12",
+        "geography": "JC",
+        "endpoints": 96023,
+        "mapped": 95674
+      },
+      {
+        "month": "2021-12",
+        "geography": "NYC",
+        "endpoints": 3413358,
+        "mapped": 3403203
+      }
+    ],
+    "counts": [
+      {
+        "month": "2021-01",
+        "direction": "addition",
+        "residual_intervals": 2294,
+        "quiet": 1890,
+        "buffered": 1577,
+        "from_empty_or_full": 3,
+        "threshold": 3
+      },
+      {
+        "month": "2021-01",
+        "direction": "removal",
+        "residual_intervals": 1426,
+        "quiet": 1153,
+        "buffered": 883,
+        "from_empty_or_full": 3,
+        "threshold": 3
+      },
+      {
+        "month": "2021-02",
+        "direction": "addition",
+        "residual_intervals": 2111,
+        "quiet": 1871,
+        "buffered": 1653,
+        "from_empty_or_full": 6,
+        "threshold": 3
+      },
+      {
+        "month": "2021-02",
+        "direction": "removal",
+        "residual_intervals": 1147,
+        "quiet": 965,
+        "buffered": 802,
+        "from_empty_or_full": 2,
+        "threshold": 3
+      },
+      {
+        "month": "2021-03",
+        "direction": "addition",
+        "residual_intervals": 3081,
+        "quiet": 2407,
+        "buffered": 1961,
+        "from_empty_or_full": 8,
+        "threshold": 3
+      },
+      {
+        "month": "2021-03",
+        "direction": "removal",
+        "residual_intervals": 1509,
+        "quiet": 1043,
+        "buffered": 772,
+        "from_empty_or_full": 2,
+        "threshold": 3
+      },
+      {
+        "month": "2021-04",
+        "direction": "addition",
+        "residual_intervals": 3495,
+        "quiet": 2596,
+        "buffered": 2053,
+        "from_empty_or_full": 5,
+        "threshold": 3
+      },
+      {
+        "month": "2021-04",
+        "direction": "removal",
+        "residual_intervals": 1995,
+        "quiet": 1309,
+        "buffered": 967,
+        "from_empty_or_full": 3,
+        "threshold": 3
+      },
+      {
+        "month": "2021-05",
+        "direction": "addition",
+        "residual_intervals": 4785,
+        "quiet": 3287,
+        "buffered": 2408,
+        "from_empty_or_full": 8,
+        "threshold": 3
+      },
+      {
+        "month": "2021-05",
+        "direction": "removal",
+        "residual_intervals": 2781,
+        "quiet": 1768,
+        "buffered": 1244,
+        "from_empty_or_full": 11,
+        "threshold": 3
+      },
+      {
+        "month": "2021-06",
+        "direction": "addition",
+        "residual_intervals": 4937,
+        "quiet": 3159,
+        "buffered": 2179,
+        "from_empty_or_full": 9,
+        "threshold": 3
+      },
+      {
+        "month": "2021-06",
+        "direction": "removal",
+        "residual_intervals": 3019,
+        "quiet": 1772,
+        "buffered": 1146,
+        "from_empty_or_full": 8,
+        "threshold": 3
+      },
+      {
+        "month": "2021-07",
+        "direction": "addition",
+        "residual_intervals": 4976,
+        "quiet": 2974,
+        "buffered": 1954,
+        "from_empty_or_full": 7,
+        "threshold": 3
+      },
+      {
+        "month": "2021-07",
+        "direction": "removal",
+        "residual_intervals": 3010,
+        "quiet": 1706,
+        "buffered": 1084,
+        "from_empty_or_full": 12,
+        "threshold": 3
+      },
+      {
+        "month": "2021-08",
+        "direction": "addition",
+        "residual_intervals": 6002,
+        "quiet": 3801,
+        "buffered": 2558,
+        "from_empty_or_full": 8,
+        "threshold": 3
+      },
+      {
+        "month": "2021-08",
+        "direction": "removal",
+        "residual_intervals": 3527,
+        "quiet": 2142,
+        "buffered": 1465,
+        "from_empty_or_full": 9,
+        "threshold": 3
+      },
+      {
+        "month": "2021-09",
+        "direction": "addition",
+        "residual_intervals": 6227,
+        "quiet": 3563,
+        "buffered": 2274,
+        "from_empty_or_full": 11,
+        "threshold": 3
+      },
+      {
+        "month": "2021-09",
+        "direction": "removal",
+        "residual_intervals": 3402,
+        "quiet": 1890,
+        "buffered": 1190,
+        "from_empty_or_full": 9,
+        "threshold": 3
+      },
+      {
+        "month": "2021-10",
+        "direction": "addition",
+        "residual_intervals": 5248,
+        "quiet": 3357,
+        "buffered": 2371,
+        "from_empty_or_full": 8,
+        "threshold": 3
+      },
+      {
+        "month": "2021-10",
+        "direction": "removal",
+        "residual_intervals": 2935,
+        "quiet": 1740,
+        "buffered": 1104,
+        "from_empty_or_full": 7,
+        "threshold": 3
+      },
+      {
+        "month": "2021-11",
+        "direction": "addition",
+        "residual_intervals": 3991,
+        "quiet": 2964,
+        "buffered": 2346,
+        "from_empty_or_full": 8,
+        "threshold": 3
+      },
+      {
+        "month": "2021-11",
+        "direction": "removal",
+        "residual_intervals": 1886,
+        "quiet": 1294,
+        "buffered": 934,
+        "from_empty_or_full": 7,
+        "threshold": 3
+      },
+      {
+        "month": "2021-12",
+        "direction": "addition",
+        "residual_intervals": 3640,
+        "quiet": 2909,
+        "buffered": 2358,
+        "from_empty_or_full": 9,
+        "threshold": 3
+      },
+      {
+        "month": "2021-12",
+        "direction": "removal",
+        "residual_intervals": 2157,
+        "quiet": 1705,
+        "buffered": 1362,
+        "from_empty_or_full": 5,
+        "threshold": 3
+      },
+      {
+        "month": "2021-01",
+        "direction": "addition",
+        "residual_intervals": 798,
+        "quiet": 639,
+        "buffered": 525,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2021-01",
+        "direction": "removal",
+        "residual_intervals": 170,
+        "quiet": 127,
+        "buffered": 101,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2021-02",
+        "direction": "addition",
+        "residual_intervals": 629,
+        "quiet": 533,
+        "buffered": 472,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2021-02",
+        "direction": "removal",
+        "residual_intervals": 198,
+        "quiet": 161,
+        "buffered": 140,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2021-03",
+        "direction": "addition",
+        "residual_intervals": 1246,
+        "quiet": 955,
+        "buffered": 778,
+        "from_empty_or_full": 5,
+        "threshold": 5
+      },
+      {
+        "month": "2021-03",
+        "direction": "removal",
+        "residual_intervals": 337,
+        "quiet": 211,
+        "buffered": 166,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2021-04",
+        "direction": "addition",
+        "residual_intervals": 1165,
+        "quiet": 839,
+        "buffered": 666,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2021-04",
+        "direction": "removal",
+        "residual_intervals": 393,
+        "quiet": 220,
+        "buffered": 168,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2021-05",
+        "direction": "addition",
+        "residual_intervals": 1672,
+        "quiet": 1104,
+        "buffered": 838,
+        "from_empty_or_full": 4,
+        "threshold": 5
+      },
+      {
+        "month": "2021-05",
+        "direction": "removal",
+        "residual_intervals": 417,
+        "quiet": 250,
+        "buffered": 166,
+        "from_empty_or_full": 5,
+        "threshold": 5
+      },
+      {
+        "month": "2021-06",
+        "direction": "addition",
+        "residual_intervals": 1577,
+        "quiet": 960,
+        "buffered": 682,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2021-06",
+        "direction": "removal",
+        "residual_intervals": 461,
+        "quiet": 244,
+        "buffered": 169,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2021-07",
+        "direction": "addition",
+        "residual_intervals": 1643,
+        "quiet": 950,
+        "buffered": 666,
+        "from_empty_or_full": 5,
+        "threshold": 5
+      },
+      {
+        "month": "2021-07",
+        "direction": "removal",
+        "residual_intervals": 497,
+        "quiet": 239,
+        "buffered": 161,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2021-08",
+        "direction": "addition",
+        "residual_intervals": 1779,
+        "quiet": 1073,
+        "buffered": 778,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2021-08",
+        "direction": "removal",
+        "residual_intervals": 601,
+        "quiet": 380,
+        "buffered": 277,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2021-09",
+        "direction": "addition",
+        "residual_intervals": 1873,
+        "quiet": 1062,
+        "buffered": 740,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2021-09",
+        "direction": "removal",
+        "residual_intervals": 405,
+        "quiet": 206,
+        "buffered": 136,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2021-10",
+        "direction": "addition",
+        "residual_intervals": 1492,
+        "quiet": 929,
+        "buffered": 721,
+        "from_empty_or_full": 4,
+        "threshold": 5
+      },
+      {
+        "month": "2021-10",
+        "direction": "removal",
+        "residual_intervals": 377,
+        "quiet": 184,
+        "buffered": 130,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2021-11",
+        "direction": "addition",
+        "residual_intervals": 1295,
+        "quiet": 971,
+        "buffered": 801,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2021-11",
+        "direction": "removal",
+        "residual_intervals": 256,
+        "quiet": 163,
+        "buffered": 120,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2021-12",
+        "direction": "addition",
+        "residual_intervals": 1271,
+        "quiet": 1021,
+        "buffered": 848,
+        "from_empty_or_full": 5,
+        "threshold": 5
+      },
+      {
+        "month": "2021-12",
+        "direction": "removal",
+        "residual_intervals": 272,
+        "quiet": 206,
+        "buffered": 174,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2021-01",
+        "direction": "addition",
+        "residual_intervals": 18,
+        "quiet": 16,
+        "buffered": 15,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2021-01",
+        "direction": "removal",
+        "residual_intervals": 16,
+        "quiet": 16,
+        "buffered": 16,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2021-02",
+        "direction": "addition",
+        "residual_intervals": 20,
+        "quiet": 17,
+        "buffered": 13,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-02",
+        "direction": "removal",
+        "residual_intervals": 23,
+        "quiet": 15,
+        "buffered": 14,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-03",
+        "direction": "addition",
+        "residual_intervals": 53,
+        "quiet": 40,
+        "buffered": 31,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2021-03",
+        "direction": "removal",
+        "residual_intervals": 67,
+        "quiet": 46,
+        "buffered": 39,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2021-04",
+        "direction": "addition",
+        "residual_intervals": 26,
+        "quiet": 17,
+        "buffered": 9,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-04",
+        "direction": "removal",
+        "residual_intervals": 67,
+        "quiet": 57,
+        "buffered": 52,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-05",
+        "direction": "addition",
+        "residual_intervals": 43,
+        "quiet": 29,
+        "buffered": 25,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-05",
+        "direction": "removal",
+        "residual_intervals": 42,
+        "quiet": 32,
+        "buffered": 18,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-06",
+        "direction": "addition",
+        "residual_intervals": 44,
+        "quiet": 29,
+        "buffered": 19,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-06",
+        "direction": "removal",
+        "residual_intervals": 43,
+        "quiet": 28,
+        "buffered": 19,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-07",
+        "direction": "addition",
+        "residual_intervals": 40,
+        "quiet": 25,
+        "buffered": 20,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2021-07",
+        "direction": "removal",
+        "residual_intervals": 52,
+        "quiet": 33,
+        "buffered": 22,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-08",
+        "direction": "addition",
+        "residual_intervals": 35,
+        "quiet": 21,
+        "buffered": 16,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2021-08",
+        "direction": "removal",
+        "residual_intervals": 69,
+        "quiet": 57,
+        "buffered": 41,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-09",
+        "direction": "addition",
+        "residual_intervals": 46,
+        "quiet": 25,
+        "buffered": 18,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-09",
+        "direction": "removal",
+        "residual_intervals": 34,
+        "quiet": 28,
+        "buffered": 19,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-10",
+        "direction": "addition",
+        "residual_intervals": 26,
+        "quiet": 16,
+        "buffered": 12,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2021-10",
+        "direction": "removal",
+        "residual_intervals": 14,
+        "quiet": 12,
+        "buffered": 8,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-11",
+        "direction": "addition",
+        "residual_intervals": 30,
+        "quiet": 26,
+        "buffered": 24,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-11",
+        "direction": "removal",
+        "residual_intervals": 17,
+        "quiet": 8,
+        "buffered": 8,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-12",
+        "direction": "addition",
+        "residual_intervals": 17,
+        "quiet": 13,
+        "buffered": 10,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2021-12",
+        "direction": "removal",
+        "residual_intervals": 17,
+        "quiet": 15,
+        "buffered": 12,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      }
+    ],
+    "candidate_total": 10423,
+    "examples": [
+      {
+        "month": "2021-01",
+        "station_id": "3175",
+        "prev_time": "2021-01-10T02:20:22.000000Z",
+        "time": "2021-01-10T02:22:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 6,
+        "dock_change": -6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 6,
+        "bikes_before": 0,
+        "docks_before": 28,
+        "bikes_after": 6,
+        "docks_after": 22
+      },
+      {
+        "month": "2021-01",
+        "station_id": "3267",
+        "prev_time": "2021-01-17T13:04:22.000000Z",
+        "time": "2021-01-17T13:06:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": -13,
+        "dock_change": 13,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -13,
+        "bikes_before": 14,
+        "docks_before": 0,
+        "bikes_after": 1,
+        "docks_after": 13
+      },
+      {
+        "month": "2021-01",
+        "station_id": "3267",
+        "prev_time": "2021-01-17T13:26:23.000000Z",
+        "time": "2021-01-17T13:28:22.000000Z",
+        "seconds": 119.0,
+        "bike_change": 14,
+        "dock_change": -14,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 14,
+        "bikes_before": 0,
+        "docks_before": 14,
+        "bikes_after": 14,
+        "docks_after": 0
+      },
+      {
+        "month": "2021-02",
+        "station_id": "2009",
+        "prev_time": "2021-02-03T16:54:22.000000Z",
+        "time": "2021-02-03T16:56:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 5,
+        "dock_change": -5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 5,
+        "bikes_before": 0,
+        "docks_before": 34,
+        "bikes_after": 5,
+        "docks_after": 29
+      },
+      {
+        "month": "2021-02",
+        "station_id": "373",
+        "prev_time": "2021-02-18T06:18:22.000000Z",
+        "time": "2021-02-18T06:20:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": -5,
+        "dock_change": 5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -5,
+        "bikes_before": 18,
+        "docks_before": 0,
+        "bikes_after": 13,
+        "docks_after": 5
+      },
+      {
+        "month": "2021-03",
+        "station_id": "3486",
+        "prev_time": "2021-03-09T17:26:22.000000Z",
+        "time": "2021-03-09T17:28:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 7,
+        "dock_change": -7,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 7,
+        "bikes_before": 0,
+        "docks_before": 32,
+        "bikes_after": 7,
+        "docks_after": 25
+      }
+    ]
+  },
+  {
+    "year": 2022,
+    "raw_readings": 443907481,
+    "raw_first_utc": "2022-01-01T00:00:22.000000Z",
+    "raw_last_utc": "2022-12-31T23:58:22.000000Z",
+    "hourly_rounded_readings": 0,
+    "status": "scanned",
+    "exposure": {
+      "intervals": 433837425,
+      "eligible_intervals": 18882986
+    },
+    "coverage": [
+      {
+        "month": "2022-01",
+        "geography": "JC",
+        "endpoints": 53551,
+        "mapped": 53133
+      },
+      {
+        "month": "2022-01",
+        "geography": "NYC",
+        "endpoints": 2048610,
+        "mapped": 2038433
+      },
+      {
+        "month": "2022-02",
+        "geography": "JC",
+        "endpoints": 63819,
+        "mapped": 63705
+      },
+      {
+        "month": "2022-02",
+        "geography": "NYC",
+        "endpoints": 2394671,
+        "mapped": 2391843
+      },
+      {
+        "month": "2022-03",
+        "geography": "JC",
+        "endpoints": 103343,
+        "mapped": 103254
+      },
+      {
+        "month": "2022-03",
+        "geography": "NYC",
+        "endpoints": 3692000,
+        "mapped": 3689556
+      },
+      {
+        "month": "2022-04",
+        "geography": "JC",
+        "endpoints": 125037,
+        "mapped": 124910
+      },
+      {
+        "month": "2022-04",
+        "geography": "NYC",
+        "endpoints": 4522129,
+        "mapped": 4518969
+      },
+      {
+        "month": "2022-05",
+        "geography": "JC",
+        "endpoints": 160964,
+        "mapped": 160773
+      },
+      {
+        "month": "2022-05",
+        "geography": "NYC",
+        "endpoints": 5730726,
+        "mapped": 5720178
+      },
+      {
+        "month": "2022-06",
+        "geography": "JC",
+        "endpoints": 206558,
+        "mapped": 206247
+      },
+      {
+        "month": "2022-06",
+        "geography": "NYC",
+        "endpoints": 6688059,
+        "mapped": 6676208
+      },
+      {
+        "month": "2022-07",
+        "geography": "JC",
+        "endpoints": 63,
+        "mapped": 48
+      },
+      {
+        "month": "2022-07",
+        "geography": "NYC",
+        "endpoints": 6795654,
+        "mapped": 6784202
+      },
+      {
+        "month": "2022-08",
+        "geography": "JC",
+        "endpoints": 230429,
+        "mapped": 230046
+      },
+      {
+        "month": "2022-08",
+        "geography": "NYC",
+        "endpoints": 7152202,
+        "mapped": 7139800
+      },
+      {
+        "month": "2022-09",
+        "geography": "JC",
+        "endpoints": 208511,
+        "mapped": 208148
+      },
+      {
+        "month": "2022-09",
+        "geography": "NYC",
+        "endpoints": 6823775,
+        "mapped": 6804621
+      },
+      {
+        "month": "2022-10",
+        "geography": "JC",
+        "endpoints": 179126,
+        "mapped": 178763
+      },
+      {
+        "month": "2022-10",
+        "geography": "NYC",
+        "endpoints": 5872543,
+        "mapped": 5861407
+      },
+      {
+        "month": "2022-11",
+        "geography": "JC",
+        "endpoints": 145423,
+        "mapped": 145128
+      },
+      {
+        "month": "2022-11",
+        "geography": "NYC",
+        "endpoints": 4772744,
+        "mapped": 4762671
+      },
+      {
+        "month": "2022-12",
+        "geography": "JC",
+        "endpoints": 97155,
+        "mapped": 96618
+      },
+      {
+        "month": "2022-12",
+        "geography": "NYC",
+        "endpoints": 3184135,
+        "mapped": 3178957
+      }
+    ],
+    "counts": [
+      {
+        "month": "2022-01",
+        "direction": "addition",
+        "residual_intervals": 2781,
+        "quiet": 2417,
+        "buffered": 2064,
+        "from_empty_or_full": 1,
+        "threshold": 3
+      },
+      {
+        "month": "2022-01",
+        "direction": "removal",
+        "residual_intervals": 1661,
+        "quiet": 1433,
+        "buffered": 1208,
+        "from_empty_or_full": 1,
+        "threshold": 3
+      },
+      {
+        "month": "2022-02",
+        "direction": "addition",
+        "residual_intervals": 2347,
+        "quiet": 1961,
+        "buffered": 1664,
+        "from_empty_or_full": 2,
+        "threshold": 3
+      },
+      {
+        "month": "2022-02",
+        "direction": "removal",
+        "residual_intervals": 1048,
+        "quiet": 864,
+        "buffered": 718,
+        "from_empty_or_full": 7,
+        "threshold": 3
+      },
+      {
+        "month": "2022-03",
+        "direction": "addition",
+        "residual_intervals": 3870,
+        "quiet": 3029,
+        "buffered": 2486,
+        "from_empty_or_full": 7,
+        "threshold": 3
+      },
+      {
+        "month": "2022-03",
+        "direction": "removal",
+        "residual_intervals": 1846,
+        "quiet": 1415,
+        "buffered": 1085,
+        "from_empty_or_full": 9,
+        "threshold": 3
+      },
+      {
+        "month": "2022-04",
+        "direction": "addition",
+        "residual_intervals": 5249,
+        "quiet": 3799,
+        "buffered": 2925,
+        "from_empty_or_full": 9,
+        "threshold": 3
+      },
+      {
+        "month": "2022-04",
+        "direction": "removal",
+        "residual_intervals": 2878,
+        "quiet": 2062,
+        "buffered": 1535,
+        "from_empty_or_full": 10,
+        "threshold": 3
+      },
+      {
+        "month": "2022-05",
+        "direction": "addition",
+        "residual_intervals": 4730,
+        "quiet": 3044,
+        "buffered": 2192,
+        "from_empty_or_full": 15,
+        "threshold": 3
+      },
+      {
+        "month": "2022-05",
+        "direction": "removal",
+        "residual_intervals": 2641,
+        "quiet": 1588,
+        "buffered": 1051,
+        "from_empty_or_full": 10,
+        "threshold": 3
+      },
+      {
+        "month": "2022-06",
+        "direction": "addition",
+        "residual_intervals": 4366,
+        "quiet": 2628,
+        "buffered": 1780,
+        "from_empty_or_full": 17,
+        "threshold": 3
+      },
+      {
+        "month": "2022-06",
+        "direction": "removal",
+        "residual_intervals": 2110,
+        "quiet": 1054,
+        "buffered": 617,
+        "from_empty_or_full": 10,
+        "threshold": 3
+      },
+      {
+        "month": "2022-07",
+        "direction": "addition",
+        "residual_intervals": 5240,
+        "quiet": 3547,
+        "buffered": 2565,
+        "from_empty_or_full": 22,
+        "threshold": 3
+      },
+      {
+        "month": "2022-07",
+        "direction": "removal",
+        "residual_intervals": 3006,
+        "quiet": 1977,
+        "buffered": 1450,
+        "from_empty_or_full": 32,
+        "threshold": 3
+      },
+      {
+        "month": "2022-08",
+        "direction": "addition",
+        "residual_intervals": 5442,
+        "quiet": 3509,
+        "buffered": 2486,
+        "from_empty_or_full": 16,
+        "threshold": 3
+      },
+      {
+        "month": "2022-08",
+        "direction": "removal",
+        "residual_intervals": 2773,
+        "quiet": 1645,
+        "buffered": 1087,
+        "from_empty_or_full": 14,
+        "threshold": 3
+      },
+      {
+        "month": "2022-09",
+        "direction": "addition",
+        "residual_intervals": 4566,
+        "quiet": 2943,
+        "buffered": 2111,
+        "from_empty_or_full": 28,
+        "threshold": 3
+      },
+      {
+        "month": "2022-09",
+        "direction": "removal",
+        "residual_intervals": 2300,
+        "quiet": 1342,
+        "buffered": 928,
+        "from_empty_or_full": 10,
+        "threshold": 3
+      },
+      {
+        "month": "2022-10",
+        "direction": "addition",
+        "residual_intervals": 3186,
+        "quiet": 2222,
+        "buffered": 1641,
+        "from_empty_or_full": 12,
+        "threshold": 3
+      },
+      {
+        "month": "2022-10",
+        "direction": "removal",
+        "residual_intervals": 1142,
+        "quiet": 661,
+        "buffered": 445,
+        "from_empty_or_full": 4,
+        "threshold": 3
+      },
+      {
+        "month": "2022-11",
+        "direction": "addition",
+        "residual_intervals": 2533,
+        "quiet": 1893,
+        "buffered": 1493,
+        "from_empty_or_full": 9,
+        "threshold": 3
+      },
+      {
+        "month": "2022-11",
+        "direction": "removal",
+        "residual_intervals": 976,
+        "quiet": 625,
+        "buffered": 468,
+        "from_empty_or_full": 10,
+        "threshold": 3
+      },
+      {
+        "month": "2022-12",
+        "direction": "addition",
+        "residual_intervals": 1311,
+        "quiet": 1115,
+        "buffered": 937,
+        "from_empty_or_full": 11,
+        "threshold": 3
+      },
+      {
+        "month": "2022-12",
+        "direction": "removal",
+        "residual_intervals": 506,
+        "quiet": 389,
+        "buffered": 308,
+        "from_empty_or_full": 2,
+        "threshold": 3
+      },
+      {
+        "month": "2022-01",
+        "direction": "addition",
+        "residual_intervals": 813,
+        "quiet": 691,
+        "buffered": 585,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2022-01",
+        "direction": "removal",
+        "residual_intervals": 151,
+        "quiet": 121,
+        "buffered": 99,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2022-02",
+        "direction": "addition",
+        "residual_intervals": 614,
+        "quiet": 489,
+        "buffered": 422,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2022-02",
+        "direction": "removal",
+        "residual_intervals": 94,
+        "quiet": 66,
+        "buffered": 52,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2022-03",
+        "direction": "addition",
+        "residual_intervals": 1117,
+        "quiet": 854,
+        "buffered": 739,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2022-03",
+        "direction": "removal",
+        "residual_intervals": 189,
+        "quiet": 138,
+        "buffered": 110,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2022-04",
+        "direction": "addition",
+        "residual_intervals": 1576,
+        "quiet": 1129,
+        "buffered": 929,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2022-04",
+        "direction": "removal",
+        "residual_intervals": 395,
+        "quiet": 273,
+        "buffered": 210,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2022-05",
+        "direction": "addition",
+        "residual_intervals": 1421,
+        "quiet": 896,
+        "buffered": 681,
+        "from_empty_or_full": 4,
+        "threshold": 5
+      },
+      {
+        "month": "2022-05",
+        "direction": "removal",
+        "residual_intervals": 382,
+        "quiet": 219,
+        "buffered": 162,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2022-06",
+        "direction": "addition",
+        "residual_intervals": 1187,
+        "quiet": 720,
+        "buffered": 556,
+        "from_empty_or_full": 4,
+        "threshold": 5
+      },
+      {
+        "month": "2022-06",
+        "direction": "removal",
+        "residual_intervals": 307,
+        "quiet": 139,
+        "buffered": 91,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2022-07",
+        "direction": "addition",
+        "residual_intervals": 1264,
+        "quiet": 814,
+        "buffered": 610,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2022-07",
+        "direction": "removal",
+        "residual_intervals": 376,
+        "quiet": 222,
+        "buffered": 168,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2022-08",
+        "direction": "addition",
+        "residual_intervals": 1434,
+        "quiet": 873,
+        "buffered": 645,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2022-08",
+        "direction": "removal",
+        "residual_intervals": 372,
+        "quiet": 187,
+        "buffered": 132,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2022-09",
+        "direction": "addition",
+        "residual_intervals": 1135,
+        "quiet": 706,
+        "buffered": 554,
+        "from_empty_or_full": 10,
+        "threshold": 5
+      },
+      {
+        "month": "2022-09",
+        "direction": "removal",
+        "residual_intervals": 218,
+        "quiet": 117,
+        "buffered": 89,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2022-10",
+        "direction": "addition",
+        "residual_intervals": 665,
+        "quiet": 445,
+        "buffered": 350,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2022-10",
+        "direction": "removal",
+        "residual_intervals": 103,
+        "quiet": 65,
+        "buffered": 45,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2022-11",
+        "direction": "addition",
+        "residual_intervals": 559,
+        "quiet": 400,
+        "buffered": 326,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2022-11",
+        "direction": "removal",
+        "residual_intervals": 109,
+        "quiet": 71,
+        "buffered": 55,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2022-12",
+        "direction": "addition",
+        "residual_intervals": 301,
+        "quiet": 237,
+        "buffered": 204,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2022-12",
+        "direction": "removal",
+        "residual_intervals": 56,
+        "quiet": 43,
+        "buffered": 34,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2022-01",
+        "direction": "addition",
+        "residual_intervals": 9,
+        "quiet": 6,
+        "buffered": 4,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-01",
+        "direction": "removal",
+        "residual_intervals": 4,
+        "quiet": 4,
+        "buffered": 4,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-02",
+        "direction": "addition",
+        "residual_intervals": 7,
+        "quiet": 6,
+        "buffered": 4,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-02",
+        "direction": "removal",
+        "residual_intervals": 6,
+        "quiet": 5,
+        "buffered": 4,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-03",
+        "direction": "addition",
+        "residual_intervals": 28,
+        "quiet": 22,
+        "buffered": 19,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-03",
+        "direction": "removal",
+        "residual_intervals": 11,
+        "quiet": 9,
+        "buffered": 8,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2022-04",
+        "direction": "addition",
+        "residual_intervals": 44,
+        "quiet": 35,
+        "buffered": 33,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-04",
+        "direction": "removal",
+        "residual_intervals": 35,
+        "quiet": 31,
+        "buffered": 24,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2022-05",
+        "direction": "addition",
+        "residual_intervals": 36,
+        "quiet": 15,
+        "buffered": 8,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-05",
+        "direction": "removal",
+        "residual_intervals": 28,
+        "quiet": 19,
+        "buffered": 15,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-06",
+        "direction": "addition",
+        "residual_intervals": 22,
+        "quiet": 10,
+        "buffered": 6,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-06",
+        "direction": "removal",
+        "residual_intervals": 12,
+        "quiet": 7,
+        "buffered": 4,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-07",
+        "direction": "addition",
+        "residual_intervals": 14,
+        "quiet": 9,
+        "buffered": 5,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-07",
+        "direction": "removal",
+        "residual_intervals": 26,
+        "quiet": 21,
+        "buffered": 13,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-08",
+        "direction": "addition",
+        "residual_intervals": 38,
+        "quiet": 20,
+        "buffered": 11,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2022-08",
+        "direction": "removal",
+        "residual_intervals": 26,
+        "quiet": 16,
+        "buffered": 10,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-09",
+        "direction": "addition",
+        "residual_intervals": 28,
+        "quiet": 14,
+        "buffered": 11,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2022-09",
+        "direction": "removal",
+        "residual_intervals": 13,
+        "quiet": 7,
+        "buffered": 4,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-10",
+        "direction": "addition",
+        "residual_intervals": 2,
+        "quiet": 1,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-10",
+        "direction": "removal",
+        "residual_intervals": 16,
+        "quiet": 14,
+        "buffered": 11,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-11",
+        "direction": "addition",
+        "residual_intervals": 6,
+        "quiet": 3,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-11",
+        "direction": "removal",
+        "residual_intervals": 9,
+        "quiet": 8,
+        "buffered": 8,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-12",
+        "direction": "addition",
+        "residual_intervals": 7,
+        "quiet": 2,
+        "buffered": 2,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2022-12",
+        "direction": "removal",
+        "residual_intervals": 7,
+        "quiet": 5,
+        "buffered": 3,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      }
+    ],
+    "candidate_total": 7848,
+    "examples": [
+      {
+        "month": "2022-01",
+        "station_id": "4408",
+        "prev_time": "2022-01-04T09:18:22.000000Z",
+        "time": "2022-01-04T09:20:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 9,
+        "dock_change": -9,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 9,
+        "bikes_before": 0,
+        "docks_before": 24,
+        "bikes_after": 9,
+        "docks_after": 15
+      },
+      {
+        "month": "2022-02",
+        "station_id": "259",
+        "prev_time": "2022-02-03T01:26:22.000000Z",
+        "time": "2022-02-03T01:28:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": -7,
+        "dock_change": 7,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -7,
+        "bikes_before": 26,
+        "docks_before": 0,
+        "bikes_after": 19,
+        "docks_after": 7
+      },
+      {
+        "month": "2022-02",
+        "station_id": "259",
+        "prev_time": "2022-02-03T01:36:22.000000Z",
+        "time": "2022-02-03T01:38:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": -6,
+        "dock_change": 6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -6,
+        "bikes_before": 19,
+        "docks_before": 0,
+        "bikes_after": 13,
+        "docks_after": 6
+      },
+      {
+        "month": "2022-02",
+        "station_id": "4391",
+        "prev_time": "2022-02-27T17:32:22.000000Z",
+        "time": "2022-02-27T17:34:23.000000Z",
+        "seconds": 121.0,
+        "bike_change": 6,
+        "dock_change": -6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 6,
+        "bikes_before": 0,
+        "docks_before": 19,
+        "bikes_after": 6,
+        "docks_after": 13
+      },
+      {
+        "month": "2022-03",
+        "station_id": "3141",
+        "prev_time": "2022-03-10T21:08:22.000000Z",
+        "time": "2022-03-10T21:10:23.000000Z",
+        "seconds": 121.0,
+        "bike_change": 9,
+        "dock_change": -9,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 9,
+        "bikes_before": 0,
+        "docks_before": 13,
+        "bikes_after": 9,
+        "docks_after": 4
+      },
+      {
+        "month": "2022-03",
+        "station_id": "3422",
+        "prev_time": "2022-03-11T02:16:23.000000Z",
+        "time": "2022-03-11T02:18:22.000000Z",
+        "seconds": 119.0,
+        "bike_change": -6,
+        "dock_change": 6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -6,
+        "bikes_before": 21,
+        "docks_before": 0,
+        "bikes_after": 15,
+        "docks_after": 6
+      }
+    ]
+  },
+  {
+    "year": 2023,
+    "raw_readings": 524126091,
+    "raw_first_utc": "2023-01-01T00:00:22.000000Z",
+    "raw_last_utc": "2023-12-31T23:58:22.000000Z",
+    "hourly_rounded_readings": 3713124,
+    "status": "scanned",
+    "exposure": {
+      "intervals": 479777057,
+      "eligible_intervals": 313530013
+    },
+    "coverage": [
+      {
+        "month": "2023-01",
+        "geography": "JC",
+        "endpoints": 112159,
+        "mapped": 1360
+      },
+      {
+        "month": "2023-01",
+        "geography": "NYC",
+        "endpoints": 3590734,
+        "mapped": 3585719
+      },
+      {
+        "month": "2023-02",
+        "geography": "JC",
+        "endpoints": 102429,
+        "mapped": 102285
+      },
+      {
+        "month": "2023-02",
+        "geography": "NYC",
+        "endpoints": 3392267,
+        "mapped": 3356331
+      },
+      {
+        "month": "2023-03",
+        "geography": "JC",
+        "endpoints": 126139,
+        "mapped": 125914
+      },
+      {
+        "month": "2023-03",
+        "geography": "NYC",
+        "endpoints": 4238244,
+        "mapped": 2145796
+      },
+      {
+        "month": "2023-04",
+        "geography": "JC",
+        "endpoints": 161375,
+        "mapped": 161163
+      },
+      {
+        "month": "2023-04",
+        "geography": "NYC",
+        "endpoints": 5499073,
+        "mapped": 5432576
+      },
+      {
+        "month": "2023-05",
+        "geography": "JC",
+        "endpoints": 192002,
+        "mapped": 191553
+      },
+      {
+        "month": "2023-05",
+        "geography": "NYC",
+        "endpoints": 6906720,
+        "mapped": 6897213
+      },
+      {
+        "month": "2023-06",
+        "geography": "JC",
+        "endpoints": 194023,
+        "mapped": 193483
+      },
+      {
+        "month": "2023-06",
+        "geography": "NYC",
+        "endpoints": 6903411,
+        "mapped": 6892282
+      },
+      {
+        "month": "2023-07",
+        "geography": "JC",
+        "endpoints": 213233,
+        "mapped": 212811
+      },
+      {
+        "month": "2023-07",
+        "geography": "NYC",
+        "endpoints": 7318949,
+        "mapped": 7298973
+      },
+      {
+        "month": "2023-08",
+        "geography": "JC",
+        "endpoints": 224054,
+        "mapped": 223687
+      },
+      {
+        "month": "2023-08",
+        "geography": "NYC",
+        "endpoints": 7928383,
+        "mapped": 7903505
+      },
+      {
+        "month": "2023-09",
+        "geography": "JC",
+        "endpoints": 188450,
+        "mapped": 188032
+      },
+      {
+        "month": "2023-09",
+        "geography": "NYC",
+        "endpoints": 6942806,
+        "mapped": 6925742
+      },
+      {
+        "month": "2023-10",
+        "geography": "JC",
+        "endpoints": 195197,
+        "mapped": 194781
+      },
+      {
+        "month": "2023-10",
+        "geography": "NYC",
+        "endpoints": 7449949,
+        "mapped": 7426776
+      },
+      {
+        "month": "2023-11",
+        "geography": "JC",
+        "endpoints": 151289,
+        "mapped": 151016
+      },
+      {
+        "month": "2023-11",
+        "geography": "NYC",
+        "endpoints": 5633826,
+        "mapped": 5611865
+      },
+      {
+        "month": "2023-12",
+        "geography": "JC",
+        "endpoints": 117355,
+        "mapped": 117049
+      },
+      {
+        "month": "2023-12",
+        "geography": "NYC",
+        "endpoints": 4409744,
+        "mapped": 4399435
+      }
+    ],
+    "counts": [
+      {
+        "month": "2023-01",
+        "direction": "addition",
+        "residual_intervals": 1269,
+        "quiet": 1072,
+        "buffered": 912,
+        "from_empty_or_full": 9,
+        "threshold": 3
+      },
+      {
+        "month": "2023-01",
+        "direction": "removal",
+        "residual_intervals": 294,
+        "quiet": 209,
+        "buffered": 151,
+        "from_empty_or_full": 3,
+        "threshold": 3
+      },
+      {
+        "month": "2023-02",
+        "direction": "addition",
+        "residual_intervals": 1592,
+        "quiet": 1366,
+        "buffered": 1163,
+        "from_empty_or_full": 17,
+        "threshold": 3
+      },
+      {
+        "month": "2023-02",
+        "direction": "removal",
+        "residual_intervals": 287,
+        "quiet": 212,
+        "buffered": 153,
+        "from_empty_or_full": 2,
+        "threshold": 3
+      },
+      {
+        "month": "2023-03",
+        "direction": "addition",
+        "residual_intervals": 393,
+        "quiet": 304,
+        "buffered": 246,
+        "from_empty_or_full": 9,
+        "threshold": 3
+      },
+      {
+        "month": "2023-03",
+        "direction": "removal",
+        "residual_intervals": 166,
+        "quiet": 123,
+        "buffered": 95,
+        "from_empty_or_full": 5,
+        "threshold": 3
+      },
+      {
+        "month": "2023-04",
+        "direction": "addition",
+        "residual_intervals": 1212,
+        "quiet": 896,
+        "buffered": 675,
+        "from_empty_or_full": 51,
+        "threshold": 3
+      },
+      {
+        "month": "2023-04",
+        "direction": "removal",
+        "residual_intervals": 434,
+        "quiet": 294,
+        "buffered": 203,
+        "from_empty_or_full": 7,
+        "threshold": 3
+      },
+      {
+        "month": "2023-05",
+        "direction": "addition",
+        "residual_intervals": 1382,
+        "quiet": 1011,
+        "buffered": 764,
+        "from_empty_or_full": 41,
+        "threshold": 3
+      },
+      {
+        "month": "2023-05",
+        "direction": "removal",
+        "residual_intervals": 414,
+        "quiet": 235,
+        "buffered": 143,
+        "from_empty_or_full": 4,
+        "threshold": 3
+      },
+      {
+        "month": "2023-06",
+        "direction": "addition",
+        "residual_intervals": 2042,
+        "quiet": 1599,
+        "buffered": 1240,
+        "from_empty_or_full": 62,
+        "threshold": 3
+      },
+      {
+        "month": "2023-06",
+        "direction": "removal",
+        "residual_intervals": 614,
+        "quiet": 413,
+        "buffered": 265,
+        "from_empty_or_full": 8,
+        "threshold": 3
+      },
+      {
+        "month": "2023-07",
+        "direction": "addition",
+        "residual_intervals": 2699,
+        "quiet": 2127,
+        "buffered": 1654,
+        "from_empty_or_full": 50,
+        "threshold": 3
+      },
+      {
+        "month": "2023-07",
+        "direction": "removal",
+        "residual_intervals": 930,
+        "quiet": 676,
+        "buffered": 491,
+        "from_empty_or_full": 9,
+        "threshold": 3
+      },
+      {
+        "month": "2023-08",
+        "direction": "addition",
+        "residual_intervals": 10898,
+        "quiet": 6927,
+        "buffered": 1898,
+        "from_empty_or_full": 65,
+        "threshold": 3
+      },
+      {
+        "month": "2023-08",
+        "direction": "removal",
+        "residual_intervals": 8443,
+        "quiet": 5200,
+        "buffered": 931,
+        "from_empty_or_full": 32,
+        "threshold": 3
+      },
+      {
+        "month": "2023-09",
+        "direction": "addition",
+        "residual_intervals": 13621,
+        "quiet": 8312,
+        "buffered": 2517,
+        "from_empty_or_full": 65,
+        "threshold": 3
+      },
+      {
+        "month": "2023-09",
+        "direction": "removal",
+        "residual_intervals": 11377,
+        "quiet": 6807,
+        "buffered": 1191,
+        "from_empty_or_full": 30,
+        "threshold": 3
+      },
+      {
+        "month": "2023-10",
+        "direction": "addition",
+        "residual_intervals": 14679,
+        "quiet": 8898,
+        "buffered": 2153,
+        "from_empty_or_full": 63,
+        "threshold": 3
+      },
+      {
+        "month": "2023-10",
+        "direction": "removal",
+        "residual_intervals": 12055,
+        "quiet": 7098,
+        "buffered": 999,
+        "from_empty_or_full": 24,
+        "threshold": 3
+      },
+      {
+        "month": "2023-11",
+        "direction": "addition",
+        "residual_intervals": 9078,
+        "quiet": 6153,
+        "buffered": 1806,
+        "from_empty_or_full": 55,
+        "threshold": 3
+      },
+      {
+        "month": "2023-11",
+        "direction": "removal",
+        "residual_intervals": 6984,
+        "quiet": 4501,
+        "buffered": 781,
+        "from_empty_or_full": 21,
+        "threshold": 3
+      },
+      {
+        "month": "2023-12",
+        "direction": "addition",
+        "residual_intervals": 7131,
+        "quiet": 5358,
+        "buffered": 2037,
+        "from_empty_or_full": 50,
+        "threshold": 3
+      },
+      {
+        "month": "2023-12",
+        "direction": "removal",
+        "residual_intervals": 4864,
+        "quiet": 3450,
+        "buffered": 831,
+        "from_empty_or_full": 11,
+        "threshold": 3
+      },
+      {
+        "month": "2023-01",
+        "direction": "addition",
+        "residual_intervals": 314,
+        "quiet": 257,
+        "buffered": 236,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2023-01",
+        "direction": "removal",
+        "residual_intervals": 45,
+        "quiet": 34,
+        "buffered": 27,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2023-02",
+        "direction": "addition",
+        "residual_intervals": 334,
+        "quiet": 276,
+        "buffered": 247,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2023-02",
+        "direction": "removal",
+        "residual_intervals": 38,
+        "quiet": 29,
+        "buffered": 27,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2023-03",
+        "direction": "addition",
+        "residual_intervals": 72,
+        "quiet": 53,
+        "buffered": 43,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2023-03",
+        "direction": "removal",
+        "residual_intervals": 30,
+        "quiet": 22,
+        "buffered": 22,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2023-04",
+        "direction": "addition",
+        "residual_intervals": 273,
+        "quiet": 203,
+        "buffered": 176,
+        "from_empty_or_full": 16,
+        "threshold": 5
+      },
+      {
+        "month": "2023-04",
+        "direction": "removal",
+        "residual_intervals": 69,
+        "quiet": 51,
+        "buffered": 50,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2023-05",
+        "direction": "addition",
+        "residual_intervals": 261,
+        "quiet": 209,
+        "buffered": 183,
+        "from_empty_or_full": 7,
+        "threshold": 5
+      },
+      {
+        "month": "2023-05",
+        "direction": "removal",
+        "residual_intervals": 44,
+        "quiet": 33,
+        "buffered": 29,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2023-06",
+        "direction": "addition",
+        "residual_intervals": 346,
+        "quiet": 268,
+        "buffered": 226,
+        "from_empty_or_full": 14,
+        "threshold": 5
+      },
+      {
+        "month": "2023-06",
+        "direction": "removal",
+        "residual_intervals": 59,
+        "quiet": 43,
+        "buffered": 38,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2023-07",
+        "direction": "addition",
+        "residual_intervals": 392,
+        "quiet": 311,
+        "buffered": 269,
+        "from_empty_or_full": 6,
+        "threshold": 5
+      },
+      {
+        "month": "2023-07",
+        "direction": "removal",
+        "residual_intervals": 107,
+        "quiet": 80,
+        "buffered": 70,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2023-08",
+        "direction": "addition",
+        "residual_intervals": 1558,
+        "quiet": 460,
+        "buffered": 241,
+        "from_empty_or_full": 6,
+        "threshold": 5
+      },
+      {
+        "month": "2023-08",
+        "direction": "removal",
+        "residual_intervals": 879,
+        "quiet": 160,
+        "buffered": 61,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2023-09",
+        "direction": "addition",
+        "residual_intervals": 1907,
+        "quiet": 549,
+        "buffered": 322,
+        "from_empty_or_full": 5,
+        "threshold": 5
+      },
+      {
+        "month": "2023-09",
+        "direction": "removal",
+        "residual_intervals": 1261,
+        "quiet": 236,
+        "buffered": 86,
+        "from_empty_or_full": 5,
+        "threshold": 5
+      },
+      {
+        "month": "2023-10",
+        "direction": "addition",
+        "residual_intervals": 1947,
+        "quiet": 567,
+        "buffered": 308,
+        "from_empty_or_full": 11,
+        "threshold": 5
+      },
+      {
+        "month": "2023-10",
+        "direction": "removal",
+        "residual_intervals": 1272,
+        "quiet": 263,
+        "buffered": 89,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2023-11",
+        "direction": "addition",
+        "residual_intervals": 1056,
+        "quiet": 485,
+        "buffered": 336,
+        "from_empty_or_full": 17,
+        "threshold": 5
+      },
+      {
+        "month": "2023-11",
+        "direction": "removal",
+        "residual_intervals": 625,
+        "quiet": 190,
+        "buffered": 89,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2023-12",
+        "direction": "addition",
+        "residual_intervals": 925,
+        "quiet": 577,
+        "buffered": 413,
+        "from_empty_or_full": 9,
+        "threshold": 5
+      },
+      {
+        "month": "2023-12",
+        "direction": "removal",
+        "residual_intervals": 467,
+        "quiet": 210,
+        "buffered": 116,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2023-01",
+        "direction": "addition",
+        "residual_intervals": 6,
+        "quiet": 4,
+        "buffered": 4,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-01",
+        "direction": "removal",
+        "residual_intervals": 4,
+        "quiet": 3,
+        "buffered": 2,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-02",
+        "direction": "addition",
+        "residual_intervals": 4,
+        "quiet": 2,
+        "buffered": 2,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-02",
+        "direction": "removal",
+        "residual_intervals": 5,
+        "quiet": 3,
+        "buffered": 3,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-03",
+        "direction": "removal",
+        "residual_intervals": 5,
+        "quiet": 3,
+        "buffered": 3,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-04",
+        "direction": "addition",
+        "residual_intervals": 5,
+        "quiet": 4,
+        "buffered": 3,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-04",
+        "direction": "removal",
+        "residual_intervals": 7,
+        "quiet": 7,
+        "buffered": 7,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-05",
+        "direction": "addition",
+        "residual_intervals": 4,
+        "quiet": 3,
+        "buffered": 3,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-05",
+        "direction": "removal",
+        "residual_intervals": 2,
+        "quiet": 2,
+        "buffered": 2,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-06",
+        "direction": "addition",
+        "residual_intervals": 2,
+        "quiet": 2,
+        "buffered": 2,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-06",
+        "direction": "removal",
+        "residual_intervals": 7,
+        "quiet": 5,
+        "buffered": 5,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-07",
+        "direction": "addition",
+        "residual_intervals": 2,
+        "quiet": 2,
+        "buffered": 2,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-07",
+        "direction": "removal",
+        "residual_intervals": 4,
+        "quiet": 4,
+        "buffered": 4,
+        "from_empty_or_full": 2,
+        "threshold": 10
+      },
+      {
+        "month": "2023-08",
+        "direction": "addition",
+        "residual_intervals": 11,
+        "quiet": 5,
+        "buffered": 4,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2023-08",
+        "direction": "removal",
+        "residual_intervals": 9,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-09",
+        "direction": "addition",
+        "residual_intervals": 14,
+        "quiet": 7,
+        "buffered": 5,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-09",
+        "direction": "removal",
+        "residual_intervals": 14,
+        "quiet": 5,
+        "buffered": 5,
+        "from_empty_or_full": 2,
+        "threshold": 10
+      },
+      {
+        "month": "2023-10",
+        "direction": "addition",
+        "residual_intervals": 10,
+        "quiet": 1,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-10",
+        "direction": "removal",
+        "residual_intervals": 18,
+        "quiet": 8,
+        "buffered": 7,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-11",
+        "direction": "addition",
+        "residual_intervals": 5,
+        "quiet": 3,
+        "buffered": 2,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-11",
+        "direction": "removal",
+        "residual_intervals": 10,
+        "quiet": 6,
+        "buffered": 6,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-12",
+        "direction": "addition",
+        "residual_intervals": 5,
+        "quiet": 2,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2023-12",
+        "direction": "removal",
+        "residual_intervals": 6,
+        "quiet": 5,
+        "buffered": 4,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      }
+    ],
+    "candidate_total": 3704,
+    "examples": [
+      {
+        "month": "2023-01",
+        "station_id": "4683",
+        "prev_time": "2023-01-02T02:48:22.000000Z",
+        "time": "2023-01-02T02:50:23.000000Z",
+        "seconds": 121.0,
+        "bike_change": 5,
+        "dock_change": -5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 5,
+        "bikes_before": 0,
+        "docks_before": 48,
+        "bikes_after": 5,
+        "docks_after": 43
+      },
+      {
+        "month": "2023-01",
+        "station_id": "473",
+        "prev_time": "2023-01-03T08:20:23.000000Z",
+        "time": "2023-01-03T08:22:22.000000Z",
+        "seconds": 119.0,
+        "bike_change": -5,
+        "dock_change": 5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -5,
+        "bikes_before": 61,
+        "docks_before": 0,
+        "bikes_after": 56,
+        "docks_after": 5
+      },
+      {
+        "month": "2023-01",
+        "station_id": "3664",
+        "prev_time": "2023-01-10T14:14:22.000000Z",
+        "time": "2023-01-10T14:16:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": -7,
+        "dock_change": 7,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -7,
+        "bikes_before": 23,
+        "docks_before": 0,
+        "bikes_after": 16,
+        "docks_after": 7
+      },
+      {
+        "month": "2023-02",
+        "station_id": "66dddd28-0aca-11e7-82f6-3863bb44ef7c",
+        "prev_time": "2023-02-09T04:34:22.000000Z",
+        "time": "2023-02-09T04:36:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": -7,
+        "dock_change": 7,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -7,
+        "bikes_before": 14,
+        "docks_before": 0,
+        "bikes_after": 7,
+        "docks_after": 7
+      },
+      {
+        "month": "2023-02",
+        "station_id": "f417d8da-0f15-49b0-9e3c-3c3e55c2691d",
+        "prev_time": "2023-02-09T17:14:22.000000Z",
+        "time": "2023-02-09T17:16:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 6,
+        "dock_change": -6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 6,
+        "bikes_before": 0,
+        "docks_before": 22,
+        "bikes_after": 6,
+        "docks_after": 16
+      },
+      {
+        "month": "2023-02",
+        "station_id": "655b0878-c22b-4f8c-8675-21bf30d1eebf",
+        "prev_time": "2023-02-10T09:08:22.000000Z",
+        "time": "2023-02-10T09:10:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": -6,
+        "dock_change": 6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -6,
+        "bikes_before": 13,
+        "docks_before": 0,
+        "bikes_after": 7,
+        "docks_after": 6
+      }
+    ]
+  },
+  {
+    "year": 2024,
+    "raw_readings": 584142733,
+    "raw_first_utc": "2024-01-01T00:00:22.000000Z",
+    "raw_last_utc": "2024-12-31T23:58:22.000000Z",
+    "hourly_rounded_readings": 0,
+    "status": "scanned",
+    "exposure": {
+      "intervals": 579872011,
+      "eligible_intervals": 382038601
+    },
+    "coverage": [
+      {
+        "month": "2024-01",
+        "geography": "JC",
+        "endpoints": 101334,
+        "mapped": 101147
+      },
+      {
+        "month": "2024-01",
+        "geography": "NYC",
+        "endpoints": 3775993,
+        "mapped": 3757490
+      },
+      {
+        "month": "2024-02",
+        "geography": "JC",
+        "endpoints": 111223,
+        "mapped": 111086
+      },
+      {
+        "month": "2024-02",
+        "geography": "NYC",
+        "endpoints": 4243007,
+        "mapped": 4235537
+      },
+      {
+        "month": "2024-03",
+        "geography": "JC",
+        "endpoints": 131152,
+        "mapped": 130824
+      },
+      {
+        "month": "2024-03",
+        "geography": "NYC",
+        "endpoints": 5326711,
+        "mapped": 5316739
+      },
+      {
+        "month": "2024-04",
+        "geography": "JC",
+        "endpoints": 158242,
+        "mapped": 157994
+      },
+      {
+        "month": "2024-04",
+        "geography": "NYC",
+        "endpoints": 6434020,
+        "mapped": 6423134
+      },
+      {
+        "month": "2024-05",
+        "geography": "JC",
+        "endpoints": 194962,
+        "mapped": 194617
+      },
+      {
+        "month": "2024-05",
+        "geography": "NYC",
+        "endpoints": 8269010,
+        "mapped": 8243751
+      },
+      {
+        "month": "2024-06",
+        "geography": "JC",
+        "endpoints": 222243,
+        "mapped": 221673
+      },
+      {
+        "month": "2024-06",
+        "geography": "NYC",
+        "endpoints": 9566511,
+        "mapped": 9482115
+      },
+      {
+        "month": "2024-07",
+        "geography": "JC",
+        "endpoints": 224883,
+        "mapped": 224394
+      },
+      {
+        "month": "2024-07",
+        "geography": "NYC",
+        "endpoints": 9445848,
+        "mapped": 9425470
+      },
+      {
+        "month": "2024-08",
+        "geography": "JC",
+        "endpoints": 212907,
+        "mapped": 212518
+      },
+      {
+        "month": "2024-08",
+        "geography": "NYC",
+        "endpoints": 9207517,
+        "mapped": 9175835
+      },
+      {
+        "month": "2024-09",
+        "geography": "JC",
+        "endpoints": 231112,
+        "mapped": 230832
+      },
+      {
+        "month": "2024-09",
+        "geography": "NYC",
+        "endpoints": 9995186,
+        "mapped": 9973143
+      },
+      {
+        "month": "2024-10",
+        "geography": "JC",
+        "endpoints": 236616,
+        "mapped": 236324
+      },
+      {
+        "month": "2024-10",
+        "geography": "NYC",
+        "endpoints": 10300771,
+        "mapped": 10278526
+      },
+      {
+        "month": "2024-11",
+        "geography": "JC",
+        "endpoints": 170579,
+        "mapped": 170358
+      },
+      {
+        "month": "2024-11",
+        "geography": "NYC",
+        "endpoints": 7419363,
+        "mapped": 7403825
+      },
+      {
+        "month": "2024-12",
+        "geography": "JC",
+        "endpoints": 109664,
+        "mapped": 109498
+      },
+      {
+        "month": "2024-12",
+        "geography": "NYC",
+        "endpoints": 4622278,
+        "mapped": 4612777
+      }
+    ],
+    "counts": [
+      {
+        "month": "2024-01",
+        "direction": "addition",
+        "residual_intervals": 5786,
+        "quiet": 4519,
+        "buffered": 2084,
+        "from_empty_or_full": 31,
+        "threshold": 3
+      },
+      {
+        "month": "2024-01",
+        "direction": "removal",
+        "residual_intervals": 4293,
+        "quiet": 3184,
+        "buffered": 922,
+        "from_empty_or_full": 16,
+        "threshold": 3
+      },
+      {
+        "month": "2024-02",
+        "direction": "addition",
+        "residual_intervals": 6475,
+        "quiet": 4713,
+        "buffered": 1799,
+        "from_empty_or_full": 38,
+        "threshold": 3
+      },
+      {
+        "month": "2024-02",
+        "direction": "removal",
+        "residual_intervals": 4823,
+        "quiet": 3324,
+        "buffered": 751,
+        "from_empty_or_full": 20,
+        "threshold": 3
+      },
+      {
+        "month": "2024-03",
+        "direction": "addition",
+        "residual_intervals": 9932,
+        "quiet": 6710,
+        "buffered": 2312,
+        "from_empty_or_full": 46,
+        "threshold": 3
+      },
+      {
+        "month": "2024-03",
+        "direction": "removal",
+        "residual_intervals": 7727,
+        "quiet": 4973,
+        "buffered": 1177,
+        "from_empty_or_full": 39,
+        "threshold": 3
+      },
+      {
+        "month": "2024-04",
+        "direction": "addition",
+        "residual_intervals": 13123,
+        "quiet": 8359,
+        "buffered": 2561,
+        "from_empty_or_full": 56,
+        "threshold": 3
+      },
+      {
+        "month": "2024-04",
+        "direction": "removal",
+        "residual_intervals": 10840,
+        "quiet": 6667,
+        "buffered": 1271,
+        "from_empty_or_full": 58,
+        "threshold": 3
+      },
+      {
+        "month": "2024-05",
+        "direction": "addition",
+        "residual_intervals": 17468,
+        "quiet": 10279,
+        "buffered": 2672,
+        "from_empty_or_full": 75,
+        "threshold": 3
+      },
+      {
+        "month": "2024-05",
+        "direction": "removal",
+        "residual_intervals": 14636,
+        "quiet": 8363,
+        "buffered": 1485,
+        "from_empty_or_full": 60,
+        "threshold": 3
+      },
+      {
+        "month": "2024-06",
+        "direction": "addition",
+        "residual_intervals": 22245,
+        "quiet": 12756,
+        "buffered": 3087,
+        "from_empty_or_full": 109,
+        "threshold": 3
+      },
+      {
+        "month": "2024-06",
+        "direction": "removal",
+        "residual_intervals": 19120,
+        "quiet": 10613,
+        "buffered": 1741,
+        "from_empty_or_full": 77,
+        "threshold": 3
+      },
+      {
+        "month": "2024-07",
+        "direction": "addition",
+        "residual_intervals": 17923,
+        "quiet": 10791,
+        "buffered": 2302,
+        "from_empty_or_full": 74,
+        "threshold": 3
+      },
+      {
+        "month": "2024-07",
+        "direction": "removal",
+        "residual_intervals": 14575,
+        "quiet": 8453,
+        "buffered": 1069,
+        "from_empty_or_full": 35,
+        "threshold": 3
+      },
+      {
+        "month": "2024-08",
+        "direction": "addition",
+        "residual_intervals": 19643,
+        "quiet": 11889,
+        "buffered": 2455,
+        "from_empty_or_full": 66,
+        "threshold": 3
+      },
+      {
+        "month": "2024-08",
+        "direction": "removal",
+        "residual_intervals": 16474,
+        "quiet": 9700,
+        "buffered": 1233,
+        "from_empty_or_full": 55,
+        "threshold": 3
+      },
+      {
+        "month": "2024-09",
+        "direction": "addition",
+        "residual_intervals": 20265,
+        "quiet": 11463,
+        "buffered": 2538,
+        "from_empty_or_full": 57,
+        "threshold": 3
+      },
+      {
+        "month": "2024-09",
+        "direction": "removal",
+        "residual_intervals": 17328,
+        "quiet": 9444,
+        "buffered": 1239,
+        "from_empty_or_full": 49,
+        "threshold": 3
+      },
+      {
+        "month": "2024-10",
+        "direction": "addition",
+        "residual_intervals": 17157,
+        "quiet": 9758,
+        "buffered": 1793,
+        "from_empty_or_full": 56,
+        "threshold": 3
+      },
+      {
+        "month": "2024-10",
+        "direction": "removal",
+        "residual_intervals": 14378,
+        "quiet": 7661,
+        "buffered": 753,
+        "from_empty_or_full": 19,
+        "threshold": 3
+      },
+      {
+        "month": "2024-11",
+        "direction": "addition",
+        "residual_intervals": 12089,
+        "quiet": 7384,
+        "buffered": 2033,
+        "from_empty_or_full": 35,
+        "threshold": 3
+      },
+      {
+        "month": "2024-11",
+        "direction": "removal",
+        "residual_intervals": 9637,
+        "quiet": 5568,
+        "buffered": 905,
+        "from_empty_or_full": 30,
+        "threshold": 3
+      },
+      {
+        "month": "2024-12",
+        "direction": "addition",
+        "residual_intervals": 5591,
+        "quiet": 4116,
+        "buffered": 1529,
+        "from_empty_or_full": 26,
+        "threshold": 3
+      },
+      {
+        "month": "2024-12",
+        "direction": "removal",
+        "residual_intervals": 4323,
+        "quiet": 2968,
+        "buffered": 573,
+        "from_empty_or_full": 12,
+        "threshold": 3
+      },
+      {
+        "month": "2024-01",
+        "direction": "addition",
+        "residual_intervals": 894,
+        "quiet": 645,
+        "buffered": 502,
+        "from_empty_or_full": 9,
+        "threshold": 5
+      },
+      {
+        "month": "2024-01",
+        "direction": "removal",
+        "residual_intervals": 436,
+        "quiet": 221,
+        "buffered": 138,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2024-02",
+        "direction": "addition",
+        "residual_intervals": 808,
+        "quiet": 433,
+        "buffered": 312,
+        "from_empty_or_full": 10,
+        "threshold": 5
+      },
+      {
+        "month": "2024-02",
+        "direction": "removal",
+        "residual_intervals": 459,
+        "quiet": 154,
+        "buffered": 76,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2024-03",
+        "direction": "addition",
+        "residual_intervals": 1425,
+        "quiet": 609,
+        "buffered": 407,
+        "from_empty_or_full": 8,
+        "threshold": 5
+      },
+      {
+        "month": "2024-03",
+        "direction": "removal",
+        "residual_intervals": 867,
+        "quiet": 235,
+        "buffered": 101,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2024-04",
+        "direction": "addition",
+        "residual_intervals": 1960,
+        "quiet": 628,
+        "buffered": 336,
+        "from_empty_or_full": 10,
+        "threshold": 5
+      },
+      {
+        "month": "2024-04",
+        "direction": "removal",
+        "residual_intervals": 1280,
+        "quiet": 227,
+        "buffered": 67,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2024-05",
+        "direction": "addition",
+        "residual_intervals": 2631,
+        "quiet": 703,
+        "buffered": 332,
+        "from_empty_or_full": 5,
+        "threshold": 5
+      },
+      {
+        "month": "2024-05",
+        "direction": "removal",
+        "residual_intervals": 1836,
+        "quiet": 292,
+        "buffered": 62,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2024-06",
+        "direction": "addition",
+        "residual_intervals": 3574,
+        "quiet": 842,
+        "buffered": 360,
+        "from_empty_or_full": 17,
+        "threshold": 5
+      },
+      {
+        "month": "2024-06",
+        "direction": "removal",
+        "residual_intervals": 2661,
+        "quiet": 376,
+        "buffered": 63,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2024-07",
+        "direction": "addition",
+        "residual_intervals": 2616,
+        "quiet": 743,
+        "buffered": 300,
+        "from_empty_or_full": 22,
+        "threshold": 5
+      },
+      {
+        "month": "2024-07",
+        "direction": "removal",
+        "residual_intervals": 1733,
+        "quiet": 296,
+        "buffered": 61,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2024-08",
+        "direction": "addition",
+        "residual_intervals": 2832,
+        "quiet": 764,
+        "buffered": 287,
+        "from_empty_or_full": 13,
+        "threshold": 5
+      },
+      {
+        "month": "2024-08",
+        "direction": "removal",
+        "residual_intervals": 1938,
+        "quiet": 285,
+        "buffered": 62,
+        "from_empty_or_full": 4,
+        "threshold": 5
+      },
+      {
+        "month": "2024-09",
+        "direction": "addition",
+        "residual_intervals": 2917,
+        "quiet": 677,
+        "buffered": 327,
+        "from_empty_or_full": 7,
+        "threshold": 5
+      },
+      {
+        "month": "2024-09",
+        "direction": "removal",
+        "residual_intervals": 2289,
+        "quiet": 295,
+        "buffered": 51,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2024-10",
+        "direction": "addition",
+        "residual_intervals": 2037,
+        "quiet": 676,
+        "buffered": 338,
+        "from_empty_or_full": 18,
+        "threshold": 5
+      },
+      {
+        "month": "2024-10",
+        "direction": "removal",
+        "residual_intervals": 1362,
+        "quiet": 268,
+        "buffered": 76,
+        "from_empty_or_full": 4,
+        "threshold": 5
+      },
+      {
+        "month": "2024-11",
+        "direction": "addition",
+        "residual_intervals": 1574,
+        "quiet": 535,
+        "buffered": 315,
+        "from_empty_or_full": 7,
+        "threshold": 5
+      },
+      {
+        "month": "2024-11",
+        "direction": "removal",
+        "residual_intervals": 990,
+        "quiet": 180,
+        "buffered": 51,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2024-12",
+        "direction": "addition",
+        "residual_intervals": 671,
+        "quiet": 396,
+        "buffered": 282,
+        "from_empty_or_full": 6,
+        "threshold": 5
+      },
+      {
+        "month": "2024-12",
+        "direction": "removal",
+        "residual_intervals": 325,
+        "quiet": 87,
+        "buffered": 42,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2024-01",
+        "direction": "addition",
+        "residual_intervals": 10,
+        "quiet": 8,
+        "buffered": 5,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-01",
+        "direction": "removal",
+        "residual_intervals": 11,
+        "quiet": 9,
+        "buffered": 8,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-02",
+        "direction": "addition",
+        "residual_intervals": 5,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-02",
+        "direction": "removal",
+        "residual_intervals": 5,
+        "quiet": 4,
+        "buffered": 4,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-03",
+        "direction": "addition",
+        "residual_intervals": 9,
+        "quiet": 5,
+        "buffered": 3,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-03",
+        "direction": "removal",
+        "residual_intervals": 7,
+        "quiet": 3,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-04",
+        "direction": "addition",
+        "residual_intervals": 7,
+        "quiet": 1,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-04",
+        "direction": "removal",
+        "residual_intervals": 20,
+        "quiet": 8,
+        "buffered": 7,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-05",
+        "direction": "addition",
+        "residual_intervals": 20,
+        "quiet": 7,
+        "buffered": 3,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-05",
+        "direction": "removal",
+        "residual_intervals": 14,
+        "quiet": 6,
+        "buffered": 4,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2024-06",
+        "direction": "addition",
+        "residual_intervals": 59,
+        "quiet": 18,
+        "buffered": 6,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-06",
+        "direction": "removal",
+        "residual_intervals": 29,
+        "quiet": 6,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-07",
+        "direction": "addition",
+        "residual_intervals": 59,
+        "quiet": 20,
+        "buffered": 7,
+        "from_empty_or_full": 2,
+        "threshold": 10
+      },
+      {
+        "month": "2024-07",
+        "direction": "removal",
+        "residual_intervals": 21,
+        "quiet": 2,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-08",
+        "direction": "addition",
+        "residual_intervals": 48,
+        "quiet": 16,
+        "buffered": 3,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2024-08",
+        "direction": "removal",
+        "residual_intervals": 21,
+        "quiet": 3,
+        "buffered": 3,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-09",
+        "direction": "addition",
+        "residual_intervals": 31,
+        "quiet": 7,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-09",
+        "direction": "removal",
+        "residual_intervals": 15,
+        "quiet": 4,
+        "buffered": 4,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-10",
+        "direction": "addition",
+        "residual_intervals": 27,
+        "quiet": 14,
+        "buffered": 5,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-10",
+        "direction": "removal",
+        "residual_intervals": 16,
+        "quiet": 9,
+        "buffered": 6,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2024-11",
+        "direction": "addition",
+        "residual_intervals": 14,
+        "quiet": 8,
+        "buffered": 3,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-11",
+        "direction": "removal",
+        "residual_intervals": 12,
+        "quiet": 4,
+        "buffered": 2,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-12",
+        "direction": "addition",
+        "residual_intervals": 6,
+        "quiet": 3,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2024-12",
+        "direction": "removal",
+        "residual_intervals": 6,
+        "quiet": 6,
+        "buffered": 4,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      }
+    ],
+    "candidate_total": 4948,
+    "examples": [
+      {
+        "month": "2024-01",
+        "station_id": "8ea09819-cd88-4732-b047-c0549f0b370f",
+        "prev_time": "2024-01-03T20:16:22.000000Z",
+        "time": "2024-01-03T20:18:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": -7,
+        "dock_change": 7,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": -7,
+        "bikes_before": 29,
+        "docks_before": 0,
+        "bikes_after": 22,
+        "docks_after": 7
+      },
+      {
+        "month": "2024-01",
+        "station_id": "cae4f2f4-9642-474c-95cc-6cc07592f120",
+        "prev_time": "2024-01-05T07:34:22.000000Z",
+        "time": "2024-01-05T07:36:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 6,
+        "dock_change": -6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 6,
+        "bikes_before": 0,
+        "docks_before": 32,
+        "bikes_after": 6,
+        "docks_after": 26
+      },
+      {
+        "month": "2024-01",
+        "station_id": "8ea09819-cd88-4732-b047-c0549f0b370f",
+        "prev_time": "2024-01-05T18:18:22.000000Z",
+        "time": "2024-01-05T18:20:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 6,
+        "dock_change": -6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 6,
+        "bikes_before": 0,
+        "docks_before": 29,
+        "bikes_after": 6,
+        "docks_after": 23
+      },
+      {
+        "month": "2024-01",
+        "station_id": "8ea09819-cd88-4732-b047-c0549f0b370f",
+        "prev_time": "2024-01-10T18:32:22.000000Z",
+        "time": "2024-01-10T18:34:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 7,
+        "dock_change": -7,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 7,
+        "bikes_before": 0,
+        "docks_before": 28,
+        "bikes_after": 7,
+        "docks_after": 21
+      },
+      {
+        "month": "2024-01",
+        "station_id": "8ea09819-cd88-4732-b047-c0549f0b370f",
+        "prev_time": "2024-01-10T23:02:22.000000Z",
+        "time": "2024-01-10T23:04:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 6,
+        "dock_change": -6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 6,
+        "bikes_before": 0,
+        "docks_before": 27,
+        "bikes_after": 6,
+        "docks_after": 21
+      },
+      {
+        "month": "2024-01",
+        "station_id": "2b54cb2c-31be-4620-a13c-0fa72b58c90a",
+        "prev_time": "2024-01-12T13:40:22.000000Z",
+        "time": "2024-01-12T13:42:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 5,
+        "dock_change": -5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 5,
+        "bikes_before": 0,
+        "docks_before": 25,
+        "bikes_after": 5,
+        "docks_after": 20
+      }
+    ]
+  },
+  {
+    "year": 2025,
+    "raw_readings": 593469003,
+    "raw_first_utc": "2025-01-01T00:00:22.000000Z",
+    "raw_last_utc": "2025-12-31T23:58:22.000000Z",
+    "hourly_rounded_readings": 1664932,
+    "status": "scanned",
+    "exposure": {
+      "intervals": 585333629,
+      "eligible_intervals": 430094401
+    },
+    "coverage": [
+      {
+        "month": "2025-01",
+        "geography": "JC",
+        "endpoints": 101222,
+        "mapped": 101090
+      },
+      {
+        "month": "2025-01",
+        "geography": "NYC",
+        "endpoints": 4249016,
+        "mapped": 4241168
+      },
+      {
+        "month": "2025-02",
+        "geography": "JC",
+        "endpoints": 90512,
+        "mapped": 90385
+      },
+      {
+        "month": "2025-02",
+        "geography": "NYC",
+        "endpoints": 4062651,
+        "mapped": 4056463
+      },
+      {
+        "month": "2025-03",
+        "geography": "JC",
+        "endpoints": 146583,
+        "mapped": 146417
+      },
+      {
+        "month": "2025-03",
+        "geography": "NYC",
+        "endpoints": 6336233,
+        "mapped": 6325259
+      },
+      {
+        "month": "2025-04",
+        "geography": "JC",
+        "endpoints": 163110,
+        "mapped": 162849
+      },
+      {
+        "month": "2025-04",
+        "geography": "NYC",
+        "endpoints": 7449633,
+        "mapped": 7436401
+      },
+      {
+        "month": "2025-05",
+        "geography": "JC",
+        "endpoints": 186459,
+        "mapped": 186108
+      },
+      {
+        "month": "2025-05",
+        "geography": "NYC",
+        "endpoints": 8651450,
+        "mapped": 8634624
+      },
+      {
+        "month": "2025-06",
+        "geography": "JC",
+        "endpoints": 194252,
+        "mapped": 193863
+      },
+      {
+        "month": "2025-06",
+        "geography": "NYC",
+        "endpoints": 9518584,
+        "mapped": 9479206
+      },
+      {
+        "month": "2025-07",
+        "geography": "JC",
+        "endpoints": 215439,
+        "mapped": 215100
+      },
+      {
+        "month": "2025-07",
+        "geography": "NYC",
+        "endpoints": 9975616,
+        "mapped": 9914524
+      },
+      {
+        "month": "2025-08",
+        "geography": "JC",
+        "endpoints": 216897,
+        "mapped": 216444
+      },
+      {
+        "month": "2025-08",
+        "geography": "NYC",
+        "endpoints": 10243707,
+        "mapped": 10188447
+      },
+      {
+        "month": "2025-09",
+        "geography": "JC",
+        "endpoints": 232142,
+        "mapped": 231655
+      },
+      {
+        "month": "2025-09",
+        "geography": "NYC",
+        "endpoints": 10574602,
+        "mapped": 10522392
+      },
+      {
+        "month": "2025-10",
+        "geography": "JC",
+        "endpoints": 208412,
+        "mapped": 207790
+      },
+      {
+        "month": "2025-10",
+        "geography": "NYC",
+        "endpoints": 9464258,
+        "mapped": 9410422
+      },
+      {
+        "month": "2025-11",
+        "geography": "JC",
+        "endpoints": 153432,
+        "mapped": 152963
+      },
+      {
+        "month": "2025-11",
+        "geography": "NYC",
+        "endpoints": 6833144,
+        "mapped": 6795110
+      },
+      {
+        "month": "2025-12",
+        "geography": "JC",
+        "endpoints": 96959,
+        "mapped": 96353
+      },
+      {
+        "month": "2025-12",
+        "geography": "NYC",
+        "endpoints": 4183369,
+        "mapped": 4158768
+      }
+    ],
+    "counts": [
+      {
+        "month": "2025-01",
+        "direction": "addition",
+        "residual_intervals": 4628,
+        "quiet": 3551,
+        "buffered": 1280,
+        "from_empty_or_full": 21,
+        "threshold": 3
+      },
+      {
+        "month": "2025-01",
+        "direction": "removal",
+        "residual_intervals": 3354,
+        "quiet": 2433,
+        "buffered": 380,
+        "from_empty_or_full": 4,
+        "threshold": 3
+      },
+      {
+        "month": "2025-02",
+        "direction": "addition",
+        "residual_intervals": 4288,
+        "quiet": 3121,
+        "buffered": 966,
+        "from_empty_or_full": 21,
+        "threshold": 3
+      },
+      {
+        "month": "2025-02",
+        "direction": "removal",
+        "residual_intervals": 3496,
+        "quiet": 2396,
+        "buffered": 427,
+        "from_empty_or_full": 11,
+        "threshold": 3
+      },
+      {
+        "month": "2025-03",
+        "direction": "addition",
+        "residual_intervals": 8382,
+        "quiet": 5523,
+        "buffered": 1458,
+        "from_empty_or_full": 41,
+        "threshold": 3
+      },
+      {
+        "month": "2025-03",
+        "direction": "removal",
+        "residual_intervals": 6708,
+        "quiet": 4155,
+        "buffered": 606,
+        "from_empty_or_full": 33,
+        "threshold": 3
+      },
+      {
+        "month": "2025-04",
+        "direction": "addition",
+        "residual_intervals": 11271,
+        "quiet": 6951,
+        "buffered": 1542,
+        "from_empty_or_full": 60,
+        "threshold": 3
+      },
+      {
+        "month": "2025-04",
+        "direction": "removal",
+        "residual_intervals": 9111,
+        "quiet": 5366,
+        "buffered": 555,
+        "from_empty_or_full": 21,
+        "threshold": 3
+      },
+      {
+        "month": "2025-05",
+        "direction": "addition",
+        "residual_intervals": 14742,
+        "quiet": 8970,
+        "buffered": 1807,
+        "from_empty_or_full": 47,
+        "threshold": 3
+      },
+      {
+        "month": "2025-05",
+        "direction": "removal",
+        "residual_intervals": 11736,
+        "quiet": 6720,
+        "buffered": 576,
+        "from_empty_or_full": 17,
+        "threshold": 3
+      },
+      {
+        "month": "2025-06",
+        "direction": "addition",
+        "residual_intervals": 15316,
+        "quiet": 9297,
+        "buffered": 1984,
+        "from_empty_or_full": 57,
+        "threshold": 3
+      },
+      {
+        "month": "2025-06",
+        "direction": "removal",
+        "residual_intervals": 12180,
+        "quiet": 6992,
+        "buffered": 806,
+        "from_empty_or_full": 32,
+        "threshold": 3
+      },
+      {
+        "month": "2025-07",
+        "direction": "addition",
+        "residual_intervals": 16599,
+        "quiet": 10048,
+        "buffered": 2315,
+        "from_empty_or_full": 55,
+        "threshold": 3
+      },
+      {
+        "month": "2025-07",
+        "direction": "removal",
+        "residual_intervals": 12836,
+        "quiet": 7343,
+        "buffered": 865,
+        "from_empty_or_full": 25,
+        "threshold": 3
+      },
+      {
+        "month": "2025-08",
+        "direction": "addition",
+        "residual_intervals": 18608,
+        "quiet": 11463,
+        "buffered": 2532,
+        "from_empty_or_full": 66,
+        "threshold": 3
+      },
+      {
+        "month": "2025-08",
+        "direction": "removal",
+        "residual_intervals": 14351,
+        "quiet": 8214,
+        "buffered": 825,
+        "from_empty_or_full": 40,
+        "threshold": 3
+      },
+      {
+        "month": "2025-09",
+        "direction": "addition",
+        "residual_intervals": 17798,
+        "quiet": 9895,
+        "buffered": 1805,
+        "from_empty_or_full": 61,
+        "threshold": 3
+      },
+      {
+        "month": "2025-09",
+        "direction": "removal",
+        "residual_intervals": 14279,
+        "quiet": 7482,
+        "buffered": 590,
+        "from_empty_or_full": 13,
+        "threshold": 3
+      },
+      {
+        "month": "2025-10",
+        "direction": "addition",
+        "residual_intervals": 15722,
+        "quiet": 9260,
+        "buffered": 2108,
+        "from_empty_or_full": 64,
+        "threshold": 3
+      },
+      {
+        "month": "2025-10",
+        "direction": "removal",
+        "residual_intervals": 12895,
+        "quiet": 7193,
+        "buffered": 796,
+        "from_empty_or_full": 29,
+        "threshold": 3
+      },
+      {
+        "month": "2025-11",
+        "direction": "addition",
+        "residual_intervals": 8820,
+        "quiet": 5688,
+        "buffered": 1423,
+        "from_empty_or_full": 41,
+        "threshold": 3
+      },
+      {
+        "month": "2025-11",
+        "direction": "removal",
+        "residual_intervals": 7052,
+        "quiet": 4316,
+        "buffered": 475,
+        "from_empty_or_full": 19,
+        "threshold": 3
+      },
+      {
+        "month": "2025-12",
+        "direction": "addition",
+        "residual_intervals": 4437,
+        "quiet": 3316,
+        "buffered": 1197,
+        "from_empty_or_full": 32,
+        "threshold": 3
+      },
+      {
+        "month": "2025-12",
+        "direction": "removal",
+        "residual_intervals": 3090,
+        "quiet": 2147,
+        "buffered": 260,
+        "from_empty_or_full": 3,
+        "threshold": 3
+      },
+      {
+        "month": "2025-01",
+        "direction": "addition",
+        "residual_intervals": 554,
+        "quiet": 350,
+        "buffered": 267,
+        "from_empty_or_full": 7,
+        "threshold": 5
+      },
+      {
+        "month": "2025-01",
+        "direction": "removal",
+        "residual_intervals": 187,
+        "quiet": 61,
+        "buffered": 20,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2025-02",
+        "direction": "addition",
+        "residual_intervals": 500,
+        "quiet": 292,
+        "buffered": 226,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2025-02",
+        "direction": "removal",
+        "residual_intervals": 263,
+        "quiet": 74,
+        "buffered": 39,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2025-03",
+        "direction": "addition",
+        "residual_intervals": 1021,
+        "quiet": 417,
+        "buffered": 264,
+        "from_empty_or_full": 8,
+        "threshold": 5
+      },
+      {
+        "month": "2025-03",
+        "direction": "removal",
+        "residual_intervals": 607,
+        "quiet": 106,
+        "buffered": 24,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2025-04",
+        "direction": "addition",
+        "residual_intervals": 1428,
+        "quiet": 475,
+        "buffered": 240,
+        "from_empty_or_full": 9,
+        "threshold": 5
+      },
+      {
+        "month": "2025-04",
+        "direction": "removal",
+        "residual_intervals": 903,
+        "quiet": 137,
+        "buffered": 30,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2025-05",
+        "direction": "addition",
+        "residual_intervals": 1863,
+        "quiet": 605,
+        "buffered": 297,
+        "from_empty_or_full": 6,
+        "threshold": 5
+      },
+      {
+        "month": "2025-05",
+        "direction": "removal",
+        "residual_intervals": 1197,
+        "quiet": 140,
+        "buffered": 20,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2025-06",
+        "direction": "addition",
+        "residual_intervals": 1928,
+        "quiet": 560,
+        "buffered": 262,
+        "from_empty_or_full": 9,
+        "threshold": 5
+      },
+      {
+        "month": "2025-06",
+        "direction": "removal",
+        "residual_intervals": 1207,
+        "quiet": 180,
+        "buffered": 18,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2025-07",
+        "direction": "addition",
+        "residual_intervals": 2100,
+        "quiet": 630,
+        "buffered": 310,
+        "from_empty_or_full": 6,
+        "threshold": 5
+      },
+      {
+        "month": "2025-07",
+        "direction": "removal",
+        "residual_intervals": 1293,
+        "quiet": 210,
+        "buffered": 33,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2025-08",
+        "direction": "addition",
+        "residual_intervals": 2504,
+        "quiet": 748,
+        "buffered": 326,
+        "from_empty_or_full": 9,
+        "threshold": 5
+      },
+      {
+        "month": "2025-08",
+        "direction": "removal",
+        "residual_intervals": 1692,
+        "quiet": 247,
+        "buffered": 28,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2025-09",
+        "direction": "addition",
+        "residual_intervals": 2328,
+        "quiet": 583,
+        "buffered": 297,
+        "from_empty_or_full": 10,
+        "threshold": 5
+      },
+      {
+        "month": "2025-09",
+        "direction": "removal",
+        "residual_intervals": 1580,
+        "quiet": 181,
+        "buffered": 24,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2025-10",
+        "direction": "addition",
+        "residual_intervals": 2155,
+        "quiet": 673,
+        "buffered": 375,
+        "from_empty_or_full": 10,
+        "threshold": 5
+      },
+      {
+        "month": "2025-10",
+        "direction": "removal",
+        "residual_intervals": 1406,
+        "quiet": 213,
+        "buffered": 32,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2025-11",
+        "direction": "addition",
+        "residual_intervals": 1069,
+        "quiet": 521,
+        "buffered": 351,
+        "from_empty_or_full": 11,
+        "threshold": 5
+      },
+      {
+        "month": "2025-11",
+        "direction": "removal",
+        "residual_intervals": 580,
+        "quiet": 132,
+        "buffered": 40,
+        "from_empty_or_full": 2,
+        "threshold": 5
+      },
+      {
+        "month": "2025-12",
+        "direction": "addition",
+        "residual_intervals": 536,
+        "quiet": 344,
+        "buffered": 263,
+        "from_empty_or_full": 11,
+        "threshold": 5
+      },
+      {
+        "month": "2025-12",
+        "direction": "removal",
+        "residual_intervals": 191,
+        "quiet": 42,
+        "buffered": 12,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2025-01",
+        "direction": "addition",
+        "residual_intervals": 1,
+        "quiet": 0,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-01",
+        "direction": "removal",
+        "residual_intervals": 1,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-02",
+        "direction": "addition",
+        "residual_intervals": 3,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-02",
+        "direction": "removal",
+        "residual_intervals": 5,
+        "quiet": 3,
+        "buffered": 3,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-03",
+        "direction": "addition",
+        "residual_intervals": 8,
+        "quiet": 0,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-03",
+        "direction": "removal",
+        "residual_intervals": 2,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-04",
+        "direction": "addition",
+        "residual_intervals": 8,
+        "quiet": 1,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-04",
+        "direction": "removal",
+        "residual_intervals": 5,
+        "quiet": 2,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-05",
+        "direction": "addition",
+        "residual_intervals": 7,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-05",
+        "direction": "removal",
+        "residual_intervals": 7,
+        "quiet": 0,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-06",
+        "direction": "addition",
+        "residual_intervals": 7,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-06",
+        "direction": "removal",
+        "residual_intervals": 5,
+        "quiet": 2,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-07",
+        "direction": "addition",
+        "residual_intervals": 9,
+        "quiet": 3,
+        "buffered": 3,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-07",
+        "direction": "removal",
+        "residual_intervals": 6,
+        "quiet": 0,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-08",
+        "direction": "addition",
+        "residual_intervals": 21,
+        "quiet": 1,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-08",
+        "direction": "removal",
+        "residual_intervals": 3,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-09",
+        "direction": "addition",
+        "residual_intervals": 12,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-09",
+        "direction": "removal",
+        "residual_intervals": 7,
+        "quiet": 3,
+        "buffered": 2,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-10",
+        "direction": "addition",
+        "residual_intervals": 6,
+        "quiet": 0,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-10",
+        "direction": "removal",
+        "residual_intervals": 3,
+        "quiet": 0,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-11",
+        "direction": "addition",
+        "residual_intervals": 10,
+        "quiet": 8,
+        "buffered": 6,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2025-11",
+        "direction": "removal",
+        "residual_intervals": 5,
+        "quiet": 3,
+        "buffered": 3,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2025-12",
+        "direction": "addition",
+        "residual_intervals": 4,
+        "quiet": 2,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      }
+    ],
+    "candidate_total": 3798,
+    "examples": [
+      {
+        "month": "2025-01",
+        "station_id": "062ffe5a-aa91-412d-8210-23d562c7e7f8",
+        "prev_time": "2025-01-01T18:36:22.000000Z",
+        "time": "2025-01-01T18:38:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 5,
+        "dock_change": -5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 5,
+        "bikes_before": 0,
+        "docks_before": 18,
+        "bikes_after": 5,
+        "docks_after": 13
+      },
+      {
+        "month": "2025-01",
+        "station_id": "66dd630c-0aca-11e7-82f6-3863bb44ef7c",
+        "prev_time": "2025-01-06T17:14:22.000000Z",
+        "time": "2025-01-06T17:16:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 5,
+        "dock_change": -5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 5,
+        "bikes_before": 0,
+        "docks_before": 16,
+        "bikes_after": 5,
+        "docks_after": 11
+      },
+      {
+        "month": "2025-01",
+        "station_id": "344064f8-e82f-40fb-b235-aff506b77ae5",
+        "prev_time": "2025-01-16T18:30:22.000000Z",
+        "time": "2025-01-16T18:32:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 8,
+        "dock_change": -8,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 8,
+        "bikes_before": 0,
+        "docks_before": 26,
+        "bikes_after": 8,
+        "docks_after": 18
+      },
+      {
+        "month": "2025-01",
+        "station_id": "1851254360969534132",
+        "prev_time": "2025-01-17T10:36:22.000000Z",
+        "time": "2025-01-17T10:38:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 5,
+        "dock_change": -5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 5,
+        "bikes_before": 0,
+        "docks_before": 22,
+        "bikes_after": 5,
+        "docks_after": 17
+      },
+      {
+        "month": "2025-01",
+        "station_id": "1abd4668-ed6b-4930-8177-17239ae75a9e",
+        "prev_time": "2025-01-22T14:10:22.000000Z",
+        "time": "2025-01-22T14:12:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 7,
+        "dock_change": -7,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 7,
+        "bikes_before": 0,
+        "docks_before": 15,
+        "bikes_after": 7,
+        "docks_after": 8
+      },
+      {
+        "month": "2025-01",
+        "station_id": "19002a4c-3229-450b-ad69-76948696e60d",
+        "prev_time": "2025-01-26T03:10:22.000000Z",
+        "time": "2025-01-26T03:12:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 5,
+        "dock_change": -5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 5,
+        "bikes_before": 0,
+        "docks_before": 16,
+        "bikes_after": 5,
+        "docks_after": 11
+      }
+    ]
+  },
+  {
+    "year": 2026,
+    "raw_readings": 469086327,
+    "raw_first_utc": "2026-01-01T00:00:22.000000Z",
+    "raw_last_utc": "2026-09-27T23:58:30.172000Z",
+    "hourly_rounded_readings": 0,
+    "status": "scanned",
+    "exposure": {
+      "intervals": 458634298,
+      "eligible_intervals": 324527709
+    },
+    "coverage": [
+      {
+        "month": "2026-01",
+        "geography": "JC",
+        "endpoints": 80081,
+        "mapped": 79256
+      },
+      {
+        "month": "2026-01",
+        "geography": "NYC",
+        "endpoints": 3632687,
+        "mapped": 3612180
+      },
+      {
+        "month": "2026-02",
+        "geography": "JC",
+        "endpoints": 51617,
+        "mapped": 51201
+      },
+      {
+        "month": "2026-02",
+        "geography": "NYC",
+        "endpoints": 2439150,
+        "mapped": 2422472
+      },
+      {
+        "month": "2026-03",
+        "geography": "JC",
+        "endpoints": 124729,
+        "mapped": 124293
+      },
+      {
+        "month": "2026-03",
+        "geography": "NYC",
+        "endpoints": 5891073,
+        "mapped": 5863680
+      },
+      {
+        "month": "2026-04",
+        "geography": "JC",
+        "endpoints": 164544,
+        "mapped": 164103
+      },
+      {
+        "month": "2026-04",
+        "geography": "NYC",
+        "endpoints": 7720742,
+        "mapped": 7689444
+      },
+      {
+        "month": "2026-05",
+        "geography": "JC",
+        "endpoints": 190709,
+        "mapped": 190353
+      },
+      {
+        "month": "2026-05",
+        "geography": "NYC",
+        "endpoints": 9390391,
+        "mapped": 9347162
+      },
+      {
+        "month": "2026-06",
+        "geography": "JC",
+        "endpoints": 219795,
+        "mapped": 219408
+      },
+      {
+        "month": "2026-06",
+        "geography": "NYC",
+        "endpoints": 10769170,
+        "mapped": 10725295
+      },
+      {
+        "month": "2026-07",
+        "geography": "JC",
+        "endpoints": 218200,
+        "mapped": 217849
+      },
+      {
+        "month": "2026-07",
+        "geography": "NYC",
+        "endpoints": 9986859,
+        "mapped": 9933781
+      },
+      {
+        "month": "2026-08",
+        "geography": "JC",
+        "endpoints": 222445,
+        "mapped": 222095
+      },
+      {
+        "month": "2026-08",
+        "geography": "NYC",
+        "endpoints": 10491567,
+        "mapped": 10448957
+      },
+      {
+        "month": "2026-09",
+        "geography": "JC",
+        "endpoints": 213245,
+        "mapped": 212912
+      },
+      {
+        "month": "2026-09",
+        "geography": "NYC",
+        "endpoints": 9965161,
+        "mapped": 9924264
+      },
+      {
+        "month": "2026-10",
+        "geography": "JC",
+        "endpoints": 222859,
+        "mapped": 0
+      },
+      {
+        "month": "2026-10",
+        "geography": "NYC",
+        "endpoints": 10175263,
+        "mapped": 0
+      },
+      {
+        "month": "2026-11",
+        "geography": "JC",
+        "endpoints": 33,
+        "mapped": 0
+      },
+      {
+        "month": "2026-11",
+        "geography": "NYC",
+        "endpoints": 1467,
+        "mapped": 0
+      }
+    ],
+    "counts": [
+      {
+        "month": "2026-01",
+        "direction": "addition",
+        "residual_intervals": 3583,
+        "quiet": 2634,
+        "buffered": 827,
+        "from_empty_or_full": 22,
+        "threshold": 3
+      },
+      {
+        "month": "2026-01",
+        "direction": "removal",
+        "residual_intervals": 2658,
+        "quiet": 1854,
+        "buffered": 210,
+        "from_empty_or_full": 7,
+        "threshold": 3
+      },
+      {
+        "month": "2026-02",
+        "direction": "addition",
+        "residual_intervals": 1881,
+        "quiet": 1532,
+        "buffered": 594,
+        "from_empty_or_full": 11,
+        "threshold": 3
+      },
+      {
+        "month": "2026-02",
+        "direction": "removal",
+        "residual_intervals": 1292,
+        "quiet": 987,
+        "buffered": 112,
+        "from_empty_or_full": 5,
+        "threshold": 3
+      },
+      {
+        "month": "2026-03",
+        "direction": "addition",
+        "residual_intervals": 7379,
+        "quiet": 4954,
+        "buffered": 1229,
+        "from_empty_or_full": 41,
+        "threshold": 3
+      },
+      {
+        "month": "2026-03",
+        "direction": "removal",
+        "residual_intervals": 5844,
+        "quiet": 3618,
+        "buffered": 311,
+        "from_empty_or_full": 8,
+        "threshold": 3
+      },
+      {
+        "month": "2026-04",
+        "direction": "addition",
+        "residual_intervals": 13398,
+        "quiet": 8077,
+        "buffered": 1801,
+        "from_empty_or_full": 67,
+        "threshold": 3
+      },
+      {
+        "month": "2026-04",
+        "direction": "removal",
+        "residual_intervals": 10920,
+        "quiet": 6174,
+        "buffered": 616,
+        "from_empty_or_full": 25,
+        "threshold": 3
+      },
+      {
+        "month": "2026-05",
+        "direction": "addition",
+        "residual_intervals": 17302,
+        "quiet": 10288,
+        "buffered": 2142,
+        "from_empty_or_full": 66,
+        "threshold": 3
+      },
+      {
+        "month": "2026-05",
+        "direction": "removal",
+        "residual_intervals": 14213,
+        "quiet": 7968,
+        "buffered": 897,
+        "from_empty_or_full": 57,
+        "threshold": 3
+      },
+      {
+        "month": "2026-06",
+        "direction": "addition",
+        "residual_intervals": 18749,
+        "quiet": 10802,
+        "buffered": 1987,
+        "from_empty_or_full": 74,
+        "threshold": 3
+      },
+      {
+        "month": "2026-06",
+        "direction": "removal",
+        "residual_intervals": 15450,
+        "quiet": 8385,
+        "buffered": 733,
+        "from_empty_or_full": 34,
+        "threshold": 3
+      },
+      {
+        "month": "2026-07",
+        "direction": "addition",
+        "residual_intervals": 17742,
+        "quiet": 10599,
+        "buffered": 2476,
+        "from_empty_or_full": 68,
+        "threshold": 3
+      },
+      {
+        "month": "2026-07",
+        "direction": "removal",
+        "residual_intervals": 14519,
+        "quiet": 8342,
+        "buffered": 1063,
+        "from_empty_or_full": 54,
+        "threshold": 3
+      },
+      {
+        "month": "2026-08",
+        "direction": "addition",
+        "residual_intervals": 22097,
+        "quiet": 13002,
+        "buffered": 3047,
+        "from_empty_or_full": 80,
+        "threshold": 3
+      },
+      {
+        "month": "2026-08",
+        "direction": "removal",
+        "residual_intervals": 18511,
+        "quiet": 10577,
+        "buffered": 1454,
+        "from_empty_or_full": 82,
+        "threshold": 3
+      },
+      {
+        "month": "2026-09",
+        "direction": "addition",
+        "residual_intervals": 12305,
+        "quiet": 7090,
+        "buffered": 1291,
+        "from_empty_or_full": 38,
+        "threshold": 3
+      },
+      {
+        "month": "2026-09",
+        "direction": "removal",
+        "residual_intervals": 9365,
+        "quiet": 5110,
+        "buffered": 373,
+        "from_empty_or_full": 12,
+        "threshold": 3
+      },
+      {
+        "month": "2026-01",
+        "direction": "addition",
+        "residual_intervals": 395,
+        "quiet": 258,
+        "buffered": 212,
+        "from_empty_or_full": 6,
+        "threshold": 5
+      },
+      {
+        "month": "2026-01",
+        "direction": "removal",
+        "residual_intervals": 149,
+        "quiet": 44,
+        "buffered": 21,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2026-02",
+        "direction": "addition",
+        "residual_intervals": 167,
+        "quiet": 126,
+        "buffered": 109,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2026-02",
+        "direction": "removal",
+        "residual_intervals": 55,
+        "quiet": 21,
+        "buffered": 6,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2026-03",
+        "direction": "addition",
+        "residual_intervals": 877,
+        "quiet": 425,
+        "buffered": 285,
+        "from_empty_or_full": 8,
+        "threshold": 5
+      },
+      {
+        "month": "2026-03",
+        "direction": "removal",
+        "residual_intervals": 488,
+        "quiet": 86,
+        "buffered": 17,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2026-04",
+        "direction": "addition",
+        "residual_intervals": 1654,
+        "quiet": 607,
+        "buffered": 357,
+        "from_empty_or_full": 12,
+        "threshold": 5
+      },
+      {
+        "month": "2026-04",
+        "direction": "removal",
+        "residual_intervals": 1077,
+        "quiet": 166,
+        "buffered": 29,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2026-05",
+        "direction": "addition",
+        "residual_intervals": 2289,
+        "quiet": 672,
+        "buffered": 309,
+        "from_empty_or_full": 10,
+        "threshold": 5
+      },
+      {
+        "month": "2026-05",
+        "direction": "removal",
+        "residual_intervals": 1596,
+        "quiet": 233,
+        "buffered": 48,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2026-06",
+        "direction": "addition",
+        "residual_intervals": 2545,
+        "quiet": 641,
+        "buffered": 284,
+        "from_empty_or_full": 9,
+        "threshold": 5
+      },
+      {
+        "month": "2026-06",
+        "direction": "removal",
+        "residual_intervals": 1734,
+        "quiet": 249,
+        "buffered": 32,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2026-07",
+        "direction": "addition",
+        "residual_intervals": 2408,
+        "quiet": 681,
+        "buffered": 352,
+        "from_empty_or_full": 11,
+        "threshold": 5
+      },
+      {
+        "month": "2026-07",
+        "direction": "removal",
+        "residual_intervals": 1621,
+        "quiet": 215,
+        "buffered": 41,
+        "from_empty_or_full": 3,
+        "threshold": 5
+      },
+      {
+        "month": "2026-08",
+        "direction": "addition",
+        "residual_intervals": 3215,
+        "quiet": 772,
+        "buffered": 338,
+        "from_empty_or_full": 16,
+        "threshold": 5
+      },
+      {
+        "month": "2026-08",
+        "direction": "removal",
+        "residual_intervals": 2426,
+        "quiet": 323,
+        "buffered": 39,
+        "from_empty_or_full": 0,
+        "threshold": 5
+      },
+      {
+        "month": "2026-09",
+        "direction": "addition",
+        "residual_intervals": 1489,
+        "quiet": 477,
+        "buffered": 264,
+        "from_empty_or_full": 7,
+        "threshold": 5
+      },
+      {
+        "month": "2026-09",
+        "direction": "removal",
+        "residual_intervals": 799,
+        "quiet": 114,
+        "buffered": 23,
+        "from_empty_or_full": 1,
+        "threshold": 5
+      },
+      {
+        "month": "2026-01",
+        "direction": "removal",
+        "residual_intervals": 1,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2026-02",
+        "direction": "addition",
+        "residual_intervals": 1,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2026-03",
+        "direction": "addition",
+        "residual_intervals": 7,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2026-03",
+        "direction": "removal",
+        "residual_intervals": 1,
+        "quiet": 0,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2026-04",
+        "direction": "addition",
+        "residual_intervals": 14,
+        "quiet": 10,
+        "buffered": 8,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2026-04",
+        "direction": "removal",
+        "residual_intervals": 6,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2026-05",
+        "direction": "addition",
+        "residual_intervals": 15,
+        "quiet": 3,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2026-05",
+        "direction": "removal",
+        "residual_intervals": 4,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2026-06",
+        "direction": "addition",
+        "residual_intervals": 13,
+        "quiet": 0,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2026-06",
+        "direction": "removal",
+        "residual_intervals": 12,
+        "quiet": 4,
+        "buffered": 3,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2026-07",
+        "direction": "addition",
+        "residual_intervals": 13,
+        "quiet": 2,
+        "buffered": 2,
+        "from_empty_or_full": 1,
+        "threshold": 10
+      },
+      {
+        "month": "2026-07",
+        "direction": "removal",
+        "residual_intervals": 6,
+        "quiet": 0,
+        "buffered": 0,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2026-08",
+        "direction": "addition",
+        "residual_intervals": 20,
+        "quiet": 4,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2026-08",
+        "direction": "removal",
+        "residual_intervals": 19,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2026-09",
+        "direction": "addition",
+        "residual_intervals": 4,
+        "quiet": 2,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      },
+      {
+        "month": "2026-09",
+        "direction": "removal",
+        "residual_intervals": 2,
+        "quiet": 1,
+        "buffered": 1,
+        "from_empty_or_full": 0,
+        "threshold": 10
+      }
+    ],
+    "candidate_total": 2766,
+    "examples": [
+      {
+        "month": "2026-01",
+        "station_id": "fb180cce-96ee-4e66-b3ce-000f3db6e670",
+        "prev_time": "2026-01-05T05:34:22.000000Z",
+        "time": "2026-01-05T05:36:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 5,
+        "dock_change": -5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 5,
+        "bikes_before": 0,
+        "docks_before": 28,
+        "bikes_after": 5,
+        "docks_after": 23
+      },
+      {
+        "month": "2026-01",
+        "station_id": "5aa81a37-ea1d-4bf6-ab40-4751c6b4fb08",
+        "prev_time": "2026-01-13T19:18:22.000000Z",
+        "time": "2026-01-13T19:20:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 6,
+        "dock_change": -6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 6,
+        "bikes_before": 0,
+        "docks_before": 14,
+        "bikes_after": 6,
+        "docks_after": 8
+      },
+      {
+        "month": "2026-01",
+        "station_id": "1dacb0f6-29f5-4d1b-b910-92ffa5b4ca5d",
+        "prev_time": "2026-01-16T05:26:22.000000Z",
+        "time": "2026-01-16T05:28:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 5,
+        "dock_change": -5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 5,
+        "bikes_before": 0,
+        "docks_before": 33,
+        "bikes_after": 5,
+        "docks_after": 28
+      },
+      {
+        "month": "2026-01",
+        "station_id": "785b3e6b-dab5-4d25-afab-e2a1ef918669",
+        "prev_time": "2026-01-16T21:56:22.000000Z",
+        "time": "2026-01-16T21:58:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 5,
+        "dock_change": -5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 5,
+        "bikes_before": 0,
+        "docks_before": 22,
+        "bikes_after": 5,
+        "docks_after": 17
+      },
+      {
+        "month": "2026-01",
+        "station_id": "ed1199e4-d9a6-4d9e-8c81-62bcd7510a11",
+        "prev_time": "2026-01-17T05:22:22.000000Z",
+        "time": "2026-01-17T05:24:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 5,
+        "dock_change": -5,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 5,
+        "bikes_before": 0,
+        "docks_before": 28,
+        "bikes_after": 5,
+        "docks_after": 23
+      },
+      {
+        "month": "2026-01",
+        "station_id": "22e38a04-e70d-4484-bbf3-f6e8c64fdbd4",
+        "prev_time": "2026-01-22T15:26:22.000000Z",
+        "time": "2026-01-22T15:28:22.000000Z",
+        "seconds": 120.0,
+        "bike_change": 6,
+        "dock_change": -6,
+        "recorded_trip_events": 0,
+        "padded_trip_events": 0,
+        "net_recorded_trips": 0,
+        "residual": 6,
+        "bikes_before": 0,
+        "docks_before": 19,
+        "bikes_after": 6,
+        "docks_after": 13
+      }
+    ]
+  }
+]

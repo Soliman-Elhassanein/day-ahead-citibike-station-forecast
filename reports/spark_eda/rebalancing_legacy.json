@@ -1,0 +1,134 @@
+{
+  "archive_groups": [
+    {
+      "group": "JC/2015",
+      "csv_parts": 4
+    },
+    {
+      "group": "JC/2016",
+      "csv_parts": 12
+    },
+    {
+      "group": "JC/2017",
+      "csv_parts": 12
+    },
+    {
+      "group": "JC/2018",
+      "csv_parts": 12
+    },
+    {
+      "group": "JC/2019",
+      "csv_parts": 12
+    },
+    {
+      "group": "JC/2020",
+      "csv_parts": 12
+    },
+    {
+      "group": "JC/2021",
+      "csv_parts": 1
+    },
+    {
+      "group": "NYC/2013",
+      "csv_parts": 10
+    },
+    {
+      "group": "NYC/2014",
+      "csv_parts": 12
+    },
+    {
+      "group": "NYC/2015",
+      "csv_parts": 16
+    },
+    {
+      "group": "NYC/2016",
+      "csv_parts": 20
+    },
+    {
+      "group": "NYC/2017",
+      "csv_parts": 20
+    },
+    {
+      "group": "NYC/2018",
+      "csv_parts": 21
+    },
+    {
+      "group": "NYC/2019",
+      "csv_parts": 26
+    }
+  ],
+  "annual": [
+    {
+      "year": 2013,
+      "usable_source_rides": 5614888,
+      "comparable_pairs_up_to_2h": 3250379,
+      "gaps_up_to_15m": 16302,
+      "gaps_up_to_1h": 107975,
+      "gaps_up_to_2h": 191539
+    },
+    {
+      "year": 2014,
+      "usable_source_rides": 8081216,
+      "comparable_pairs_up_to_2h": 4629571,
+      "gaps_up_to_15m": 28111,
+      "gaps_up_to_1h": 197089,
+      "gaps_up_to_2h": 323294
+    },
+    {
+      "year": 2015,
+      "usable_source_rides": 9990775,
+      "comparable_pairs_up_to_2h": 5991556,
+      "gaps_up_to_15m": 6507,
+      "gaps_up_to_1h": 52229,
+      "gaps_up_to_2h": 102288
+    },
+    {
+      "year": 2016,
+      "usable_source_rides": 14093154,
+      "comparable_pairs_up_to_2h": 8417930,
+      "gaps_up_to_15m": 2131,
+      "gaps_up_to_1h": 30296,
+      "gaps_up_to_2h": 72533
+    },
+    {
+      "year": 2017,
+      "usable_source_rides": 16659536,
+      "comparable_pairs_up_to_2h": 10038153,
+      "gaps_up_to_15m": 2034,
+      "gaps_up_to_1h": 28415,
+      "gaps_up_to_2h": 62792
+    },
+    {
+      "year": 2018,
+      "usable_source_rides": 17902231,
+      "comparable_pairs_up_to_2h": 10725340,
+      "gaps_up_to_15m": 2081,
+      "gaps_up_to_1h": 28450,
+      "gaps_up_to_2h": 64010
+    },
+    {
+      "year": 2019,
+      "usable_source_rides": 20956644,
+      "comparable_pairs_up_to_2h": 12094119,
+      "gaps_up_to_15m": 2893,
+      "gaps_up_to_1h": 30613,
+      "gaps_up_to_2h": 68909
+    },
+    {
+      "year": 2020,
+      "usable_source_rides": 323351,
+      "comparable_pairs_up_to_2h": 124391,
+      "gaps_up_to_15m": 22,
+      "gaps_up_to_1h": 632,
+      "gaps_up_to_2h": 1531
+    },
+    {
+      "year": 2021,
+      "usable_source_rides": 11624,
+      "comparable_pairs_up_to_2h": 2777,
+      "gaps_up_to_15m": 1,
+      "gaps_up_to_1h": 2,
+      "gaps_up_to_2h": 4
+    }
+  ]
+}

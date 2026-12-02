@@ -28,17 +28,18 @@ def name_key(column):
     return F.trim(F.regexp_replace(F.lower(F.trim(column)), r"\s+", " "))
 
 
-def trip_events(spark):
+def trip_events(spark, start=START, end=END, years=(2025,)):
     """Include both archives so cross-border ride endpoints can be counted."""
     paths = [
         str(path)
         for city in ("NYC", "JC")
-        for path in sorted((OUTPUT / "trips" / city / "2025").glob("normalized_*"))
+        for year in years
+        for path in sorted((OUTPUT / "trips" / city / str(year)).glob("normalized_*"))
     ]
     if not all(any(Path(p).parents[1].name == city for p in paths) for city in ("NYC", "JC")):
-        raise ValueError("Run the 2025 Spark trip profiles for both NYC and JC first")
+        raise ValueError("Run the Spark trip profiles for both NYC and JC first")
     trips = spark.read.parquet(*paths)
-    local_bounds = [F.lit(d).cast("timestamp_ntz") for d in (START, END)]
+    local_bounds = [F.lit(d).cast("timestamp_ntz") for d in (start, end)]
     sides = []
     for side, clock, flow in [("start", "started_local", -1), ("end", "ended_local", 1)]:
         time = F.col(clock)
@@ -56,11 +57,11 @@ def trip_events(spark):
     return sides[0].unionByName(sides[1])
 
 
-def station_snapshots(spark):
+def station_snapshots(spark, start=START, end=END, year=2025):
     """Keep both polling and reporting times to screen out stale observations."""
-    start, end = [F.to_utc_timestamp(F.lit(d).cast("timestamp"), NY) for d in (START, END)]
+    start, end = [F.to_utc_timestamp(F.lit(d).cast("timestamp"), NY) for d in (start, end)]
     return (
-        spark.read.parquet(str(ROOT / "data/raw/station_status/citi_bike_stations_2025.parquet"))
+        spark.read.parquet(str(ROOT / f"data/raw/station_status/citi_bike_stations_{year}.parquet"))
         .where((F.col("fetched_at") >= start) & (F.col("fetched_at") < end))
         .where(F.col("station_id").isNotNull())
         .select(
@@ -80,9 +81,9 @@ def station_snapshots(spark):
     )
 
 
-def station_matches(events, status):
+def station_matches(events, status, periods=()):
     """A week-specific mapping requires a unique name and nearby coordinates."""
-    trip_keys = ["geography", "trip_id", "name_key"]
+    trip_keys = [*periods, "geography", "trip_id", "name_key"]
     locations = (
         events.dropna(subset=[*trip_keys, "lat", "lon"])
         .groupBy(*trip_keys)
@@ -93,10 +94,10 @@ def station_matches(events, status):
     )
     station_locations = (
         status.dropna(subset=["name_key", "lat", "lon"])
-        .select("station_id", "name_key", "lat", "lon")
+        .select(*periods, "station_id", "name_key", "lat", "lon")
         .distinct()
     )
-    pairs = locations.alias("t").join(station_locations.alias("s"), "name_key")
+    pairs = locations.alias("t").join(station_locations.alias("s"), [*periods, "name_key"])
     # Local planar approximation near NYC. Only used for the 50 m screening rule.
     distance = F.sqrt(
         ((F.col("t.lat") - F.col("s.lat")) * 111_200) ** 2
@@ -104,7 +105,7 @@ def station_matches(events, status):
     )
     possible = pairs.where(distance <= MATCH_RADIUS_M).select(*trip_keys, "station_id").distinct()
     return (
-        possible.groupBy("geography", "trip_id")
+        possible.groupBy(*periods, "geography", "trip_id")
         .agg(
             F.countDistinct("station_id").alias("matches"),
             F.first("station_id").alias("station_id"),
@@ -160,6 +161,11 @@ def inventory_intervals(snapshots, events):
     dock_change = F.col("state.docks") - F.col("prev_state.docks")
     result = intervals.withColumn("bike_change", bike_change).withColumn("dock_change", dock_change)
     result = result.withColumn("residual", bike_change - F.col("net_recorded_trips"))
+    return screen_intervals(result)
+
+
+def screen_intervals(result):
+    """Apply the same state and timing checks in both analyses."""
     clean = (
         F.col("unique_state")
         & F.col("prev_unique_state")
@@ -176,7 +182,8 @@ def inventory_intervals(snapshots, events):
     for field in ["capacity", "disabled_bikes", "disabled_docks"]:
         clean = clean & (F.col(f"state.{field}") == F.col(f"prev_state.{field}"))
     return result.withColumn(
-        "eligible", F.coalesce(clean & (bike_change == -dock_change), F.lit(False))
+        "eligible",
+        F.coalesce(clean & (F.col("bike_change") == -F.col("dock_change")), F.lit(False)),
     )
 
 

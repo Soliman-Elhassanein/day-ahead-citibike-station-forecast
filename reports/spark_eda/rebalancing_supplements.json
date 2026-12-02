@@ -1,0 +1,57 @@
+[
+  {
+    "adjacent_intervals": 1810336,
+    "usable_up_to_180s": 0,
+    "raw_addition_up_to_180s": 0,
+    "raw_removal_up_to_180s": 0,
+    "usable_up_to_900s": 736054,
+    "raw_addition_up_to_900s": 1737,
+    "raw_removal_up_to_900s": 1871,
+    "source": "data/external/citi_bike_gbfs_sample_202403.parquet",
+    "clock": "last_updated"
+  },
+  {
+    "adjacent_intervals": 4931341,
+    "usable_up_to_180s": 0,
+    "raw_addition_up_to_180s": 0,
+    "raw_removal_up_to_180s": 0,
+    "usable_up_to_900s": 4931257,
+    "raw_addition_up_to_900s": 586,
+    "raw_removal_up_to_900s": 694,
+    "source": "data/external/macwright_bikesharecharts_2023/station_status_20230629_20230708.parquet",
+    "clock": "times"
+  },
+  {
+    "adjacent_intervals": 346401,
+    "usable_up_to_180s": 0,
+    "raw_addition_up_to_180s": 0,
+    "raw_removal_up_to_180s": 0,
+    "usable_up_to_900s": 174302,
+    "raw_addition_up_to_900s": 393,
+    "raw_removal_up_to_900s": 335,
+    "source": "data/external/station_source_checks_20261201/station-max-2024-Apr.parquet",
+    "clock": "committed_at_utc"
+  },
+  {
+    "adjacent_intervals": 6149564,
+    "usable_up_to_180s": 0,
+    "raw_addition_up_to_180s": 0,
+    "raw_removal_up_to_180s": 0,
+    "usable_up_to_900s": 3026820,
+    "raw_addition_up_to_900s": 4028,
+    "raw_removal_up_to_900s": 3826,
+    "source": "data/external/station_source_checks_20261201/station-max-2025-Jan.parquet",
+    "clock": "committed_at_utc"
+  },
+  {
+    "adjacent_intervals": 9292069,
+    "usable_up_to_180s": 0,
+    "raw_addition_up_to_180s": 0,
+    "raw_removal_up_to_180s": 0,
+    "usable_up_to_900s": 9279474,
+    "raw_addition_up_to_900s": 26042,
+    "raw_removal_up_to_900s": 26764,
+    "source": "data/external/station_source_checks_20261201/station-max-2026-Oct.parquet",
+    "clock": "committed_at_utc"
+  }
+]

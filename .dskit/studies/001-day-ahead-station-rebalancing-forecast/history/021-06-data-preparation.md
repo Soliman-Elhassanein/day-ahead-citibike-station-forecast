@@ -52,3 +52,5 @@ The machine has an NVIDIA RTX 5070 Ti with 16 GB VRAM. GPU acceleration was disc
 ## Exploratory rebalancing residuals
 
 EXP-002 uses a week-specific name and coordinate mapping, short poll intervals, opposite bike and dock changes, and trip-timing screens. The detailed derivation and parameters are in src/citibike_spark/rebalancing.py and EXP-002. This retrospective signal has no confirmed operator labels. Point-in-time mapping and trip delivery timestamps must be checked before using it as a forecasting feature.
+
+EXP-003 retains month-specific identity mapping and percentile coordinate checks. A minute-bucket join prunes candidate-event pairs, followed by exact boundaries and a one-minute buffer. Per-year candidate Parquet is local. Legacy trajectory gaps and supplemental clock checks stay separate from short-window candidates. No feature or target choice is adopted from this run.

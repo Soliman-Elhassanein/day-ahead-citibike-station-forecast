@@ -22,6 +22,7 @@ The large-data exploration uses **Apache Spark / PySpark** for full scans, parsi
 - `src/citibike_spark/` contains the reusable Spark ingestion and exploration code.
 - `notebooks/citibike.ipynb` explores all downloaded 2013–2026 trip records, with NYC and Jersey City separate.
 - `notebooks/station_status.ipynb` explores the 2016–2026 annual station archive and separate supplemental sources.
+- `notebooks/rebalancing.ipynb` compares candidate bike additions and removals across the available history with official monthly totals.
 - `reports/spark_eda/` holds the bounded, reproducible exploration evidence and figures.
 - `.dskit/` records the study plan, decisions, evidence, and handoff.
 

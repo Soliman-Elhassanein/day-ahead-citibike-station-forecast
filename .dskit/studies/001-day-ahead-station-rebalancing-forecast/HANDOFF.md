@@ -1,7 +1,7 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-02T13:05:11+00:00
-- Git base commit: ed40748f92dee0d81cc263f6431fd7dca20ed60a
+- Updated: 2026-12-02T14:13:04+00:00
+- Git base commit: 37d5e78ea0b02e8e3fe69a07fabafbc72d8e6661
 - Git branch: main
 - Working tree at handoff: dirty
 - Current IBM stage: 06 — Data Preparation
@@ -9,7 +9,7 @@
 
 ## Current state
 
-EXP-001 full Spark exploration and EXP-002 rebalancing pilot complete. Pilot found 70 candidate additions and six removals in July 14 to 20, 2025. Direct staff attribution needs event logs. See notebooks/rebalancing.ipynb.
+EXP-003 completed archive-wide rebalancing review. 55,020 strict short-window candidates and separate legacy and supplemental evidence. All candidate rows checked independently and all 76 pilot examples reproduced. Updated rebalancing notebook includes exact candidate windows, exposure and official July totals.
 
 ## Decisions and evidence
 
@@ -17,7 +17,7 @@ See the numbered IBM artifacts, experiment records, evidence gates, and artifact
 
 ## Blockers and unknowns
 
-Public reports aggregate staff activity. Historical station IDs differ, and the retrospective mapping and public trip release schedule cannot establish midnight feature availability.
+Timestamped staff logs remain unavailable in the public sources checked. Candidate inference is sensitive to observation cadence and threshold, and public trip delivery and retrospective station mapping limit predictive use.
 
 ## Open work and checks
 
@@ -26,8 +26,8 @@ Public reports aggregate staff activity. Historical station IDs differ, and the 
 
 ## Most recent experiment
 
-EXP-002
+EXP-003
 
 ## Exact next action
 
-Review NYC population, dated station identity and evaluation choices. For operator-event validation, obtain a station-level action sample and compare times, direction and quantities. Audit actual availability before using the pilot signal in forecasts.
+Discuss whether to retain measured inventory recovery as a proposed feature, or prioritize obtaining an operator action sample. Keep the approved shortage and overflow outcome definitions while discussing the options.

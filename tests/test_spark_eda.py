@@ -21,6 +21,7 @@ from pyspark.sql.types import (
 
 from citibike_spark.archives import extract_archive
 from citibike_spark.rebalancing import inventory_intervals
+from citibike_spark.rebalancing_history import add_trip_counts
 from citibike_spark.runtime import bounded_rows, session
 from citibike_spark.stations import station_hour
 from citibike_spark.summaries import expected_prior_hours, merge_source_hours
@@ -144,6 +145,33 @@ class SparkRulesTests(unittest.TestCase):
         self.assertEqual([row.residual for row in result], [6, -4, 1, 5])
         self.assertEqual([row.eligible for row in result], [True, True, True, False])
         self.assertFalse(result[0].quiet_boundaries)
+
+    def test_bucketed_trip_join_counts_exact_boundaries_without_fanout(self):
+        start = datetime(2025, 7, 14, tzinfo=timezone.utc)
+        jumps = self.spark.createDataFrame(
+            [("2025-07", "s", start, start + timedelta(seconds=120), 7)],
+            "month string, station_id string, prev_time timestamp, time timestamp, bike_change int",
+        )
+        events = self.spark.createDataFrame(
+            [
+                ("2025-07", "s", start + timedelta(seconds=offset), flow)
+                for offset, flow in [
+                    (-61, 1),
+                    (-60, 1),
+                    (0, 1),
+                    (119, -1),
+                    (120, 1),
+                    (180, -1),
+                    (181, 1),
+                ]
+            ],
+            "month string, station_id string, time timestamp, flow int",
+        )
+        rows = add_trip_counts(jumps, events).collect()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0].recorded_trip_events, 2)
+        self.assertEqual(rows[0].padded_trip_events, 5)
+        self.assertEqual(rows[0].residual, 7)
 
     @classmethod
     def setUpClass(cls):

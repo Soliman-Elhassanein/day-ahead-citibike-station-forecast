@@ -71,3 +71,5 @@ The 2025 feed-wide observed-hour shortage rate is 8.5914% and overflow rate 11.8
 ## Follow-up on operator activity
 
 EXP-002 used Spark to subtract recorded trip flows from inventory changes in a July 2025 week. The strict screen found 70 candidate additions and six removals, including three apparent refills from empty. The public operator report gives monthly totals. Attribution needs station action logs. See notebooks/rebalancing.ipynb and ART-034.
+
+EXP-003 extends the pilot across the downloaded years. It found 55,020 strict station-interval candidates in eligible 2019–2026 data and 60,082 separate legacy bike-trajectory gaps of 2–15 minutes. Older status timestamps and fields limit strict coverage. See ART-035 to ART-039 and the executed rebalancing notebook.

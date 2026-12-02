@@ -17,7 +17,8 @@ evidence.
 | W-006 | Proposed | W-002 | Analytic Approach | Decide probability cut-off, success criteria, measures, unmet-need definition, model, baselines, data periods and station scope | [TODO: owner decisions] |
 | W-010 | Done | — | Analytic Approach | Record owner decision to treat the study as large-data work using Spark | history/019-02-analytic-approach.md; .dskit/memory/principles.md |
 | W-011 | Done | W-010 | Data Preparation | Inspect resources, pin compatible PySpark runtime, and verify bounded Parquet read/aggregation | spark-runtime.json; requirements.txt; src/citibike_spark/runtime.py; 9 boundary checks passed on Java 21 / Spark 4.3.0 |
-
 | W-012 | Done | W-005 | Data Understanding | Search operator records and estimate candidate addition/removal intervals | EXP-002, ART-034, notebooks/rebalancing.ipynb |
+
+| W-013 | Done | W-012 | Data Understanding | Extend rebalancing tests across downloaded years and check official totals | EXP-003, ART-035–ART-039, notebooks/rebalancing.ipynb |
 
 Allowed statuses: `Proposed`, `Ready`, `In progress`, `Blocked`, `Done`, `Abandoned`.

@@ -1,0 +1,50 @@
+[
+  {
+    "month": "2019-07",
+    "staff_reported_bicycles": 191497,
+    "source": "https://d21xlh2maitm24.cloudfront.net/nyc/July-2019-Citi-Bike-Monthly-Report.pdf?mtime=20190913182531",
+    "page": 4
+  },
+  {
+    "month": "2020-07",
+    "staff_reported_bicycles": 57513,
+    "source": "https://d21xlh2maitm24.cloudfront.net/nyc/July-2020-Citi-Bike-Monthly-Report.pdf?mtime=20200818171518",
+    "page": 4
+  },
+  {
+    "month": "2021-07",
+    "staff_reported_bicycles": 74464,
+    "source": "https://mot-marketing-whitelabel-prod.s3.amazonaws.com/nyc/July-2021-Citi-Bike-Monthly-Report.pdf",
+    "page": 4
+  },
+  {
+    "month": "2022-07",
+    "staff_reported_bicycles": 66922,
+    "source": "https://mot-marketing-whitelabel-prod.s3.amazonaws.com/nyc/July-2022-Citi-Bike-Monthly-Report.pdf",
+    "page": 4
+  },
+  {
+    "month": "2023-07",
+    "staff_reported_bicycles": 58172,
+    "source": "https://mot-marketing-whitelabel-prod.s3.amazonaws.com/nyc/July-2023-Citi-Bike-Monthly-Report.pdf",
+    "page": 4
+  },
+  {
+    "month": "2024-07",
+    "staff_reported_bicycles": 44312,
+    "source": "https://mot-marketing-whitelabel-prod.s3.amazonaws.com/nyc/July-2024-Citi-Bike-Monthly-Report.pdf",
+    "page": 4
+  },
+  {
+    "month": "2025-07",
+    "staff_reported_bicycles": 105408,
+    "source": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/July-2025-Citi-Bike-Monthly-Report.pdf",
+    "page": 3
+  },
+  {
+    "month": "2026-07",
+    "staff_reported_bicycles": 104775,
+    "source": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/July-2026-Citi-Bike-Monthly-Report.pdf",
+    "page": 3
+  }
+]

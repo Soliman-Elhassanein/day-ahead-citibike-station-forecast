@@ -7,5 +7,6 @@ ones. Create records with `dskit experiment "<title>"`.
 |---|---|---|---|---|---|
 | EXP-001 | Completed | Expanded-data coverage and observable outcomes in Spark | Counts, coverage and measurement quality | 3.900B station records; 340.909M trip rows; 129.925M observed station-hours; checks passed | [EXP-001.md](EXP-001.md) |
 | EXP-002 | Completed | Infer candidate bike additions and removals | Poll-to-poll inventory residuals | 70 additions and 6 removals in the strict one-week screen | [EXP-002.md](EXP-002.md) |
+| EXP-003 | Completed | Test inventory residuals and legacy bike gaps across the archives | Counts and coverage by year | 55,020 strict intervals; eight July reports checked; pilot reproduced | [EXP-003.md](EXP-003.md) |
 
 Allowed statuses: `Planned`, `Running`, `Completed`, `Failed`, `Abandoned`.

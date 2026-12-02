@@ -323,3 +323,13 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: EXP-001 full Spark exploration and EXP-002 rebalancing pilot complete. Pilot found 70 candidate additions and six removals in July 14 to 20, 2025. Direct staff attribution needs event logs. See notebooks/rebalancing.ipynb.
+
+## 2026-12-02T14:13:04+00:00 — progress — Data Understanding
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-003 completed. Spark scanned all eligible station years, applied independent early bicycle-ID trajectory checks and reviewed five supplements. 55,020 strict candidate rows reconcile, and all 76 pilot rows reproduced. Eight July operator reports provide systemwide comparisons. Eleven tests, Ruff and fresh-kernel notebook execution passed. No forecasting target or feature change was adopted.
+
+## 2026-12-02T14:13:04+00:00 — handoff — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-003 completed archive-wide rebalancing review. 55,020 strict short-window candidates and separate legacy and supplemental evidence. All candidate rows checked independently and all 76 pilot examples reproduced. Updated rebalancing notebook includes exact candidate windows, exposure and official July totals.

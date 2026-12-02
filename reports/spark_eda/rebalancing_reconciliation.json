@@ -1,0 +1,85 @@
+{
+  "annual": {
+    "2019": {
+      "addition": 6988,
+      "removal": 2098,
+      "from_empty": 53,
+      "from_full": 12,
+      "absolute_bike_change": 56839,
+      "july_absolute_bike_change": 0,
+      "july_candidate_intervals": 0
+    },
+    "2020": {
+      "addition": 9665,
+      "removal": 2782,
+      "from_empty": 64,
+      "from_full": 26,
+      "absolute_bike_change": 83201,
+      "july_absolute_bike_change": 7694,
+      "july_candidate_intervals": 1172
+    },
+    "2021": {
+      "addition": 8515,
+      "removal": 1908,
+      "from_empty": 34,
+      "from_full": 19,
+      "absolute_bike_change": 65627,
+      "july_absolute_bike_change": 5300,
+      "july_candidate_intervals": 827
+    },
+    "2022": {
+      "addition": 6601,
+      "removal": 1247,
+      "from_empty": 34,
+      "from_full": 13,
+      "absolute_bike_change": 47365,
+      "july_absolute_bike_change": 4667,
+      "july_candidate_intervals": 778
+    },
+    "2023": {
+      "addition": 3000,
+      "removal": 704,
+      "from_empty": 95,
+      "from_full": 23,
+      "absolute_bike_change": 21470,
+      "july_absolute_bike_change": 1931,
+      "july_candidate_intervals": 339
+    },
+    "2024": {
+      "addition": 4098,
+      "removal": 850,
+      "from_empty": 132,
+      "from_full": 26,
+      "absolute_bike_change": 28532,
+      "july_absolute_bike_change": 2084,
+      "july_candidate_intervals": 361
+    },
+    "2025": {
+      "addition": 3478,
+      "removal": 320,
+      "from_empty": 97,
+      "from_full": 8,
+      "absolute_bike_change": 21475,
+      "july_absolute_bike_change": 1920,
+      "july_candidate_intervals": 343
+    },
+    "2026": {
+      "addition": 2510,
+      "removal": 256,
+      "from_empty": 82,
+      "from_full": 7,
+      "absolute_bike_change": 15803,
+      "july_absolute_bike_change": 2218,
+      "july_candidate_intervals": 393
+    }
+  },
+  "pilot_week_under_monthly_mapping": {
+    "addition": 70,
+    "removal": 6
+  },
+  "pilot_row_agreement": {
+    "matched": 76,
+    "pilot_only": 0,
+    "annual_only": 0
+  }
+}
