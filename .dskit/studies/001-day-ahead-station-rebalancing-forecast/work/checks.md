@@ -6,8 +6,8 @@ record. `Passed` without evidence fails validation.
 | ID | Gate | Status | Evidence |
 |---|---|---|---|
 | CHK-001 | Business success threshold declared | Pending | [TODO: success criteria not decided; see history/003-01-business-understanding.md] |
-| CHK-002 | Data snapshot fingerprint recorded | Passed | artifacts/manifest.md (SHA-256 for 8 trip zips and 5 station status files; ART-015 and ART-016–ART-019 cover supplemental files; ART-024–ART-029 fingerprint completed 2021–2026 annual files, with unresolved quality/reuse checks; ART-030 fingerprints the prepared exploratory snapshot; ART-031 fingerprints full-run aggregate evidence) |
-| CHK-003 | Leakage audit completed | Pending | history/020–021 and EXP-001 audit candidate fields and cutoff risks; no final feature pipeline or evaluation split exists, so a complete leakage audit is still pending |
+| CHK-002 | Data snapshot fingerprint recorded | Passed | artifacts/manifest.md (SHA-256 for 8 trip zips and 5 station status files; ART-015 and ART-016–ART-019 cover supplemental files; ART-024–ART-029 fingerprint completed 2021–2026 annual files, with unresolved quality/reuse checks; ART-030 fingerprints the prepared exploratory snapshot; ART-031 fingerprints full-run aggregate evidence; ART-034 pins the rebalancing pilot evidence) |
+| CHK-003 | Leakage audit completed | Pending | history/020–021 and EXP-001 audit candidate fields and cutoff risks; EXP-002 records retrospective mapping and trip delivery lags; no final feature pipeline or evaluation split exists, so a complete leakage audit is still pending |
 | CHK-004 | Baseline evaluated | Pending | [TODO] |
 | CHK-005 | Uncertainty reported | Pending | [TODO] |
 | CHK-006 | Evaluation links experiment IDs | Pending | [TODO] |

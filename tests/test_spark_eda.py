@@ -5,7 +5,7 @@ import json
 import tempfile
 import unittest
 import zipfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -20,6 +20,7 @@ from pyspark.sql.types import (
 )
 
 from citibike_spark.archives import extract_archive
+from citibike_spark.rebalancing import inventory_intervals
 from citibike_spark.runtime import bounded_rows, session
 from citibike_spark.stations import station_hour
 from citibike_spark.summaries import expected_prior_hours, merge_source_hours
@@ -111,6 +112,39 @@ class ArchiveTests(unittest.TestCase):
 
 
 class SparkRulesTests(unittest.TestCase):
+    def test_rebalance_residual_and_poll_boundary(self):
+        start = datetime(2025, 7, 14, tzinfo=timezone.utc)
+        polls = self.spark.createDataFrame(
+            [
+                (
+                    "station",
+                    start + timedelta(seconds=seconds),
+                    start + timedelta(seconds=seconds),
+                    bikes,
+                    20 - bikes,
+                    0,
+                    0,
+                    20,
+                    True,
+                )
+                for seconds, bikes in [(0, 0), (120, 6), (240, 1), (360, 3), (720, 8)]
+            ],
+            "station_id string, time timestamp, reported timestamp, bikes int, docks int, "
+            "disabled_bikes int, disabled_docks int, capacity int, open boolean",
+        )
+        trips = self.spark.createDataFrame(
+            [
+                ("station", start + timedelta(seconds=seconds), flow)
+                for seconds, flow in [(0, -1), (240, -1), (330, 1)]
+            ],
+            "station_id string, time timestamp, flow int",
+        )
+        result = inventory_intervals(polls, trips).orderBy("time").collect()
+        self.assertEqual([row.recorded_trip_events for row in result], [0, 1, 1, 0])
+        self.assertEqual([row.residual for row in result], [6, -4, 1, 5])
+        self.assertEqual([row.eligible for row in result], [True, True, True, False])
+        self.assertFalse(result[0].quiet_boundaries)
+
     @classmethod
     def setUpClass(cls):
         cls.spark = session(2)

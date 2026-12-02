@@ -6,5 +6,6 @@ ones. Create records with `dskit experiment "<title>"`.
 | ID | Status | Hypothesis or question | Primary measure | Result | Record |
 |---|---|---|---|---|---|
 | EXP-001 | Completed | Expanded-data coverage and observable outcomes in Spark | Counts, coverage and measurement quality | 3.900B station records; 340.909M trip rows; 129.925M observed station-hours; checks passed | [EXP-001.md](EXP-001.md) |
+| EXP-002 | Completed | Infer candidate bike additions and removals | Poll-to-poll inventory residuals | 70 additions and 6 removals in the strict one-week screen | [EXP-002.md](EXP-002.md) |
 
 Allowed statuses: `Planned`, `Running`, `Completed`, `Failed`, `Abandoned`.

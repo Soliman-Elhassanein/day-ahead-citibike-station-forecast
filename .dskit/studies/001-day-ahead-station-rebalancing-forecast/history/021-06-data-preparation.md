@@ -48,3 +48,7 @@ These are proposed features, not implemented or owner-approved model choices. On
 Historical capacity/location, nearby-station effects and weather forecasts are later candidates after identity and source checks. Observed future weather cannot stand in for a forecast available at midnight. Labels use tomorrow's observations; features use only pre-cutoff evidence.
 
 The machine has an NVIDIA RTX 5070 Ti with 16 GB VRAM. GPU acceleration was discussed as a future option, not enabled. NVIDIA's 26.10 plugin support list reaches Spark 4.2.0, while this run pins 4.3.0: https://docs.nvidia.com/cudf-spark/latest/getting-started/on-premise.html . A separate compatible environment and representative correctness/performance benchmark are needed before changing the runtime. GPU training remains a model-dependent option.
+
+## Exploratory rebalancing residuals
+
+EXP-002 uses a week-specific name and coordinate mapping, short poll intervals, opposite bike and dock changes, and trip-timing screens. The detailed derivation and parameters are in src/citibike_spark/rebalancing.py and EXP-002. This retrospective signal has no confirmed operator labels. Point-in-time mapping and trip delivery timestamps must be checked before using it as a forecasting feature.

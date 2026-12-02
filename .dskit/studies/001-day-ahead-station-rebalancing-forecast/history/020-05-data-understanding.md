@@ -67,3 +67,7 @@ In 2025, 827,839 calendar station-days meet the initial-lifetime eligibility rul
 For 2025 NYC trip starts, raw-ID and legacy-ID equality each uniquely match zero of 45,771,102 source trip rows. Name equality uniquely matches 45,494,015, while 245,882 map to multiple raw status IDs. A checked dated crosswalk is therefore required before trip-derived features can be joined to labels. A same-name match alone is insufficient evidence of physical continuity.
 
 The 2025 feed-wide observed-hour shortage rate is 8.5914% and overflow rate 11.8890%; these are any-valid-reading labels, not finalized NYC-only operational rates or causal comparisons with other years. Full yearly raw and operational rates and denominators remain in the aggregate tables.
+
+## Follow-up on operator activity
+
+EXP-002 used Spark to subtract recorded trip flows from inventory changes in a July 2025 week. The strict screen found 70 candidate additions and six removals, including three apparent refills from empty. The public operator report gives monthly totals. Attribution needs station action logs. See notebooks/rebalancing.ipynb and ART-034.

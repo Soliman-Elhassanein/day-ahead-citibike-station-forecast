@@ -18,4 +18,6 @@ evidence.
 | W-010 | Done | — | Analytic Approach | Record owner decision to treat the study as large-data work using Spark | history/019-02-analytic-approach.md; .dskit/memory/principles.md |
 | W-011 | Done | W-010 | Data Preparation | Inspect resources, pin compatible PySpark runtime, and verify bounded Parquet read/aggregation | spark-runtime.json; requirements.txt; src/citibike_spark/runtime.py; 9 boundary checks passed on Java 21 / Spark 4.3.0 |
 
+| W-012 | Done | W-005 | Data Understanding | Search operator records and estimate candidate addition/removal intervals | EXP-002, ART-034, notebooks/rebalancing.ipynb |
+
 Allowed statuses: `Proposed`, `Ready`, `In progress`, `Blocked`, `Done`, `Abandoned`.

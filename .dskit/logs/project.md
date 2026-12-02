@@ -313,3 +313,13 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Completed expanded-data Spark exploration EXP-001. Pinned local Spark/Java runtime and reusable pipeline; all trip/station sources scanned, 3.900B station records and 340.909M trip source rows, 129.925M canonical station-hours. Both notebooks executed; six figures and aggregate report under reports/spark_eda. Nine boundary tests, Ruff and full-data reconciliation/fingerprints passed. Stage 05–06 evidence and ART-030–ART-033 current.
+
+## 2026-12-02T13:05:11+00:00 — progress — Data Understanding
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-002 completed. Spark found 76 strict candidate intervals in a July 2025 week. Fresh notebook kernel, ten tests, Ruff and candidate reconciliation passed. Operator logs remain unavailable in the public sources searched.
+
+## 2026-12-02T13:05:11+00:00 — handoff — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-001 full Spark exploration and EXP-002 rebalancing pilot complete. Pilot found 70 candidate additions and six removals in July 14 to 20, 2025. Direct staff attribution needs event logs. See notebooks/rebalancing.ipynb.

@@ -1,0 +1,457 @@
+{
+  "window_local": [
+    "2025-07-14",
+    "2025-07-21"
+  ],
+  "max_gap_seconds": 180,
+  "max_report_age_seconds": 180,
+  "match_radius_m": 50,
+  "candidate_threshold": 5,
+  "boundary_seconds": 60,
+  "spark": "4.3.0",
+  "coverage": [
+    {
+      "geography": "JC",
+      "endpoints": 48637,
+      "mapped": 48569
+    },
+    {
+      "geography": "NYC",
+      "endpoints": 2313445,
+      "mapped": 2298532
+    }
+  ],
+  "totals": {
+    "intervals": 11144537,
+    "matched_stations": 2214,
+    "eligible_intervals": 8531730,
+    "fully_explained": 7644001,
+    "nonzero_residual": 887729
+  },
+  "sensitivity": [
+    {
+      "direction": "addition",
+      "intervals": 12029,
+      "no_logged_trips": 2008,
+      "no_logged_trips_with_buffer": 445,
+      "threshold": 3
+    },
+    {
+      "direction": "removal",
+      "intervals": 11556,
+      "no_logged_trips": 1418,
+      "no_logged_trips_with_buffer": 171,
+      "threshold": 3
+    },
+    {
+      "direction": "addition",
+      "intervals": 738,
+      "no_logged_trips": 130,
+      "no_logged_trips_with_buffer": 70,
+      "threshold": 5
+    },
+    {
+      "direction": "removal",
+      "intervals": 643,
+      "no_logged_trips": 37,
+      "no_logged_trips_with_buffer": 6,
+      "threshold": 5
+    },
+    {
+      "direction": "addition",
+      "intervals": 3,
+      "no_logged_trips": 1,
+      "no_logged_trips_with_buffer": 1,
+      "threshold": 10
+    },
+    {
+      "direction": "removal",
+      "intervals": 4,
+      "no_logged_trips": 0,
+      "no_logged_trips_with_buffer": 0,
+      "threshold": 10
+    }
+  ],
+  "hourly": [
+    {
+      "local_end_hour": 0,
+      "addition": 2,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 1,
+      "addition": 7,
+      "removal": 1,
+      "from_empty": 1,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 2,
+      "addition": 6,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 3,
+      "addition": 4,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 4,
+      "addition": 4,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 5,
+      "addition": 5,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 6,
+      "addition": 1,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 7,
+      "addition": 2,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 8,
+      "addition": 1,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 9,
+      "addition": 1,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 10,
+      "addition": 3,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 11,
+      "addition": 3,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 12,
+      "addition": 3,
+      "removal": 0,
+      "from_empty": 1,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 13,
+      "addition": 6,
+      "removal": 0,
+      "from_empty": 1,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 14,
+      "addition": 1,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 16,
+      "addition": 2,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 17,
+      "addition": 3,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 18,
+      "addition": 2,
+      "removal": 1,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 19,
+      "addition": 2,
+      "removal": 2,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 20,
+      "addition": 3,
+      "removal": 1,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 21,
+      "addition": 4,
+      "removal": 0,
+      "from_empty": 0,
+      "from_full": 0
+    },
+    {
+      "local_end_hour": 22,
+      "addition": 5,
+      "removal": 1,
+      "from_empty": 0,
+      "from_full": 0
+    }
+  ],
+  "examples": [
+    {
+      "station_id": "26217b73-7bb5-46e6-8094-1db05becd617",
+      "prev_time": "2025-07-16T16:12:22.000000Z",
+      "time": "2025-07-16T16:14:22.000000Z",
+      "seconds": 120.0,
+      "recorded_trip_events": 0,
+      "residual": 6,
+      "bikes_before": 0,
+      "bikes_after": 6,
+      "docks_before": 23,
+      "docks_after": 17,
+      "report_before": "2025-07-16T16:10:32.000000Z",
+      "report_after": "2025-07-16T16:12:40.000000Z",
+      "direction": "addition",
+      "station_name_key": "amsterdam ave & w 156 st"
+    },
+    {
+      "station_id": "2637fed8-1e2a-460b-83eb-3eb32ace0f4e",
+      "prev_time": "2025-07-17T05:16:22.000000Z",
+      "time": "2025-07-17T05:18:22.000000Z",
+      "seconds": 120.0,
+      "recorded_trip_events": 0,
+      "residual": 6,
+      "bikes_before": 0,
+      "bikes_after": 6,
+      "docks_before": 39,
+      "docks_after": 33,
+      "report_before": "2025-07-17T05:15:59.000000Z",
+      "report_after": "2025-07-17T05:17:51.000000Z",
+      "direction": "addition",
+      "station_name_key": "e 35 st & madison ave"
+    },
+    {
+      "station_id": "d9160982-2d9b-4f08-9469-a559a7b62809",
+      "prev_time": "2025-07-15T17:48:22.000000Z",
+      "time": "2025-07-15T17:50:22.000000Z",
+      "seconds": 120.0,
+      "recorded_trip_events": 0,
+      "residual": 5,
+      "bikes_before": 0,
+      "bikes_after": 5,
+      "docks_before": 87,
+      "docks_after": 82,
+      "report_before": "2025-07-15T17:46:51.000000Z",
+      "report_after": "2025-07-15T17:48:37.000000Z",
+      "direction": "addition",
+      "station_name_key": "e 13 st & ave a"
+    },
+    {
+      "station_id": "ed279ef2-52ee-4ff2-9a52-edd8137ea034",
+      "prev_time": "2025-07-14T16:34:22.000000Z",
+      "time": "2025-07-14T16:36:22.000000Z",
+      "seconds": 120.0,
+      "recorded_trip_events": 0,
+      "residual": 10,
+      "bikes_before": 12,
+      "bikes_after": 22,
+      "docks_before": 12,
+      "docks_after": 2,
+      "report_before": "2025-07-14T16:33:09.000000Z",
+      "report_after": "2025-07-14T16:35:19.000000Z",
+      "direction": "addition",
+      "station_name_key": "44 st & greenpoint ave"
+    },
+    {
+      "station_id": "c042a307-2d7d-4ee9-95b7-a7505a3428c2",
+      "prev_time": "2025-07-17T05:06:22.000000Z",
+      "time": "2025-07-17T05:08:22.000000Z",
+      "seconds": 120.0,
+      "recorded_trip_events": 0,
+      "residual": 8,
+      "bikes_before": 4,
+      "bikes_after": 12,
+      "docks_before": 39,
+      "docks_after": 31,
+      "report_before": "2025-07-17T05:05:34.000000Z",
+      "report_after": "2025-07-17T05:07:59.000000Z",
+      "direction": "addition",
+      "station_name_key": "w 56 st & 8 ave"
+    },
+    {
+      "station_id": "66dd4ec7-0aca-11e7-82f6-3863bb44ef7c",
+      "prev_time": "2025-07-14T14:38:22.000000Z",
+      "time": "2025-07-14T14:40:22.000000Z",
+      "seconds": 120.0,
+      "recorded_trip_events": 0,
+      "residual": 7,
+      "bikes_before": 25,
+      "bikes_after": 32,
+      "docks_before": 47,
+      "docks_after": 40,
+      "report_before": "2025-07-14T14:37:17.000000Z",
+      "report_after": "2025-07-14T14:39:18.000000Z",
+      "direction": "addition",
+      "station_name_key": "riverside dr & w 82 st"
+    },
+    {
+      "station_id": "1906951766876655628",
+      "prev_time": "2025-07-15T12:52:22.000000Z",
+      "time": "2025-07-15T12:54:22.000000Z",
+      "seconds": 120.0,
+      "recorded_trip_events": 0,
+      "residual": 7,
+      "bikes_before": 5,
+      "bikes_after": 12,
+      "docks_before": 21,
+      "docks_after": 14,
+      "report_before": "2025-07-15T12:50:53.000000Z",
+      "report_after": "2025-07-15T12:52:38.000000Z",
+      "direction": "addition",
+      "station_name_key": "sterling pl & classon ave"
+    },
+    {
+      "station_id": "1286480d-5d6d-4a47-9fac-e156dba2b6fc",
+      "prev_time": "2025-07-16T04:58:22.000000Z",
+      "time": "2025-07-16T05:00:22.000000Z",
+      "seconds": 120.0,
+      "recorded_trip_events": 0,
+      "residual": 7,
+      "bikes_before": 29,
+      "bikes_after": 36,
+      "docks_before": 29,
+      "docks_after": 22,
+      "report_before": "2025-07-16T04:56:35.000000Z",
+      "report_after": "2025-07-16T04:58:39.000000Z",
+      "direction": "addition",
+      "station_name_key": "murray st & west st"
+    },
+    {
+      "station_id": "1799624430022654108",
+      "prev_time": "2025-07-20T02:10:22.000000Z",
+      "time": "2025-07-20T02:12:22.000000Z",
+      "seconds": 120.0,
+      "recorded_trip_events": 0,
+      "residual": -7,
+      "bikes_before": 14,
+      "bikes_after": 7,
+      "docks_before": 7,
+      "docks_after": 14,
+      "report_before": "2025-07-20T02:09:20.000000Z",
+      "report_after": "2025-07-20T02:11:27.000000Z",
+      "direction": "removal",
+      "station_name_key": "dwight st & dikeman st"
+    },
+    {
+      "station_id": "66dd2556-0aca-11e7-82f6-3863bb44ef7c",
+      "prev_time": "2025-07-17T05:56:22.000000Z",
+      "time": "2025-07-17T05:58:22.000000Z",
+      "seconds": 120.0,
+      "recorded_trip_events": 0,
+      "residual": -6,
+      "bikes_before": 31,
+      "bikes_after": 25,
+      "docks_before": 12,
+      "docks_after": 18,
+      "report_before": "2025-07-17T05:55:58.000000Z",
+      "report_after": "2025-07-17T05:57:46.000000Z",
+      "direction": "removal",
+      "station_name_key": "46 ave & 5 st"
+    },
+    {
+      "station_id": "897e8739-ee1d-4b2e-b151-ad7e64e87697",
+      "prev_time": "2025-07-17T22:44:22.000000Z",
+      "time": "2025-07-17T22:46:22.000000Z",
+      "seconds": 120.0,
+      "recorded_trip_events": 0,
+      "residual": -6,
+      "bikes_before": 27,
+      "bikes_after": 21,
+      "docks_before": 5,
+      "docks_after": 11,
+      "report_before": "2025-07-17T22:42:32.000000Z",
+      "report_after": "2025-07-17T22:45:58.000000Z",
+      "direction": "removal",
+      "station_name_key": "lenox ave & w 115 st"
+    },
+    {
+      "station_id": "1817432346178415570",
+      "prev_time": "2025-07-14T23:26:22.000000Z",
+      "time": "2025-07-14T23:28:22.000000Z",
+      "seconds": 120.0,
+      "recorded_trip_events": 0,
+      "residual": -5,
+      "bikes_before": 12,
+      "bikes_after": 7,
+      "docks_before": 5,
+      "docks_after": 10,
+      "report_before": "2025-07-14T23:25:18.000000Z",
+      "report_after": "2025-07-14T23:27:14.000000Z",
+      "direction": "removal",
+      "station_name_key": "bedford ave & albemarle rd"
+    },
+    {
+      "station_id": "1814906692908349788",
+      "prev_time": "2025-07-17T23:20:22.000000Z",
+      "time": "2025-07-17T23:22:22.000000Z",
+      "seconds": 120.0,
+      "recorded_trip_events": 0,
+      "residual": -5,
+      "bikes_before": 8,
+      "bikes_after": 3,
+      "docks_before": 16,
+      "docks_after": 21,
+      "report_before": "2025-07-17T23:18:46.000000Z",
+      "report_after": "2025-07-17T23:20:50.000000Z",
+      "direction": "removal",
+      "station_name_key": "e 17 st & beverley rd"
+    },
+    {
+      "station_id": "0109f17a-2378-4500-9648-88bdb31ec612",
+      "prev_time": "2025-07-17T23:58:22.000000Z",
+      "time": "2025-07-18T00:00:22.000000Z",
+      "seconds": 120.0,
+      "recorded_trip_events": 0,
+      "residual": -5,
+      "bikes_before": 19,
+      "bikes_after": 14,
+      "docks_before": 14,
+      "docks_after": 19,
+      "report_before": "2025-07-17T23:55:57.000000Z",
+      "report_after": "2025-07-17T23:58:09.000000Z",
+      "direction": "removal",
+      "station_name_key": "degraw st & 3 ave"
+    }
+  ]
+}
