@@ -30,5 +30,6 @@ evidence.
 | W-019 | Done | W-018 | Modeling and Evaluation | Run the fixed grid of six representations and three count predictors | EXP-010 and reports/modeling/retrospective_grid.json. |
 | W-020 | Done | W-018 | Data Preparation | Export rows with both observed trip counts | EXP-011 and reports/spark_eda/training_data_v005.json. |
 | W-021 | Done | W-019, W-020 | Modeling and Evaluation | Fit shortlisted models on all labeled v005 training rows | EXP-012 and reports/modeling/v005_full_training.json. |
+| W-022 | Done | W-021 | Modeling and Evaluation | Compare three 64-neuron hidden layers with the earlier network | EXP-013 and reports/modeling/v005_nn_64_64_64.json. |
 
 Allowed statuses: `Proposed`, `Ready`, `In progress`, `Blocked`, `Done`, `Abandoned`.

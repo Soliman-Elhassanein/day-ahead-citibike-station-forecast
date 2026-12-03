@@ -19,5 +19,6 @@ ones. Create records with `dskit experiment "<title>"`.
 | EXP-010 | Completed | Run the retrospective representation and count-model screening grid | Mean validation MAE | 18 runs. History benchmark 1.3492, best fitted candidate 1.3596. | [EXP-010.md](EXP-010.md) |
 | EXP-011 | Completed | Verify the training export with known trip counts | Split counts, complete targets, row hashes | 63,787,869 rows retained and 1,812,156 removed. | [EXP-011.md](EXP-011.md) |
 | EXP-012 | Completed | Train shortlisted count models on all v005 training rows | Mean validation MAE | XGBoost 1.35515, four-week benchmark 1.35886, neural network 1.38104. | [EXP-012.md](EXP-012.md) |
+| EXP-013 | Completed | Train the 64-64-64 count network on all v005 training rows | Mean validation MAE | 1.38728 versus 1.38104 for the 64–32 network. | [EXP-013.md](EXP-013.md) |
 
 Allowed statuses: `Planned`, `Running`, `Completed`, `Failed`, `Abandoned`.

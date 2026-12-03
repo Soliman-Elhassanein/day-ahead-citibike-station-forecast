@@ -38,6 +38,7 @@ FEATURES = (
     *(f"{target}_{stat}_4w" for target in TARGETS for stat in ("mean", "variance")),
 )
 MODELS = ("poisson", "xgboost", "neural_network")
+HIDDEN_WIDTHS = (64, 32)
 
 
 def load_sample(db, dataset, split, size, seed):
@@ -62,15 +63,12 @@ def load_sample(db, dataset, split, size, seed):
     return x, y, slices
 
 
-def count_network(width):
-    return nn.Sequential(
-        nn.Linear(width, 64),
-        nn.ReLU(),
-        nn.Linear(64, 32),
-        nn.ReLU(),
-        nn.Linear(32, len(TARGETS)),
-        nn.Softplus(),
-    )
+def count_network(width, hidden_widths=HIDDEN_WIDTHS):
+    layers = []
+    for hidden_width in hidden_widths:
+        layers.extend((nn.Linear(width, hidden_width), nn.ReLU()))
+        width = hidden_width
+    return nn.Sequential(*layers, nn.Linear(width, len(TARGETS)), nn.Softplus())
 
 
 def predict(model, train, targets, validation, epochs, seed, device):

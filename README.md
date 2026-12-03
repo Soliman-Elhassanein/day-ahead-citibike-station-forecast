@@ -155,6 +155,9 @@ PYTHONPATH=src .venv/bin/python -m citibike_spark.full_training \
   reports/modeling/v005_full_training.json
 ```
 
+For a neural-only run, choose new output paths and pass
+`--neural-only --hidden-widths 64 64 64` for three 64-neuron hidden layers.
+
 ## Data sources
 
 - Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>

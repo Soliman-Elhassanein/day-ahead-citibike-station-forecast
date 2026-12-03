@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+from functools import partial
 from importlib.metadata import version
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -16,7 +17,7 @@ from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 from torch import nn
 
-from .model_grid import FEATURES, HISTORY_MEANS, TARGETS, count_network, score
+from .model_grid import FEATURES, HIDDEN_WIDTHS, HISTORY_MEANS, TARGETS, count_network, score
 from .representations import LEARNING_RATE
 from .runtime import save_json
 
@@ -82,7 +83,7 @@ def fit_xgboost(train, targets, validation, output):
     return np.column_stack(predictions)
 
 
-def fit_neural(train, targets, validation, output):
+def fit_neural(train, targets, validation, output, hidden_widths):
     scaler = StandardScaler().fit(train)
     mean = torch.tensor(scaler.mean_, dtype=torch.float32, device="cuda")
     scale = torch.tensor(scaler.scale_, dtype=torch.float32, device="cuda")
@@ -91,7 +92,7 @@ def fit_neural(train, targets, validation, output):
         return torch.as_tensor(values, device="cuda").sub_(mean).div_(scale).nan_to_num_()
 
     torch.manual_seed(SEED)
-    model = count_network(train.shape[1]).to("cuda")
+    model = count_network(train.shape[1], hidden_widths).to("cuda")
     optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
     objective = nn.PoissonNLLLoss(log_input=False)
     inputs = normalized(train)
@@ -111,12 +112,19 @@ def fit_neural(train, targets, validation, output):
         )
     path = output / "neural_network.pt"
     torch.save(
-        {"model": model.state_dict(), "mean": mean, "scale": scale, "features": FEATURES}, path
+        {
+            "model": model.state_dict(),
+            "mean": mean,
+            "scale": scale,
+            "features": FEATURES,
+            "hidden_widths": tuple(hidden_widths),
+        },
+        path,
     )
     del inputs, labels, order, optimizer, model
 
     checkpoint = torch.load(path, map_location="cuda", weights_only=True)
-    restored = count_network(len(FEATURES)).to("cuda")
+    restored = count_network(len(FEATURES), checkpoint["hidden_widths"]).to("cuda")
     restored.load_state_dict(checkpoint["model"])
     restored.eval()
     mean, scale = checkpoint["mean"], checkpoint["scale"]
@@ -129,7 +137,7 @@ def fit_neural(train, targets, validation, output):
         )
 
 
-def train_all(dataset, models, report_path):
+def train_all(dataset, models, report_path, *, neural_only=False, hidden_widths=HIDDEN_WIDTHS):
     if models.exists() or report_path.exists():
         raise FileExistsError("Choose unused model and report destinations")
     if not torch.cuda.is_available():
@@ -151,7 +159,10 @@ def train_all(dataset, models, report_path):
         pending = Path(folder) / "models"
         pending.mkdir()
         fits = {}
-        for name, fit in (("neural_network", fit_neural), ("xgboost", fit_xgboost)):
+        trainers = {"neural_network": partial(fit_neural, hidden_widths=hidden_widths)}
+        if not neural_only:
+            trainers["xgboost"] = fit_xgboost
+        for name, fit in trainers.items():
             started = perf_counter()
             predictions = fit(train, y_train, validation, pending)
             fits[name] = {
@@ -177,7 +188,8 @@ def train_all(dataset, models, report_path):
             "seed": SEED,
             "neural_epochs": EPOCHS,
             "neural_batch_size": BATCH_SIZE,
-            "xgboost_rounds_per_target": BOOST_ROUNDS,
+            "neural_hidden_widths": hidden_widths,
+            "xgboost_rounds_per_target": None if neural_only else BOOST_ROUNDS,
             "device": torch.cuda.get_device_name(),
             "versions": {
                 package: version(package)
@@ -196,10 +208,20 @@ def main():
     parser.add_argument("dataset", type=Path)
     parser.add_argument("models", type=Path)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--neural-only", action="store_true")
+    parser.add_argument("--hidden-widths", type=int, nargs="+", default=HIDDEN_WIDTHS)
     args = parser.parse_args()
+    if min(args.hidden_widths) < 1:
+        parser.error("Hidden layer widths must be positive")
     torch.set_num_threads(4)
     with threadpool_limits(limits=8):
-        train_all(args.dataset, args.models, args.report)
+        train_all(
+            args.dataset,
+            args.models,
+            args.report,
+            neural_only=args.neural_only,
+            hidden_widths=args.hidden_widths,
+        )
 
 
 if __name__ == "__main__":

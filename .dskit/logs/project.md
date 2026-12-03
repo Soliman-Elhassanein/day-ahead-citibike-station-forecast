@@ -503,3 +503,23 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: The full v005 training run is complete. XGBoost narrowly led the history benchmark on all validation rows. Both fitted models were saved and reloaded.
+
+## 2026-12-03T11:02:42+00:00 — iteration — 07 — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Compare a three-layer count network with the original architecture
+
+## 2026-12-03T11:04:43+00:00 — iteration — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Compare both neural architectures on full validation
+
+## 2026-12-03T11:04:43+00:00 — progress — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-013 fit three 64-neuron hidden layers on all 44,618,527 train rows. Validation MAE was 1.38728. All 14 tests and configured Ruff checks passed.
+
+## 2026-12-03T11:04:43+00:00 — handoff — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: The full v005 three-layer network scored 1.38728 validation MAE. The original 64–32 network scored 1.38104 and the four-week benchmark scored 1.35886. No test scoring was performed.

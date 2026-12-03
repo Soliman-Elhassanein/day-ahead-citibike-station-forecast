@@ -1,0 +1,128 @@
+{
+  "dataset": "data/processed/training_data/v005",
+  "manifest_sha256": "753092c821aab4dfbb37218a7ae4b142d85b1a32e59a46c54da7ffdfee90260a",
+  "train_rows": 44618527,
+  "validation_rows": 9494606,
+  "features": [
+    "target_hour_ny",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "days_since_previous_holiday",
+    "days_until_next_holiday",
+    "days_until_next_summer_break",
+    "days_since_previous_small_break",
+    "days_until_next_small_break",
+    "days_since_previous_medium_break",
+    "days_until_next_medium_break",
+    "days_since_previous_large_break",
+    "days_until_next_large_break",
+    "departures_mean_4w",
+    "departures_variance_4w",
+    "arrivals_mean_4w",
+    "arrivals_variance_4w"
+  ],
+  "seed": 42,
+  "neural_epochs": 5,
+  "neural_batch_size": 8192,
+  "neural_hidden_widths": [
+    64,
+    64,
+    64
+  ],
+  "xgboost_rounds_per_target": null,
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "versions": {
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "xgboost": "3.4.1"
+  },
+  "history_baseline": {
+    "all": {
+      "rows": 9494606,
+      "mean_mae": 1.3588648896856927,
+      "departures": {
+        "mae": 1.361673360651396,
+        "rmse": 2.6806396240078665
+      },
+      "arrivals": {
+        "mae": 1.3560564187199893,
+        "rmse": 2.676667657861797
+      }
+    },
+    "empty": {
+      "rows": 820771,
+      "mean_mae": 1.5677780958386172,
+      "departures": {
+        "mae": 1.6136486297218866,
+        "rmse": 3.1676957163423367
+      },
+      "arrivals": {
+        "mae": 1.5219075619553477,
+        "rmse": 2.957671365795924
+      }
+    },
+    "full": {
+      "rows": 1049339,
+      "mean_mae": 1.6878888271558201,
+      "departures": {
+        "mae": 1.651345659399346,
+        "rmse": 3.315610519426409
+      },
+      "arrivals": {
+        "mae": 1.7244319949122942,
+        "rmse": 3.427885632230107
+      }
+    }
+  },
+  "models": {
+    "neural_network": {
+      "validation": {
+        "all": {
+          "rows": 9494606,
+          "mean_mae": 1.3872768817208994,
+          "departures": {
+            "mae": 1.3867471087887842,
+            "rmse": 2.647302398871551
+          },
+          "arrivals": {
+            "mae": 1.3878066546530146,
+            "rmse": 2.640108923795533
+          }
+        },
+        "empty": {
+          "rows": 820771,
+          "mean_mae": 1.630679324602006,
+          "departures": {
+            "mae": 1.66523058232418,
+            "rmse": 3.1394100384139447
+          },
+          "arrivals": {
+            "mae": 1.596128066879832,
+            "rmse": 2.952708252165415
+          }
+        },
+        "full": {
+          "rows": 1049339,
+          "mean_mae": 1.7296363081640695,
+          "departures": {
+            "mae": 1.694742195344694,
+            "rmse": 3.276878033748101
+          },
+          "arrivals": {
+            "mae": 1.764530420983445,
+            "rmse": 3.3924416036392526
+          }
+        }
+      },
+      "fit_predict_seconds": 25.598
+    }
+  },
+  "model_directory": "data/processed/models/v005-nn-64-64-64",
+  "model_sha256": {
+    "features.json": "827dadec5d0931e5864291c30a0fbe450da7682c4c0c81d6a607831c40849764",
+    "neural_network.pt": "91c5a38069b1ca49c0a687df1172544c322813fec4cfa80316bacb670e4b1569"
+  }
+}

@@ -1,7 +1,7 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-03T10:58:24+00:00
-- Git base commit: 9db43c33ec4740d691bf998cbe671a47a4d3524e
+- Updated: 2026-12-03T11:04:43+00:00
+- Git base commit: de0fbea994a1a9dd9d37d6672b5a30c0116b4562
 - Git branch: main
 - Working tree at handoff: dirty
 - Current IBM stage: 08 — Evaluation
@@ -9,7 +9,7 @@
 
 ## Current state
 
-The full v005 training run is complete. XGBoost narrowly led the history benchmark on all validation rows. Both fitted models were saved and reloaded.
+The full v005 three-layer network scored 1.38728 validation MAE. The original 64–32 network scored 1.38104 and the four-week benchmark scored 1.35886. No test scoring was performed.
 
 ## Decisions and evidence
 
@@ -26,8 +26,8 @@ Forward-in-time and midnight-as-of evidence, date-level uncertainty, and busines
 
 ## Most recent experiment
 
-EXP-012
+EXP-013
 
 ## Exact next action
 
-Keep the frozen XGBoost and history benchmark for a predeclared final test comparison, including date-level uncertainty.
+Keep the original 64–32 run and the history benchmark for any later neural comparison.
