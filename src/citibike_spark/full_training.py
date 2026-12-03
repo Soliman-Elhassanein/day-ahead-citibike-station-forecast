@@ -83,7 +83,9 @@ def fit_xgboost(train, targets, validation, output):
     return np.column_stack(predictions)
 
 
-def fit_neural(train, targets, validation, output, hidden_widths):
+def fit_neural(train, targets, validation, output, hidden_widths, feature_names=FEATURES):
+    if len(feature_names) != train.shape[1]:
+        raise ValueError("Neural feature names do not match the input width")
     scaler = StandardScaler().fit(train)
     mean = torch.tensor(scaler.mean_, dtype=torch.float32, device="cuda")
     scale = torch.tensor(scaler.scale_, dtype=torch.float32, device="cuda")
@@ -116,7 +118,7 @@ def fit_neural(train, targets, validation, output, hidden_widths):
             "model": model.state_dict(),
             "mean": mean,
             "scale": scale,
-            "features": FEATURES,
+            "features": tuple(feature_names),
             "hidden_widths": tuple(hidden_widths),
         },
         path,
@@ -124,7 +126,7 @@ def fit_neural(train, targets, validation, output, hidden_widths):
     del inputs, labels, order, optimizer, model
 
     checkpoint = torch.load(path, map_location="cuda", weights_only=True)
-    restored = count_network(len(FEATURES), checkpoint["hidden_widths"]).to("cuda")
+    restored = count_network(len(checkpoint["features"]), checkpoint["hidden_widths"]).to("cuda")
     restored.load_state_dict(checkpoint["model"])
     restored.eval()
     mean, scale = checkpoint["mean"], checkpoint["scale"]
@@ -137,11 +139,7 @@ def fit_neural(train, targets, validation, output, hidden_widths):
         )
 
 
-def train_all(dataset, models, report_path, *, neural_only=False, hidden_widths=HIDDEN_WIDTHS):
-    if models.exists() or report_path.exists():
-        raise FileExistsError("Choose unused model and report destinations")
-    if not torch.cuda.is_available():
-        raise RuntimeError("The full training run requires CUDA")
+def read_development(dataset):
     manifest_path = dataset / "manifest.json"
     manifest = json.loads(manifest_path.read_text())
     if not manifest.get("known_targets_only"):
@@ -153,6 +151,15 @@ def train_all(dataset, models, report_path, *, neural_only=False, hidden_widths=
     fallback = y_train.mean(axis=0, dtype=np.float64)
     baseline = score(y_valid, np.where(np.isnan(history), fallback, history), slices)
     print(f"History baseline MAE {baseline['all']['mean_mae']:.5f}", flush=True)
+    return manifest_path, train, y_train, validation, y_valid, slices, baseline
+
+
+def train_all(dataset, models, report_path, *, neural_only=False, hidden_widths=HIDDEN_WIDTHS):
+    if models.exists() or report_path.exists():
+        raise FileExistsError("Choose unused model and report destinations")
+    if not torch.cuda.is_available():
+        raise RuntimeError("The full training run requires CUDA")
+    manifest_path, train, y_train, validation, y_valid, slices, baseline = read_development(dataset)
 
     models.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=f".{models.name}-", dir=models.parent) as folder:

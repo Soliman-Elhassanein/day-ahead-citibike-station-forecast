@@ -10,7 +10,7 @@ record. `Passed` without evidence fails validation.
 | CHK-003 | Leakage audit completed | Pending | EXP-005 verified split isolation and four-week history timing for the retrospective dataset. Public archive release times and the retrospective station crosswalk cannot establish a midnight-as-of evaluation. |
 | CHK-004 | Baseline evaluated | Passed | EXP-010 scored the baseline on the sample. EXP-012 checked it on the full validation split. |
 | CHK-005 | Uncertainty reported | Pending | [TODO] |
-| CHK-006 | Evaluation links experiment IDs | Passed | history/031-08-evaluation.md links EXP-010. history/034-08-evaluation.md links EXP-012. history/036-08-evaluation.md links EXP-013. |
+| CHK-006 | Evaluation links experiment IDs | Passed | history/031-08-evaluation.md links EXP-010. history/034-08-evaluation.md links EXP-012. history/036-08-evaluation.md links EXP-013. history/038-08-evaluation.md links the full grid. |
 | CHK-007 | Deployment owner named | Pending | [TODO] |
 | CHK-008 | Feedback plan defined | Pending | [TODO] |
 

@@ -523,3 +523,28 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: The full v005 three-layer network scored 1.38728 validation MAE. The original 64–32 network scored 1.38104 and the four-week benchmark scored 1.35886. No test scoring was performed.
+
+## 2026-12-03T11:22:27+00:00 — iteration — 07 — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Fill the remaining full-data representation and model combinations
+
+## 2026-12-03T11:24:22+00:00 — progress — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-014 initial L-BFGS attempt on all uncompressed features emitted invalid-matmul warnings and stopped after one iteration per target. Discarded the results and restarted with Newton-Cholesky for the same penalized Poisson objective.
+
+## 2026-12-03T11:33:58+00:00 — iteration — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Compare the completed full-data grid under the fixed validation measure
+
+## 2026-12-03T11:36:19+00:00 — progress — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Completed the 24-cell full-data grid. Unreduced XGBoost scored 1.35515. SAE with the 64–32 network led the reduced runs at 1.36025. Full-data Poisson gradient and checkpoint audits passed.
+
+## 2026-12-03T11:36:19+00:00 — handoff — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: The 24 full-data validation combinations are complete. XGBoost with all features led overall, and SAE with the 64–32 network led the reduced runs. The test split remains sealed.

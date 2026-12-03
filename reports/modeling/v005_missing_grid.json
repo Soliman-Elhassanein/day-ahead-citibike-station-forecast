@@ -1,0 +1,1304 @@
+{
+  "manifest_sha256": "753092c821aab4dfbb37218a7ae4b142d85b1a32e59a46c54da7ffdfee90260a",
+  "features": [
+    "target_hour_ny",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "days_since_previous_holiday",
+    "days_until_next_holiday",
+    "days_until_next_summer_break",
+    "days_since_previous_small_break",
+    "days_until_next_small_break",
+    "days_since_previous_medium_break",
+    "days_until_next_medium_break",
+    "days_since_previous_large_break",
+    "days_until_next_large_break",
+    "departures_mean_4w",
+    "departures_variance_4w",
+    "arrivals_mean_4w",
+    "arrivals_variance_4w"
+  ],
+  "targets": [
+    "departures",
+    "arrivals"
+  ],
+  "seed": 42,
+  "latent_width": 8,
+  "epochs": 5,
+  "batch_size": 8192,
+  "xgboost_rounds": 100,
+  "poisson_alpha": 0.01,
+  "poisson_solver": "newton-cholesky",
+  "neural_hidden_widths": [
+    [
+      64,
+      32
+    ],
+    [
+      64,
+      64,
+      64
+    ]
+  ],
+  "dataset": "data/processed/training_data/v005",
+  "train_rows": 44618527,
+  "validation_rows": 9494606,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "history_baseline": {
+    "all": {
+      "rows": 9494606,
+      "mean_mae": 1.3588648896856927,
+      "departures": {
+        "mae": 1.361673360651396,
+        "rmse": 2.6806396240078665
+      },
+      "arrivals": {
+        "mae": 1.3560564187199893,
+        "rmse": 2.676667657861797
+      }
+    },
+    "empty": {
+      "rows": 820771,
+      "mean_mae": 1.5677780958386172,
+      "departures": {
+        "mae": 1.6136486297218866,
+        "rmse": 3.1676957163423367
+      },
+      "arrivals": {
+        "mae": 1.5219075619553477,
+        "rmse": 2.957671365795924
+      }
+    },
+    "full": {
+      "rows": 1049339,
+      "mean_mae": 1.6878888271558201,
+      "departures": {
+        "mae": 1.651345659399346,
+        "rmse": 3.315610519426409
+      },
+      "arrivals": {
+        "mae": 1.7244319949122942,
+        "rmse": 3.427885632230107
+      }
+    }
+  },
+  "model_directory": "data/processed/models/v005-completed-grid",
+  "reductions": [
+    {
+      "configuration": {
+        "manifest_sha256": "753092c821aab4dfbb37218a7ae4b142d85b1a32e59a46c54da7ffdfee90260a",
+        "features": [
+          "target_hour_ny",
+          "day_of_week",
+          "is_weekend",
+          "month",
+          "days_since_previous_holiday",
+          "days_until_next_holiday",
+          "days_until_next_summer_break",
+          "days_since_previous_small_break",
+          "days_until_next_small_break",
+          "days_since_previous_medium_break",
+          "days_until_next_medium_break",
+          "days_since_previous_large_break",
+          "days_until_next_large_break",
+          "departures_mean_4w",
+          "departures_variance_4w",
+          "arrivals_mean_4w",
+          "arrivals_variance_4w"
+        ],
+        "targets": [
+          "departures",
+          "arrivals"
+        ],
+        "seed": 42,
+        "latent_width": 8,
+        "epochs": 5,
+        "batch_size": 8192,
+        "xgboost_rounds": 100,
+        "poisson_alpha": 0.01,
+        "poisson_solver": "newton-cholesky",
+        "neural_hidden_widths": [
+          [
+            64,
+            32
+          ],
+          [
+            64,
+            64,
+            64
+          ]
+        ]
+      },
+      "reduction": "none",
+      "poisson_dtype": "float64",
+      "encoding_seconds": 0.0,
+      "models": {
+        "poisson": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 2.208339094123315,
+              "departures": {
+                "mae": 2.220028459329354,
+                "rmse": 38.79003772571723
+              },
+              "arrivals": {
+                "mae": 2.196649728917276,
+                "rmse": 50.42213583279498
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 2.2271206581592606,
+              "departures": {
+                "mae": 2.279259724394049,
+                "rmse": 21.193394495255244
+              },
+              "arrivals": {
+                "mae": 2.174981591924472,
+                "rmse": 7.830258062481275
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 2.587833837547429,
+              "departures": {
+                "mae": 2.584351261516955,
+                "rmse": 37.39869053452476
+              },
+              "arrivals": {
+                "mae": 2.591316413577903,
+                "rmse": 28.346262860315264
+              }
+            }
+          },
+          "fit_predict_seconds": 37.246
+        }
+      },
+      "sha256": {
+        "poisson/poisson.npz": "938636e71592eeebbc717888556c984863b60a0063db7630bee560694618df8a"
+      }
+    },
+    {
+      "configuration": {
+        "manifest_sha256": "753092c821aab4dfbb37218a7ae4b142d85b1a32e59a46c54da7ffdfee90260a",
+        "features": [
+          "target_hour_ny",
+          "day_of_week",
+          "is_weekend",
+          "month",
+          "days_since_previous_holiday",
+          "days_until_next_holiday",
+          "days_until_next_summer_break",
+          "days_since_previous_small_break",
+          "days_until_next_small_break",
+          "days_since_previous_medium_break",
+          "days_until_next_medium_break",
+          "days_since_previous_large_break",
+          "days_until_next_large_break",
+          "departures_mean_4w",
+          "departures_variance_4w",
+          "arrivals_mean_4w",
+          "arrivals_variance_4w"
+        ],
+        "targets": [
+          "departures",
+          "arrivals"
+        ],
+        "seed": 42,
+        "latent_width": 8,
+        "epochs": 5,
+        "batch_size": 8192,
+        "xgboost_rounds": 100,
+        "poisson_alpha": 0.01,
+        "poisson_solver": "newton-cholesky",
+        "neural_hidden_widths": [
+          [
+            64,
+            32
+          ],
+          [
+            64,
+            64,
+            64
+          ]
+        ]
+      },
+      "reduction": "pca",
+      "encoding_seconds": 4.148,
+      "models": {
+        "poisson": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 2.2208501228875575,
+              "departures": {
+                "mae": 2.2250970458779444,
+                "rmse": 43.10845316809348
+              },
+              "arrivals": {
+                "mae": 2.21660319989717,
+                "rmse": 44.55829470067999
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 2.2447790312097267,
+              "departures": {
+                "mae": 2.271735704957153,
+                "rmse": 20.191644927774664
+              },
+              "arrivals": {
+                "mae": 2.2178223574623,
+                "rmse": 21.089585204809424
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 2.6251634375105564,
+              "departures": {
+                "mae": 2.590074093994581,
+                "rmse": 37.311169244242166
+              },
+              "arrivals": {
+                "mae": 2.6602527810265317,
+                "rmse": 38.87705621364478
+              }
+            }
+          },
+          "fit_predict_seconds": 10.203
+        },
+        "xgboost": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.4407218516455462,
+              "departures": {
+                "mae": 1.440872393344736,
+                "rmse": 2.7494869847901944
+              },
+              "arrivals": {
+                "mae": 1.4405713099463564,
+                "rmse": 2.754198943575021
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.6314790187369255,
+              "departures": {
+                "mae": 1.6494022149709615,
+                "rmse": 3.146098845369606
+              },
+              "arrivals": {
+                "mae": 1.6135558225028892,
+                "rmse": 2.9680163276939435
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.7646383102531749,
+              "departures": {
+                "mae": 1.7513279408190148,
+                "rmse": 3.391801310840086
+              },
+              "arrivals": {
+                "mae": 1.7779486796873347,
+                "rmse": 3.4880252052763736
+              }
+            }
+          },
+          "fit_predict_seconds": 15.301
+        },
+        "neural_64_32": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.4111124465807792,
+              "departures": {
+                "mae": 1.4089110807352474,
+                "rmse": 2.7029488405417905
+              },
+              "arrivals": {
+                "mae": 1.413313812426311,
+                "rmse": 2.7175943515640086
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.6171863645059323,
+              "departures": {
+                "mae": 1.6326018440234862,
+                "rmse": 3.0954747623842263
+              },
+              "arrivals": {
+                "mae": 1.6017708849883783,
+                "rmse": 2.9553469798975827
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.7324879766164725,
+              "departures": {
+                "mae": 1.7154315490126573,
+                "rmse": 3.32336670224566
+              },
+              "arrivals": {
+                "mae": 1.7495444042202875,
+                "rmse": 3.448865238999616
+              }
+            }
+          },
+          "fit_predict_seconds": 20.372
+        },
+        "neural_64_64_64": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.4148411528240414,
+              "departures": {
+                "mae": 1.4136297853894038,
+                "rmse": 2.751702604383926
+              },
+              "arrivals": {
+                "mae": 1.4160525202586791,
+                "rmse": 2.7565330475230736
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.6138102744348455,
+              "departures": {
+                "mae": 1.626961531969433,
+                "rmse": 3.1465683205927855
+              },
+              "arrivals": {
+                "mae": 1.6006590169002577,
+                "rmse": 3.0193964919287732
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.7340267740741662,
+              "departures": {
+                "mae": 1.721721168072219,
+                "rmse": 3.3834274662096098
+              },
+              "arrivals": {
+                "mae": 1.746332380076113,
+                "rmse": 3.470490571502468
+              }
+            }
+          },
+          "fit_predict_seconds": 20.494
+        }
+      },
+      "sha256": {
+        "latent_scaler.npz": "c854cc2348c6697e46d26a172ab3f32b74313cdf97b61979343a8ea5fa06289b",
+        "neural_64_32/neural_network.pt": "bf5057d5983418ae7dcc0cfd92f0f7c1c70e514a4577af35d37ba270c4ce1867",
+        "neural_64_64_64/neural_network.pt": "84db7c9aee1bed489958fae8f6d9f17fb314cd633e9d0d158fe76374354eb9dc",
+        "pca.npz": "d89042401160ab956cca2a0c4942752f77aa95d6bdc1d85220e63fcba5845265",
+        "poisson/poisson.npz": "2980e5f8329524f606644b5741e17999b326ed8153332ce8cdedb93c337709f3",
+        "xgboost/xgboost_arrivals.ubj": "628d10833d250cc5406d09426a5eaa026df6d5c6a5c02406b059cc37b41555b3",
+        "xgboost/xgboost_departures.ubj": "398fa960dea2955a0966dc53c18512a0e4c8b68b3b259b5106231e777e301223"
+      },
+      "poisson_dtype": "float32"
+    },
+    {
+      "configuration": {
+        "manifest_sha256": "753092c821aab4dfbb37218a7ae4b142d85b1a32e59a46c54da7ffdfee90260a",
+        "features": [
+          "target_hour_ny",
+          "day_of_week",
+          "is_weekend",
+          "month",
+          "days_since_previous_holiday",
+          "days_until_next_holiday",
+          "days_until_next_summer_break",
+          "days_since_previous_small_break",
+          "days_until_next_small_break",
+          "days_since_previous_medium_break",
+          "days_until_next_medium_break",
+          "days_since_previous_large_break",
+          "days_until_next_large_break",
+          "departures_mean_4w",
+          "departures_variance_4w",
+          "arrivals_mean_4w",
+          "arrivals_variance_4w"
+        ],
+        "targets": [
+          "departures",
+          "arrivals"
+        ],
+        "seed": 42,
+        "latent_width": 8,
+        "epochs": 5,
+        "batch_size": 8192,
+        "xgboost_rounds": 100,
+        "poisson_alpha": 0.01,
+        "poisson_solver": "newton-cholesky",
+        "neural_hidden_widths": [
+          [
+            64,
+            32
+          ],
+          [
+            64,
+            64,
+            64
+          ]
+        ]
+      },
+      "reduction": "ae",
+      "encoding_seconds": 18.517,
+      "models": {
+        "poisson": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 2.476574952647385,
+              "departures": {
+                "mae": 2.4826234061154433,
+                "rmse": 42.401454721095284
+              },
+              "arrivals": {
+                "mae": 2.4705264991793263,
+                "rmse": 56.38367884738545
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 2.429270240216164,
+              "departures": {
+                "mae": 2.4707361974772,
+                "rmse": 11.544587713559158
+              },
+              "arrivals": {
+                "mae": 2.3878042829551287,
+                "rmse": 8.54738356457744
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 2.8519883526927954,
+              "departures": {
+                "mae": 2.8311503569521976,
+                "rmse": 25.96612576474718
+              },
+              "arrivals": {
+                "mae": 2.872826348433393,
+                "rmse": 27.355124012078875
+              }
+            }
+          },
+          "fit_predict_seconds": 11.558
+        },
+        "xgboost": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.5362879081970262,
+              "departures": {
+                "mae": 1.5622007651982774,
+                "rmse": 2.8176814061377238
+              },
+              "arrivals": {
+                "mae": 1.5103750511957752,
+                "rmse": 2.7413693872572593
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.7087790178821418,
+              "departures": {
+                "mae": 1.750804073165544,
+                "rmse": 3.2052598127120944
+              },
+              "arrivals": {
+                "mae": 1.6667539625987398,
+                "rmse": 2.9765656381064907
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.872336959663745,
+              "departures": {
+                "mae": 1.8713740498808444,
+                "rmse": 3.4325910913106803
+              },
+              "arrivals": {
+                "mae": 1.8732998694466454,
+                "rmse": 3.483562006934343
+              }
+            }
+          },
+          "fit_predict_seconds": 14.83
+        },
+        "neural_64_32": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.3724644642602568,
+              "departures": {
+                "mae": 1.3754196364849411,
+                "rmse": 2.622680869979101
+              },
+              "arrivals": {
+                "mae": 1.3695092920355725,
+                "rmse": 2.6103142155870445
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.5841287301800047,
+              "departures": {
+                "mae": 1.6110507814741986,
+                "rmse": 3.052176667080336
+              },
+              "arrivals": {
+                "mae": 1.5572066788858108,
+                "rmse": 2.883228570197984
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.69648939998951,
+              "departures": {
+                "mae": 1.6661104294393143,
+                "rmse": 3.2185286700375775
+              },
+              "arrivals": {
+                "mae": 1.7268683705397059,
+                "rmse": 3.3392088129031543
+              }
+            }
+          },
+          "fit_predict_seconds": 17.444
+        },
+        "neural_64_64_64": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.365720246607406,
+              "departures": {
+                "mae": 1.3694257160567003,
+                "rmse": 2.623286510132893
+              },
+              "arrivals": {
+                "mae": 1.362014777158112,
+                "rmse": 2.6059501043059283
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.5809059748217313,
+              "departures": {
+                "mae": 1.6097615360344668,
+                "rmse": 3.055419630449636
+              },
+              "arrivals": {
+                "mae": 1.5520504136089959,
+                "rmse": 2.8840413733474097
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.6896180644920715,
+              "departures": {
+                "mae": 1.66035034334168,
+                "rmse": 3.2242682511677763
+              },
+              "arrivals": {
+                "mae": 1.7188857856424633,
+                "rmse": 3.3299962458732453
+              }
+            }
+          },
+          "fit_predict_seconds": 20.841
+        }
+      },
+      "sha256": {
+        "autoencoder.pt": "f877bf8d8e1ff883bf303a70fe33fc68a64f6036b328f77b8fd9c7d29b26ea4d",
+        "latent_scaler.npz": "b328195d9edeca88c9451e745a696a65222a236bae2f0bf397e4b5f4c0d67e97",
+        "neural_64_32/neural_network.pt": "c02f0bce5eef81c7bebbf0c7a7127b9e4f286da339f352dbcb3bbd868efe29f2",
+        "neural_64_64_64/neural_network.pt": "04f7ac10b8790c289df7a10bcd8a9307f422249ebe7015626b00a0bcb3d90af9",
+        "poisson/poisson.npz": "303bc430c9103a77d77f0c4c5ada88f864992e9e18c36d58644a3db8f3f89bf3",
+        "xgboost/xgboost_arrivals.ubj": "dbfe38c811fd5f5b2767ae4a8a9866315efe15390f7cf58fe7c2edc9da137929",
+        "xgboost/xgboost_departures.ubj": "d4618a4d3f348588ac22c443454efb292df3cecd4c465b5782ab11a38e8ea36e"
+      },
+      "poisson_dtype": "float32"
+    },
+    {
+      "configuration": {
+        "manifest_sha256": "753092c821aab4dfbb37218a7ae4b142d85b1a32e59a46c54da7ffdfee90260a",
+        "features": [
+          "target_hour_ny",
+          "day_of_week",
+          "is_weekend",
+          "month",
+          "days_since_previous_holiday",
+          "days_until_next_holiday",
+          "days_until_next_summer_break",
+          "days_since_previous_small_break",
+          "days_until_next_small_break",
+          "days_since_previous_medium_break",
+          "days_until_next_medium_break",
+          "days_since_previous_large_break",
+          "days_until_next_large_break",
+          "departures_mean_4w",
+          "departures_variance_4w",
+          "arrivals_mean_4w",
+          "arrivals_variance_4w"
+        ],
+        "targets": [
+          "departures",
+          "arrivals"
+        ],
+        "seed": 42,
+        "latent_width": 8,
+        "epochs": 5,
+        "batch_size": 8192,
+        "xgboost_rounds": 100,
+        "poisson_alpha": 0.01,
+        "poisson_solver": "newton-cholesky",
+        "neural_hidden_widths": [
+          [
+            64,
+            32
+          ],
+          [
+            64,
+            64,
+            64
+          ]
+        ]
+      },
+      "reduction": "vae",
+      "encoding_seconds": 25.571,
+      "models": {
+        "poisson": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 2.1845569965039107,
+              "departures": {
+                "mae": 2.184096333345418,
+                "rmse": 24.633754779477847
+              },
+              "arrivals": {
+                "mae": 2.185017659662403,
+                "rmse": 27.760428994383428
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 2.186503636157639,
+              "departures": {
+                "mae": 2.2248275641755404,
+                "rmse": 31.49679853979652
+              },
+              "arrivals": {
+                "mae": 2.148179708139738,
+                "rmse": 23.263311236719126
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 2.6769019228944906,
+              "departures": {
+                "mae": 2.6589086870975187,
+                "rmse": 54.16458610690487
+              },
+              "arrivals": {
+                "mae": 2.6948951586914625,
+                "rmse": 46.7981168147655
+              }
+            }
+          },
+          "fit_predict_seconds": 13.417
+        },
+        "xgboost": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.387273382366119,
+              "departures": {
+                "mae": 1.3872612780834837,
+                "rmse": 2.6564628160696753
+              },
+              "arrivals": {
+                "mae": 1.3872854866487543,
+                "rmse": 2.6607572496824736
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.5974579849776283,
+              "departures": {
+                "mae": 1.6312013959654357,
+                "rmse": 3.098150025523064
+              },
+              "arrivals": {
+                "mae": 1.5637145739898208,
+                "rmse": 2.907891651327732
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.7196051245601567,
+              "departures": {
+                "mae": 1.693890188655019,
+                "rmse": 3.2993819327304483
+              },
+              "arrivals": {
+                "mae": 1.7453200604652943,
+                "rmse": 3.399337702164588
+              }
+            }
+          },
+          "fit_predict_seconds": 15.954
+        },
+        "neural_64_32": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.3664986766175748,
+              "departures": {
+                "mae": 1.366015426886887,
+                "rmse": 2.6099988362139523
+              },
+              "arrivals": {
+                "mae": 1.3669819263482628,
+                "rmse": 2.615707999557889
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.591084215035161,
+              "departures": {
+                "mae": 1.6241711463723663,
+                "rmse": 3.0680826403333614
+              },
+              "arrivals": {
+                "mae": 1.5579972836979556,
+                "rmse": 2.892614365295801
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.6941737096939815,
+              "departures": {
+                "mae": 1.662455442854591,
+                "rmse": 3.213599093051116
+              },
+              "arrivals": {
+                "mae": 1.725891976533372,
+                "rmse": 3.337291066934155
+              }
+            }
+          },
+          "fit_predict_seconds": 17.399
+        },
+        "neural_64_64_64": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.4041958413846982,
+              "departures": {
+                "mae": 1.4050663726878447,
+                "rmse": 2.6877404308217416
+              },
+              "arrivals": {
+                "mae": 1.4033253100815517,
+                "rmse": 2.69833652505731
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.643482084100874,
+              "departures": {
+                "mae": 1.6788971744997174,
+                "rmse": 3.177802578119229
+              },
+              "arrivals": {
+                "mae": 1.6080669937020304,
+                "rmse": 3.0232710726754575
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.7513252846815388,
+              "departures": {
+                "mae": 1.7200137423511432,
+                "rmse": 3.3302912435246212
+              },
+              "arrivals": {
+                "mae": 1.7826368270119344,
+                "rmse": 3.4617505841778007
+              }
+            }
+          },
+          "fit_predict_seconds": 20.62
+        }
+      },
+      "sha256": {
+        "autoencoder.pt": "f66768da31ea621053ebcfbfd39676962a9e2d3d6e1749e456c40507101dd884",
+        "latent_scaler.npz": "00d89644f073f99d7a514f41978c5bf1fffbc28df84bd3ef1c7bfbcc7675aa06",
+        "neural_64_32/neural_network.pt": "2904ee15d932860208c9c958bf5800eccbe24b48a6d285efbde5d494f5c2d58f",
+        "neural_64_64_64/neural_network.pt": "d3d660a0e7eb8ef3cf40889afe7570554134013166afc09dbbbdb76ddad822bc",
+        "poisson/poisson.npz": "52aebd3336a273c343dd7f615815203201f43a906ae448f93fa984ca1f3bb882",
+        "xgboost/xgboost_arrivals.ubj": "527194631023409dfa9ce3d74927ebb16ff9058b1beaa76f0be8903b3adb9ab4",
+        "xgboost/xgboost_departures.ubj": "0862d599e28d7dec39f64b7e1e4f07a2773417ab633d496cbeee2212b5051dec"
+      },
+      "poisson_dtype": "float32"
+    },
+    {
+      "configuration": {
+        "manifest_sha256": "753092c821aab4dfbb37218a7ae4b142d85b1a32e59a46c54da7ffdfee90260a",
+        "features": [
+          "target_hour_ny",
+          "day_of_week",
+          "is_weekend",
+          "month",
+          "days_since_previous_holiday",
+          "days_until_next_holiday",
+          "days_until_next_summer_break",
+          "days_since_previous_small_break",
+          "days_until_next_small_break",
+          "days_since_previous_medium_break",
+          "days_until_next_medium_break",
+          "days_since_previous_large_break",
+          "days_until_next_large_break",
+          "departures_mean_4w",
+          "departures_variance_4w",
+          "arrivals_mean_4w",
+          "arrivals_variance_4w"
+        ],
+        "targets": [
+          "departures",
+          "arrivals"
+        ],
+        "seed": 42,
+        "latent_width": 8,
+        "epochs": 5,
+        "batch_size": 8192,
+        "xgboost_rounds": 100,
+        "poisson_alpha": 0.01,
+        "poisson_solver": "newton-cholesky",
+        "neural_hidden_widths": [
+          [
+            64,
+            32
+          ],
+          [
+            64,
+            64,
+            64
+          ]
+        ]
+      },
+      "reduction": "dae",
+      "encoding_seconds": 19.094,
+      "models": {
+        "poisson": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 2.4583650970938846,
+              "departures": {
+                "mae": 2.4542528298967277,
+                "rmse": 47.096515673833956
+              },
+              "arrivals": {
+                "mae": 2.462477364291041,
+                "rmse": 59.16593193646503
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 2.405983057927507,
+              "departures": {
+                "mae": 2.4424458033540333,
+                "rmse": 23.72329967858314
+              },
+              "arrivals": {
+                "mae": 2.3695203125009816,
+                "rmse": 15.600301958833423
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 2.8678734137871382,
+              "departures": {
+                "mae": 2.8456688686438927,
+                "rmse": 39.74680150593733
+              },
+              "arrivals": {
+                "mae": 2.890077958930384,
+                "rmse": 32.63212593153458
+              }
+            }
+          },
+          "fit_predict_seconds": 13.689
+        },
+        "xgboost": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.5357313979586675,
+              "departures": {
+                "mae": 1.5507293545247056,
+                "rmse": 2.777368607350986
+              },
+              "arrivals": {
+                "mae": 1.5207334413926297,
+                "rmse": 2.741186972751377
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.6979142282539526,
+              "departures": {
+                "mae": 1.7305872786470136,
+                "rmse": 3.1636148548237135
+              },
+              "arrivals": {
+                "mae": 1.6652411778608913,
+                "rmse": 2.968465833738887
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.8534850795126951,
+              "departures": {
+                "mae": 1.8435424896078307,
+                "rmse": 3.3884542930624564
+              },
+              "arrivals": {
+                "mae": 1.8634276694175596,
+                "rmse": 3.463799181713325
+              }
+            }
+          },
+          "fit_predict_seconds": 15.033
+        },
+        "neural_64_32": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.389643660372684,
+              "departures": {
+                "mae": 1.3942003788811925,
+                "rmse": 2.632617793544489
+              },
+              "arrivals": {
+                "mae": 1.3850869418641754,
+                "rmse": 2.6221197288894715
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.6014439955908557,
+              "departures": {
+                "mae": 1.6319132780677326,
+                "rmse": 3.050377646530129
+              },
+              "arrivals": {
+                "mae": 1.570974713113979,
+                "rmse": 2.888324844105034
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.718170829267047,
+              "departures": {
+                "mae": 1.690651592598214,
+                "rmse": 3.2276075980462773
+              },
+              "arrivals": {
+                "mae": 1.74569006593588,
+                "rmse": 3.347486933460656
+              }
+            }
+          },
+          "fit_predict_seconds": 17.946
+        },
+        "neural_64_64_64": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.3826887265767778,
+              "departures": {
+                "mae": 1.3850707610585011,
+                "rmse": 2.6299838665708166
+              },
+              "arrivals": {
+                "mae": 1.3803066920950544,
+                "rmse": 2.6187496461839768
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.5979241132349957,
+              "departures": {
+                "mae": 1.6241999124036264,
+                "rmse": 3.0606662321178586
+              },
+              "arrivals": {
+                "mae": 1.571648314066365,
+                "rmse": 2.9025220737055677
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.7096654978664052,
+              "departures": {
+                "mae": 1.6797732537727905,
+                "rmse": 3.227836062807431
+              },
+              "arrivals": {
+                "mae": 1.7395577419600197,
+                "rmse": 3.3436132713362228
+              }
+            }
+          },
+          "fit_predict_seconds": 20.453
+        }
+      },
+      "sha256": {
+        "autoencoder.pt": "d49ce5eaf9846890aecb18650f031c336e07dfd3cffa060148e5d284bff7e583",
+        "latent_scaler.npz": "9da3a908616e059f5ccbb46d2c946c7bb632d975e3a589fc9583f868af2fa553",
+        "neural_64_32/neural_network.pt": "ec0a612da76bab70ec73047e60fba520ac73c2748212893bca9e9c801c6c3fec",
+        "neural_64_64_64/neural_network.pt": "e0f651a2d065d22a63c605d1119299ad01c40c3a0a2543fa0d69e2986ac734dc",
+        "poisson/poisson.npz": "3e41436cde61452535e0fd9b67e83455131b2096315b964cbb27520bb9142dcd",
+        "xgboost/xgboost_arrivals.ubj": "3fc2a59e610624ec97b65d92ead6578b82feb94d163e1b91950a9af53c7a071e",
+        "xgboost/xgboost_departures.ubj": "093b09b3cf8e1b83847b96b8c7246ed075efe5fe662cfc8352ed563947dd2a50"
+      },
+      "poisson_dtype": "float32"
+    },
+    {
+      "configuration": {
+        "manifest_sha256": "753092c821aab4dfbb37218a7ae4b142d85b1a32e59a46c54da7ffdfee90260a",
+        "features": [
+          "target_hour_ny",
+          "day_of_week",
+          "is_weekend",
+          "month",
+          "days_since_previous_holiday",
+          "days_until_next_holiday",
+          "days_until_next_summer_break",
+          "days_since_previous_small_break",
+          "days_until_next_small_break",
+          "days_since_previous_medium_break",
+          "days_until_next_medium_break",
+          "days_since_previous_large_break",
+          "days_until_next_large_break",
+          "departures_mean_4w",
+          "departures_variance_4w",
+          "arrivals_mean_4w",
+          "arrivals_variance_4w"
+        ],
+        "targets": [
+          "departures",
+          "arrivals"
+        ],
+        "seed": 42,
+        "latent_width": 8,
+        "epochs": 5,
+        "batch_size": 8192,
+        "xgboost_rounds": 100,
+        "poisson_alpha": 0.01,
+        "poisson_solver": "newton-cholesky",
+        "neural_hidden_widths": [
+          [
+            64,
+            32
+          ],
+          [
+            64,
+            64,
+            64
+          ]
+        ]
+      },
+      "reduction": "sae",
+      "encoding_seconds": 21.222,
+      "models": {
+        "poisson": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 2.5272919160389886,
+              "departures": {
+                "mae": 2.5301636781875647,
+                "rmse": 40.46526924624786
+              },
+              "arrivals": {
+                "mae": 2.524420153890412,
+                "rmse": 49.15188504907549
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 2.4566817037328126,
+              "departures": {
+                "mae": 2.4968055765985504,
+                "rmse": 16.710829567856294
+              },
+              "arrivals": {
+                "mae": 2.4165578308670748,
+                "rmse": 12.618202304587115
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 2.937577033470911,
+              "departures": {
+                "mae": 2.917746883812275,
+                "rmse": 34.07305964135805
+              },
+              "arrivals": {
+                "mae": 2.957407183129547,
+                "rmse": 32.34021430915075
+              }
+            }
+          },
+          "fit_predict_seconds": 15.332
+        },
+        "xgboost": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.457547314065184,
+              "departures": {
+                "mae": 1.473074917713368,
+                "rmse": 2.7333626045423274
+              },
+              "arrivals": {
+                "mae": 1.4420197104169998,
+                "rmse": 2.7021834768555215
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.6365265875841768,
+              "departures": {
+                "mae": 1.6719519058045968,
+                "rmse": 3.135821725114862
+              },
+              "arrivals": {
+                "mae": 1.601101269363757,
+                "rmse": 2.9246775732932386
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.7793646430001933,
+              "departures": {
+                "mae": 1.7687050172485932,
+                "rmse": 3.350155709670997
+              },
+              "arrivals": {
+                "mae": 1.7900242687517933,
+                "rmse": 3.4360197266889903
+              }
+            }
+          },
+          "fit_predict_seconds": 15.456
+        },
+        "neural_64_32": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.3602480788512117,
+              "departures": {
+                "mae": 1.3618818274937288,
+                "rmse": 2.6143716056873676
+              },
+              "arrivals": {
+                "mae": 1.3586143302086944,
+                "rmse": 2.6169297186439313
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.569297653463646,
+              "departures": {
+                "mae": 1.5944858967900932,
+                "rmse": 3.0327337539514305
+              },
+              "arrivals": {
+                "mae": 1.5441094101371986,
+                "rmse": 2.877600388874439
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.6838108806765306,
+              "departures": {
+                "mae": 1.6540469960346738,
+                "rmse": 3.207663381447123
+              },
+              "arrivals": {
+                "mae": 1.7135747653183877,
+                "rmse": 3.3412888176074524
+              }
+            }
+          },
+          "fit_predict_seconds": 17.859
+        },
+        "neural_64_64_64": {
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.3688659382685235,
+              "departures": {
+                "mae": 1.3749189285250167,
+                "rmse": 2.627975125792671
+              },
+              "arrivals": {
+                "mae": 1.3628129480120303,
+                "rmse": 2.6204827506052752
+              }
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.575744169366087,
+              "departures": {
+                "mae": 1.6084285810027505,
+                "rmse": 3.048295894482503
+              },
+              "arrivals": {
+                "mae": 1.5430597577294234,
+                "rmse": 2.8774006346132377
+              }
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.691381679682977,
+              "departures": {
+                "mae": 1.6682200980743558,
+                "rmse": 3.2239730639139124
+              },
+              "arrivals": {
+                "mae": 1.7145432612915983,
+                "rmse": 3.3347133213143287
+              }
+            }
+          },
+          "fit_predict_seconds": 20.605
+        }
+      },
+      "sha256": {
+        "autoencoder.pt": "92988184e4d5235fcbee502c0bde4a4afa9b2fdf873b27b628c86ddabe966174",
+        "latent_scaler.npz": "4fccf232fba628b2d74a114c30a42f2fac33b5a62cdda2ae402b5492959dcd65",
+        "neural_64_32/neural_network.pt": "421cb40a435eaac3d821c205da52f6b7b2362aa24f1e794e70d3f97081af1c9b",
+        "neural_64_64_64/neural_network.pt": "df66a97bf4bdfb9bdf4da3859f8e1a668b61923d29c30f0081b6d55d0c482940",
+        "poisson/poisson.npz": "4fe2f931204cfe613ce84c2054c1da14609b90a968871cc4919283a7e523e3cd",
+        "xgboost/xgboost_arrivals.ubj": "6c1218570f3c74d9b9339a140850825e1904cecce8b7b85dc963d6b6b98be399",
+        "xgboost/xgboost_departures.ubj": "bb181c5127afdd013cad57a70315d77996755e2e50be06f6a10dc48e14306b53"
+      },
+      "poisson_dtype": "float32"
+    }
+  ]
+}

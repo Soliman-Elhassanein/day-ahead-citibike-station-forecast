@@ -1,7 +1,7 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-03T11:04:43+00:00
-- Git base commit: de0fbea994a1a9dd9d37d6672b5a30c0116b4562
+- Updated: 2026-12-03T11:36:19+00:00
+- Git base commit: b0260c43be6efbe8cf55497b2534080edd060a76
 - Git branch: main
 - Working tree at handoff: dirty
 - Current IBM stage: 08 — Evaluation
@@ -9,7 +9,7 @@
 
 ## Current state
 
-The full v005 three-layer network scored 1.38728 validation MAE. The original 64–32 network scored 1.38104 and the four-week benchmark scored 1.35886. No test scoring was performed.
+The 24 full-data validation combinations are complete. XGBoost with all features led overall, and SAE with the 64–32 network led the reduced runs. The test split remains sealed.
 
 ## Decisions and evidence
 
@@ -26,8 +26,8 @@ Forward-in-time and midnight-as-of evidence, date-level uncertainty, and busines
 
 ## Most recent experiment
 
-EXP-013
+EXP-017
 
 ## Exact next action
 
-Keep the original 64–32 run and the history benchmark for any later neural comparison.
+Use the fixed history benchmark and shortlisted full-data configurations for any later held-out evaluation.

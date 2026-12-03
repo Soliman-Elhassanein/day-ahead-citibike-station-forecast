@@ -158,6 +158,18 @@ PYTHONPATH=src .venv/bin/python -m citibike_spark.full_training \
 For a neural-only run, choose new output paths and pass
 `--neural-only --hidden-widths 64 64 64` for three 64-neuron hidden layers.
 
+To fill the remaining full-data combinations, run the Poisson fit with all
+inputs and the four predictors on each of the five reduced representations.
+
+```bash
+PYTHONPATH=src .venv/bin/python -m citibike_spark.full_grid \
+  data/processed/training_data/v005 data/processed/models/v005-completed-grid \
+  reports/modeling/v005_missing_grid.json
+```
+
+The grid can reuse completed representation runs in the model directory.
+Pass `--reductions` followed by the desired names for a subset run.
+
 ## Data sources
 
 - Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>

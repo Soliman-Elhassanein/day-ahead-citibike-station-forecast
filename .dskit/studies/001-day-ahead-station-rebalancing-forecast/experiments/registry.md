@@ -20,5 +20,9 @@ ones. Create records with `dskit experiment "<title>"`.
 | EXP-011 | Completed | Verify the training export with known trip counts | Split counts, complete targets, row hashes | 63,787,869 rows retained and 1,812,156 removed. | [EXP-011.md](EXP-011.md) |
 | EXP-012 | Completed | Train shortlisted count models on all v005 training rows | Mean validation MAE | XGBoost 1.35515, four-week benchmark 1.35886, neural network 1.38104. | [EXP-012.md](EXP-012.md) |
 | EXP-013 | Completed | Train the 64-64-64 count network on all v005 training rows | Mean validation MAE | 1.38728 versus 1.38104 for the 64–32 network. | [EXP-013.md](EXP-013.md) |
+| EXP-014 | Failed | First full-data grid attempt with L-BFGS | Poisson convergence | Invalid matrix-multiplication warnings and one iteration per target. | [EXP-014.md](EXP-014.md) |
+| EXP-015 | Failed | Full grid with Newton-Cholesky Poisson regression | Full fit and checkpoint reload | Uncompressed Poisson fit completed. Reduced neural checkpoint reload failed on input width. | [EXP-015.md](EXP-015.md) |
+| EXP-016 | Completed | Complete the full grid after correcting reduced-width checkpoints | Mean validation MAE | All 20 reduced fits completed. SAE 64–32 led at 1.36025. | [EXP-016.md](EXP-016.md) |
+| EXP-017 | Completed | Verify the uncompressed Poisson fit at double precision | Full-data penalized gradient and validation MAE | All final gradient magnitudes below 0.001. Full 24-cell table verified. | [EXP-017.md](EXP-017.md) |
 
 Allowed statuses: `Planned`, `Running`, `Completed`, `Failed`, `Abandoned`.

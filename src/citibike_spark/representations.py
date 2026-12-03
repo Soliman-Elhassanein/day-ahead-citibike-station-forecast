@@ -39,11 +39,11 @@ class Autoencoder(nn.Module):
         return encoded.chunk(2, dim=1)[0] if self.method == "vae" else encoded
 
 
-def train_batches(model, tensors, loss, epochs):
+def train_batches(model, tensors, loss, epochs, batch_size=BATCH_SIZE):
     optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
     for _ in range(epochs):
         order = torch.randperm(len(tensors[0]), device=tensors[0].device)
-        for indices in order.split(BATCH_SIZE):
+        for indices in order.split(batch_size):
             optimizer.zero_grad()
             value = loss(*(tensor[indices] for tensor in tensors))
             value.backward()
