@@ -110,6 +110,15 @@ features. A zero in `days_until_next_holiday` marks a federal holiday. A zero
 in `days_until_next_summer_break` marks a day during summer break. The summer
 distance is null when the curated calendar has no later summer break.
 
+Version 004 drops the New York forecast date and both UTC timestamp columns
+from the Parquet rows. Use version 003 when joining back to a specific
+station-hour. To recreate the training export from version 003, run
+
+```bash
+PYTHONPATH=src .venv/bin/python -m citibike_spark.training_export \
+  data/processed/training_data/v003 data/processed/training_data/v004
+```
+
 ## Data sources
 
 - Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>

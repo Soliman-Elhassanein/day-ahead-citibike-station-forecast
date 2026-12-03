@@ -433,3 +433,18 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Training version 003 removes the two calendar flags and uses zero-distance holiday and summer fields. It preserves all rows and split assignments from version 002. The Open Bus station-hour Parquet is available separately.
+
+## 2026-12-03T09:27:11+00:00 — iteration — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Remove the date and UTC timestamps from the training export
+
+## 2026-12-03T09:28:25+00:00 — progress — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-009 verified 65,600,025 rows in v004. All 14 tests and the configured Ruff lint and format checks passed.
+
+## 2026-12-03T09:28:25+00:00 — handoff — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Training export v004 omits the date and both UTC timestamps from its rows and preserves the v003 split assignments. Version 003 carries the station-hour keys.

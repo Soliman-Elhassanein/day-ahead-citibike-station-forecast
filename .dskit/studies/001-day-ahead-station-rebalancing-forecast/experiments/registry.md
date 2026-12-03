@@ -15,5 +15,6 @@ ones. Create records with `dskit experiment "<title>"`.
 
 | EXP-007 | Completed | Aggregate Open Bus station observations and check overlap | Count conservation, station-hour uniqueness and clock alignment | 14,911,351 unique station-hours. | [EXP-007.md](EXP-007.md) |
 | EXP-008 | Completed | Verify calendar feature revision in the seeded training snapshot | Split and calendar agreement | 65,600,025 rows retained. Calendar checks passed. | [EXP-008.md](EXP-008.md) |
+| EXP-009 | Completed | Verify the training export without date and UTC timestamp columns | Shared schema, counts and row hashes by split | 65,600,025 rows retained. | [EXP-009.md](EXP-009.md) |
 
 Allowed statuses: `Planned`, `Running`, `Completed`, `Failed`, `Abandoned`.

@@ -1,7 +1,7 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-03T08:32:08+00:00
-- Git base commit: d2ad5122c7f4940542e6613300748bce3b2181f1
+- Updated: 2026-12-03T09:28:25+00:00
+- Git base commit: 86269372cf554b2b8e70492132ecb1b71c9ee18f
 - Git branch: main
 - Working tree at handoff: dirty
 - Current IBM stage: 06 — Data Preparation
@@ -9,7 +9,7 @@
 
 ## Current state
 
-Training version 003 removes the two calendar flags and uses zero-distance holiday and summer fields. It preserves all rows and split assignments from version 002. The Open Bus station-hour Parquet is available separately.
+Training export v004 omits the date and both UTC timestamps from its rows and preserves the v003 split assignments. Version 003 carries the station-hour keys.
 
 ## Decisions and evidence
 
@@ -26,7 +26,7 @@ The early trip-source crosswalk is still needed. Repeated Open Bus wall-clock ho
 
 ## Most recent experiment
 
-EXP-008
+EXP-009
 
 ## Exact next action
 

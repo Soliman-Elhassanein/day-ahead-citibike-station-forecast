@@ -1,0 +1,50 @@
+{
+  "dataset": "data/processed/training_data/v004",
+  "source": "data/processed/training_data/v003",
+  "manifest_sha256": "ff2ad7f7f82752946ce74f20c0e977bd62125181ccb7d34d3dd394e19dae41f4",
+  "parquet_tree_sha256": "6991698b0adbbe8adc71aa1161b14b20a98922b8d067a077d580db4a6f41e0ba",
+  "parquet_bytes": 708051470,
+  "removed_fields": [
+    "forecast_date_ny",
+    "forecast_at_utc",
+    "target_hour_utc"
+  ],
+  "same_date_assignments": true,
+  "matching_common_field_hashes": [
+    {
+      "split": "test",
+      "rows": 9924840,
+      "xor": 8245881146886313334,
+      "sum": 91554264186106757431854796
+    },
+    {
+      "split": "train",
+      "rows": 46005550,
+      "xor": 3926803690915129586,
+      "sum": 424315614740694779321641518
+    },
+    {
+      "split": "validation",
+      "rows": 9669635,
+      "xor": 12042309999140558322,
+      "sum": 89202975609922656094918094
+    }
+  ],
+  "holiday_example": [
+    {
+      "date": "2024-07-03",
+      "days_since_previous_holiday": 14,
+      "days_until_next_holiday": 1
+    },
+    {
+      "date": "2024-07-04",
+      "days_since_previous_holiday": 0,
+      "days_until_next_holiday": 0
+    },
+    {
+      "date": "2024-07-05",
+      "days_since_previous_holiday": 1,
+      "days_until_next_holiday": 59
+    }
+  ]
+}
