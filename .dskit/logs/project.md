@@ -448,3 +448,23 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Training export v004 omits the date and both UTC timestamps from its rows and preserves the v003 split assignments. Version 003 carries the station-hour keys.
+
+## 2026-12-03T09:44:14+00:00 — iteration — 07 — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Plan the six representations and three predictors for hourly trip counts
+
+## 2026-12-03T10:01:23+00:00 — iteration — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Record the completed validation grid and compare it with the history benchmark
+
+## 2026-12-03T10:01:24+00:00 — progress — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-010 completed 18 runs. Best fitted validation MAE was 1.3596 versus 1.3492 for the history benchmark. Ruff, 14 tests, split and sample checks passed.
+
+## 2026-12-03T10:01:24+00:00 — handoff — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Completed the v004 retrospective validation grid. The four-week history benchmark led overall MAE. Uncompressed XGBoost and the neural network were the top two fitted candidates.

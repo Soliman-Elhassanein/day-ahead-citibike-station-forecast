@@ -119,6 +119,23 @@ PYTHONPATH=src .venv/bin/python -m citibike_spark.training_export \
   data/processed/training_data/v003 data/processed/training_data/v004
 ```
 
+## Count forecast experiments
+
+Install the modeling dependencies and run the validation grid.
+
+```bash
+uv pip install --python .venv/bin/python -r requirements-modeling.txt
+PYTHONPATH=src .venv/bin/python -m citibike_spark.model_grid \
+  data/processed/training_data/v004 reports/modeling/retrospective_grid.json
+```
+
+The grid crosses six feature representations (none, PCA, AE, VAE, DAE,
+and sparse AE) with Poisson regression, XGBoost, and a feed-forward neural
+network. Defaults sample 100,000 training and 30,000 validation rows with
+known trip counts and use CUDA when available. Use `--device cpu` to run
+on CPU. The report includes the four-week history benchmark and validation
+errors by target, including errors during observed empty and full hours.
+
 ## Data sources
 
 - Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>

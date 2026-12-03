@@ -27,5 +27,6 @@ evidence.
 | W-016 | Done | W-015 | Data Preparation | Generate observed Open Bus station-hour rows | EXP-007; reports/spark_eda/open_bus_station_hourly.json. |
 | W-017 | Done | W-014 | Data Preparation | Remove redundant calendar flags from the training snapshot | EXP-008 and reports/spark_eda/training_data_v003.json. |
 | W-018 | Done | W-017 | Data Preparation | Export training rows without the date and UTC timestamps | EXP-009 and reports/spark_eda/training_data_v004.json. |
+| W-019 | Done | W-018 | Modeling and Evaluation | Run the fixed grid of six representations and three count predictors | EXP-010 and reports/modeling/retrospective_grid.json. |
 
 Allowed statuses: `Proposed`, `Ready`, `In progress`, `Blocked`, `Done`, `Abandoned`.
