@@ -1,0 +1,94 @@
+{
+  "dataset": "data/processed/training_data/v003",
+  "baseline": "data/processed/training_data/v002",
+  "manifest_sha256": "15ad3c62da3034b6ebc333dca53c9ea81097a61666f16a6cbe3f430ed3778495",
+  "parquet_tree_sha256": "35d1ac1770b77f9f0b22dd86262816b479e1df5c571d55d685f05570ecab1f1d",
+  "parquet_bytes": 735664020,
+  "removed_fields": [
+    "is_holiday",
+    "is_summer_break"
+  ],
+  "added_fields": [
+    "days_until_next_summer_break"
+  ],
+  "same_date_assignments": true,
+  "same_daily_holiday_and_summer_counts": true,
+  "matching_common_field_hashes": [
+    {
+      "split": "test",
+      "rows": 9924840,
+      "xor": 5636488031539267268,
+      "sum": 91531589207944439075976110
+    },
+    {
+      "split": "train",
+      "rows": 46005550,
+      "xor": 13944498516080308074,
+      "sum": 424413209804657979491645612
+    },
+    {
+      "split": "validation",
+      "rows": 9669635,
+      "xor": 16059821391439988556,
+      "sum": 89191775970760763917120512
+    }
+  ],
+  "summer_calendar_check": {
+    "dates": 1366,
+    "dates_without_next_summer": 18,
+    "mismatches": 0
+  },
+  "splits": [
+    {
+      "split": "train",
+      "rows": 46005550,
+      "unique_keys": 46005550,
+      "first_date": "2023-01-01",
+      "last_date": "2026-09-27",
+      "dates": 956,
+      "invalid_rows": 0,
+      "missing_departures": 1387023,
+      "missing_arrivals": 1387023,
+      "zero_departures": 21537328,
+      "zero_arrivals": 21643095,
+      "observed_empty": 4260867,
+      "observed_full": 5484442,
+      "departures": 108038669,
+      "arrivals": 107767128
+    },
+    {
+      "split": "test",
+      "rows": 9924840,
+      "unique_keys": 9924840,
+      "first_date": "2023-01-02",
+      "last_date": "2026-09-26",
+      "dates": 206,
+      "invalid_rows": 0,
+      "missing_departures": 250104,
+      "missing_arrivals": 250104,
+      "zero_departures": 4708064,
+      "zero_arrivals": 4728975,
+      "observed_empty": 946596,
+      "observed_full": 1213062,
+      "departures": 23147738,
+      "arrivals": 23097121
+    },
+    {
+      "split": "validation",
+      "rows": 9669635,
+      "unique_keys": 9669635,
+      "first_date": "2023-01-05",
+      "last_date": "2026-09-13",
+      "dates": 204,
+      "invalid_rows": 0,
+      "missing_departures": 175029,
+      "missing_arrivals": 175029,
+      "zero_departures": 4517930,
+      "zero_arrivals": 4540772,
+      "observed_empty": 931633,
+      "observed_full": 1150799,
+      "departures": 23074882,
+      "arrivals": 23019734
+    }
+  ]
+}

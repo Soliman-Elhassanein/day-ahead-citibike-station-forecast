@@ -105,6 +105,11 @@ random-date retrospective testing. A training row's historical features can
 reuse trip counts from a date assigned to validation or test. Version 001
 retains the chronological split for forward-in-time evaluation.
 
+Version 003 uses the same random-date allocation with updated calendar
+features. A zero in `days_until_next_holiday` marks a federal holiday. A zero
+in `days_until_next_summer_break` marks a day during summer break. The summer
+distance is null when the curated calendar has no later summer break.
+
 ## Data sources
 
 - Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>

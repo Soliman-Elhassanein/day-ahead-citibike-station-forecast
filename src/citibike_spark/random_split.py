@@ -72,6 +72,7 @@ def resplit(spark, source, output, seed):
             {
                 **original,
                 "purpose": "Retrospective random-date split",
+                "schema": written.schema.jsonValue(),
                 "parent_manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
                 "allocation": {
                     "unit": "New York forecast date",

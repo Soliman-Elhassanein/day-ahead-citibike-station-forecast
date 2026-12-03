@@ -14,5 +14,6 @@ ones. Create records with `dskit experiment "<title>"`.
 | EXP-006 | Completed | Randomize whole forecast dates across years | Date isolation and content checks | 65,600,025 rows retained across three random splits | [EXP-006.md](EXP-006.md) |
 
 | EXP-007 | Completed | Aggregate Open Bus station observations and check overlap | Count conservation, station-hour uniqueness and clock alignment | 14,911,351 unique station-hours. | [EXP-007.md](EXP-007.md) |
+| EXP-008 | Completed | Verify calendar feature revision in the seeded training snapshot | Split and calendar agreement | 65,600,025 rows retained. Calendar checks passed. | [EXP-008.md](EXP-008.md) |
 
 Allowed statuses: `Planned`, `Running`, `Completed`, `Failed`, `Abandoned`.

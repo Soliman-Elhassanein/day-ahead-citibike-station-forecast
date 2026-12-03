@@ -25,5 +25,6 @@ evidence.
 | W-015 | Done | W-008 | Data Collection | Download Open Bus raw NYC station data for March 2015 through November 2018 | 45 files and 2,738,319,636 bytes verified. See history/025-04-data-collection.md and reports/open_bus_station_archive.json. |
 
 | W-016 | Done | W-015 | Data Preparation | Generate observed Open Bus station-hour rows | EXP-007; reports/spark_eda/open_bus_station_hourly.json. |
+| W-017 | Done | W-014 | Data Preparation | Remove redundant calendar flags from the training snapshot | EXP-008 and reports/spark_eda/training_data_v003.json. |
 
 Allowed statuses: `Proposed`, `Ready`, `In progress`, `Blocked`, `Done`, `Abandoned`.

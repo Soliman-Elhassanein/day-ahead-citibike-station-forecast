@@ -118,13 +118,18 @@ class ArchiveTests(unittest.TestCase):
 class ForecastCalendarTests(unittest.TestCase):
     def test_holidays_and_breaks_include_boundaries(self):
         january = list(features(date(2023, 1, 2), date(2023, 1, 4)))
-        self.assertTrue(january[0]["is_holiday"])
         self.assertEqual(january[0]["days_until_next_holiday"], 0)
+        self.assertGreater(january[1]["days_until_next_holiday"], 0)
+        self.assertNotIn("is_holiday", january[0])
+        summer = list(features(date(2026, 6, 26), date(2026, 6, 28)))
+        self.assertEqual(summer[0]["days_until_next_summer_break"], 1)
+        self.assertEqual(summer[1]["days_until_next_summer_break"], 0)
         self.assertEqual(january[0]["days_since_previous_large_break"], 0)
         self.assertEqual(january[1]["days_since_previous_large_break"], 1)
         fall = list(features(date(2026, 9, 9), date(2026, 9, 11)))
-        self.assertTrue(fall[0]["is_summer_break"])
-        self.assertFalse(fall[1]["is_summer_break"])
+        self.assertEqual(fall[0]["days_until_next_summer_break"], 0)
+        self.assertIsNone(fall[1]["days_until_next_summer_break"])
+        self.assertNotIn("is_summer_break", fall[0])
         self.assertEqual(fall[1]["days_until_next_small_break"], 11)
 
 

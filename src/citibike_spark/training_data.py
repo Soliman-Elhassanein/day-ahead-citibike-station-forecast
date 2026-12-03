@@ -215,7 +215,7 @@ def summarize(data):
         | F.col("target_hour_utc").isNull()
         | (local_date("target_hour_utc") != days)
         | (F.col("forecast_at_utc") != midnight(days))
-        | F.col("is_holiday").isNull()
+        | F.col("day_of_week").isNull()
         | (F.col("departures") < 0)
         | (F.col("arrivals") < 0)
     )

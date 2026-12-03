@@ -38,10 +38,9 @@ def features(start, end):
             "day_of_week": day.isoweekday(),
             "is_weekend": day.isoweekday() >= 6,
             "month": day.month,
-            "is_holiday": until == 0,
             "days_until_next_holiday": until,
             "days_since_previous_holiday": since,
-            "is_summer_break": any(first <= day <= last for first, last in summer),
+            "days_until_next_summer_break": distances(day, summer)[0],
         }
         for name, intervals in groups.items():
             until, since = distances(day, intervals)

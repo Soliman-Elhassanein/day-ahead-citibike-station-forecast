@@ -418,3 +418,18 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: The Open Bus station-hour Parquet is built and verified. It contains 14,911,351 observed rows and 5,043,501 pre-September-2016 rows.
+
+## 2026-12-03T08:29:48+00:00 — iteration — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Remove redundant calendar flags from the training dataset
+
+## 2026-12-03T08:32:08+00:00 — progress — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-008 verified the v003 calendar revision across all 65,600,025 rows. All 14 tests and the configured Ruff lint and format checks passed.
+
+## 2026-12-03T08:32:08+00:00 — handoff — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Training version 003 removes the two calendar flags and uses zero-distance holiday and summer fields. It preserves all rows and split assignments from version 002. The Open Bus station-hour Parquet is available separately.
