@@ -1,15 +1,15 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-03T10:01:24+00:00
-- Git base commit: 413938e41ff9844e8698c943dbef425f7bd29f83
+- Updated: 2026-12-03T10:52:44+00:00
+- Git base commit: 16f619facb82d1bdd092a9db94842d2d8a4ddd00
 - Git branch: main
 - Working tree at handoff: dirty
-- Current IBM stage: 08 — Evaluation
+- Current IBM stage: 06 — Data Preparation
 - Next IBM stage: Business Understanding
 
 ## Current state
 
-Completed the v004 retrospective validation grid. The four-week history benchmark led overall MAE. Uncompressed XGBoost and the neural network were the top two fitted candidates.
+Version 005 contains 63,787,869 rows with both observed trip targets, including 44,618,527 training rows. The v004 validation grid remains the first modeled comparison.
 
 ## Decisions and evidence
 
@@ -26,8 +26,8 @@ Forward-in-time and midnight-as-of evidence, date-level uncertainty, and busines
 
 ## Most recent experiment
 
-EXP-010
+EXP-011
 
 ## Exact next action
 
-Preserve the history benchmark and use the two strongest fitted configurations for a larger validation comparison if the study proceeds. Keep the test split sealed.
+Use v005 for the next training run. Preserve the history benchmark and reserve the test split for final evaluation.

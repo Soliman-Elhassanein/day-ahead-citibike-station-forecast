@@ -17,5 +17,6 @@ ones. Create records with `dskit experiment "<title>"`.
 | EXP-008 | Completed | Verify calendar feature revision in the seeded training snapshot | Split and calendar agreement | 65,600,025 rows retained. Calendar checks passed. | [EXP-008.md](EXP-008.md) |
 | EXP-009 | Completed | Verify the training export without date and UTC timestamp columns | Shared schema, counts and row hashes by split | 65,600,025 rows retained. | [EXP-009.md](EXP-009.md) |
 | EXP-010 | Completed | Run the retrospective representation and count-model screening grid | Mean validation MAE | 18 runs. History benchmark 1.3492, best fitted candidate 1.3596. | [EXP-010.md](EXP-010.md) |
+| EXP-011 | Completed | Verify the training export with known trip counts | Split counts, complete targets, row hashes | 63,787,869 rows retained and 1,812,156 removed. | [EXP-011.md](EXP-011.md) |
 
 Allowed statuses: `Planned`, `Running`, `Completed`, `Failed`, `Abandoned`.

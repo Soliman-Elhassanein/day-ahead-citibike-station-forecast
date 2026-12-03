@@ -1,0 +1,32 @@
+{
+  "dataset": "data/processed/training_data/v005",
+  "comparison": "data/processed/training_data/v004",
+  "manifest_sha256": "753092c821aab4dfbb37218a7ae4b142d85b1a32e59a46c54da7ffdfee90260a",
+  "parquet_tree_sha256": "9e843c21aa47d3db7c24415f9b2d5338cb312703bfa3a0b8f8056ac99fafb955",
+  "parquet_bytes": 679131715,
+  "missing_target_rows": 0,
+  "same_date_assignments": true,
+  "splits": [
+    {
+      "split": "test",
+      "rows": 9674736,
+      "removed": 250104,
+      "xor": 6734840242460048309,
+      "sum": 89245700099620248126114313
+    },
+    {
+      "split": "train",
+      "rows": 44618527,
+      "removed": 1387023,
+      "xor": 15251642342145057885,
+      "sum": 411520007799415934232496573
+    },
+    {
+      "split": "validation",
+      "rows": 9494606,
+      "removed": 175029,
+      "xor": 9370344838864967845,
+      "sum": 87589960828694340435370349
+    }
+  ]
+}

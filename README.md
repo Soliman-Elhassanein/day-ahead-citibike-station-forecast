@@ -119,6 +119,15 @@ PYTHONPATH=src .venv/bin/python -m citibike_spark.training_export \
   data/processed/training_data/v003 data/processed/training_data/v004
 ```
 
+Version 005 keeps rows with known departure and arrival counts across all
+three splits. Zero counts and gaps in input features remain valid.
+
+```bash
+PYTHONPATH=src .venv/bin/python -m citibike_spark.training_export \
+  data/processed/training_data/v003 data/processed/training_data/v005 \
+  --known-targets-only
+```
+
 ## Count forecast experiments
 
 Install the modeling dependencies and run the validation grid.
