@@ -145,6 +145,16 @@ known trip counts and use CUDA when available. Use `--device cpu` to run
 on CPU. The report includes the four-week history benchmark and validation
 errors by target, including errors during observed empty and full hours.
 
+Train the shortlisted XGBoost and neural network using all labeled v005
+training rows and a CUDA GPU. The command saves fitted weights and scores
+the entire validation split.
+
+```bash
+PYTHONPATH=src .venv/bin/python -m citibike_spark.full_training \
+  data/processed/training_data/v005 data/processed/models/v005-full \
+  reports/modeling/v005_full_training.json
+```
+
 ## Data sources
 
 - Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>

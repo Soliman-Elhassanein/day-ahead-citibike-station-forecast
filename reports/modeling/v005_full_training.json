@@ -1,0 +1,166 @@
+{
+  "dataset": "data/processed/training_data/v005",
+  "manifest_sha256": "753092c821aab4dfbb37218a7ae4b142d85b1a32e59a46c54da7ffdfee90260a",
+  "train_rows": 44618527,
+  "validation_rows": 9494606,
+  "features": [
+    "target_hour_ny",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "days_since_previous_holiday",
+    "days_until_next_holiday",
+    "days_until_next_summer_break",
+    "days_since_previous_small_break",
+    "days_until_next_small_break",
+    "days_since_previous_medium_break",
+    "days_until_next_medium_break",
+    "days_since_previous_large_break",
+    "days_until_next_large_break",
+    "departures_mean_4w",
+    "departures_variance_4w",
+    "arrivals_mean_4w",
+    "arrivals_variance_4w"
+  ],
+  "seed": 42,
+  "neural_epochs": 5,
+  "neural_batch_size": 8192,
+  "xgboost_rounds_per_target": 100,
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "versions": {
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "xgboost": "3.4.1"
+  },
+  "history_baseline": {
+    "all": {
+      "rows": 9494606,
+      "mean_mae": 1.3588648896856927,
+      "departures": {
+        "mae": 1.361673360651396,
+        "rmse": 2.6806396240078665
+      },
+      "arrivals": {
+        "mae": 1.3560564187199893,
+        "rmse": 2.676667657861797
+      }
+    },
+    "empty": {
+      "rows": 820771,
+      "mean_mae": 1.5677780958386172,
+      "departures": {
+        "mae": 1.6136486297218866,
+        "rmse": 3.1676957163423367
+      },
+      "arrivals": {
+        "mae": 1.5219075619553477,
+        "rmse": 2.957671365795924
+      }
+    },
+    "full": {
+      "rows": 1049339,
+      "mean_mae": 1.6878888271558201,
+      "departures": {
+        "mae": 1.651345659399346,
+        "rmse": 3.315610519426409
+      },
+      "arrivals": {
+        "mae": 1.7244319949122942,
+        "rmse": 3.427885632230107
+      }
+    }
+  },
+  "models": {
+    "neural_network": {
+      "validation": {
+        "all": {
+          "rows": 9494606,
+          "mean_mae": 1.3810409168454836,
+          "departures": {
+            "mae": 1.3807577996562501,
+            "rmse": 2.606601826970394
+          },
+          "arrivals": {
+            "mae": 1.3813240340347173,
+            "rmse": 2.6132167948892313
+          }
+        },
+        "empty": {
+          "rows": 820771,
+          "mean_mae": 1.6221358084429824,
+          "departures": {
+            "mae": 1.6576407995563205,
+            "rmse": 3.0922205326494634
+          },
+          "arrivals": {
+            "mae": 1.5866308173296442,
+            "rmse": 2.92287170475346
+          }
+        },
+        "full": {
+          "rows": 1049339,
+          "mean_mae": 1.7226421694244873,
+          "departures": {
+            "mae": 1.6868993495421987,
+            "rmse": 3.2319188589453773
+          },
+          "arrivals": {
+            "mae": 1.758384989306776,
+            "rmse": 3.3632717867650173
+          }
+        }
+      },
+      "fit_predict_seconds": 26.419
+    },
+    "xgboost": {
+      "validation": {
+        "all": {
+          "rows": 9494606,
+          "mean_mae": 1.3551496920237027,
+          "departures": {
+            "mae": 1.3573355322093958,
+            "rmse": 2.595562941622559
+          },
+          "arrivals": {
+            "mae": 1.3529638518380096,
+            "rmse": 2.588905005229282
+          }
+        },
+        "empty": {
+          "rows": 820771,
+          "mean_mae": 1.55794226425235,
+          "departures": {
+            "mae": 1.5976220499385263,
+            "rmse": 3.040211082694809
+          },
+          "arrivals": {
+            "mae": 1.5182624785661734,
+            "rmse": 2.8267649898842517
+          }
+        },
+        "full": {
+          "rows": 1049339,
+          "mean_mae": 1.6739592768226967,
+          "departures": {
+            "mae": 1.644468794727327,
+            "rmse": 3.2111017533666986
+          },
+          "arrivals": {
+            "mae": 1.7034497589180664,
+            "rmse": 3.3129109363081426
+          }
+        }
+      },
+      "fit_predict_seconds": 24.78
+    }
+  },
+  "model_directory": "data/processed/models/v005-full",
+  "model_sha256": {
+    "features.json": "827dadec5d0931e5864291c30a0fbe450da7682c4c0c81d6a607831c40849764",
+    "neural_network.pt": "5279ed5bd69cd6412b724a9e0904899c04a0e9a4a229e15e8f03c07a58479252",
+    "xgboost_arrivals.ubj": "b5b4af2898384dedc7444bd49cb4b04a167ad3fe47fdca7538a03d2fbf928145",
+    "xgboost_departures.ubj": "acef1662ddaac2fcc825178580858336234583bc270de16d41603b79342ccadb"
+  }
+}

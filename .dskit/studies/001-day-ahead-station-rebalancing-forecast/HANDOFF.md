@@ -1,15 +1,15 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-03T10:52:44+00:00
-- Git base commit: 16f619facb82d1bdd092a9db94842d2d8a4ddd00
+- Updated: 2026-12-03T10:58:24+00:00
+- Git base commit: 9db43c33ec4740d691bf998cbe671a47a4d3524e
 - Git branch: main
 - Working tree at handoff: dirty
-- Current IBM stage: 06 — Data Preparation
+- Current IBM stage: 08 — Evaluation
 - Next IBM stage: Business Understanding
 
 ## Current state
 
-Version 005 contains 63,787,869 rows with both observed trip targets, including 44,618,527 training rows. The v004 validation grid remains the first modeled comparison.
+The full v005 training run is complete. XGBoost narrowly led the history benchmark on all validation rows. Both fitted models were saved and reloaded.
 
 ## Decisions and evidence
 
@@ -26,8 +26,8 @@ Forward-in-time and midnight-as-of evidence, date-level uncertainty, and busines
 
 ## Most recent experiment
 
-EXP-011
+EXP-012
 
 ## Exact next action
 
-Use v005 for the next training run. Preserve the history benchmark and reserve the test split for final evaluation.
+Keep the frozen XGBoost and history benchmark for a predeclared final test comparison, including date-level uncertainty.

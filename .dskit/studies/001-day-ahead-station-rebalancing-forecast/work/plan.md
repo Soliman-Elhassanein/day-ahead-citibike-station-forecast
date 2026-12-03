@@ -29,5 +29,6 @@ evidence.
 | W-018 | Done | W-017 | Data Preparation | Export training rows without the date and UTC timestamps | EXP-009 and reports/spark_eda/training_data_v004.json. |
 | W-019 | Done | W-018 | Modeling and Evaluation | Run the fixed grid of six representations and three count predictors | EXP-010 and reports/modeling/retrospective_grid.json. |
 | W-020 | Done | W-018 | Data Preparation | Export rows with both observed trip counts | EXP-011 and reports/spark_eda/training_data_v005.json. |
+| W-021 | Done | W-019, W-020 | Modeling and Evaluation | Fit shortlisted models on all labeled v005 training rows | EXP-012 and reports/modeling/v005_full_training.json. |
 
 Allowed statuses: `Proposed`, `Ready`, `In progress`, `Blocked`, `Done`, `Abandoned`.

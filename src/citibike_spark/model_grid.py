@@ -62,17 +62,21 @@ def load_sample(db, dataset, split, size, seed):
     return x, y, slices
 
 
+def count_network(width):
+    return nn.Sequential(
+        nn.Linear(width, 64),
+        nn.ReLU(),
+        nn.Linear(64, 32),
+        nn.ReLU(),
+        nn.Linear(32, len(TARGETS)),
+        nn.Softplus(),
+    )
+
+
 def predict(model, train, targets, validation, epochs, seed, device):
     if model == "neural_network":
         torch.manual_seed(seed)
-        network = nn.Sequential(
-            nn.Linear(train.shape[1], 64),
-            nn.ReLU(),
-            nn.Linear(64, 32),
-            nn.ReLU(),
-            nn.Linear(32, len(TARGETS)),
-            nn.Softplus(),
-        ).to(device)
+        network = count_network(train.shape[1]).to(device)
         objective = nn.PoissonNLLLoss(log_input=False)
         inputs, outputs = (torch.as_tensor(values, device=device) for values in (train, targets))
         train_batches(network, (inputs, outputs), lambda x, y: objective(network(x), y), epochs)

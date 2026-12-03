@@ -483,3 +483,23 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Version 005 contains 63,787,869 rows with both observed trip targets, including 44,618,527 training rows. The v004 validation grid remains the first modeled comparison.
+
+## 2026-12-03T10:55:38+00:00 — iteration — 07 — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Train the two shortlisted models on the complete eligible v005 training split
+
+## 2026-12-03T10:58:24+00:00 — iteration — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Compare the full-data fits with the history benchmark on all validation rows
+
+## 2026-12-03T10:58:24+00:00 — progress — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-012 fit the two shortlisted models on 44,618,527 rows. XGBoost scored 1.35515 versus the 1.35886 history benchmark on full validation. All tests and configured Ruff checks passed.
+
+## 2026-12-03T10:58:24+00:00 — handoff — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: The full v005 training run is complete. XGBoost narrowly led the history benchmark on all validation rows. Both fitted models were saved and reloaded.
