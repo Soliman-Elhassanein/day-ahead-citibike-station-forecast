@@ -568,3 +568,18 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Investigate neural network underperformance and test optimization, feature, architecture, and loss improvements
+
+## 2026-12-04T18:30:28+00:00 — iteration — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Evaluate neural network investigation experiments EXP-018 through EXP-031 against four-week baseline and XGBoost
+
+## 2026-12-04T18:32:25+00:00 — progress — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Completed NN investigation (EXP-018..031 across 4 exp/nn-* branches) on v005 with test split sealed. Track A 3-seed Poisson DCN-ResNet ensemble reached 1.34738 MAE (-0.01149 vs 4w baseline, -0.00777 vs XGBoost), 2.58295 RMSE, +0.00006 bias; Joint 8-dim SAE reached 1.34812 MAE; Track B NB exact median hit 1.26938 MAE and 3-seed direct L1 hit 1.27693 MAE. Ruff lint/format and all 25 unit tests passed.
+
+## 2026-12-04T18:32:25+00:00 — handoff — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Neural network investigation (EXP-018..031 across 4 preserved exp/nn-* branches, merged into main at 72d5742) beat both the four-week average (1.35886 MAE) and XGBoost (1.35515 MAE). Best Track A mean-calibrated model: 3-seed 5-flag DCN-ResNet Poisson ensemble (EXP-031-trackA: 1.34738 MAE, 2.58295 RMSE, +0.00006 bias); best single-seed Track A: Joint 8-dim SAE Poisson (EXP-029: 1.34812 MAE, 2.58647 RMSE); best Track B MAE: Negative Binomial exact median (EXP-025: 1.26938 MAE) and 3-seed direct L1 (EXP-031-l1: 1.27693 MAE). The 9.67M-row v005 test split remains strictly sealed.

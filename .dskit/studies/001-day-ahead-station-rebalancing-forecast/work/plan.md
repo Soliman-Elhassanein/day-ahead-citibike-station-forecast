@@ -32,5 +32,6 @@ evidence.
 | W-021 | Done | W-019, W-020 | Modeling and Evaluation | Fit shortlisted models on all labeled v005 training rows | EXP-012 and reports/modeling/v005_full_training.json. |
 | W-022 | Done | W-021 | Modeling and Evaluation | Compare three 64-neuron hidden layers with the earlier network | EXP-013 and reports/modeling/v005_nn_64_64_64.json. |
 | W-023 | Done | W-021, W-022 | Modeling and Evaluation | Fill the missing full-data grid combinations | EXP-016, EXP-017, and reports/modeling/v005_missing_grid.json. |
+| W-024 | Done | W-023 | Modeling and Evaluation | Investigate and improve neural network optimization, features, architectures, losses, and ensembles on v005 | EXP-018–EXP-031 across branches exp/nn-*; reports/modeling/nn_investigation/branch{1..4}_*.json; history/041-08-evaluation.md. |
 
 Allowed statuses: `Proposed`, `Ready`, `In progress`, `Blocked`, `Done`, `Abandoned`.

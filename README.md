@@ -171,6 +171,18 @@ PYTHONPATH=src .venv/bin/python -m citibike_spark.full_grid \
 The grid can reuse completed representation runs in the model directory.
 Pass `--reductions` followed by the desired names for a subset run.
 
+To reproduce the neural network investigation suites (`branch1` through `branch4`) on `v005` while keeping `split=test` sealed:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m citibike_spark.nn_train \
+  --suite branch4 \
+  --dataset data/processed/training_data/v005 \
+  --models-dir data/processed/models/v005-nn-investigation \
+  --report reports/modeling/nn_investigation/branch4_sae_ensemble.json
+```
+
+Pass `--suite branch1`, `branch2`, `branch3`, or `branch4`. Reports land under `reports/modeling/nn_investigation/`.
+
 ## Data sources
 
 - Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>

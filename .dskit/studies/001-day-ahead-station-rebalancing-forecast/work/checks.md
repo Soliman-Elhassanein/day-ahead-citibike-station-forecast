@@ -9,8 +9,8 @@ record. `Passed` without evidence fails validation.
 | CHK-002 | Data snapshot fingerprint recorded | Passed | artifacts/manifest.md (SHA-256 for 8 trip zips and 5 station status files; ART-015 and ART-016–ART-019 cover supplemental files; ART-024–ART-029 fingerprint completed 2021–2026 annual files, with unresolved quality/reuse checks; ART-030 fingerprints the prepared exploratory snapshot; ART-031 fingerprints full-run aggregate evidence; ART-034 pins the pilot; ART-035–ART-039 pin the archive-wide evidence); ART-045 pins the verified Open Bus monthly source snapshot. ART-047 pins training snapshot v003. ART-048 pins export v004. ART-050 pins export v005. |
 | CHK-003 | Leakage audit completed | Pending | EXP-005 verified split isolation and four-week history timing for the retrospective dataset. Public archive release times and the retrospective station crosswalk cannot establish a midnight-as-of evaluation. |
 | CHK-004 | Baseline evaluated | Passed | EXP-010 scored the baseline on the sample. EXP-012 checked it on the full validation split. |
-| CHK-005 | Uncertainty reported | Pending | [TODO] |
-| CHK-006 | Evaluation links experiment IDs | Passed | history/031-08-evaluation.md links EXP-010. history/034-08-evaluation.md links EXP-012. history/036-08-evaluation.md links EXP-013. history/038-08-evaluation.md links the full grid. |
+| CHK-005 | Uncertainty reported | Pending | 3-seed stability (`mean ± std`, ddof=1) reported in `EXP-031` across 9.49M validation rows; date-level cluster uncertainty remains open. |
+| CHK-006 | Evaluation links experiment IDs | Passed | history/031-08-evaluation.md links EXP-010. history/034-08-evaluation.md links EXP-012. history/036-08-evaluation.md links EXP-013. history/038-08-evaluation.md links the full grid. history/041-08-evaluation.md links EXP-018 through EXP-031. |
 | CHK-007 | Deployment owner named | Pending | [TODO] |
 | CHK-008 | Feedback plan defined | Pending | [TODO] |
 

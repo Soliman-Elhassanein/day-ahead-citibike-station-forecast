@@ -2,7 +2,7 @@
 
 # 07 — Modeling: Day-ahead station rebalancing forecast
 
-Status: In progress
+Status: Completed
 
 Modeling includes statistical analysis, forecasting, optimization, experiments,
 and machine learning when appropriate. It does not assume a predictive model.
@@ -45,7 +45,7 @@ Experiment IDs in scope: EXP-018 through EXP-031 (across branches `exp/nn-traini
 
 ## Modeling Synthesis
 
-- Attempts compared: [TODO]
-- Selection rationale: [TODO]
-- Failed or unfavorable attempts: [TODO]
-- Deviations from the modeling plan: [TODO]
+- Attempts compared: 14 experimental configurations across `EXP-018` through `EXP-031` (spanning 4 Git branches: `exp/nn-training-and-features`, `exp/nn-residual-tabular-arch`, `exp/nn-loss-and-distribution`, `exp/nn-hybrid-sae-and-ensemble`) compared on all 9,494,606 `v005` validation rows against the four-week historical average (`1.35886` MAE, `2.67865` RMSE), `EXP-012` XGBoost (`1.35515` MAE, `2.59223` RMSE), and prior `EXP-012`/`EXP-016` neural runs (`1.38104`/`1.36025` MAE).
+- Selection rationale: Separated mean-calibrated count likelihoods (Track A) from median/MAE-optimized predictions (Track B). In Track A (`17` features), removing calendar distance fingerprinting (`linear_5flag` + `month_harmonics=1`) on `dcn_resnet` (`EXP-024`) improved single-seed Poisson MAE to `1.35109` (`2.58989` RMSE, `+0.01288` bias); joint 8-dim SAE bottlenecking (`EXP-029`) reached `1.34812` MAE (`2.58647` RMSE); and a 3-seed Poisson `dcn_resnet` ensemble (`EXP-031-trackA`) led Track A overall at `1.34738` MAE (`-0.01149` vs. baseline, `-0.00777` vs. XGBoost), `2.58295` RMSE, and `+0.00006` bias. In Track B (`17` features), Negative Binomial exact discrete median decoding (`EXP-025`, `nb_exact_median`) led at `1.26938` MAE (`-0.08948` vs. baseline), while the 3-seed direct-L1 ensemble (`EXP-031-l1`) scored `1.27693` MAE (`2.61529` RMSE).
+- Failed or unfavorable attempts: `EXP-020` (`256-128-64` MLP, `1.36966` MAE) overfit the 956 unique training calendar signatures within epoch 1. `EXP-021`–`EXP-023` with the 32-unit nonlinear `CalendarTower` over 18 exponential distance kernels (`1.35679`, `1.35802`, `1.35576` MAE) peaked at `step 0.50` with `+/-0.048` validation bias swings before `calendar_mode="linear_5flag"` resolved the drift.
+- Deviations from the modeling plan: Added the Branch 2 `zero_cal=True` diagnostic check, replaced the 256-wide 20-epoch Branch 2 setup with `DateSafeTwoTowerModel` (width `128`, `8` epochs, half-epoch validation), simplified Branch 3–4 to `calendar_mode="linear_5flag"` and `month_harmonics=1` (`5` epochs, `lr=1e-3`), and renumbered the clean Poisson control into Branch 3 so final experiment IDs span `EXP-018` through `EXP-031`.
