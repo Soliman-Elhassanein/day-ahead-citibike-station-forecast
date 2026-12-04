@@ -548,3 +548,18 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: The 24 full-data validation combinations are complete. XGBoost with all features led overall, and SAE with the 64–32 network led the reduced runs. The test split remains sealed.
+
+## 2026-12-04T09:02:00+00:00 — iteration — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Retire standalone Poisson regression and use the four-week history reference
+
+## 2026-12-04T09:02:27+00:00 — progress — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Retired standalone Poisson regression from the active grids. The four-week history baseline now appears in every report with model-minus-baseline MAE. Verified all training entry points and all 14 tests.
+
+## 2026-12-04T09:02:27+00:00 — handoff — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: The active comparisons use XGBoost and the two neural architectures against the four-week historical average. Standalone Poisson regression is retired. The full test split remains sealed.

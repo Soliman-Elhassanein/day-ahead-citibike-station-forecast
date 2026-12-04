@@ -1,7 +1,7 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-03T11:36:19+00:00
-- Git base commit: b0260c43be6efbe8cf55497b2534080edd060a76
+- Updated: 2026-12-04T09:02:27+00:00
+- Git base commit: d0716db8df9f9174ef78d8dc699f07aeea53deed
 - Git branch: main
 - Working tree at handoff: dirty
 - Current IBM stage: 08 — Evaluation
@@ -9,7 +9,7 @@
 
 ## Current state
 
-The 24 full-data validation combinations are complete. XGBoost with all features led overall, and SAE with the 64–32 network led the reduced runs. The test split remains sealed.
+The active comparisons use XGBoost and the two neural architectures against the four-week historical average. Standalone Poisson regression is retired. The full test split remains sealed.
 
 ## Decisions and evidence
 
@@ -30,4 +30,4 @@ EXP-017
 
 ## Exact next action
 
-Use the fixed history benchmark and shortlisted full-data configurations for any later held-out evaluation.
+Compare any shortlisted models directly with the four-week average on the held-out split when final evaluation is requested.

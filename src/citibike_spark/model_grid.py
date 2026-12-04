@@ -1,4 +1,4 @@
-"""Compare six feature representations and three predictors on development splits."""
+"""Compare six feature representations against the four-week history baseline."""
 
 import argparse
 import hashlib
@@ -11,7 +11,6 @@ import numpy as np
 import torch
 import xgboost as xgb
 from sklearn.impute import SimpleImputer
-from sklearn.linear_model import PoissonRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
@@ -37,7 +36,7 @@ FEATURES = (
     ),
     *(f"{target}_{stat}_4w" for target in TARGETS for stat in ("mean", "variance")),
 )
-MODELS = ("poisson", "xgboost", "neural_network")
+MODELS = ("xgboost", "neural_network")
 HIDDEN_WIDTHS = (64, 32)
 
 
@@ -81,13 +80,8 @@ def predict(model, train, targets, validation, epochs, seed, device):
         with torch.inference_mode():
             return network(torch.as_tensor(validation, device=device)).cpu().numpy()
 
-    if model == "poisson":
-        return np.column_stack(
-            [
-                PoissonRegressor(alpha=0.01, max_iter=300).fit(train, y).predict(validation)
-                for y in targets.T
-            ]
-        )
+    if model != "xgboost":
+        raise ValueError(f"Unknown model: {model}")
 
     results = []
     valid_matrix = xgb.DMatrix(validation, nthread=4)
@@ -110,7 +104,7 @@ def predict(model, train, targets, validation, epochs, seed, device):
     return np.column_stack(results)
 
 
-def score(targets, predictions, slices):
+def score(targets, predictions, slices, *, baseline=None):
     if predictions.shape != targets.shape or not np.isfinite(predictions).all():
         raise ValueError("Predictions must contain one finite count per target and row")
     if (predictions < 0).any():
@@ -132,6 +126,10 @@ def score(targets, predictions, slices):
                 for target, m, r in zip(TARGETS, mae, rmse, strict=True)
             },
         }
+        if baseline is not None:
+            scores[name]["mae_delta_vs_four_week"] = (
+                scores[name]["mean_mae"] - baseline[name]["mean_mae"]
+            )
     return scores
 
 
@@ -149,7 +147,7 @@ def run(args):
         )
 
     history = x_valid[:, [FEATURES.index(name) for name in HISTORY_MEANS]]
-    baseline = np.where(np.isnan(history), y_train.mean(axis=0), history)
+    baseline = score(y_valid, np.where(np.isnan(history), y_train.mean(axis=0), history), slices)
     preprocessor = make_pipeline(
         SimpleImputer(strategy="median", keep_empty_features=True), StandardScaler()
     )
@@ -172,7 +170,7 @@ def run(args):
             predictions = predict(
                 model, reduced_train, y_train, reduced_valid, args.epochs, args.seed, device
             )
-            metrics = score(y_valid, predictions, slices)
+            metrics = score(y_valid, predictions, slices, baseline=baseline)
             entries.append(
                 {
                     "reduction": reduction,
@@ -205,7 +203,7 @@ def run(args):
             package: version(package)
             for package in ("duckdb", "numpy", "scikit-learn", "torch", "xgboost")
         },
-        "history_baseline": score(y_valid, baseline, slices),
+        "history_baseline": baseline,
         "experiments": entries,
     }
 

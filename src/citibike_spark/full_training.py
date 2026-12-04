@@ -173,7 +173,7 @@ def train_all(dataset, models, report_path, *, neural_only=False, hidden_widths=
             started = perf_counter()
             predictions = fit(train, y_train, validation, pending)
             fits[name] = {
-                "validation": score(y_valid, predictions, slices),
+                "validation": score(y_valid, predictions, slices, baseline=baseline),
                 "fit_predict_seconds": round(perf_counter() - started, 3),
             }
             print(f"{name} MAE {fits[name]['validation']['all']['mean_mae']:.5f}", flush=True)

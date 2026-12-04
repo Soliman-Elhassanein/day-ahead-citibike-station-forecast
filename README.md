@@ -135,15 +135,16 @@ Install the modeling dependencies and run the validation grid.
 ```bash
 uv pip install --python .venv/bin/python -r requirements-modeling.txt
 PYTHONPATH=src .venv/bin/python -m citibike_spark.model_grid \
-  data/processed/training_data/v004 reports/modeling/retrospective_grid.json
+  data/processed/training_data/v005 reports/modeling/history_comparison_sample.json
 ```
 
 The grid crosses six feature representations (none, PCA, AE, VAE, DAE,
-and sparse AE) with Poisson regression, XGBoost, and a feed-forward neural
-network. Defaults sample 100,000 training and 30,000 validation rows with
+and sparse AE) with XGBoost and a feed-forward neural network. Defaults
+sample 100,000 training and 30,000 validation rows with
 known trip counts and use CUDA when available. Use `--device cpu` to run
-on CPU. The report includes the four-week history benchmark and validation
-errors by target, including errors during observed empty and full hours.
+on CPU. The four-week historical average is the baseline. Each report gives
+the validation errors and the model-minus-baseline MAE for all hours and
+for observed empty and full hours. A negative difference favors the model.
 
 Train the shortlisted XGBoost and neural network using all labeled v005
 training rows and a CUDA GPU. The command saves fitted weights and scores
@@ -151,20 +152,20 @@ the entire validation split.
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m citibike_spark.full_training \
-  data/processed/training_data/v005 data/processed/models/v005-full \
-  reports/modeling/v005_full_training.json
+  data/processed/training_data/v005 data/processed/models/v005-history-full \
+  reports/modeling/v005_history_full.json
 ```
 
 For a neural-only run, choose new output paths and pass
 `--neural-only --hidden-widths 64 64 64` for three 64-neuron hidden layers.
 
-To fill the remaining full-data combinations, run the Poisson fit with all
-inputs and the four predictors on each of the five reduced representations.
+To compare reduced representations at full scale, run XGBoost and both
+neural architectures on each of the five representations.
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m citibike_spark.full_grid \
-  data/processed/training_data/v005 data/processed/models/v005-completed-grid \
-  reports/modeling/v005_missing_grid.json
+  data/processed/training_data/v005 data/processed/models/v005-history-grid \
+  reports/modeling/v005_history_grid.json
 ```
 
 The grid can reuse completed representation runs in the model directory.
