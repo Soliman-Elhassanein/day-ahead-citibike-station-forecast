@@ -1,0 +1,320 @@
+"""Training and checkpoint-verified evaluation loop for neural network experiments."""
+
+import argparse
+from collections.abc import Callable
+from importlib.metadata import version
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+import torch
+from threadpoolctl import threadpool_limits
+from torch import nn
+
+from .full_training import READ_BATCH_SIZE
+from .nn_eval import (
+    DevelopmentData,
+    file_sha256,
+    load_development_arrays,
+    save_experiment_report,
+    score_extended,
+)
+from .nn_models import build_model, fit_feature_stats, poisson_loss_fn
+
+DEFAULT_BATCH_SIZE = 16384
+DEFAULT_EPOCHS_BRANCH1 = 15
+DEFAULT_SEED = 42
+GRAD_CLIP_NORM = 5.0
+
+
+def _eval_epoch(
+    model: nn.Module,
+    loss_fn: Callable[[nn.Module, torch.Tensor, torch.Tensor], torch.Tensor],
+    pred_fn: Callable[[nn.Module, torch.Tensor], torch.Tensor],
+    x_valid: np.ndarray,
+    y_valid: np.ndarray,
+    device: str,
+) -> tuple[float, float, float, float]:
+    """Compute validation loss, MAE, RMSE, and bias in bounded GPU chunks."""
+    total_loss = 0.0
+    abs_err = 0.0
+    sq_err = 0.0
+    signed_err = 0.0
+    n_rows = len(x_valid)
+    n_vals = n_rows * y_valid.shape[1]
+    model.eval()
+    with torch.inference_mode():
+        for start in range(0, n_rows, READ_BATCH_SIZE):
+            end = min(start + READ_BATCH_SIZE, n_rows)
+            xb = torch.as_tensor(x_valid[start:end], device=device)
+            yb = torch.as_tensor(y_valid[start:end], device=device)
+            loss_val = loss_fn(model, xb, yb)
+            preds = pred_fn(model, xb)
+            err = preds.to(torch.float64) - yb.to(torch.float64)
+            total_loss += float(loss_val.item()) * (end - start)
+            abs_err += float(err.abs().sum().item())
+            sq_err += float(err.square().sum().item())
+            signed_err += float(err.sum().item())
+    return (
+        total_loss / n_rows,
+        abs_err / n_vals,
+        float(np.sqrt(sq_err / n_vals)),
+        signed_err / n_vals,
+    )
+
+
+def _predict_chunks(
+    model: nn.Module,
+    pred_fn: Callable[[nn.Module, torch.Tensor], torch.Tensor],
+    x_valid: np.ndarray,
+    device: str,
+) -> np.ndarray:
+    """Run chunked inference on CPU validation array."""
+    model.eval()
+    chunks = []
+    with torch.inference_mode():
+        for start in range(0, len(x_valid), READ_BATCH_SIZE):
+            xb = torch.as_tensor(x_valid[start : start + READ_BATCH_SIZE], device=device)
+            chunks.append(pred_fn(model, xb).cpu().numpy())
+    return np.concatenate(chunks)
+
+
+def fit_and_eval_nn(
+    exp_id: str,
+    description: str,
+    model_type: str,
+    model_kwargs: dict,
+    loss_fn: Callable[[nn.Module, torch.Tensor, torch.Tensor], torch.Tensor],
+    objective_name: str,
+    data: DevelopmentData,
+    stats: dict,
+    x_train_dev: torch.Tensor,
+    y_train_dev: torch.Tensor,
+    models_dir: Path,
+    *,
+    epochs: int,
+    batch_size: int,
+    lr: float,
+    weight_decay: float = 1e-4,
+    seed: int = DEFAULT_SEED,
+    device: str = "cuda",
+) -> dict:
+    """Train one neural model, checkpoint best val loss, reload, and score validation."""
+    exp_dir = models_dir / exp_id
+    exp_dir.mkdir(parents=True, exist_ok=True)
+    ckpt_path = exp_dir / "model.pt"
+
+    torch.manual_seed(seed)
+    model = build_model(model_type, data.feature_names, stats, model_kwargs).to(device)
+    param_count = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=1e-5)
+
+    best_val_loss = float("inf")
+    best_epoch = 0
+    history = []
+    started = perf_counter()
+
+    for epoch in range(1, epochs + 1):
+        model.train()
+        order = torch.randperm(len(x_train_dev), device=device)
+        total_train_loss = torch.zeros((), device=device, dtype=torch.float64)
+        for idx in order.split(batch_size):
+            optimizer.zero_grad(set_to_none=True)
+            loss = loss_fn(model, x_train_dev[idx], y_train_dev[idx])
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), GRAD_CLIP_NORM)
+            optimizer.step()
+            total_train_loss += loss.detach().to(torch.float64) * len(idx)
+
+        train_loss = float(total_train_loss.item()) / len(x_train_dev)
+        if not np.isfinite(train_loss):
+            raise RuntimeError(f"{exp_id} epoch {epoch}: non-finite train loss {train_loss}")
+        current_lr = float(optimizer.param_groups[0]["lr"])
+        scheduler.step()
+
+        val_loss, val_mae, val_rmse, val_bias = _eval_epoch(
+            model, loss_fn, lambda m, x: m.predict_mean(x), data.x_valid, data.y_valid, device
+        )
+        history.append(
+            {
+                "epoch": epoch,
+                "lr": round(current_lr, 8),
+                "train_loss": train_loss,
+                "val_loss": val_loss,
+                "val_mae": val_mae,
+                "val_rmse": val_rmse,
+                "val_bias": val_bias,
+            }
+        )
+        print(
+            f"[{exp_id}] epoch {epoch:2d}/{epochs} lr={current_lr:.5f} "
+            f"train_loss={train_loss:.5f} val_loss={val_loss:.5f} "
+            f"val_mae={val_mae:.5f} val_bias={val_bias:+.5f}",
+            flush=True,
+        )
+        if val_loss < best_val_loss:
+            best_val_loss = val_loss
+            best_epoch = epoch
+            torch.save(
+                {
+                    "model": model.state_dict(),
+                    "model_type": model_type,
+                    "feature_names": data.feature_names,
+                    "stats": stats,
+                    "model_kwargs": model_kwargs,
+                    "objective": objective_name,
+                    "best_epoch": epoch,
+                    "seed": seed,
+                },
+                ckpt_path,
+            )
+
+    train_seconds = perf_counter() - started
+    del optimizer, scheduler, model, order
+    if device == "cuda":
+        torch.cuda.empty_cache()
+
+    ckpt = torch.load(ckpt_path, map_location=device, weights_only=True)
+    restored = build_model(
+        ckpt["model_type"], tuple(ckpt["feature_names"]), ckpt["stats"], ckpt["model_kwargs"]
+    ).to(device)
+    restored.load_state_dict(ckpt["model"])
+    preds = _predict_chunks(restored, lambda m, x: m.predict_mean(x), data.x_valid, device)
+    metrics = score_extended(
+        data.y_valid,
+        preds,
+        data.x_valid,
+        data.feature_names,
+        data.slices,
+        baseline=data.baseline_metrics,
+    )
+    del restored
+    if device == "cuda":
+        torch.cuda.empty_cache()
+
+    return {
+        "exp_id": exp_id,
+        "description": description,
+        "track": "mean_calibrated",
+        "objective": objective_name,
+        "model_type": model_type,
+        "model_kwargs": model_kwargs,
+        "feature_count": len(data.feature_names),
+        "param_count": param_count,
+        "seed": seed,
+        "epochs": epochs,
+        "batch_size": batch_size,
+        "lr": lr,
+        "weight_decay": weight_decay,
+        "best_epoch": best_epoch,
+        "best_val_loss": best_val_loss,
+        "fit_seconds": round(train_seconds, 3),
+        "checkpoint": str(ckpt_path),
+        "model_sha256": file_sha256(ckpt_path),
+        "history": history,
+        "validation": metrics,
+    }
+
+
+def run_branch1(
+    dataset: Path, models_dir: Path, report_path: Path, *, epochs: int, batch_size: int, seed: int
+) -> dict:
+    """Run EXP-018, EXP-019, and EXP-020 on all labeled v005 development splits."""
+    if not torch.cuda.is_available():
+        raise RuntimeError("Full-data NN investigation requires CUDA")
+    torch.set_float32_matmul_precision("high")
+
+    data = load_development_arrays(dataset)
+    stats = fit_feature_stats(data.x_train, data.y_train, data.feature_names)
+    x_train_gpu = torch.as_tensor(data.x_train, device="cuda")
+    y_train_gpu = torch.as_tensor(data.y_train, device="cuda")
+
+    specs = [
+        (
+            "EXP-018",
+            "Log-link Poisson 64-32 MLP with cosine LR, grad clipping, and best-val checkpointing",
+            "basic_log_mlp",
+            {"hidden_widths": (64, 32)},
+            1e-3,
+        ),
+        (
+            "EXP-019",
+            "Feature-engineered 64-32 Normalized MLP (missingness, log1p, zero flags, calendar emb)",
+            "normalized_mlp",
+            {"hidden_widths": (64, 32), "dropout": 0.05},
+            2e-3,
+        ),
+        (
+            "EXP-020",
+            "Feature-engineered wider 256-128-64 Normalized MLP under Poisson NLL",
+            "normalized_mlp",
+            {"hidden_widths": (256, 128, 64), "dropout": 0.05},
+            2e-3,
+        ),
+    ]
+    experiments = [
+        fit_and_eval_nn(
+            exp_id,
+            desc,
+            mtype,
+            mkwargs,
+            poisson_loss_fn,
+            "poisson_nll_log_link",
+            data,
+            stats,
+            x_train_gpu,
+            y_train_gpu,
+            models_dir,
+            epochs=epochs,
+            batch_size=batch_size,
+            lr=lr,
+            seed=seed,
+            device="cuda",
+        )
+        for exp_id, desc, mtype, mkwargs, lr in specs
+    ]
+
+    payload = {
+        "suite": "branch1",
+        "branch": "exp/nn-training-and-features",
+        "dataset": str(dataset),
+        "manifest_sha256": data.manifest_sha256,
+        "train_rows": len(data.x_train),
+        "validation_rows": len(data.x_valid),
+        "features": list(data.feature_names),
+        "device": torch.cuda.get_device_name(),
+        "versions": {pkg: version(pkg) for pkg in ("numpy", "pyarrow", "scikit-learn", "torch")},
+        "history_baseline": data.baseline_metrics,
+        "experiments": experiments,
+    }
+    save_experiment_report(report_path, payload)
+    return payload
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--suite", choices=("branch1",), required=True)
+    parser.add_argument("--dataset", type=Path, required=True)
+    parser.add_argument("--models-dir", type=Path, required=True)
+    parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--epochs", type=int, default=DEFAULT_EPOCHS_BRANCH1)
+    parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    args = parser.parse_args()
+
+    torch.set_num_threads(4)
+    with threadpool_limits(limits=8):
+        if args.suite == "branch1":
+            run_branch1(
+                args.dataset,
+                args.models_dir,
+                args.report,
+                epochs=args.epochs,
+                batch_size=args.batch_size,
+                seed=args.seed,
+            )
+
+
+if __name__ == "__main__":
+    main()

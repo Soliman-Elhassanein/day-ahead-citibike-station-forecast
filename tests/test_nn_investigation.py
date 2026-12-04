@@ -17,6 +17,14 @@ from citibike_spark.nn_eval import (
     validate_feature_names,
     zinb_exact_median,
 )
+from citibike_spark.nn_models import (
+    BasicStandardizedMLP,
+    NormalizedMLP,
+    RichFeatureFrontend,
+    build_model,
+    fit_feature_stats,
+    poisson_loss_fn,
+)
 
 
 def _exact_poisson_median(lam: float) -> int:
@@ -156,6 +164,97 @@ class ScoringAndMedianTests(unittest.TestCase):
         got_zinb = zinb_exact_median(pi_t, zmu_t, zr_t).tolist()
         for (pi, mu, r), got in zip(zinb_cases, got_zinb, strict=True):
             self.assertEqual(int(got), _exact_nb_median(mu, r, pi), msg=f"pi={pi}, mu={mu}, r={r}")
+
+
+class Branch1ModelTests(unittest.TestCase):
+    def _synthetic_batch(self):
+        rng = np.random.default_rng(7)
+        x = np.zeros((16, len(FEATURES)), dtype=np.float32)
+        idx = {name: i for i, name in enumerate(FEATURES)}
+        x[:, idx["target_hour_ny"]] = rng.integers(0, 24, size=16)
+        x[:, idx["day_of_week"]] = rng.integers(1, 8, size=16)
+        x[:, idx["month"]] = rng.integers(1, 13, size=16)
+        x[:, idx["is_weekend"]] = rng.integers(0, 2, size=16)
+        for name in (
+            "days_since_previous_holiday",
+            "days_until_next_holiday",
+            "days_until_next_summer_break",
+            "days_since_previous_small_break",
+            "days_until_next_small_break",
+            "days_since_previous_medium_break",
+            "days_until_next_medium_break",
+            "days_since_previous_large_break",
+            "days_until_next_large_break",
+        ):
+            x[:, idx[name]] = rng.integers(0, 120, size=16)
+        x[:, idx["departures_mean_4w"]] = rng.uniform(0.0, 20.0, size=16)
+        x[:, idx["arrivals_mean_4w"]] = rng.uniform(0.0, 20.0, size=16)
+        x[:, idx["departures_variance_4w"]] = rng.uniform(0.0, 50.0, size=16)
+        x[:, idx["arrivals_variance_4w"]] = rng.uniform(0.0, 50.0, size=16)
+        # Inject missing values and exact zeros
+        x[0, idx["departures_mean_4w"]] = np.nan
+        x[0, idx["departures_variance_4w"]] = np.nan
+        x[1, idx["departures_mean_4w"]] = 0.0
+        x[2, idx["days_until_next_summer_break"]] = np.nan
+        x[3, idx["days_until_next_holiday"]] = 0.0
+        y = rng.integers(0, 15, size=(16, 2)).astype(np.float32)
+        return x, y
+
+    def test_frontend_dimensions_and_nan_handling(self):
+        x, y = self._synthetic_batch()
+        stats = fit_feature_stats(x, y, FEATURES)
+        frontend = RichFeatureFrontend(FEATURES, stats)
+        self.assertEqual(frontend.output_dim, 52)
+        raw = torch.tensor(x)
+        cont, cat_flags = frontend.encode_parts(raw)
+        self.assertEqual(cont.shape, (16, 17))
+        self.assertEqual(cat_flags.shape, (16, 35))
+        self.assertTrue(torch.isfinite(cont).all())
+        self.assertTrue(torch.isfinite(cat_flags).all())
+        anchor = frontend.compute_anchor(raw)
+        self.assertAlmostEqual(float(anchor[0, 0]), stats["target_mean"][0], places=4)
+        self.assertEqual(float(anchor[1, 0]), 0.0)
+
+    def test_basic_and_normalized_mlp_roundtrip_and_grad(self):
+        x, y = self._synthetic_batch()
+        stats = fit_feature_stats(x, y, FEATURES)
+        raw = torch.tensor(x)
+        targets = torch.tensor(y)
+        for model_type, kwargs in (
+            ("basic_log_mlp", {"hidden_widths": (16, 8)}),
+            ("normalized_mlp", {"hidden_widths": (16, 8), "dropout": 0.0}),
+        ):
+            model = build_model(model_type, FEATURES, stats, kwargs)
+            self.assertIsInstance(model, (BasicStandardizedMLP, NormalizedMLP))
+            loss = poisson_loss_fn(model, raw, targets)
+            self.assertTrue(torch.isfinite(loss))
+            loss.backward()
+            model.eval()
+            with tempfile.TemporaryDirectory() as folder:
+                ckpt_path = Path(folder) / "model.pt"
+                torch.save(
+                    {
+                        "model": model.state_dict(),
+                        "model_type": model_type,
+                        "feature_names": FEATURES,
+                        "stats": stats,
+                        "model_kwargs": kwargs,
+                    },
+                    ckpt_path,
+                )
+                loaded = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+                rebuilt = build_model(
+                    loaded["model_type"],
+                    tuple(loaded["feature_names"]),
+                    loaded["stats"],
+                    loaded["model_kwargs"],
+                )
+                rebuilt.load_state_dict(loaded["model"])
+                rebuilt.eval()
+                with torch.inference_mode():
+                    self.assertTrue(
+                        torch.allclose(model.predict_mean(raw), rebuilt.predict_mean(raw))
+                    )
 
 
 if __name__ == "__main__":
