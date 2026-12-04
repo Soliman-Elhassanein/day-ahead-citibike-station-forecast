@@ -17,6 +17,15 @@ and machine learning when appropriate. It does not assume a predictive model.
 - Search scope and stopping rule: Fixed 13-experiment budget (`EXP-018`–`EXP-030`) across 4 branches (`batch_size=16384`, 15 epochs in Branch 1, 20 epochs in Branches 2–4, `AdamW` with cosine LR decay and `clip_grad_norm_(5.0)`). Stop or re-plan if any run exceeds 5 minutes, hits CUDA OOM, yields `NaN`/`inf` loss, or Branch 1 fails to close the gap to `1.35886`.
 - Seed/repetition policy: Seed `42` for all single-run ablations (`EXP-018`–`EXP-029`), and seeds `(42, 123, 777)` for 3-seed stability (`mean ± std`) and ensemble evaluation on the top 17-feature Track A and Track B neural architectures (`EXP-030`).
 
+### Modeling Plan Revision (2026-12-04, after Branch 1)
+
+Branch 1 (`EXP-018`–`EXP-020`) revealed that `v005` contains only **956 unique calendar-date signatures** across 44.6M training rows and **204** across 9.5M validation rows. As a result, `EXP-019` (`64-32` `NormalizedMLP`) peaked at **epoch 1** (`1.35149` MAE, `val_loss=1.54825`, beating both the four-week average and XGBoost) and then memorized training dates from epoch 2 onward, while unregularized `256-128-64` (`EXP-020`) overfit within epoch 1. Before launching Branches 2–4:
+
+- Replace raw unbounded `log1p(days_*)` inputs in Branches 2–4 with a **Two-Tower Date-Safe Frontend (`DateSafeFeatureFrontend`)**:
+  - Station-hour stream: 8 standardized history/interaction features + hour/day-of-week embeddings + smooth seasonal month harmonics (`sin/cos` 1st and 2nd harmonics, no discrete month embedding) + missingness/zero/holiday flags, feeding a 128-wide 3-block Pre-Norm ResNet (`Dropout(0.10)`, `weight_decay=1e-4`).
+  - Bounded-proximity calendar stream: `exp(-d / 2.0)` and `exp(-d / 7.0)` kernels over the 9 `days_*` distances (`NaN -> 0`), 5 active-break/holiday flags, `isnan(days_until_next_summer_break)`, `is_weekend`, and hour `sin/cos` (`27` dims total), perturbed with Gaussian jitter (`0.02`) during training and passed through a regularized `CalendarTower` (`32` hidden units, `Dropout(0.25)`, `weight_decay=1e-2`, zero-initialized output).
+- Train Branches 2–4 for **8 epochs** with **half-epoch validation checks** (`16` checkpoints per run, `CosineAnnealingLR(T_max=16, eta_min=1e-5)` stepped per half-epoch).
+
 ## Reproducibility Record
 
 - Analysis entry point or procedure: `PYTHONPATH=src .venv/bin/python -m citibike_spark.nn_train --suite <branch1|branch2|branch3|branch4>` using shared loader/scoring helpers in `src/citibike_spark/nn_eval.py` and architectures/losses in `src/citibike_spark/nn_models.py`; best-validation weights saved to `data/processed/models/v005-nn-investigation/<exp_id>/model.pt` and reloaded via `torch.load(..., weights_only=True)` before scoring.
