@@ -2,6 +2,7 @@
 
 import argparse
 from collections.abc import Callable
+from functools import partial
 from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter
@@ -16,14 +17,24 @@ from .nn_eval import (
     DevelopmentData,
     file_sha256,
     load_development_arrays,
+    nb_exact_median,
     poisson_exact_median,
     save_experiment_report,
     score_extended,
+    zinb_exact_median,
 )
-from .nn_models import build_model, fit_feature_stats, poisson_loss_fn
+from .nn_models import (
+    build_model,
+    fit_feature_stats,
+    l1_loss_fn,
+    nb_loss_fn,
+    poisson_loss_fn,
+    smooth_l1_loss_fn,
+    zinb_loss_fn,
+)
 
 DEFAULT_BATCH_SIZE = 16384
-DEFAULT_EPOCHS_BY_SUITE = {"branch1": 15, "branch2": 8}
+DEFAULT_EPOCHS_BY_SUITE = {"branch1": 15, "branch2": 8, "branch3": 5}
 DEFAULT_SEED = 42
 GRAD_CLIP_NORM = 5.0
 
@@ -99,6 +110,7 @@ def fit_and_eval_nn(
     weight_decay: float = 1e-4,
     calendar_weight_decay: float = 1e-2,
     evals_per_epoch: int = 1,
+    track_name: str = "mean_calibrated",
     decode_median_fn: Callable[[nn.Module, torch.Tensor], torch.Tensor] | None = None,
     seed: int = DEFAULT_SEED,
     device: str = "cuda",
@@ -222,7 +234,7 @@ def fit_and_eval_nn(
     result = {
         "exp_id": exp_id,
         "description": description,
-        "track": "mean_calibrated",
+        "track": track_name,
         "objective": objective_name,
         "model_type": model_type,
         "model_kwargs": model_kwargs,
@@ -273,6 +285,16 @@ def _suite_payload(suite: str, branch: str, data: DevelopmentData, experiments: 
         "history_baseline": data.baseline_metrics,
         "experiments": experiments,
     }
+
+
+def _decode_nb_median(model: nn.Module, x: torch.Tensor) -> torch.Tensor:
+    log_mu, r = model(x)
+    return nb_exact_median(torch.exp(log_mu), r)
+
+
+def _decode_zinb_median(model: nn.Module, x: torch.Tensor) -> torch.Tensor:
+    zero_logit, log_mu, r = model(x)
+    return zinb_exact_median(torch.sigmoid(zero_logit), torch.exp(log_mu), r)
 
 
 def run_branch1(
@@ -381,6 +403,106 @@ def run_branch2(
     return payload
 
 
+def run_branch3(
+    dataset: Path, models_dir: Path, report_path: Path, *, epochs: int, batch_size: int, seed: int
+) -> dict:
+    """Run EXP-024..028 comparing Poisson, NB, ZINB, direct L1, and SmoothL1 on cleaned DCN-ResNet."""
+    data, stats, x_train_gpu, y_train_gpu = _prepare_gpu_suite(dataset)
+    base_kwargs = {
+        "arch": "dcn_resnet",
+        "width": 128,
+        "num_blocks": 3,
+        "dropout": 0.10,
+        "calendar_mode": "linear_5flag",
+        "month_harmonics": 1,
+    }
+    specs = [
+        (
+            "EXP-024",
+            "Cleaned 5-flag linear calendar DCN-ResNet Poisson control (mean & exact median)",
+            {**base_kwargs, "head_type": "poisson"},
+            poisson_loss_fn,
+            "poisson_nll_log_link",
+            "mean_calibrated",
+            lambda m, x: poisson_exact_median(m.predict_mean(x)),
+        ),
+        (
+            "EXP-025",
+            "Negative Binomial distributional DCN-ResNet (mean & exact median decoding)",
+            {**base_kwargs, "head_type": "nb"},
+            nb_loss_fn,
+            "negative_binomial_nll",
+            "mean_calibrated",
+            _decode_nb_median,
+        ),
+        (
+            "EXP-026",
+            "Zero-Inflated Negative Binomial (ZINB) distributional DCN-ResNet (mean & exact median)",
+            {**base_kwargs, "head_type": "zinb"},
+            zinb_loss_fn,
+            "zinb_nll",
+            "mean_calibrated",
+            _decode_zinb_median,
+        ),
+        (
+            "EXP-027",
+            "Direct L1 (MAE) count-space residual DCN-ResNet",
+            {**base_kwargs, "head_type": "direct_count"},
+            l1_loss_fn,
+            "l1_direct",
+            "mae_median",
+            None,
+        ),
+        (
+            "EXP-028-beta05",
+            "SmoothL1 / Huber loss ablation (beta=0.5) on cleaned DCN-ResNet",
+            {**base_kwargs, "head_type": "direct_count"},
+            partial(smooth_l1_loss_fn, beta=0.5),
+            "smooth_l1_beta_0.5",
+            "huber_tradeoff",
+            None,
+        ),
+        (
+            "EXP-028-beta20",
+            "SmoothL1 / Huber loss ablation (beta=2.0) on cleaned DCN-ResNet",
+            {**base_kwargs, "head_type": "direct_count"},
+            partial(smooth_l1_loss_fn, beta=2.0),
+            "smooth_l1_beta_2.0",
+            "huber_tradeoff",
+            None,
+        ),
+    ]
+    experiments = [
+        fit_and_eval_nn(
+            exp_id,
+            desc,
+            "datesafe_twotower",
+            mkwargs,
+            loss_fn,
+            obj_name,
+            data,
+            stats,
+            x_train_gpu,
+            y_train_gpu,
+            models_dir,
+            epochs=epochs,
+            batch_size=batch_size,
+            lr=1e-3,
+            weight_decay=1e-4,
+            calendar_weight_decay=1e-1,
+            evals_per_epoch=2,
+            track_name=track_name,
+            decode_median_fn=med_fn,
+            seed=seed,
+            device="cuda",
+        )
+        for exp_id, desc, mkwargs, loss_fn, obj_name, track_name, med_fn in specs
+    ]
+    payload = _suite_payload("branch3", "exp/nn-loss-and-distribution", data, experiments)
+    save_experiment_report(report_path, payload)
+    return payload
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--suite", choices=tuple(DEFAULT_EPOCHS_BY_SUITE), required=True)
@@ -406,6 +528,15 @@ def main() -> None:
             )
         elif args.suite == "branch2":
             run_branch2(
+                args.dataset,
+                args.models_dir,
+                args.report,
+                epochs=epochs,
+                batch_size=args.batch_size,
+                seed=args.seed,
+            )
+        elif args.suite == "branch3":
+            run_branch3(
                 args.dataset,
                 args.models_dir,
                 args.report,

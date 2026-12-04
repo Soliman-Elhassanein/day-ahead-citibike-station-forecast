@@ -115,7 +115,6 @@ def _extract_continuous_block(x: np.ndarray, feature_names: tuple[str, ...]) -> 
     dist_cols = [
         np.log1p(np.maximum(x[:, idx[name]].astype(np.float64), 0.0)) for name in DISTANCE_COLS
     ]
-    # Keep Branch 1 exact column order: 4 history + 9 distances + 4 interactions + extras.
     return np.column_stack([*station_cols[:4], *dist_cols, *station_cols[4:]]).astype(np.float32)
 
 
@@ -321,12 +320,21 @@ class NormalizedMLP(nn.Module):
 
 
 class DateSafeFeatureFrontend(nn.Module):
-    """Two-tower frontend isolating station-hour features from bounded-proximity calendar features."""
+    """Two-tower frontend isolating station-hour features from calendar date features."""
 
-    def __init__(self, feature_names: tuple[str, ...], stats: dict, calendar_noise: float = 0.02):
+    def __init__(
+        self,
+        feature_names: tuple[str, ...],
+        stats: dict,
+        calendar_noise: float = 0.02,
+        month_harmonics: int = 2,
+    ):
         super().__init__()
+        if month_harmonics not in (1, 2):
+            raise ValueError(f"month_harmonics must be 1 or 2, got {month_harmonics}")
         self.feature_names = tuple(feature_names)
         self.calendar_noise = calendar_noise
+        self.month_harmonics = month_harmonics
         idx = {name: i for i, name in enumerate(self.feature_names)}
         self.hour_idx = idx["target_hour_ny"]
         self.dow_idx = idx["day_of_week"]
@@ -369,19 +377,21 @@ class DateSafeFeatureFrontend(nn.Module):
         self.register_buffer("target_mean", torch.tensor(stats["target_mean"], dtype=torch.float32))
 
         self.cont_dim = len(stats["station_cont_mean"])
-        # Hour (8+2) + DoW (4+2) + month harmonics (4) + weekend (1) + 4 missing + 2 zero + holiday (1)
-        self.slot_flags_dim = 28
+        # Hour (10) + DoW (6) + month harmonics (2*K) + weekend (1) + 4 missing + 2 zero + holiday (1)
+        self.slot_flags_dim = 24 + 2 * self.month_harmonics
         self.station_dim = self.cont_dim + self.slot_flags_dim
-        # 9*2 exponential decay kernels + 5 active flags + summer NaN + weekend + hour sin/cos
         self.cal_dim = len(DISTANCE_COLS) * 2 + len(CALENDAR_ACTIVE_FLAG_COLS) + 4
+        self.cal_active_dim = len(CALENDAR_ACTIVE_FLAG_COLS)
 
     def compute_anchor(self, raw_x: torch.Tensor) -> torch.Tensor:
         return _compute_anchor(raw_x, self.dep_mean_idx, self.arr_mean_idx, self.target_mean)
 
-    def encode_streams(
-        self, raw_x: torch.Tensor
-    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        """Return (cont_station, slot_flags, cal_features)."""
+    def encode_active_flags(self, raw_x: torch.Tensor) -> torch.Tensor:
+        """Return only the 5 binary active holiday/school-break flags."""
+        return (raw_x[:, self.cal_active_indices] == 0.0).to(torch.float32)
+
+    def encode_station(self, raw_x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """Return (cont_station, slot_flags) without computing calendar distance kernels."""
         hist_logs = torch.log1p(raw_x[:, self.history_indices].clamp_min(0.0))
         interactions = _compute_station_interactions(
             raw_x, self.dep_mean_idx, self.dep_var_idx, self.arr_mean_idx, self.arr_var_idx
@@ -405,15 +415,10 @@ class DateSafeFeatureFrontend(nn.Module):
         month_ang = (2.0 * math.pi / 12.0) * month_codes.to(torch.float32)
         hour_sc = torch.stack((torch.sin(hour_ang), torch.cos(hour_ang)), dim=1)
         dow_sc = torch.stack((torch.sin(dow_ang), torch.cos(dow_ang)), dim=1)
-        month_harm = torch.stack(
-            (
-                torch.sin(month_ang),
-                torch.cos(month_ang),
-                torch.sin(2.0 * month_ang),
-                torch.cos(2.0 * month_ang),
-            ),
-            dim=1,
-        )
+        month_terms = [torch.sin(month_ang), torch.cos(month_ang)]
+        if self.month_harmonics == 2:
+            month_terms.extend((torch.sin(2.0 * month_ang), torch.cos(2.0 * month_ang)))
+        month_harm = torch.stack(month_terms, dim=1)
 
         weekend = torch.nan_to_num(raw_x[:, self.weekend_idx], nan=0.0).unsqueeze(1)
         st_missing = torch.isnan(raw_x[:, self.station_missing_indices]).to(torch.float32)
@@ -434,7 +439,13 @@ class DateSafeFeatureFrontend(nn.Module):
             ),
             dim=1,
         )
+        return cont, slot_flags
 
+    def encode_streams(
+        self, raw_x: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Return (cont_station, slot_flags, cal_features)."""
+        cont, slot_flags = self.encode_station(raw_x)
         dists = raw_x[:, self.dist_indices].clamp_min(0.0)
         is_nan_dist = torch.isnan(dists)
         k2 = torch.where(is_nan_dist, 0.0, torch.exp(-dists / 2.0))
@@ -443,8 +454,12 @@ class DateSafeFeatureFrontend(nn.Module):
         if self.training and self.calendar_noise > 0.0:
             kernels = kernels + self.calendar_noise * torch.randn_like(kernels)
 
-        cal_active = (raw_x[:, self.cal_active_indices] == 0.0).to(torch.float32)
+        cal_active = self.encode_active_flags(raw_x)
         summer_nan = torch.isnan(raw_x[:, self.summer_idx]).to(torch.float32).unsqueeze(1)
+        weekend = torch.nan_to_num(raw_x[:, self.weekend_idx], nan=0.0).unsqueeze(1)
+        hour_codes = torch.nan_to_num(raw_x[:, self.hour_idx], nan=0.0).to(torch.int64).clamp(0, 23)
+        hour_ang = (2.0 * math.pi / 24.0) * hour_codes.to(torch.float32)
+        hour_sc = torch.stack((torch.sin(hour_ang), torch.cos(hour_ang)), dim=1)
         cal_features = torch.cat((kernels, cal_active, summer_nan, weekend, hour_sc), dim=1)
         return cont, slot_flags, cal_features
 
@@ -521,7 +536,7 @@ class CrossNetV2(nn.Module):
 
 
 class DateSafeTwoTowerModel(nn.Module):
-    """Two-tower residual-anchor network supporting ResNet, PLR+ResNet, and DCN+ResNet."""
+    """Two-tower residual-anchor network supporting ResNet/PLR/DCN and Poisson/NB/ZINB/L1 heads."""
 
     def __init__(
         self,
@@ -534,17 +549,36 @@ class DateSafeTwoTowerModel(nn.Module):
         calendar_hidden: int = 32,
         calendar_dropout: float = 0.25,
         calendar_noise: float = 0.02,
+        calendar_mode: str = "tower",
+        month_harmonics: int = 2,
+        head_type: str = "poisson",
         out_dim: int = len(TARGETS),
     ):
         super().__init__()
+        if calendar_mode not in ("tower", "linear_5flag"):
+            raise ValueError(f"Unknown calendar_mode: {calendar_mode}")
+        if head_type not in ("poisson", "nb", "zinb", "direct_count"):
+            raise ValueError(f"Unknown head_type: {head_type}")
         self.arch = arch
-        self.frontend = DateSafeFeatureFrontend(feature_names, stats, calendar_noise=calendar_noise)
-        self.calendar_tower = CalendarTower(
-            self.frontend.cal_dim,
-            hidden_dim=calendar_hidden,
-            out_dim=out_dim,
-            dropout=calendar_dropout,
+        self.calendar_mode = calendar_mode
+        self.head_type = head_type
+        self.frontend = DateSafeFeatureFrontend(
+            feature_names,
+            stats,
+            calendar_noise=calendar_noise,
+            month_harmonics=month_harmonics,
         )
+        if calendar_mode == "tower":
+            self.calendar_tower: nn.Module = CalendarTower(
+                self.frontend.cal_dim,
+                hidden_dim=calendar_hidden,
+                out_dim=out_dim,
+                dropout=calendar_dropout,
+            )
+        else:
+            cal_linear = nn.Linear(self.frontend.cal_active_dim, out_dim, bias=False)
+            nn.init.zeros_(cal_linear.weight)
+            self.calendar_tower = cal_linear
 
         if arch == "plr_resnet":
             n_freq, embed_dim = 8, 12
@@ -573,10 +607,21 @@ class DateSafeTwoTowerModel(nn.Module):
         nn.init.zeros_(self.station_head.weight)
         nn.init.zeros_(self.station_head.bias)
 
+        self.r_head: nn.Linear | None = None
+        self.zero_head: nn.Linear | None = None
+        if head_type in ("nb", "zinb"):
+            self.r_head = nn.Linear(repr_dim, out_dim)
+            nn.init.zeros_(self.r_head.weight)
+            nn.init.constant_(self.r_head.bias, 1.0)
+        if head_type == "zinb":
+            self.zero_head = nn.Linear(repr_dim, out_dim)
+            nn.init.zeros_(self.zero_head.weight)
+            nn.init.constant_(self.zero_head.bias, -2.0)
+
     def param_groups(
         self, lr: float, station_wd: float = 1e-4, calendar_wd: float = 1e-2
     ) -> list[dict]:
-        """Separate weight decay between the high-N station tower and regularized calendar tower."""
+        """Separate weight decay between the high-N station tower and regularized calendar head."""
         cal_params = list(self.calendar_tower.parameters())
         cal_ids = {id(p) for p in cal_params}
         station_params = [p for p in self.parameters() if id(p) not in cal_ids]
@@ -585,27 +630,59 @@ class DateSafeTwoTowerModel(nn.Module):
             {"params": cal_params, "lr": lr, "weight_decay": calendar_wd},
         ]
 
-    def raw_residuals(self, raw_x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        """Return (anchor, combined_station_plus_calendar_residual)."""
+    def _encode_station_and_calendar(
+        self, raw_x: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         anchor = self.frontend.compute_anchor(raw_x)
-        cont, slot_flags, cal_x = self.frontend.encode_streams(raw_x)
+        if self.calendar_mode == "tower":
+            cont, slot_flags, cal_x = self.frontend.encode_streams(raw_x)
+        else:
+            cont, slot_flags = self.frontend.encode_station(raw_x)
+            cal_x = self.frontend.encode_active_flags(raw_x)
+
         if self.plr is not None:
             station_in = torch.cat((cont, self.plr(cont), slot_flags), dim=1)
         else:
             station_in = torch.cat((cont, slot_flags), dim=1)
+
         h = self.station_norm(self.station_blocks(self.station_stem(station_in)))
         if self.cross is not None:
             h = torch.cat((h, self.cross(station_in)), dim=1)
         residual = self.station_head(h) + self.calendar_tower(cal_x)
+        return anchor, h, residual
+
+    def raw_residuals(self, raw_x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        anchor, _, residual = self._encode_station_and_calendar(raw_x)
         return anchor, residual
 
-    def forward(self, raw_x: torch.Tensor) -> torch.Tensor:
-        anchor, residual = self.raw_residuals(raw_x)
-        base_log_rate = torch.log(anchor + 0.05)
-        return (base_log_rate + residual).clamp(LOG_RATE_MIN, LOG_RATE_MAX)
+    def forward(self, raw_x: torch.Tensor):
+        anchor, h, residual = self._encode_station_and_calendar(raw_x)
+        if self.head_type == "direct_count":
+            return anchor + residual
+
+        log_mu = (torch.log(anchor + 0.05) + residual).clamp(LOG_RATE_MIN, LOG_RATE_MAX)
+        if self.head_type == "poisson":
+            return log_mu
+
+        assert self.r_head is not None
+        r = F.softplus(self.r_head(h)).clamp(1e-3, 1e4)
+        if self.head_type == "nb":
+            return log_mu, r
+
+        assert self.zero_head is not None
+        zero_logit = self.zero_head(h).clamp(-10.0, 10.0)
+        return zero_logit, log_mu, r
 
     def predict_mean(self, raw_x: torch.Tensor) -> torch.Tensor:
-        return torch.exp(self.forward(raw_x))
+        out = self.forward(raw_x)
+        if self.head_type == "direct_count":
+            return out.clamp_min(0.0)
+        if self.head_type == "poisson":
+            return torch.exp(out)
+        if self.head_type == "nb":
+            return torch.exp(out[0])
+        zero_logit, log_mu, _ = out
+        return torch.sigmoid(-zero_logit) * torch.exp(log_mu)
 
 
 def build_model(
@@ -625,3 +702,52 @@ def poisson_loss_fn(model: nn.Module, raw_x: torch.Tensor, targets: torch.Tensor
     """Numerically stable log-link Poisson negative log-likelihood."""
     log_rate = model(raw_x)
     return F.poisson_nll_loss(log_rate, targets, log_input=True, full=True, reduction="mean")
+
+
+def _nb_terms(
+    log_mu: torch.Tensor, r: torch.Tensor, targets: torch.Tensor
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Return (nb_log_p0, nb_nll) computed in numerically stable log-space."""
+    log_r = torch.log(r)
+    log_mu_plus_r = torch.logaddexp(log_r, log_mu)
+    log_q = log_r - log_mu_plus_r
+    log_omq = log_mu - log_mu_plus_r
+    log_p0 = r * log_q
+    nll = (
+        torch.lgamma(r)
+        + torch.lgamma(targets + 1.0)
+        - torch.lgamma(targets + r)
+        - log_p0
+        - targets * log_omq
+    )
+    return log_p0, nll
+
+
+def nb_loss_fn(model: nn.Module, raw_x: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+    """Negative Binomial negative log-likelihood."""
+    log_mu, r = model(raw_x)
+    _, nll = _nb_terms(log_mu, r, targets)
+    return nll.mean()
+
+
+def zinb_loss_fn(model: nn.Module, raw_x: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+    """Zero-Inflated Negative Binomial negative log-likelihood."""
+    zero_logit, log_mu, r = model(raw_x)
+    log_pi = F.logsigmoid(zero_logit)
+    log_1m_pi = F.logsigmoid(-zero_logit)
+    log_p0, nb_nll = _nb_terms(log_mu, r, targets)
+    nll_zero = -torch.logaddexp(log_pi, log_1m_pi + log_p0)
+    nll_pos = -log_1m_pi + nb_nll
+    return torch.where(targets < 0.5, nll_zero, nll_pos).mean()
+
+
+def l1_loss_fn(model: nn.Module, raw_x: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+    """Direct L1 (MAE) loss on unconstrained count-space predictions."""
+    return F.l1_loss(model(raw_x), targets, reduction="mean")
+
+
+def smooth_l1_loss_fn(
+    model: nn.Module, raw_x: torch.Tensor, targets: torch.Tensor, *, beta: float
+) -> torch.Tensor:
+    """SmoothL1 (Huber) loss on unconstrained count-space predictions."""
+    return F.smooth_l1_loss(model(raw_x), targets, beta=beta, reduction="mean")

@@ -25,7 +25,11 @@ from citibike_spark.nn_models import (
     RichFeatureFrontend,
     build_model,
     fit_feature_stats,
+    l1_loss_fn,
+    nb_loss_fn,
     poisson_loss_fn,
+    smooth_l1_loss_fn,
+    zinb_loss_fn,
 )
 
 
@@ -339,6 +343,82 @@ class Branch2ArchitectureTests(unittest.TestCase):
                     self.assertTrue(
                         torch.allclose(model.predict_mean(raw), rebuilt.predict_mean(raw))
                     )
+
+
+class Branch3LossAndHeadTests(unittest.TestCase):
+    def test_linear_5flag_and_all_heads_finite_grads_and_roundtrip(self):
+        x, y = Branch1ModelTests()._synthetic_batch()
+        y[0, 0] = 0.0
+        y[1, 1] = 1.0
+        y[2, 0] = 200.0
+        stats = fit_feature_stats(x, y, FEATURES)
+        raw = torch.tensor(x)
+        targets = torch.tensor(y)
+
+        cases = (
+            ("poisson", poisson_loss_fn),
+            ("nb", nb_loss_fn),
+            ("zinb", zinb_loss_fn),
+            ("direct_count", l1_loss_fn),
+            ("direct_count", lambda m, rx, ry: smooth_l1_loss_fn(m, rx, ry, beta=0.5)),
+        )
+        for head_type, loss_fn in cases:
+            kwargs = {
+                "arch": "dcn_resnet",
+                "width": 32,
+                "num_blocks": 2,
+                "dropout": 0.0,
+                "calendar_mode": "linear_5flag",
+                "month_harmonics": 1,
+                "head_type": head_type,
+            }
+            model = build_model("datesafe_twotower", FEATURES, stats, kwargs)
+            self.assertEqual(model.frontend.slot_flags_dim, 26)
+            self.assertEqual(tuple(model.calendar_tower.weight.shape), (2, 5))
+            if head_type == "direct_count":
+                model.eval()
+                with torch.inference_mode():
+                    self.assertTrue(
+                        torch.allclose(
+                            model.predict_mean(raw), model.frontend.compute_anchor(raw), atol=1e-5
+                        )
+                    )
+            model.train()
+            loss = loss_fn(model, raw, targets)
+            self.assertTrue(torch.isfinite(loss), msg=f"non-finite loss for {head_type}")
+            loss.backward()
+            for name, param in model.named_parameters():
+                if param.grad is not None:
+                    self.assertTrue(
+                        torch.isfinite(param.grad).all(), msg=f"non-finite grad in {name}"
+                    )
+
+            model.eval()
+            with tempfile.TemporaryDirectory() as folder:
+                ckpt_path = Path(folder) / "model.pt"
+                torch.save(
+                    {
+                        "model": model.state_dict(),
+                        "model_type": "datesafe_twotower",
+                        "feature_names": FEATURES,
+                        "stats": stats,
+                        "model_kwargs": kwargs,
+                    },
+                    ckpt_path,
+                )
+                loaded = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+                rebuilt = build_model(
+                    loaded["model_type"],
+                    tuple(loaded["feature_names"]),
+                    loaded["stats"],
+                    loaded["model_kwargs"],
+                )
+                rebuilt.load_state_dict(loaded["model"])
+                rebuilt.eval()
+                with torch.inference_mode():
+                    pred = rebuilt.predict_mean(raw)
+                    self.assertTrue((pred >= 0).all())
+                    self.assertTrue(torch.allclose(model.predict_mean(raw), pred))
 
 
 if __name__ == "__main__":
