@@ -19,6 +19,8 @@ from citibike_spark.nn_eval import (
 )
 from citibike_spark.nn_models import (
     BasicStandardizedMLP,
+    DateSafeFeatureFrontend,
+    DateSafeTwoTowerModel,
     NormalizedMLP,
     RichFeatureFrontend,
     build_model,
@@ -236,6 +238,88 @@ class Branch1ModelTests(unittest.TestCase):
                     {
                         "model": model.state_dict(),
                         "model_type": model_type,
+                        "feature_names": FEATURES,
+                        "stats": stats,
+                        "model_kwargs": kwargs,
+                    },
+                    ckpt_path,
+                )
+                loaded = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+                rebuilt = build_model(
+                    loaded["model_type"],
+                    tuple(loaded["feature_names"]),
+                    loaded["stats"],
+                    loaded["model_kwargs"],
+                )
+                rebuilt.load_state_dict(loaded["model"])
+                rebuilt.eval()
+                with torch.inference_mode():
+                    self.assertTrue(
+                        torch.allclose(model.predict_mean(raw), rebuilt.predict_mean(raw))
+                    )
+
+
+class Branch2ArchitectureTests(unittest.TestCase):
+    def test_datesafe_frontend_bounds_far_calendar_distances(self):
+        x, y = Branch1ModelTests()._synthetic_batch()
+        stats = fit_feature_stats(x, y, FEATURES)
+        frontend = DateSafeFeatureFrontend(FEATURES, stats, calendar_noise=0.0)
+        frontend.eval()
+        self.assertEqual(frontend.cont_dim, 8)
+        self.assertEqual(frontend.slot_flags_dim, 28)
+        self.assertEqual(frontend.cal_dim, 27)
+
+        pair = np.repeat(x[:1], 4, axis=0)
+        med_idx = FEATURES.index("days_since_previous_medium_break")
+        pair[0, med_idx] = 144.0
+        pair[1, med_idx] = 145.0
+        pair[2, med_idx] = 0.0
+        pair[3, med_idx] = 1.0
+        cont, slot_flags, cal = frontend.encode_streams(torch.tensor(pair))
+        self.assertEqual(cont.shape, (4, 8))
+        self.assertEqual(slot_flags.shape, (4, 28))
+        self.assertEqual(cal.shape, (4, 27))
+        self.assertLess((cal[0] - cal[1]).abs().max().item(), 1e-6)
+        self.assertGreater((cal[2] - cal[3]).abs().max().item(), 0.1)
+
+    def test_twotower_zero_init_anchor_grads_and_roundtrip(self):
+        x, y = Branch1ModelTests()._synthetic_batch()
+        stats = fit_feature_stats(x, y, FEATURES)
+        raw = torch.tensor(x)
+        targets = torch.tensor(y)
+        for arch in ("resnet", "plr_resnet", "dcn_resnet"):
+            kwargs = {
+                "arch": arch,
+                "width": 32,
+                "num_blocks": 2,
+                "dropout": 0.0,
+                "calendar_hidden": 16,
+                "calendar_dropout": 0.0,
+                "calendar_noise": 0.0,
+            }
+            model = build_model("datesafe_twotower", FEATURES, stats, kwargs)
+            self.assertIsInstance(model, DateSafeTwoTowerModel)
+            model.eval()
+            with torch.inference_mode():
+                expected_init = model.frontend.compute_anchor(raw) + 0.05
+                self.assertTrue(torch.allclose(model.predict_mean(raw), expected_init, atol=1e-5))
+
+            model.train()
+            groups = model.param_groups(1e-3, station_wd=1e-4, calendar_wd=1e-2)
+            self.assertEqual(len(groups), 2)
+            self.assertEqual(groups[0]["weight_decay"], 1e-4)
+            self.assertEqual(groups[1]["weight_decay"], 1e-2)
+            loss = poisson_loss_fn(model, raw, targets)
+            self.assertTrue(torch.isfinite(loss))
+            loss.backward()
+
+            model.eval()
+            with tempfile.TemporaryDirectory() as folder:
+                ckpt_path = Path(folder) / "model.pt"
+                torch.save(
+                    {
+                        "model": model.state_dict(),
+                        "model_type": "datesafe_twotower",
                         "feature_names": FEATURES,
                         "stats": stats,
                         "model_kwargs": kwargs,

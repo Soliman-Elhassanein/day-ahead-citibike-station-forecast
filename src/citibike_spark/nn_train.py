@@ -16,13 +16,14 @@ from .nn_eval import (
     DevelopmentData,
     file_sha256,
     load_development_arrays,
+    poisson_exact_median,
     save_experiment_report,
     score_extended,
 )
 from .nn_models import build_model, fit_feature_stats, poisson_loss_fn
 
 DEFAULT_BATCH_SIZE = 16384
-DEFAULT_EPOCHS_BRANCH1 = 15
+DEFAULT_EPOCHS_BY_SUITE = {"branch1": 15, "branch2": 8}
 DEFAULT_SEED = 42
 GRAD_CLIP_NORM = 5.0
 
@@ -96,6 +97,9 @@ def fit_and_eval_nn(
     batch_size: int,
     lr: float,
     weight_decay: float = 1e-4,
+    calendar_weight_decay: float = 1e-2,
+    evals_per_epoch: int = 1,
+    decode_median_fn: Callable[[nn.Module, torch.Tensor], torch.Tensor] | None = None,
     seed: int = DEFAULT_SEED,
     device: str = "cuda",
 ) -> dict:
@@ -107,71 +111,82 @@ def fit_and_eval_nn(
     torch.manual_seed(seed)
     model = build_model(model_type, data.feature_names, stats, model_kwargs).to(device)
     param_count = sum(p.numel() for p in model.parameters() if p.requires_grad)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=1e-5)
+    if hasattr(model, "param_groups"):
+        groups = model.param_groups(lr, station_wd=weight_decay, calendar_wd=calendar_weight_decay)
+    else:
+        groups = [{"params": model.parameters(), "lr": lr, "weight_decay": weight_decay}]
+    optimizer = torch.optim.AdamW(groups)
+    total_eval_steps = epochs * evals_per_epoch
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer, T_max=total_eval_steps, eta_min=1e-5
+    )
 
     best_val_loss = float("inf")
-    best_epoch = 0
+    best_step = 0.0
     history = []
     started = perf_counter()
 
     for epoch in range(1, epochs + 1):
-        model.train()
         order = torch.randperm(len(x_train_dev), device=device)
-        total_train_loss = torch.zeros((), device=device, dtype=torch.float64)
-        for idx in order.split(batch_size):
-            optimizer.zero_grad(set_to_none=True)
-            loss = loss_fn(model, x_train_dev[idx], y_train_dev[idx])
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), GRAD_CLIP_NORM)
-            optimizer.step()
-            total_train_loss += loss.detach().to(torch.float64) * len(idx)
+        chunks = order.chunk(evals_per_epoch)
+        for sub_idx, sub_order in enumerate(chunks, start=1):
+            model.train()
+            total_train_loss = torch.zeros((), device=device, dtype=torch.float64)
+            for idx in sub_order.split(batch_size):
+                optimizer.zero_grad(set_to_none=True)
+                loss = loss_fn(model, x_train_dev[idx], y_train_dev[idx])
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), GRAD_CLIP_NORM)
+                optimizer.step()
+                total_train_loss += loss.detach().to(torch.float64) * len(idx)
 
-        train_loss = float(total_train_loss.item()) / len(x_train_dev)
-        if not np.isfinite(train_loss):
-            raise RuntimeError(f"{exp_id} epoch {epoch}: non-finite train loss {train_loss}")
-        current_lr = float(optimizer.param_groups[0]["lr"])
-        scheduler.step()
+            train_loss = float(total_train_loss.item()) / len(sub_order)
+            if not np.isfinite(train_loss):
+                raise RuntimeError(f"{exp_id} epoch {epoch}: non-finite train loss {train_loss}")
+            current_lr = float(optimizer.param_groups[0]["lr"])
+            scheduler.step()
 
-        val_loss, val_mae, val_rmse, val_bias = _eval_epoch(
-            model, loss_fn, lambda m, x: m.predict_mean(x), data.x_valid, data.y_valid, device
-        )
-        history.append(
-            {
-                "epoch": epoch,
-                "lr": round(current_lr, 8),
-                "train_loss": train_loss,
-                "val_loss": val_loss,
-                "val_mae": val_mae,
-                "val_rmse": val_rmse,
-                "val_bias": val_bias,
-            }
-        )
-        print(
-            f"[{exp_id}] epoch {epoch:2d}/{epochs} lr={current_lr:.5f} "
-            f"train_loss={train_loss:.5f} val_loss={val_loss:.5f} "
-            f"val_mae={val_mae:.5f} val_bias={val_bias:+.5f}",
-            flush=True,
-        )
-        if val_loss < best_val_loss:
-            best_val_loss = val_loss
-            best_epoch = epoch
-            torch.save(
-                {
-                    "model": model.state_dict(),
-                    "model_type": model_type,
-                    "feature_names": data.feature_names,
-                    "stats": stats,
-                    "model_kwargs": model_kwargs,
-                    "objective": objective_name,
-                    "best_epoch": epoch,
-                    "seed": seed,
-                },
-                ckpt_path,
+            val_loss, val_mae, val_rmse, val_bias = _eval_epoch(
+                model, loss_fn, lambda m, x: m.predict_mean(x), data.x_valid, data.y_valid, device
             )
+            step_progress = (epoch - 1) + sub_idx / evals_per_epoch
+            history.append(
+                {
+                    "epoch": epoch,
+                    "step": round(step_progress, 4),
+                    "lr": round(current_lr, 8),
+                    "train_loss": train_loss,
+                    "val_loss": val_loss,
+                    "val_mae": val_mae,
+                    "val_rmse": val_rmse,
+                    "val_bias": val_bias,
+                }
+            )
+            print(
+                f"[{exp_id}] step {step_progress:5.2f}/{epochs} lr={current_lr:.5f} "
+                f"train_loss={train_loss:.5f} val_loss={val_loss:.5f} "
+                f"val_mae={val_mae:.5f} val_bias={val_bias:+.5f}",
+                flush=True,
+            )
+            if val_loss < best_val_loss:
+                best_val_loss = val_loss
+                best_step = step_progress
+                torch.save(
+                    {
+                        "model": model.state_dict(),
+                        "model_type": model_type,
+                        "feature_names": data.feature_names,
+                        "stats": stats,
+                        "model_kwargs": model_kwargs,
+                        "objective": objective_name,
+                        "best_step": step_progress,
+                        "seed": seed,
+                    },
+                    ckpt_path,
+                )
 
     train_seconds = perf_counter() - started
-    del optimizer, scheduler, model, order
+    del optimizer, scheduler, model, order, chunks
     if device == "cuda":
         torch.cuda.empty_cache()
 
@@ -189,11 +204,22 @@ def fit_and_eval_nn(
         data.slices,
         baseline=data.baseline_metrics,
     )
+    median_metrics = None
+    if decode_median_fn is not None:
+        med_preds = _predict_chunks(restored, decode_median_fn, data.x_valid, device)
+        median_metrics = score_extended(
+            data.y_valid,
+            med_preds,
+            data.x_valid,
+            data.feature_names,
+            data.slices,
+            baseline=data.baseline_metrics,
+        )
     del restored
     if device == "cuda":
         torch.cuda.empty_cache()
 
-    return {
+    result = {
         "exp_id": exp_id,
         "description": description,
         "track": "mean_calibrated",
@@ -204,10 +230,12 @@ def fit_and_eval_nn(
         "param_count": param_count,
         "seed": seed,
         "epochs": epochs,
+        "evals_per_epoch": evals_per_epoch,
         "batch_size": batch_size,
         "lr": lr,
         "weight_decay": weight_decay,
-        "best_epoch": best_epoch,
+        "calendar_weight_decay": calendar_weight_decay,
+        "best_step": round(best_step, 4),
         "best_val_loss": best_val_loss,
         "fit_seconds": round(train_seconds, 3),
         "checkpoint": str(ckpt_path),
@@ -215,21 +243,43 @@ def fit_and_eval_nn(
         "history": history,
         "validation": metrics,
     }
+    if median_metrics is not None:
+        result["validation_exact_median"] = median_metrics
+    return result
+
+
+def _prepare_gpu_suite(dataset: Path) -> tuple[DevelopmentData, dict, torch.Tensor, torch.Tensor]:
+    if not torch.cuda.is_available():
+        raise RuntimeError("Full-data NN investigation requires CUDA")
+    torch.set_float32_matmul_precision("high")
+    data = load_development_arrays(dataset)
+    stats = fit_feature_stats(data.x_train, data.y_train, data.feature_names)
+    x_train_gpu = torch.as_tensor(data.x_train, device="cuda")
+    y_train_gpu = torch.as_tensor(data.y_train, device="cuda")
+    return data, stats, x_train_gpu, y_train_gpu
+
+
+def _suite_payload(suite: str, branch: str, data: DevelopmentData, experiments: list[dict]) -> dict:
+    return {
+        "suite": suite,
+        "branch": branch,
+        "dataset": str(data.dataset),
+        "manifest_sha256": data.manifest_sha256,
+        "train_rows": len(data.x_train),
+        "validation_rows": len(data.x_valid),
+        "features": list(data.feature_names),
+        "device": torch.cuda.get_device_name(),
+        "versions": {pkg: version(pkg) for pkg in ("numpy", "pyarrow", "scikit-learn", "torch")},
+        "history_baseline": data.baseline_metrics,
+        "experiments": experiments,
+    }
 
 
 def run_branch1(
     dataset: Path, models_dir: Path, report_path: Path, *, epochs: int, batch_size: int, seed: int
 ) -> dict:
     """Run EXP-018, EXP-019, and EXP-020 on all labeled v005 development splits."""
-    if not torch.cuda.is_available():
-        raise RuntimeError("Full-data NN investigation requires CUDA")
-    torch.set_float32_matmul_precision("high")
-
-    data = load_development_arrays(dataset)
-    stats = fit_feature_stats(data.x_train, data.y_train, data.feature_names)
-    x_train_gpu = torch.as_tensor(data.x_train, device="cuda")
-    y_train_gpu = torch.as_tensor(data.y_train, device="cuda")
-
+    data, stats, x_train_gpu, y_train_gpu = _prepare_gpu_suite(dataset)
     specs = [
         (
             "EXP-018",
@@ -274,34 +324,74 @@ def run_branch1(
         )
         for exp_id, desc, mtype, mkwargs, lr in specs
     ]
+    payload = _suite_payload("branch1", "exp/nn-training-and-features", data, experiments)
+    save_experiment_report(report_path, payload)
+    return payload
 
-    payload = {
-        "suite": "branch1",
-        "branch": "exp/nn-training-and-features",
-        "dataset": str(dataset),
-        "manifest_sha256": data.manifest_sha256,
-        "train_rows": len(data.x_train),
-        "validation_rows": len(data.x_valid),
-        "features": list(data.feature_names),
-        "device": torch.cuda.get_device_name(),
-        "versions": {pkg: version(pkg) for pkg in ("numpy", "pyarrow", "scikit-learn", "torch")},
-        "history_baseline": data.baseline_metrics,
-        "experiments": experiments,
-    }
+
+def run_branch2(
+    dataset: Path, models_dir: Path, report_path: Path, *, epochs: int, batch_size: int, seed: int
+) -> dict:
+    """Run EXP-021, EXP-022, and EXP-023 comparing date-safe residual tabular architectures."""
+    data, stats, x_train_gpu, y_train_gpu = _prepare_gpu_suite(dataset)
+    specs = [
+        (
+            "EXP-021",
+            "Date-safe two-tower residual-anchor Tabular ResNet (width=128) under Poisson NLL",
+            {"arch": "resnet", "width": 128, "num_blocks": 3, "dropout": 0.10},
+        ),
+        (
+            "EXP-022",
+            "Periodic numerical embeddings (PLR) + date-safe residual Tabular ResNet under Poisson NLL",
+            {"arch": "plr_resnet", "width": 128, "num_blocks": 3, "dropout": 0.10},
+        ),
+        (
+            "EXP-023",
+            "Deep & Cross v2 (DCN-v2) + date-safe residual Tabular ResNet under Poisson NLL",
+            {"arch": "dcn_resnet", "width": 128, "num_blocks": 3, "dropout": 0.10},
+        ),
+    ]
+    experiments = [
+        fit_and_eval_nn(
+            exp_id,
+            desc,
+            "datesafe_twotower",
+            mkwargs,
+            poisson_loss_fn,
+            "poisson_nll_log_link",
+            data,
+            stats,
+            x_train_gpu,
+            y_train_gpu,
+            models_dir,
+            epochs=epochs,
+            batch_size=batch_size,
+            lr=2e-3,
+            weight_decay=1e-4,
+            calendar_weight_decay=1e-2,
+            evals_per_epoch=2,
+            decode_median_fn=lambda m, x: poisson_exact_median(m.predict_mean(x)),
+            seed=seed,
+            device="cuda",
+        )
+        for exp_id, desc, mkwargs in specs
+    ]
+    payload = _suite_payload("branch2", "exp/nn-residual-tabular-arch", data, experiments)
     save_experiment_report(report_path, payload)
     return payload
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--suite", choices=("branch1",), required=True)
+    parser.add_argument("--suite", choices=tuple(DEFAULT_EPOCHS_BY_SUITE), required=True)
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--models-dir", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
-    parser.add_argument("--epochs", type=int, default=DEFAULT_EPOCHS_BRANCH1)
+    parser.add_argument("--epochs", type=int, default=None)
     parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     args = parser.parse_args()
+    epochs = DEFAULT_EPOCHS_BY_SUITE[args.suite] if args.epochs is None else args.epochs
 
     torch.set_num_threads(4)
     with threadpool_limits(limits=8):
@@ -310,7 +400,16 @@ def main() -> None:
                 args.dataset,
                 args.models_dir,
                 args.report,
-                epochs=args.epochs,
+                epochs=epochs,
+                batch_size=args.batch_size,
+                seed=args.seed,
+            )
+        elif args.suite == "branch2":
+            run_branch2(
+                args.dataset,
+                args.models_dir,
+                args.report,
+                epochs=epochs,
                 batch_size=args.batch_size,
                 seed=args.seed,
             )

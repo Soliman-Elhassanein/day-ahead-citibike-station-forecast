@@ -30,25 +30,24 @@ DISTANCE_COLS = (
     "days_until_next_large_break",
 )
 MISSING_FLAG_COLS = (*HISTORY_STAT_COLS, "days_until_next_summer_break")
-ZERO_FLAG_COLS = (
+STATION_MISSING_FLAG_COLS = HISTORY_STAT_COLS
+STATION_ZERO_FLAG_COLS = ("departures_mean_4w", "arrivals_mean_4w")
+CALENDAR_ACTIVE_FLAG_COLS = (
     "days_until_next_holiday",
     "days_until_next_small_break",
     "days_until_next_medium_break",
     "days_until_next_large_break",
     "days_until_next_summer_break",
-    "departures_mean_4w",
-    "arrivals_mean_4w",
 )
-INTERACTION_NAMES = (
-    "total_mean_4w_log1p",
-    "flow_asym_4w_log1p",
-    "dep_dispersion_log1p",
-    "arr_dispersion_log1p",
-)
+ZERO_FLAG_COLS = (*CALENDAR_ACTIVE_FLAG_COLS, *STATION_ZERO_FLAG_COLS)
 CAT_CARDINALITIES = (
     ("target_hour_ny", 24, 8, 0),
     ("day_of_week", 7, 4, 1),
     ("month", 12, 4, 1),
+)
+STATION_CAT_CARDINALITIES = (
+    ("target_hour_ny", 24, 8, 0),
+    ("day_of_week", 7, 4, 1),
 )
 
 
@@ -70,8 +69,8 @@ def _nan_mean_scale(matrix: np.ndarray) -> tuple[list[float], list[float]]:
     return means, scales
 
 
-def _extract_continuous_block(x: np.ndarray, feature_names: tuple[str, ...]) -> np.ndarray:
-    """Build raw continuous features (prior to standardization) in float32."""
+def _station_continuous_cols(x: np.ndarray, feature_names: tuple[str, ...]) -> list[np.ndarray]:
+    """Build raw station-history, interaction, and extra continuous columns."""
     idx = {name: i for i, name in enumerate(feature_names)}
     dep_m = x[:, idx["departures_mean_4w"]].astype(np.float64)
     dep_v = x[:, idx["departures_variance_4w"]].astype(np.float64)
@@ -79,8 +78,7 @@ def _extract_continuous_block(x: np.ndarray, feature_names: tuple[str, ...]) -> 
     arr_v = x[:, idx["arrivals_variance_4w"]].astype(np.float64)
 
     cols = [
-        np.log1p(np.maximum(x[:, idx[name]].astype(np.float64), 0.0))
-        for name in (*HISTORY_STAT_COLS, *DISTANCE_COLS)
+        np.log1p(np.maximum(x[:, idx[name]].astype(np.float64), 0.0)) for name in HISTORY_STAT_COLS
     ]
     dep_m_pos = np.maximum(dep_m, 0.0)
     arr_m_pos = np.maximum(arr_m, 0.0)
@@ -107,7 +105,18 @@ def _extract_continuous_block(x: np.ndarray, feature_names: tuple[str, ...]) -> 
     for name in feature_names:
         if name not in known_base:
             cols.append(x[:, idx[name]].astype(np.float64))
-    return np.column_stack(cols).astype(np.float32)
+    return cols
+
+
+def _extract_continuous_block(x: np.ndarray, feature_names: tuple[str, ...]) -> np.ndarray:
+    """Build raw continuous features for Branch 1 frontend (includes log1p distances)."""
+    idx = {name: i for i, name in enumerate(feature_names)}
+    station_cols = _station_continuous_cols(x, feature_names)
+    dist_cols = [
+        np.log1p(np.maximum(x[:, idx[name]].astype(np.float64), 0.0)) for name in DISTANCE_COLS
+    ]
+    # Keep Branch 1 exact column order: 4 history + 9 distances + 4 interactions + extras.
+    return np.column_stack([*station_cols[:4], *dist_cols, *station_cols[4:]]).astype(np.float32)
 
 
 def fit_feature_stats(
@@ -117,14 +126,46 @@ def fit_feature_stats(
     raw_mean, raw_scale = _nan_mean_scale(x_train)
     cont_train = _extract_continuous_block(x_train, feature_names)
     cont_mean, cont_scale = _nan_mean_scale(cont_train)
+    station_cont = np.column_stack(_station_continuous_cols(x_train, feature_names)).astype(
+        np.float32
+    )
+    station_cont_mean, station_cont_scale = _nan_mean_scale(station_cont)
     target_mean = y_train.mean(axis=0, dtype=np.float64).tolist()
     return {
         "raw_mean": raw_mean,
         "raw_scale": raw_scale,
         "cont_mean": cont_mean,
         "cont_scale": cont_scale,
+        "station_cont_mean": station_cont_mean,
+        "station_cont_scale": station_cont_scale,
         "target_mean": [float(v) for v in target_mean],
     }
+
+
+def _compute_anchor(
+    raw_x: torch.Tensor, dep_idx: int, arr_idx: int, target_mean: torch.Tensor
+) -> torch.Tensor:
+    hist = torch.stack((raw_x[:, dep_idx], raw_x[:, arr_idx]), dim=1)
+    fallback = target_mean.unsqueeze(0).expand_as(hist)
+    return torch.where(torch.isnan(hist), fallback, hist).clamp_min(0.0)
+
+
+def _compute_station_interactions(
+    raw_x: torch.Tensor, dep_m_idx: int, dep_v_idx: int, arr_m_idx: int, arr_v_idx: int
+) -> torch.Tensor:
+    dep_m = raw_x[:, dep_m_idx].clamp_min(0.0)
+    dep_v = raw_x[:, dep_v_idx].clamp_min(0.0)
+    arr_m = raw_x[:, arr_m_idx].clamp_min(0.0)
+    arr_v = raw_x[:, arr_v_idx].clamp_min(0.0)
+    return torch.stack(
+        (
+            torch.log1p(dep_m + arr_m),
+            torch.log1p(dep_m) - torch.log1p(arr_m),
+            torch.log1p(dep_v / (dep_m + 1.0)),
+            torch.log1p(arr_v / (arr_m + 1.0)),
+        ),
+        dim=1,
+    )
 
 
 class BasicStandardizedMLP(nn.Module):
@@ -158,7 +199,7 @@ class BasicStandardizedMLP(nn.Module):
 
 
 class RichFeatureFrontend(nn.Module):
-    """GPU-friendly tabular feature engineering module operating directly on raw inputs."""
+    """Branch 1 GPU tabular feature frontend operating directly on raw inputs."""
 
     def __init__(self, feature_names: tuple[str, ...], stats: dict):
         super().__init__()
@@ -196,33 +237,18 @@ class RichFeatureFrontend(nn.Module):
         self.register_buffer("target_mean", torch.tensor(stats["target_mean"], dtype=torch.float32))
 
         self.num_cont = len(stats["cont_mean"])
-        # 22 dims from categorical embeddings + sin/cos, plus weekend + missing + zero flags.
         self.num_cat_and_flags = sum(dim + 2 for _, _, dim, _ in CAT_CARDINALITIES) + (
             1 + len(self.missing_indices) + len(self.zero_indices)
         )
         self.output_dim = self.num_cont + self.num_cat_and_flags
 
     def compute_anchor(self, raw_x: torch.Tensor) -> torch.Tensor:
-        """Return non-negative four-week mean anchor, falling back to train target mean."""
-        hist = torch.stack((raw_x[:, self.dep_mean_idx], raw_x[:, self.arr_mean_idx]), dim=1)
-        fallback = self.target_mean.unsqueeze(0).expand_as(hist)
-        return torch.where(torch.isnan(hist), fallback, hist).clamp_min(0.0)
+        return _compute_anchor(raw_x, self.dep_mean_idx, self.arr_mean_idx, self.target_mean)
 
     def encode_parts(self, raw_x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        """Return (standardized_continuous, categorical_embeddings_and_binary_flags)."""
         base_logs = torch.log1p(raw_x[:, self.dist_indices].clamp_min(0.0))
-        dep_m = raw_x[:, self.dep_mean_idx].clamp_min(0.0)
-        dep_v = raw_x[:, self.dep_var_idx].clamp_min(0.0)
-        arr_m = raw_x[:, self.arr_mean_idx].clamp_min(0.0)
-        arr_v = raw_x[:, self.arr_var_idx].clamp_min(0.0)
-        interactions = torch.stack(
-            (
-                torch.log1p(dep_m + arr_m),
-                torch.log1p(dep_m) - torch.log1p(arr_m),
-                torch.log1p(dep_v / (dep_m + 1.0)),
-                torch.log1p(arr_v / (arr_m + 1.0)),
-            ),
-            dim=1,
+        interactions = _compute_station_interactions(
+            raw_x, self.dep_mean_idx, self.dep_var_idx, self.arr_mean_idx, self.arr_var_idx
         )
         cont_parts = [base_logs, interactions]
         if self.extra_indices:
@@ -294,6 +320,294 @@ class NormalizedMLP(nn.Module):
         return torch.exp(self.forward(raw_x))
 
 
+class DateSafeFeatureFrontend(nn.Module):
+    """Two-tower frontend isolating station-hour features from bounded-proximity calendar features."""
+
+    def __init__(self, feature_names: tuple[str, ...], stats: dict, calendar_noise: float = 0.02):
+        super().__init__()
+        self.feature_names = tuple(feature_names)
+        self.calendar_noise = calendar_noise
+        idx = {name: i for i, name in enumerate(self.feature_names)}
+        self.hour_idx = idx["target_hour_ny"]
+        self.dow_idx = idx["day_of_week"]
+        self.month_idx = idx["month"]
+        self.weekend_idx = idx["is_weekend"]
+        self.dep_mean_idx = idx["departures_mean_4w"]
+        self.dep_var_idx = idx["departures_variance_4w"]
+        self.arr_mean_idx = idx["arrivals_mean_4w"]
+        self.arr_var_idx = idx["arrivals_variance_4w"]
+        self.holiday_idx = idx["days_until_next_holiday"]
+        self.summer_idx = idx["days_until_next_summer_break"]
+
+        self.history_indices = [idx[name] for name in HISTORY_STAT_COLS]
+        self.station_missing_indices = [idx[name] for name in STATION_MISSING_FLAG_COLS]
+        self.station_zero_indices = [idx[name] for name in STATION_ZERO_FLAG_COLS]
+        self.dist_indices = [idx[name] for name in DISTANCE_COLS]
+        self.cal_active_indices = [idx[name] for name in CALENDAR_ACTIVE_FLAG_COLS]
+
+        known_base = set(
+            (
+                *HISTORY_STAT_COLS,
+                *DISTANCE_COLS,
+                "target_hour_ny",
+                "day_of_week",
+                "month",
+                "is_weekend",
+            )
+        )
+        self.extra_indices = [idx[name] for name in self.feature_names if name not in known_base]
+
+        self.embeddings = nn.ModuleList(
+            [nn.Embedding(card, dim) for _, card, dim, _ in STATION_CAT_CARDINALITIES]
+        )
+        self.register_buffer(
+            "station_cont_mean", torch.tensor(stats["station_cont_mean"], dtype=torch.float32)
+        )
+        self.register_buffer(
+            "station_cont_scale", torch.tensor(stats["station_cont_scale"], dtype=torch.float32)
+        )
+        self.register_buffer("target_mean", torch.tensor(stats["target_mean"], dtype=torch.float32))
+
+        self.cont_dim = len(stats["station_cont_mean"])
+        # Hour (8+2) + DoW (4+2) + month harmonics (4) + weekend (1) + 4 missing + 2 zero + holiday (1)
+        self.slot_flags_dim = 28
+        self.station_dim = self.cont_dim + self.slot_flags_dim
+        # 9*2 exponential decay kernels + 5 active flags + summer NaN + weekend + hour sin/cos
+        self.cal_dim = len(DISTANCE_COLS) * 2 + len(CALENDAR_ACTIVE_FLAG_COLS) + 4
+
+    def compute_anchor(self, raw_x: torch.Tensor) -> torch.Tensor:
+        return _compute_anchor(raw_x, self.dep_mean_idx, self.arr_mean_idx, self.target_mean)
+
+    def encode_streams(
+        self, raw_x: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Return (cont_station, slot_flags, cal_features)."""
+        hist_logs = torch.log1p(raw_x[:, self.history_indices].clamp_min(0.0))
+        interactions = _compute_station_interactions(
+            raw_x, self.dep_mean_idx, self.dep_var_idx, self.arr_mean_idx, self.arr_var_idx
+        )
+        cont_parts = [hist_logs, interactions]
+        if self.extra_indices:
+            cont_parts.append(raw_x[:, self.extra_indices])
+        cont = torch.cat(cont_parts, dim=1)
+        cont = torch.nan_to_num((cont - self.station_cont_mean) / self.station_cont_scale, nan=0.0)
+
+        hour_codes = torch.nan_to_num(raw_x[:, self.hour_idx], nan=0.0).to(torch.int64).clamp(0, 23)
+        dow_codes = (
+            torch.nan_to_num(raw_x[:, self.dow_idx], nan=1.0).to(torch.int64).sub(1).clamp(0, 6)
+        )
+        month_codes = (
+            torch.nan_to_num(raw_x[:, self.month_idx], nan=1.0).to(torch.int64).sub(1).clamp(0, 11)
+        )
+
+        hour_ang = (2.0 * math.pi / 24.0) * hour_codes.to(torch.float32)
+        dow_ang = (2.0 * math.pi / 7.0) * dow_codes.to(torch.float32)
+        month_ang = (2.0 * math.pi / 12.0) * month_codes.to(torch.float32)
+        hour_sc = torch.stack((torch.sin(hour_ang), torch.cos(hour_ang)), dim=1)
+        dow_sc = torch.stack((torch.sin(dow_ang), torch.cos(dow_ang)), dim=1)
+        month_harm = torch.stack(
+            (
+                torch.sin(month_ang),
+                torch.cos(month_ang),
+                torch.sin(2.0 * month_ang),
+                torch.cos(2.0 * month_ang),
+            ),
+            dim=1,
+        )
+
+        weekend = torch.nan_to_num(raw_x[:, self.weekend_idx], nan=0.0).unsqueeze(1)
+        st_missing = torch.isnan(raw_x[:, self.station_missing_indices]).to(torch.float32)
+        st_zero = (raw_x[:, self.station_zero_indices] == 0.0).to(torch.float32)
+        is_holiday = (raw_x[:, self.holiday_idx] == 0.0).to(torch.float32).unsqueeze(1)
+
+        slot_flags = torch.cat(
+            (
+                self.embeddings[0](hour_codes),
+                hour_sc,
+                self.embeddings[1](dow_codes),
+                dow_sc,
+                month_harm,
+                weekend,
+                st_missing,
+                st_zero,
+                is_holiday,
+            ),
+            dim=1,
+        )
+
+        dists = raw_x[:, self.dist_indices].clamp_min(0.0)
+        is_nan_dist = torch.isnan(dists)
+        k2 = torch.where(is_nan_dist, 0.0, torch.exp(-dists / 2.0))
+        k7 = torch.where(is_nan_dist, 0.0, torch.exp(-dists / 7.0))
+        kernels = torch.cat((k2, k7), dim=1)
+        if self.training and self.calendar_noise > 0.0:
+            kernels = kernels + self.calendar_noise * torch.randn_like(kernels)
+
+        cal_active = (raw_x[:, self.cal_active_indices] == 0.0).to(torch.float32)
+        summer_nan = torch.isnan(raw_x[:, self.summer_idx]).to(torch.float32).unsqueeze(1)
+        cal_features = torch.cat((kernels, cal_active, summer_nan, weekend, hour_sc), dim=1)
+        return cont, slot_flags, cal_features
+
+
+class PreNormResBlock(nn.Module):
+    """Pre-norm residual block for tabular representations."""
+
+    def __init__(self, width: int, dropout: float = 0.10):
+        super().__init__()
+        self.block = nn.Sequential(
+            nn.LayerNorm(width),
+            nn.Linear(width, width),
+            nn.SiLU(),
+            nn.Dropout(dropout),
+            nn.Linear(width, width),
+            nn.Dropout(dropout),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return x + self.block(x)
+
+
+class CalendarTower(nn.Module):
+    """Small, strongly regularized calendar adjustment subnetwork."""
+
+    def __init__(self, in_dim: int, hidden_dim: int = 32, out_dim: int = 2, dropout: float = 0.25):
+        super().__init__()
+        out_linear = nn.Linear(hidden_dim, out_dim)
+        nn.init.zeros_(out_linear.weight)
+        nn.init.zeros_(out_linear.bias)
+        self.net = nn.Sequential(
+            nn.Linear(in_dim, hidden_dim),
+            nn.LayerNorm(hidden_dim),
+            nn.SiLU(),
+            nn.Dropout(dropout),
+            out_linear,
+        )
+
+    def forward(self, cal_x: torch.Tensor) -> torch.Tensor:
+        return self.net(cal_x)
+
+
+class PeriodicNumericalEmbedding(nn.Module):
+    """Learnable periodic Fourier embeddings (PLR) per continuous scalar feature."""
+
+    def __init__(self, num_features: int, n_freq: int = 8, embed_dim: int = 12, sigma: float = 0.5):
+        super().__init__()
+        self.freqs = nn.Parameter(torch.randn(num_features, n_freq) * sigma)
+        self.proj_weight = nn.Parameter(
+            torch.randn(num_features, n_freq * 2, embed_dim) / math.sqrt(n_freq * 2)
+        )
+        self.proj_bias = nn.Parameter(torch.zeros(num_features, embed_dim))
+
+    def forward(self, cont: torch.Tensor) -> torch.Tensor:
+        angles = (2.0 * math.pi) * cont.unsqueeze(-1) * self.freqs.unsqueeze(0)
+        periodic = torch.cat((torch.sin(angles), torch.cos(angles)), dim=-1)
+        embedded = torch.einsum("bci,cid->bcd", periodic, self.proj_weight) + self.proj_bias
+        return F.silu(embedded).flatten(start_dim=1)
+
+
+class CrossNetV2(nn.Module):
+    """Normalized Deep & Cross v2 interaction layers."""
+
+    def __init__(self, dim: int, num_layers: int = 3):
+        super().__init__()
+        self.cross_linears = nn.ModuleList([nn.Linear(dim, dim) for _ in range(num_layers)])
+        self.norms = nn.ModuleList([nn.LayerNorm(dim) for _ in range(num_layers)])
+
+    def forward(self, x0: torch.Tensor) -> torch.Tensor:
+        x = x0
+        for linear, norm in zip(self.cross_linears, self.norms, strict=True):
+            x = norm(x0 * linear(x) + x)
+        return x
+
+
+class DateSafeTwoTowerModel(nn.Module):
+    """Two-tower residual-anchor network supporting ResNet, PLR+ResNet, and DCN+ResNet."""
+
+    def __init__(
+        self,
+        feature_names: tuple[str, ...],
+        stats: dict,
+        arch: str = "resnet",
+        width: int = 128,
+        num_blocks: int = 3,
+        dropout: float = 0.10,
+        calendar_hidden: int = 32,
+        calendar_dropout: float = 0.25,
+        calendar_noise: float = 0.02,
+        out_dim: int = len(TARGETS),
+    ):
+        super().__init__()
+        self.arch = arch
+        self.frontend = DateSafeFeatureFrontend(feature_names, stats, calendar_noise=calendar_noise)
+        self.calendar_tower = CalendarTower(
+            self.frontend.cal_dim,
+            hidden_dim=calendar_hidden,
+            out_dim=out_dim,
+            dropout=calendar_dropout,
+        )
+
+        if arch == "plr_resnet":
+            n_freq, embed_dim = 8, 12
+            self.plr = PeriodicNumericalEmbedding(
+                self.frontend.cont_dim, n_freq=n_freq, embed_dim=embed_dim
+            )
+            station_in_dim = self.frontend.cont_dim * (1 + embed_dim) + self.frontend.slot_flags_dim
+        else:
+            self.plr = None
+            station_in_dim = self.frontend.station_dim
+
+        self.cross = CrossNetV2(station_in_dim, num_layers=3) if arch == "dcn_resnet" else None
+
+        self.station_stem = nn.Sequential(
+            nn.Linear(station_in_dim, width),
+            nn.LayerNorm(width),
+            nn.SiLU(),
+        )
+        self.station_blocks = nn.Sequential(
+            *[PreNormResBlock(width, dropout=dropout) for _ in range(num_blocks)]
+        )
+        self.station_norm = nn.LayerNorm(width)
+
+        repr_dim = width + station_in_dim if arch == "dcn_resnet" else width
+        self.station_head = nn.Linear(repr_dim, out_dim)
+        nn.init.zeros_(self.station_head.weight)
+        nn.init.zeros_(self.station_head.bias)
+
+    def param_groups(
+        self, lr: float, station_wd: float = 1e-4, calendar_wd: float = 1e-2
+    ) -> list[dict]:
+        """Separate weight decay between the high-N station tower and regularized calendar tower."""
+        cal_params = list(self.calendar_tower.parameters())
+        cal_ids = {id(p) for p in cal_params}
+        station_params = [p for p in self.parameters() if id(p) not in cal_ids]
+        return [
+            {"params": station_params, "lr": lr, "weight_decay": station_wd},
+            {"params": cal_params, "lr": lr, "weight_decay": calendar_wd},
+        ]
+
+    def raw_residuals(self, raw_x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """Return (anchor, combined_station_plus_calendar_residual)."""
+        anchor = self.frontend.compute_anchor(raw_x)
+        cont, slot_flags, cal_x = self.frontend.encode_streams(raw_x)
+        if self.plr is not None:
+            station_in = torch.cat((cont, self.plr(cont), slot_flags), dim=1)
+        else:
+            station_in = torch.cat((cont, slot_flags), dim=1)
+        h = self.station_norm(self.station_blocks(self.station_stem(station_in)))
+        if self.cross is not None:
+            h = torch.cat((h, self.cross(station_in)), dim=1)
+        residual = self.station_head(h) + self.calendar_tower(cal_x)
+        return anchor, residual
+
+    def forward(self, raw_x: torch.Tensor) -> torch.Tensor:
+        anchor, residual = self.raw_residuals(raw_x)
+        base_log_rate = torch.log(anchor + 0.05)
+        return (base_log_rate + residual).clamp(LOG_RATE_MIN, LOG_RATE_MAX)
+
+    def predict_mean(self, raw_x: torch.Tensor) -> torch.Tensor:
+        return torch.exp(self.forward(raw_x))
+
+
 def build_model(
     model_type: str, feature_names: tuple[str, ...], stats: dict, model_kwargs: dict
 ) -> nn.Module:
@@ -302,6 +616,8 @@ def build_model(
         return BasicStandardizedMLP(feature_names, stats, **model_kwargs)
     if model_type == "normalized_mlp":
         return NormalizedMLP(feature_names, stats, **model_kwargs)
+    if model_type == "datesafe_twotower":
+        return DateSafeTwoTowerModel(feature_names, stats, **model_kwargs)
     raise ValueError(f"Unknown model_type: {model_type}")
 
 
