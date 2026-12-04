@@ -24,7 +24,8 @@ Branch 1 (`EXP-018`–`EXP-020`) revealed that `v005` contains only **956 unique
 - Replace raw unbounded `log1p(days_*)` inputs in Branches 2–4 with a **Two-Tower Date-Safe Frontend (`DateSafeFeatureFrontend`)**:
   - Station-hour stream: 8 standardized history/interaction features + hour/day-of-week embeddings + smooth seasonal month harmonics (`sin/cos` 1st and 2nd harmonics, no discrete month embedding) + missingness/zero/holiday flags, feeding a 128-wide 3-block Pre-Norm ResNet (`Dropout(0.10)`, `weight_decay=1e-4`).
   - Bounded-proximity calendar stream: `exp(-d / 2.0)` and `exp(-d / 7.0)` kernels over the 9 `days_*` distances (`NaN -> 0`), 5 active-break/holiday flags, `isnan(days_until_next_summer_break)`, `is_weekend`, and hour `sin/cos` (`27` dims total), perturbed with Gaussian jitter (`0.02`) during training and passed through a regularized `CalendarTower` (`32` hidden units, `Dropout(0.25)`, `weight_decay=1e-2`, zero-initialized output).
-- Train Branches 2–4 for **8 epochs** with **half-epoch validation checks** (`16` checkpoints per run, `CosineAnnealingLR(T_max=16, eta_min=1e-5)` stepped per half-epoch).
+- Train Branches 2–4 for **8 epochs** with **half-epoch validation checks** (`16` checkpoints per run, `CosineAnnealingLR(T_max=16, eta_min=1e-5)` stepped per half-epoch). Fast (~50–80s/model) and catches any early optimum cleanly.
+- **Branch 3–4 refinement (after Branch 2 `zero_cal=True` probe):** In `EXP-021..023`, zeroing `CalendarTower` post-hoc lowered `EXP-023` validation NLL (`1.54838 -> 1.54733`) and MAE (`1.35575 -> 1.34599`), proving the 32-unit nonlinear `CalendarTower` over 18 kernels still caused `±0.048` bias oscillations. For Branches 3–4 (`EXP-024`–`EXP-031`), fix the winning `dcn_resnet` backbone (`width=128`, `num_blocks=3`, `dropout=0.10`), switch to `calendar_mode="linear_5flag"` (10 weights total over the 5 active holiday/break flags with `calendar_wd=1e-1`) and `month_harmonics=1`, and use `lr=1e-3`, `epochs=5`, `evals_per_epoch=2` (`10` checkpoints). Scope updated to `EXP-018` through `EXP-031`.
 
 ## Reproducibility Record
 
@@ -40,7 +41,7 @@ The canonical append-only ledger is `experiments/registry.md`. Create each
 attempt with `dskit experiment "<title>"`, complete its `EXP-NNN.md` record, and
 reference its ID here. Do not duplicate full run records in this artifact.
 
-Experiment IDs in scope: EXP-018 through EXP-030 (across branches `exp/nn-training-and-features`, `exp/nn-residual-tabular-arch`, `exp/nn-loss-and-distribution`, `exp/nn-hybrid-sae-and-ensemble`).
+Experiment IDs in scope: EXP-018 through EXP-031 (across branches `exp/nn-training-and-features`, `exp/nn-residual-tabular-arch`, `exp/nn-loss-and-distribution`, `exp/nn-hybrid-sae-and-ensemble`).
 
 ## Modeling Synthesis
 
