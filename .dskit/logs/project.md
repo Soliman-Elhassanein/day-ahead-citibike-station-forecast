@@ -563,3 +563,8 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: The active comparisons use XGBoost and the two neural architectures against the four-week historical average. Standalone Poisson regression is retired. The full test split remains sealed.
+
+## 2026-12-04T17:50:13+00:00 — iteration — 07 — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Investigate neural network underperformance and test optimization, feature, architecture, and loss improvements

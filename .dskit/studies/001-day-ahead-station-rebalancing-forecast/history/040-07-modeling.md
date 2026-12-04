@@ -1,0 +1,41 @@
+<!-- History entry: 040; IBM step: 07; Created: 2026-12-04T17:50:13+00:00; Reason: Investigate neural network underperformance and test optimization, feature, architecture, and loss improvements -->
+
+# 07 — Modeling: Day-ahead station rebalancing forecast
+
+Status: In progress
+
+Modeling includes statistical analysis, forecasting, optimization, experiments,
+and machine learning when appropriate. It does not assume a predictive model.
+
+## Modeling Plan
+
+- Baseline or comparison: Four-week historical average on all 9,494,606 `v005` validation rows (`1.35886` mean MAE, `2.67865` mean RMSE, `1.56778` empty MAE, `1.68789` full MAE, `-0.03065` mean bias). Prior reference models: unreduced XGBoost (`EXP-012`: `1.35515` MAE, `2.59223` RMSE), unreduced Neural 64–32 (`EXP-012`: `1.38104` MAE, `2.60991` RMSE, `+0.11139` bias), and SAE Neural 64–32 (`EXP-016`: `1.36025` MAE, `2.61565` RMSE, `-0.04793` bias).
+- Candidate methods and rationale: Diagnose and fix five observed bottlenecks across four staged Git branches using strictly the 17 `FEATURES` (except the explicit `EXP-029` 19-feature ablation) without `station_id` or target-hour outcome inputs:
+  - Track A (mean-calibrated count likelihoods): `exp/nn-training-and-features` (`EXP-018`–`EXP-020`: cosine LR, gradient clipping, best-validation checkpointing, log-link Poisson, missingness flags, `log1p` scaling, zero flags, calendar embeddings, wider `256-128-64` Normalized MLP); `exp/nn-residual-tabular-arch` (`EXP-021`–`EXP-023`: log-rate residual anchor over 4-week history with Tabular ResNet, Periodic Numerical Embeddings PLR, and DCN-v2); `exp/nn-loss-and-distribution` (`EXP-024` NB NLL, `EXP-025` ZINB NLL); `exp/nn-hybrid-sae-and-ensemble` (`EXP-028` joint end-to-end SAE bottleneck, `EXP-029` 19-feature ablation, `EXP-030` 3-seed stability/ensemble).
+  - Track B (MAE/median-optimized models): exact discrete distributional median decoding (`poisson_exact_median`, `nb_exact_median`, `zinb_exact_median`), direct count-space residual L1 (`EXP-026`), SmoothL1 (`beta=0.5, 2.0`, `EXP-027`), 19-feature L1 ablation (`EXP-029`), and 3-seed L1 stability/ensemble (`EXP-030`). Track A and Track B are reported separately to keep MAE vs RMSE vs bias tradeoffs transparent.
+- Fixed measures and acceptance rules: Primary `mean_mae` across departures and arrivals and `mae_delta_vs_four_week`; secondary `mean_rmse`, per-target `mae`/`rmse`/`bias`, observed `empty` and `full` subsets, plus diagnostic validation slices (`history_nan`, `history_zero`, `var_nan`, `holiday`, `night_0_5`, `rush_hr`). Note: validation-epoch checkpoint selection uses `split=validation` while `split=test` (9,674,736 rows) stays strictly sealed and unread.
+- Search scope and stopping rule: Fixed 13-experiment budget (`EXP-018`–`EXP-030`) across 4 branches (`batch_size=16384`, 15 epochs in Branch 1, 20 epochs in Branches 2–4, `AdamW` with cosine LR decay and `clip_grad_norm_(5.0)`). Stop or re-plan if any run exceeds 5 minutes, hits CUDA OOM, yields `NaN`/`inf` loss, or Branch 1 fails to close the gap to `1.35886`.
+- Seed/repetition policy: Seed `42` for all single-run ablations (`EXP-018`–`EXP-029`), and seeds `(42, 123, 777)` for 3-seed stability (`mean ± std`) and ensemble evaluation on the top 17-feature Track A and Track B neural architectures (`EXP-030`).
+
+## Reproducibility Record
+
+- Analysis entry point or procedure: `PYTHONPATH=src .venv/bin/python -m citibike_spark.nn_train --suite <branch1|branch2|branch3|branch4>` using shared loader/scoring helpers in `src/citibike_spark/nn_eval.py` and architectures/losses in `src/citibike_spark/nn_models.py`; best-validation weights saved to `data/processed/models/v005-nn-investigation/<exp_id>/model.pt` and reloaded via `torch.load(..., weights_only=True)` before scoring.
+- Parameters/configuration: `batch_size=16384`, FP32 tensors with `torch.set_float32_matmul_precision("high")` (TF32), train-only feature statistics fit inside `model.forward(raw_x)`, and all extra-column / split-isolation checks enforced in `load_development_arrays`.
+- Analytical environment: Local RTX 5070 Ti (16 GB VRAM), `.venv` Python environment (`torch 2.15.0`, `numpy 2.5.5`, `pyarrow 26.0.1`, `scikit-learn 1.9.1`).
+- Prepared data version: `data/processed/training_data/v005` (`manifest_sha256`: `753092c821aab4dfbb37218a7ae4b142d85b1a32e59a46c54da7ffdfee90260a`, 44,618,527 train rows, 9,494,606 validation rows; test split sealed).
+- Result and artifact locations: JSON reports under `reports/modeling/nn_investigation/` (`branch1_training_features.json`, `branch2_residual_arch.json`, `branch3_loss_distribution.json`, `branch4_sae_ensemble.json`) and local checkpoints under ignored `data/processed/models/v005-nn-investigation/`.
+
+## Experiment Registry
+
+The canonical append-only ledger is `experiments/registry.md`. Create each
+attempt with `dskit experiment "<title>"`, complete its `EXP-NNN.md` record, and
+reference its ID here. Do not duplicate full run records in this artifact.
+
+Experiment IDs in scope: EXP-018 through EXP-030 (across branches `exp/nn-training-and-features`, `exp/nn-residual-tabular-arch`, `exp/nn-loss-and-distribution`, `exp/nn-hybrid-sae-and-ensemble`).
+
+## Modeling Synthesis
+
+- Attempts compared: [TODO]
+- Selection rationale: [TODO]
+- Failed or unfavorable attempts: [TODO]
+- Deviations from the modeling plan: [TODO]
