@@ -26,6 +26,7 @@ from .nn_eval import (
 from .nn_models import (
     build_model,
     fit_feature_stats,
+    joint_sae_loss_fn,
     l1_loss_fn,
     nb_loss_fn,
     poisson_loss_fn,
@@ -34,8 +35,9 @@ from .nn_models import (
 )
 
 DEFAULT_BATCH_SIZE = 16384
-DEFAULT_EPOCHS_BY_SUITE = {"branch1": 15, "branch2": 8, "branch3": 5}
+DEFAULT_EPOCHS_BY_SUITE = {"branch1": 15, "branch2": 8, "branch3": 5, "branch4": 5}
 DEFAULT_SEED = 42
+ENSEMBLE_SEEDS = (42, 123, 777)
 GRAD_CLIP_NORM = 5.0
 
 
@@ -260,11 +262,115 @@ def fit_and_eval_nn(
     return result
 
 
-def _prepare_gpu_suite(dataset: Path) -> tuple[DevelopmentData, dict, torch.Tensor, torch.Tensor]:
+def _predict_from_checkpoint(
+    ckpt_path: Path, data: DevelopmentData, device: str
+) -> tuple[dict, np.ndarray]:
+    """Reload a saved checkpoint with weights_only=True and return (ckpt_meta, preds)."""
+    ckpt = torch.load(ckpt_path, map_location=device, weights_only=True)
+    restored = build_model(
+        ckpt["model_type"], tuple(ckpt["feature_names"]), ckpt["stats"], ckpt["model_kwargs"]
+    ).to(device)
+    restored.load_state_dict(ckpt["model"])
+    preds = _predict_chunks(restored, lambda m, x: m.predict_mean(x), data.x_valid, device)
+    del restored
+    if device == "cuda":
+        torch.cuda.empty_cache()
+    return ckpt, preds
+
+
+def _checkpoint_matches(
+    ckpt_path: Path,
+    model_type: str,
+    feature_names: tuple[str, ...],
+    model_kwargs: dict,
+    seed: int,
+) -> bool:
+    if not ckpt_path.exists():
+        return False
+    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+    return (
+        ckpt.get("model_type") == model_type
+        and tuple(ckpt.get("feature_names", ())) == tuple(feature_names)
+        and ckpt.get("model_kwargs") == model_kwargs
+        and ckpt.get("seed") == seed
+    )
+
+
+def summarize_multiseed_ensemble(
+    seed_preds: list[np.ndarray],
+    seed_records: list[dict],
+    data: DevelopmentData,
+    *,
+    include_poisson_median: bool = False,
+    include_median_ensemble: bool = False,
+    device: str = "cuda",
+) -> dict:
+    """Compute per-seed mean/std stability and 3-seed ensemble scores."""
+    stack = np.stack(seed_preds, axis=0)
+    ens_mean = np.mean(stack, axis=0)
+    ens_mean_metrics = score_extended(
+        data.y_valid,
+        ens_mean,
+        data.x_valid,
+        data.feature_names,
+        data.slices,
+        baseline=data.baseline_metrics,
+    )
+
+    def stat_summary(values: list[float]) -> dict:
+        arr = np.asarray(values, dtype=np.float64)
+        return {
+            "mean": float(arr.mean()),
+            "std": float(arr.std(ddof=1)) if len(arr) > 1 else 0.0,
+        }
+
+    stability = {
+        "mean_mae": stat_summary([r["validation"]["all"]["mean_mae"] for r in seed_records]),
+        "mean_rmse": stat_summary([r["validation"]["all"]["mean_rmse"] for r in seed_records]),
+        "mean_bias": stat_summary([r["validation"]["all"]["mean_bias"] for r in seed_records]),
+        "empty_mae": stat_summary([r["validation"]["empty"]["mean_mae"] for r in seed_records]),
+        "full_mae": stat_summary([r["validation"]["full"]["mean_mae"] for r in seed_records]),
+    }
+    summary = {
+        "seeds": seed_records,
+        "stability_ddof1": stability,
+        "ensemble_mean": ens_mean_metrics,
+    }
+    if include_poisson_median:
+        med_chunks = []
+        with torch.inference_mode():
+            for start in range(0, len(ens_mean), READ_BATCH_SIZE):
+                xb = torch.as_tensor(ens_mean[start : start + READ_BATCH_SIZE], device=device)
+                med_chunks.append(poisson_exact_median(xb).cpu().numpy())
+        ens_pois_med = np.concatenate(med_chunks)
+        summary["ensemble_poisson_exact_median"] = score_extended(
+            data.y_valid,
+            ens_pois_med,
+            data.x_valid,
+            data.feature_names,
+            data.slices,
+            baseline=data.baseline_metrics,
+        )
+    if include_median_ensemble:
+        ens_med = np.median(stack, axis=0)
+        summary["ensemble_median_of_preds"] = score_extended(
+            data.y_valid,
+            ens_med,
+            data.x_valid,
+            data.feature_names,
+            data.slices,
+            baseline=data.baseline_metrics,
+        )
+    return summary
+
+
+def _prepare_gpu_suite(
+    dataset: Path, extra_features: tuple[str, ...] = ()
+) -> tuple[DevelopmentData, dict, torch.Tensor, torch.Tensor]:
     if not torch.cuda.is_available():
         raise RuntimeError("Full-data NN investigation requires CUDA")
     torch.set_float32_matmul_precision("high")
-    data = load_development_arrays(dataset)
+    data = load_development_arrays(dataset, extra_features=extra_features)
     stats = fit_feature_stats(data.x_train, data.y_train, data.feature_names)
     x_train_gpu = torch.as_tensor(data.x_train, device="cuda")
     y_train_gpu = torch.as_tensor(data.y_train, device="cuda")
@@ -503,6 +609,268 @@ def run_branch3(
     return payload
 
 
+def _run_seed_family(
+    prefix: str,
+    description: str,
+    model_kwargs: dict,
+    loss_fn: Callable[[nn.Module, torch.Tensor, torch.Tensor], torch.Tensor],
+    objective_name: str,
+    track_name: str,
+    reuse_exp_id: str,
+    data: DevelopmentData,
+    stats: dict,
+    x_train_gpu: torch.Tensor,
+    y_train_gpu: torch.Tensor,
+    models_dir: Path,
+    *,
+    epochs: int,
+    batch_size: int,
+    include_poisson_median: bool = False,
+    include_median_ensemble: bool = False,
+) -> dict:
+    """Train or reuse 3-seed runs and aggregate ensemble metrics."""
+    seed_preds = []
+    seed_records = []
+    for seed in ENSEMBLE_SEEDS:
+        reused_path = models_dir / reuse_exp_id / "model.pt"
+        if seed == 42 and _checkpoint_matches(
+            reused_path, "datesafe_twotower", data.feature_names, model_kwargs, seed
+        ):
+            ckpt, preds = _predict_from_checkpoint(reused_path, data, "cuda")
+            metrics = score_extended(
+                data.y_valid,
+                preds,
+                data.x_valid,
+                data.feature_names,
+                data.slices,
+                baseline=data.baseline_metrics,
+            )
+            record = {
+                "exp_id": f"{prefix}-seed{seed}",
+                "reused_from": reuse_exp_id,
+                "seed": seed,
+                "best_step": ckpt.get("best_step"),
+                "checkpoint": str(reused_path),
+                "model_sha256": file_sha256(reused_path),
+                "validation": metrics,
+            }
+            if include_poisson_median:
+                med_chunks = []
+                with torch.inference_mode():
+                    for s in range(0, len(preds), READ_BATCH_SIZE):
+                        xb = torch.as_tensor(preds[s : s + READ_BATCH_SIZE], device="cuda")
+                        med_chunks.append(poisson_exact_median(xb).cpu().numpy())
+                record["validation_exact_median"] = score_extended(
+                    data.y_valid,
+                    np.concatenate(med_chunks),
+                    data.x_valid,
+                    data.feature_names,
+                    data.slices,
+                    baseline=data.baseline_metrics,
+                )
+            print(
+                f"[{prefix}-seed{seed}] reused {reuse_exp_id} MAE={metrics['all']['mean_mae']:.5f}",
+                flush=True,
+            )
+        else:
+            exp_id = f"{prefix}-seed{seed}"
+            record = fit_and_eval_nn(
+                exp_id,
+                f"{description} (seed={seed})",
+                "datesafe_twotower",
+                model_kwargs,
+                loss_fn,
+                objective_name,
+                data,
+                stats,
+                x_train_gpu,
+                y_train_gpu,
+                models_dir,
+                epochs=epochs,
+                batch_size=batch_size,
+                lr=1e-3,
+                weight_decay=1e-4,
+                calendar_weight_decay=1e-1,
+                evals_per_epoch=2,
+                track_name=track_name,
+                decode_median_fn=(
+                    (lambda m, x: poisson_exact_median(m.predict_mean(x)))
+                    if include_poisson_median
+                    else None
+                ),
+                seed=seed,
+                device="cuda",
+            )
+            _, preds = _predict_from_checkpoint(Path(record["checkpoint"]), data, "cuda")
+        seed_preds.append(preds)
+        seed_records.append(record)
+
+    return {
+        "exp_id": prefix,
+        "description": description,
+        "track": track_name,
+        "objective": objective_name,
+        "feature_count": len(data.feature_names),
+        "model_kwargs": model_kwargs,
+        **summarize_multiseed_ensemble(
+            seed_preds,
+            seed_records,
+            data,
+            include_poisson_median=include_poisson_median,
+            include_median_ensemble=include_median_ensemble,
+            device="cuda",
+        ),
+    }
+
+
+def run_branch4(
+    dataset: Path, models_dir: Path, report_path: Path, *, epochs: int, batch_size: int, seed: int
+) -> dict:
+    """Run EXP-029 (Joint SAE), EXP-031 (3-seed ensembles), and EXP-030 (19-feature ablation)."""
+    data17, stats17, x17_gpu, y17_gpu = _prepare_gpu_suite(dataset)
+    base_kwargs = {
+        "arch": "dcn_resnet",
+        "width": 128,
+        "num_blocks": 3,
+        "dropout": 0.10,
+        "calendar_mode": "linear_5flag",
+        "month_harmonics": 1,
+    }
+    exp029 = fit_and_eval_nn(
+        "EXP-029",
+        "Joint end-to-end 8-dim sparse autoencoder bottleneck + Poisson residual DCN-ResNet",
+        "joint_sae_poisson",
+        {"latent_dim": 8, "width": 128, "dropout": 0.10, "month_harmonics": 1},
+        joint_sae_loss_fn,
+        "poisson_nll_plus_sae_recon_l1",
+        data17,
+        stats17,
+        x17_gpu,
+        y17_gpu,
+        models_dir,
+        epochs=epochs,
+        batch_size=batch_size,
+        lr=1e-3,
+        weight_decay=1e-4,
+        calendar_weight_decay=1e-1,
+        evals_per_epoch=2,
+        track_name="mean_calibrated",
+        decode_median_fn=lambda m, x: poisson_exact_median(m.predict_mean(x)),
+        seed=seed,
+        device="cuda",
+    )
+
+    exp031_track_a = _run_seed_family(
+        "EXP-031-trackA",
+        "3-seed stability & ensemble for Track A Poisson DCN-ResNet (17 features)",
+        {**base_kwargs, "head_type": "poisson"},
+        poisson_loss_fn,
+        "poisson_nll_log_link",
+        "mean_calibrated",
+        "EXP-024",
+        data17,
+        stats17,
+        x17_gpu,
+        y17_gpu,
+        models_dir,
+        epochs=epochs,
+        batch_size=batch_size,
+        include_poisson_median=True,
+    )
+    exp031_track_b = _run_seed_family(
+        "EXP-031-l1",
+        "3-seed stability & ensemble for Track B direct L1 DCN-ResNet (17 features)",
+        {**base_kwargs, "head_type": "direct_count"},
+        l1_loss_fn,
+        "l1_direct",
+        "mae_median",
+        "EXP-027",
+        data17,
+        stats17,
+        x17_gpu,
+        y17_gpu,
+        models_dir,
+        epochs=epochs,
+        batch_size=batch_size,
+        include_median_ensemble=True,
+    )
+
+    baseline17 = data17.baseline_metrics
+    features17 = list(data17.feature_names)
+    manifest_sha = data17.manifest_sha256
+    train_rows = len(data17.x_train)
+    valid_rows = len(data17.x_valid)
+
+    del x17_gpu, y17_gpu, data17
+    torch.cuda.empty_cache()
+
+    extra_cols = ("departure_weeks_observed", "arrival_weeks_observed")
+    data19, stats19, x19_gpu, y19_gpu = _prepare_gpu_suite(dataset, extra_features=extra_cols)
+    exp030_track_a = fit_and_eval_nn(
+        "EXP-030-trackA",
+        "19-feature ablation adding departure/arrival weeks_observed (Track A Poisson)",
+        "datesafe_twotower",
+        {**base_kwargs, "head_type": "poisson"},
+        poisson_loss_fn,
+        "poisson_nll_log_link",
+        data19,
+        stats19,
+        x19_gpu,
+        y19_gpu,
+        models_dir,
+        epochs=epochs,
+        batch_size=batch_size,
+        lr=1e-3,
+        weight_decay=1e-4,
+        calendar_weight_decay=1e-1,
+        evals_per_epoch=2,
+        track_name="mean_calibrated_19f",
+        decode_median_fn=lambda m, x: poisson_exact_median(m.predict_mean(x)),
+        seed=seed,
+        device="cuda",
+    )
+    exp030_l1 = fit_and_eval_nn(
+        "EXP-030-l1",
+        "19-feature ablation adding departure/arrival weeks_observed (Track B direct L1)",
+        "datesafe_twotower",
+        {**base_kwargs, "head_type": "direct_count"},
+        l1_loss_fn,
+        "l1_direct",
+        data19,
+        stats19,
+        x19_gpu,
+        y19_gpu,
+        models_dir,
+        epochs=epochs,
+        batch_size=batch_size,
+        lr=1e-3,
+        weight_decay=1e-4,
+        calendar_weight_decay=1e-1,
+        evals_per_epoch=2,
+        track_name="mae_median_19f",
+        seed=seed,
+        device="cuda",
+    )
+
+    payload = {
+        "suite": "branch4",
+        "branch": "exp/nn-hybrid-sae-and-ensemble",
+        "dataset": str(dataset),
+        "manifest_sha256": manifest_sha,
+        "train_rows": train_rows,
+        "validation_rows": valid_rows,
+        "features_17": features17,
+        "features_19": list(data19.feature_names),
+        "device": torch.cuda.get_device_name(),
+        "versions": {pkg: version(pkg) for pkg in ("numpy", "pyarrow", "scikit-learn", "torch")},
+        "history_baseline": baseline17,
+        "experiments": [exp029, exp030_track_a, exp030_l1],
+        "ensembles": [exp031_track_a, exp031_track_b],
+    }
+    save_experiment_report(report_path, payload)
+    return payload
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--suite", choices=tuple(DEFAULT_EPOCHS_BY_SUITE), required=True)
@@ -537,6 +905,15 @@ def main() -> None:
             )
         elif args.suite == "branch3":
             run_branch3(
+                args.dataset,
+                args.models_dir,
+                args.report,
+                epochs=epochs,
+                batch_size=args.batch_size,
+                seed=args.seed,
+            )
+        elif args.suite == "branch4":
+            run_branch4(
                 args.dataset,
                 args.models_dir,
                 args.report,

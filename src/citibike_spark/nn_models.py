@@ -685,6 +685,81 @@ class DateSafeTwoTowerModel(nn.Module):
         return torch.sigmoid(-zero_logit) * torch.exp(log_mu)
 
 
+class JointSAEPoissonModel(nn.Module):
+    """End-to-end 8-dim sparse bottleneck + reconstruction + residual-anchor Poisson model."""
+
+    def __init__(
+        self,
+        feature_names: tuple[str, ...],
+        stats: dict,
+        latent_dim: int = 8,
+        width: int = 128,
+        dropout: float = 0.10,
+        month_harmonics: int = 1,
+    ):
+        super().__init__()
+        self.frontend = DateSafeFeatureFrontend(
+            feature_names, stats, calendar_noise=0.0, month_harmonics=month_harmonics
+        )
+        station_dim = self.frontend.station_dim
+        self.encoder = nn.Sequential(
+            nn.Linear(station_dim, 64),
+            nn.LayerNorm(64),
+            nn.SiLU(),
+            nn.Linear(64, latent_dim),
+        )
+        self.decoder = nn.Sequential(
+            nn.Linear(latent_dim, 64),
+            nn.LayerNorm(64),
+            nn.SiLU(),
+            nn.Linear(64, station_dim),
+        )
+        self.head_stem = nn.Sequential(
+            nn.Linear(latent_dim, width),
+            nn.LayerNorm(width),
+            nn.SiLU(),
+            PreNormResBlock(width, dropout=dropout),
+            nn.LayerNorm(width),
+        )
+        self.station_head = nn.Linear(width, len(TARGETS))
+        nn.init.zeros_(self.station_head.weight)
+        nn.init.zeros_(self.station_head.bias)
+        self.calendar_tower = nn.Linear(self.frontend.cal_active_dim, len(TARGETS), bias=False)
+        nn.init.zeros_(self.calendar_tower.weight)
+
+    def param_groups(
+        self, lr: float, station_wd: float = 1e-4, calendar_wd: float = 1e-1
+    ) -> list[dict]:
+        cal_params = list(self.calendar_tower.parameters())
+        cal_ids = {id(p) for p in cal_params}
+        station_params = [p for p in self.parameters() if id(p) not in cal_ids]
+        return [
+            {"params": station_params, "lr": lr, "weight_decay": station_wd},
+            {"params": cal_params, "lr": lr, "weight_decay": calendar_wd},
+        ]
+
+    def forward_with_recon(
+        self, raw_x: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        anchor = self.frontend.compute_anchor(raw_x)
+        cont, slot_flags = self.frontend.encode_station(raw_x)
+        station_in = torch.cat((cont, slot_flags), dim=1)
+        z = self.encoder(station_in)
+        recon = self.decoder(z)
+        h = self.head_stem(z)
+        residual = self.station_head(h) + self.calendar_tower(
+            self.frontend.encode_active_flags(raw_x)
+        )
+        log_rate = (torch.log(anchor + 0.05) + residual).clamp(LOG_RATE_MIN, LOG_RATE_MAX)
+        return log_rate, z, recon, station_in.detach()
+
+    def forward(self, raw_x: torch.Tensor) -> torch.Tensor:
+        return self.forward_with_recon(raw_x)[0]
+
+    def predict_mean(self, raw_x: torch.Tensor) -> torch.Tensor:
+        return torch.exp(self.forward(raw_x))
+
+
 def build_model(
     model_type: str, feature_names: tuple[str, ...], stats: dict, model_kwargs: dict
 ) -> nn.Module:
@@ -695,6 +770,8 @@ def build_model(
         return NormalizedMLP(feature_names, stats, **model_kwargs)
     if model_type == "datesafe_twotower":
         return DateSafeTwoTowerModel(feature_names, stats, **model_kwargs)
+    if model_type == "joint_sae_poisson":
+        return JointSAEPoissonModel(feature_names, stats, **model_kwargs)
     raise ValueError(f"Unknown model_type: {model_type}")
 
 
@@ -702,6 +779,22 @@ def poisson_loss_fn(model: nn.Module, raw_x: torch.Tensor, targets: torch.Tensor
     """Numerically stable log-link Poisson negative log-likelihood."""
     log_rate = model(raw_x)
     return F.poisson_nll_loss(log_rate, targets, log_input=True, full=True, reduction="mean")
+
+
+def joint_sae_loss_fn(
+    model: nn.Module,
+    raw_x: torch.Tensor,
+    targets: torch.Tensor,
+    *,
+    recon_weight: float = 0.1,
+    l1_weight: float = 0.01,
+) -> torch.Tensor:
+    """Joint Poisson NLL plus auxiliary reconstruction and latent sparsity penalties during training."""
+    log_rate, z, recon, station_in = model.forward_with_recon(raw_x)
+    nll = F.poisson_nll_loss(log_rate, targets, log_input=True, full=True, reduction="mean")
+    if not model.training:
+        return nll
+    return nll + recon_weight * F.mse_loss(recon, station_in) + l1_weight * z.abs().mean()
 
 
 def _nb_terms(

@@ -1,0 +1,2916 @@
+{
+  "suite": "branch4",
+  "branch": "exp/nn-hybrid-sae-and-ensemble",
+  "dataset": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/processed/training_data/v005",
+  "manifest_sha256": "753092c821aab4dfbb37218a7ae4b142d85b1a32e59a46c54da7ffdfee90260a",
+  "train_rows": 44618527,
+  "validation_rows": 9494606,
+  "features_17": [
+    "target_hour_ny",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "days_since_previous_holiday",
+    "days_until_next_holiday",
+    "days_until_next_summer_break",
+    "days_since_previous_small_break",
+    "days_until_next_small_break",
+    "days_since_previous_medium_break",
+    "days_until_next_medium_break",
+    "days_since_previous_large_break",
+    "days_until_next_large_break",
+    "departures_mean_4w",
+    "departures_variance_4w",
+    "arrivals_mean_4w",
+    "arrivals_variance_4w"
+  ],
+  "features_19": [
+    "target_hour_ny",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "days_since_previous_holiday",
+    "days_until_next_holiday",
+    "days_until_next_summer_break",
+    "days_since_previous_small_break",
+    "days_until_next_small_break",
+    "days_since_previous_medium_break",
+    "days_until_next_medium_break",
+    "days_since_previous_large_break",
+    "days_until_next_large_break",
+    "departures_mean_4w",
+    "departures_variance_4w",
+    "arrivals_mean_4w",
+    "arrivals_variance_4w",
+    "departure_weeks_observed",
+    "arrival_weeks_observed"
+  ],
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "versions": {
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0"
+  },
+  "history_baseline": {
+    "all": {
+      "rows": 9494606,
+      "mean_mae": 1.3588648896856927,
+      "departures": {
+        "mae": 1.361673360651396,
+        "rmse": 2.6806396240078665,
+        "bias": -0.030625097353506995
+      },
+      "arrivals": {
+        "mae": 1.3560564187199893,
+        "rmse": 2.676667657861797,
+        "bias": -0.030676325191777255
+      },
+      "mean_rmse": 2.678653640934832,
+      "mean_bias": -0.030650711272642125
+    },
+    "empty": {
+      "rows": 820771,
+      "mean_mae": 1.5677780958386172,
+      "departures": {
+        "mae": 1.6136486297218866,
+        "rmse": 3.1676957163423367,
+        "bias": 0.41390623238418867
+      },
+      "arrivals": {
+        "mae": 1.5219075619553477,
+        "rmse": 2.957671365795924,
+        "bias": 0.2530763648360282
+      },
+      "mean_rmse": 3.0626835410691307,
+      "mean_bias": 0.3334912986101084
+    },
+    "full": {
+      "rows": 1049339,
+      "mean_mae": 1.6878888271558201,
+      "departures": {
+        "mae": 1.651345659399346,
+        "rmse": 3.315610519426409,
+        "bias": 0.18575933692385568
+      },
+      "arrivals": {
+        "mae": 1.7244319949122942,
+        "rmse": 3.427885632230107,
+        "bias": 0.291184685124747
+      },
+      "mean_rmse": 3.3717480758282576,
+      "mean_bias": 0.23847201102430132
+    },
+    "diagnostics": {
+      "history_nan": {
+        "rows": 66735,
+        "mean_mae": 2.459948947800099,
+        "departures_mae": 2.4641189279865157,
+        "departures_mean_pred": 2.4213858292542914,
+        "departures_mean_target": 1.1848804974900726
+      },
+      "history_zero": {
+        "rows": 2321007,
+        "mean_mae": 0.24978202709263767,
+        "departures_mae": 0.193866283040077,
+        "departures_mean_pred": 0.0,
+        "departures_mean_target": 0.193866283040077
+      },
+      "var_nan": {
+        "rows": 169308,
+        "mean_mae": 1.650942028914402,
+        "departures_mae": 1.65183556984419,
+        "departures_mean_pred": 1.7452582471902398,
+        "departures_mean_target": 1.4687551680960145
+      },
+      "holiday": {
+        "rows": 148248,
+        "mean_mae": 1.8072628312877703,
+        "departures_mae": 1.8116429035305222,
+        "departures_mean_pred": 3.0920619099374957,
+        "departures_mean_target": 2.3066145917651504
+      },
+      "night_0_5": {
+        "rows": 2370422,
+        "mean_mae": 0.44877489246765256,
+        "departures_mae": 0.43786394767563036,
+        "departures_mean_pred": 0.42483284268854704,
+        "departures_mean_target": 0.4174518292523441
+      },
+      "rush_hr": {
+        "rows": 2374728,
+        "mean_mae": 1.9204817352292443,
+        "departures_mae": 1.9287804058123117,
+        "departures_mean_pred": 3.8157824554843986,
+        "departures_mean_target": 3.8660886636280027
+      }
+    }
+  },
+  "experiments": [
+    {
+      "exp_id": "EXP-029",
+      "description": "Joint end-to-end 8-dim sparse autoencoder bottleneck + Poisson residual DCN-ResNet",
+      "track": "mean_calibrated",
+      "objective": "poisson_nll_plus_sae_recon_l1",
+      "model_type": "joint_sae_poisson",
+      "model_kwargs": {
+        "latent_dim": 8,
+        "width": 128,
+        "dropout": 0.1,
+        "month_harmonics": 1
+      },
+      "feature_count": 17,
+      "param_count": 41234,
+      "seed": 42,
+      "epochs": 5,
+      "evals_per_epoch": 2,
+      "batch_size": 16384,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "calendar_weight_decay": 0.1,
+      "best_step": 2.0,
+      "best_val_loss": 1.5440542963822668,
+      "fit_seconds": 41.989,
+      "checkpoint": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/processed/models/v005-nn-investigation/EXP-029/model.pt",
+      "model_sha256": "e7114609cb6de5980919f51b77d29bf6537d7ecdf4db4fc8886416b380ec20fa",
+      "history": [
+        {
+          "epoch": 1,
+          "step": 0.5,
+          "lr": 0.001,
+          "train_loss": 1.54371004251072,
+          "val_loss": 1.547406617643704,
+          "val_mae": 1.355585876760547,
+          "val_rmse": 2.5966076439092647,
+          "val_bias": 0.03716270511882215
+        },
+        {
+          "epoch": 1,
+          "step": 1.0,
+          "lr": 0.00097577,
+          "train_loss": 1.5263029712002456,
+          "val_loss": 1.5476333749311575,
+          "val_mae": 1.3592089528674998,
+          "val_rmse": 2.5995656978266237,
+          "val_bias": 0.047105283092647623
+        },
+        {
+          "epoch": 2,
+          "step": 1.5,
+          "lr": 0.00090546,
+          "train_loss": 1.5234283841646006,
+          "val_loss": 1.547238825657901,
+          "val_mae": 1.3577294034700709,
+          "val_rmse": 2.5971779273660975,
+          "val_bias": 0.032765133242154396
+        },
+        {
+          "epoch": 2,
+          "step": 2.0,
+          "lr": 0.00079595,
+          "train_loss": 1.5228644600575438,
+          "val_loss": 1.5440542963822668,
+          "val_mae": 1.3481189178546933,
+          "val_rmse": 2.5864740685786214,
+          "val_bias": -0.019816667115497833
+        },
+        {
+          "epoch": 3,
+          "step": 2.5,
+          "lr": 0.00065796,
+          "train_loss": 1.5214091594888526,
+          "val_loss": 1.544616364583522,
+          "val_mae": 1.346794460956,
+          "val_rmse": 2.587015649738215,
+          "val_bias": -0.014604212406413204
+        },
+        {
+          "epoch": 3,
+          "step": 3.0,
+          "lr": 0.000505,
+          "train_loss": 1.5203556516148056,
+          "val_loss": 1.5443523402212798,
+          "val_mae": 1.350235306925607,
+          "val_rmse": 2.5866295031725164,
+          "val_bias": 0.017828882222673044
+        },
+        {
+          "epoch": 4,
+          "step": 3.5,
+          "lr": 0.00035204,
+          "train_loss": 1.5201702163052306,
+          "val_loss": 1.544227318819004,
+          "val_mae": 1.353337346416517,
+          "val_rmse": 2.588393594290021,
+          "val_bias": 0.011071182776593583
+        },
+        {
+          "epoch": 4,
+          "step": 4.0,
+          "lr": 0.00021405,
+          "train_loss": 1.5186636883712596,
+          "val_loss": 1.5442384636370643,
+          "val_mae": 1.3498228709541555,
+          "val_rmse": 2.587157855271114,
+          "val_bias": 0.004152987474525645
+        },
+        {
+          "epoch": 5,
+          "step": 4.5,
+          "lr": 0.00010454,
+          "train_loss": 1.518395835127434,
+          "val_loss": 1.544499388385919,
+          "val_mae": 1.3528724028736065,
+          "val_rmse": 2.5893930242291447,
+          "val_bias": 0.025817120752826224
+        },
+        {
+          "epoch": 5,
+          "step": 5.0,
+          "lr": 3.423e-05,
+          "train_loss": 1.5185062455747569,
+          "val_loss": 1.5443200403855244,
+          "val_mae": 1.3538486035810615,
+          "val_rmse": 2.588262349191612,
+          "val_bias": 0.03256757544702743
+        }
+      ],
+      "validation": {
+        "all": {
+          "rows": 9494606,
+          "mean_mae": 1.3481189178546933,
+          "departures": {
+            "mae": 1.3501781709959073,
+            "rmse": 2.587455080887212,
+            "bias": -0.018077639142923065
+          },
+          "arrivals": {
+            "mae": 1.3460596647134793,
+            "rmse": 2.5854926840479373,
+            "bias": -0.0215556950880726
+          },
+          "mae_delta_vs_four_week": -0.010745971830999457,
+          "mean_rmse": 2.5864738824675744,
+          "mean_bias": -0.019816667115497833
+        },
+        "empty": {
+          "rows": 820771,
+          "mean_mae": 1.5463245624076183,
+          "departures": {
+            "mae": 1.5823783443679427,
+            "rmse": 3.019040776050975,
+            "bias": 0.44308623008895853
+          },
+          "arrivals": {
+            "mae": 1.510270780447294,
+            "rmse": 2.8354841033951588,
+            "bias": 0.3399655949887608
+          },
+          "mae_delta_vs_four_week": -0.021453533430998872,
+          "mean_rmse": 2.9272624397230667,
+          "mean_bias": 0.39152591253885966
+        },
+        "full": {
+          "rows": 1049339,
+          "mean_mae": 1.6605677918014408,
+          "departures": {
+            "mae": 1.6330295335183163,
+            "rmse": 3.188482639809581,
+            "bias": 0.2047660960889561
+          },
+          "arrivals": {
+            "mae": 1.6881060500845655,
+            "rmse": 3.2924327080695774,
+            "bias": 0.2657259673306373
+          },
+          "mae_delta_vs_four_week": -0.027321035354379353,
+          "mean_rmse": 3.240457673939579,
+          "mean_bias": 0.2352460317097967
+        },
+        "diagnostics": {
+          "history_nan": {
+            "rows": 66735,
+            "mean_mae": 1.4552224587370834,
+            "departures_mae": 1.4494843706413807,
+            "departures_mean_pred": 1.0109220721707894,
+            "departures_mean_target": 1.1848804974900726
+          },
+          "history_zero": {
+            "rows": 2321007,
+            "mean_mae": 0.3372802420563262,
+            "departures_mae": 0.3110297097562712,
+            "departures_mean_pred": 0.19695872916991541,
+            "departures_mean_target": 0.193866283040077
+          },
+          "var_nan": {
+            "rows": 169308,
+            "mean_mae": 1.3051081841145307,
+            "departures_mae": 1.3017131543121578,
+            "departures_mean_pred": 1.2734874528754734,
+            "departures_mean_target": 1.4687551680960145
+          },
+          "holiday": {
+            "rows": 148248,
+            "mean_mae": 1.4390136396446451,
+            "departures_mae": 1.4359348474997078,
+            "departures_mean_pred": 2.4919472543885473,
+            "departures_mean_target": 2.3066145917651504
+          },
+          "night_0_5": {
+            "rows": 2370422,
+            "mean_mae": 0.4591835595215725,
+            "departures_mae": 0.4489277923518419,
+            "departures_mean_pred": 0.41583091972690495,
+            "departures_mean_target": 0.4174518292523441
+          },
+          "rush_hr": {
+            "rows": 2374728,
+            "mean_mae": 1.8840440625852573,
+            "departures_mae": 1.8912551946280447,
+            "departures_mean_pred": 3.8419314401795734,
+            "departures_mean_target": 3.8660886636280027
+          }
+        }
+      },
+      "validation_exact_median": {
+        "all": {
+          "rows": 9494606,
+          "mean_mae": 1.274506019523085,
+          "departures": {
+            "mae": 1.2767138520545245,
+            "rmse": 2.6096055027634675,
+            "bias": -0.22249970140941078
+          },
+          "arrivals": {
+            "mae": 1.2722981869916457,
+            "rmse": 2.608108191565601,
+            "bias": -0.2273846855783168
+          },
+          "mae_delta_vs_four_week": -0.08435887016260768,
+          "mean_rmse": 2.6088568471645344,
+          "mean_bias": -0.2249421934938638
+        },
+        "empty": {
+          "rows": 820771,
+          "mean_mae": 1.4559201043896532,
+          "departures": {
+            "mae": 1.4886344668610367,
+            "rmse": 3.012403121517083,
+            "bias": 0.23994268803356844
+          },
+          "arrivals": {
+            "mae": 1.4232057419182695,
+            "rmse": 2.835484468747113,
+            "bias": 0.13461245584943912
+          },
+          "mae_delta_vs_four_week": -0.11185799144896391,
+          "mean_rmse": 2.923943795132098,
+          "mean_bias": 0.1872775719415038
+        },
+        "full": {
+          "rows": 1049339,
+          "mean_mae": 1.5710013637156344,
+          "departures": {
+            "mae": 1.5465145200931254,
+            "rmse": 3.194383896552902,
+            "bias": 0.000810033745052838
+          },
+          "arrivals": {
+            "mae": 1.5954882073381433,
+            "rmse": 3.295016231512804,
+            "bias": 0.06037133852834975
+          },
+          "mae_delta_vs_four_week": -0.11688746344018575,
+          "mean_rmse": 3.2447000640328527,
+          "mean_bias": 0.030590686136701295
+        },
+        "diagnostics": {
+          "history_nan": {
+            "rows": 66735,
+            "mean_mae": 1.3691990709522739,
+            "departures_mae": 1.3647860942533903,
+            "departures_mean_pred": 0.8580205289578182,
+            "departures_mean_target": 1.1848804974900726
+          },
+          "history_zero": {
+            "rows": 2321007,
+            "mean_mae": 0.22337438017205463,
+            "departures_mae": 0.19663146211967478,
+            "departures_mean_pred": 0.015255447312308839,
+            "departures_mean_target": 0.193866283040077
+          },
+          "var_nan": {
+            "rows": 169308,
+            "mean_mae": 1.223291279797765,
+            "departures_mae": 1.2239646088784937,
+            "departures_mean_pred": 1.1071597325584142,
+            "departures_mean_target": 1.4687551680960145
+          },
+          "holiday": {
+            "rows": 148248,
+            "mean_mae": 1.349596621876855,
+            "departures_mae": 1.3461227132912417,
+            "departures_mean_pred": 2.2806311046354755,
+            "departures_mean_target": 2.3066145917651504
+          },
+          "night_0_5": {
+            "rows": 2370422,
+            "mean_mae": 0.36080242252223443,
+            "departures_mae": 0.3514990157870624,
+            "departures_mean_pred": 0.2350813483843805,
+            "departures_mean_target": 0.4174518292523441
+          },
+          "rush_hr": {
+            "rows": 2374728,
+            "mean_mae": 1.8231732223648351,
+            "departures_mae": 1.8311288703379924,
+            "departures_mean_pred": 3.6338915446316378,
+            "departures_mean_target": 3.8660886636280027
+          }
+        }
+      }
+    },
+    {
+      "exp_id": "EXP-030-trackA",
+      "description": "19-feature ablation adding departure/arrival weeks_observed (Track A Poisson)",
+      "track": "mean_calibrated_19f",
+      "objective": "poisson_nll_log_link",
+      "model_type": "datesafe_twotower",
+      "model_kwargs": {
+        "arch": "dcn_resnet",
+        "width": 128,
+        "num_blocks": 3,
+        "dropout": 0.1,
+        "calendar_mode": "linear_5flag",
+        "month_harmonics": 1,
+        "head_type": "poisson"
+      },
+      "feature_count": 19,
+      "param_count": 109860,
+      "seed": 42,
+      "epochs": 5,
+      "evals_per_epoch": 2,
+      "batch_size": 16384,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "calendar_weight_decay": 0.1,
+      "best_step": 0.5,
+      "best_val_loss": 1.5450154342373617,
+      "fit_seconds": 51.403,
+      "checkpoint": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/processed/models/v005-nn-investigation/EXP-030-trackA/model.pt",
+      "model_sha256": "b169bd44cdef877c21b4215d411817213cbc4e0d170b1ab057ed97ac10d37ba3",
+      "history": [
+        {
+          "epoch": 1,
+          "step": 0.5,
+          "lr": 0.001,
+          "train_loss": 1.5199888844663296,
+          "val_loss": 1.5450154342373617,
+          "val_mae": 1.3512364463833897,
+          "val_rmse": 2.5923596092204306,
+          "val_bias": 0.01130355288369675
+        },
+        {
+          "epoch": 1,
+          "step": 1.0,
+          "lr": 0.00097577,
+          "train_loss": 1.5121844843355696,
+          "val_loss": 1.5500079752087474,
+          "val_mae": 1.3740159647776546,
+          "val_rmse": 2.6144060000879885,
+          "val_bias": 0.13817559660403544
+        },
+        {
+          "epoch": 2,
+          "step": 1.5,
+          "lr": 0.00090546,
+          "train_loss": 1.509374854816587,
+          "val_loss": 1.5456867355383266,
+          "val_mae": 1.3566451451582728,
+          "val_rmse": 2.594166808039602,
+          "val_bias": 0.04315745590587556
+        },
+        {
+          "epoch": 2,
+          "step": 2.0,
+          "lr": 0.00079595,
+          "train_loss": 1.5067106583679635,
+          "val_loss": 1.546625445684766,
+          "val_mae": 1.3566837798644953,
+          "val_rmse": 2.5944047893549658,
+          "val_bias": 0.03587214444473114
+        },
+        {
+          "epoch": 3,
+          "step": 2.5,
+          "lr": 0.00065796,
+          "train_loss": 1.5055671845659433,
+          "val_loss": 1.5486668692262087,
+          "val_mae": 1.3627548833708465,
+          "val_rmse": 2.596867732186703,
+          "val_bias": 0.07374081634090932
+        },
+        {
+          "epoch": 3,
+          "step": 3.0,
+          "lr": 0.000505,
+          "train_loss": 1.5040047685988533,
+          "val_loss": 1.5485678379177126,
+          "val_mae": 1.3579297811857212,
+          "val_rmse": 2.59767569133729,
+          "val_bias": 0.024161023434109273
+        },
+        {
+          "epoch": 4,
+          "step": 3.5,
+          "lr": 0.00035204,
+          "train_loss": 1.503520015053231,
+          "val_loss": 1.5516317346974484,
+          "val_mae": 1.3572627443692153,
+          "val_rmse": 2.5991142126235762,
+          "val_bias": 0.01158011817320639
+        },
+        {
+          "epoch": 4,
+          "step": 4.0,
+          "lr": 0.00021405,
+          "train_loss": 1.5026473317115492,
+          "val_loss": 1.5496141109335628,
+          "val_mae": 1.3600776883652141,
+          "val_rmse": 2.5944694779861552,
+          "val_bias": 0.040872048059881844
+        },
+        {
+          "epoch": 5,
+          "step": 4.5,
+          "lr": 0.00010454,
+          "train_loss": 1.502235798383314,
+          "val_loss": 1.5492119171625682,
+          "val_mae": 1.3557966683267486,
+          "val_rmse": 2.5908933394379523,
+          "val_bias": 0.009799608136641153
+        },
+        {
+          "epoch": 5,
+          "step": 5.0,
+          "lr": 3.423e-05,
+          "train_loss": 1.5020428546464157,
+          "val_loss": 1.5504277146945618,
+          "val_mae": 1.3586007299048282,
+          "val_rmse": 2.596250792203185,
+          "val_bias": 0.026606294617350028
+        }
+      ],
+      "validation": {
+        "all": {
+          "rows": 9494606,
+          "mean_mae": 1.35123644638339,
+          "departures": {
+            "mae": 1.3557952505080373,
+            "rmse": 2.5954146878226347,
+            "bias": 0.03005573304206474
+          },
+          "arrivals": {
+            "mae": 1.3466776422587423,
+            "rmse": 2.589300925980689,
+            "bias": -0.007448627274671243
+          },
+          "mae_delta_vs_four_week": -0.007628443302302834,
+          "mean_rmse": 2.5923578069016617,
+          "mean_bias": 0.01130355288369675
+        },
+        "empty": {
+          "rows": 820771,
+          "mean_mae": 1.5557773852162935,
+          "departures": {
+            "mae": 1.598858388426343,
+            "rmse": 3.0565363438131357,
+            "bias": 0.49489777964593573
+          },
+          "arrivals": {
+            "mae": 1.512696382006244,
+            "rmse": 2.848823406879078,
+            "bias": 0.35451315702356695
+          },
+          "mae_delta_vs_four_week": -0.012000710622323663,
+          "mean_rmse": 2.9526798753461065,
+          "mean_bias": 0.4247054683347513
+        },
+        "full": {
+          "rows": 1049339,
+          "mean_mae": 1.6692115718585838,
+          "departures": {
+            "mae": 1.6459247827003267,
+            "rmse": 3.218402257037684,
+            "bias": 0.2738828602009258
+          },
+          "arrivals": {
+            "mae": 1.692498361016841,
+            "rmse": 3.308046953962717,
+            "bias": 0.29581046252241544
+          },
+          "mae_delta_vs_four_week": -0.018677255297236295,
+          "mean_rmse": 3.2632246055002003,
+          "mean_bias": 0.2848466613616706
+        },
+        "diagnostics": {
+          "history_nan": {
+            "rows": 66735,
+            "mean_mae": 1.4419147294645762,
+            "departures_mae": 1.4416444316719625,
+            "departures_mean_pred": 0.9955000758570768,
+            "departures_mean_target": 1.1848804974900726
+          },
+          "history_zero": {
+            "rows": 2321007,
+            "mean_mae": 0.3319272280953573,
+            "departures_mae": 0.30582156887244966,
+            "departures_mean_pred": 0.18993502904618478,
+            "departures_mean_target": 0.193866283040077
+          },
+          "var_nan": {
+            "rows": 169308,
+            "mean_mae": 1.3086434320092235,
+            "departures_mae": 1.3056129059604098,
+            "departures_mean_pred": 1.3596702591378844,
+            "departures_mean_target": 1.4687551680960145
+          },
+          "holiday": {
+            "rows": 148248,
+            "mean_mae": 1.4651079065490877,
+            "departures_mae": 1.4664079008430868,
+            "departures_mean_pred": 2.4764990975941488,
+            "departures_mean_target": 2.3066145917651504
+          },
+          "night_0_5": {
+            "rows": 2370422,
+            "mean_mae": 0.45921034197000965,
+            "departures_mae": 0.4505507748519769,
+            "departures_mean_pred": 0.42880156000076897,
+            "departures_mean_target": 0.4174518292523441
+          },
+          "rush_hr": {
+            "rows": 2374728,
+            "mean_mae": 1.8930929574395658,
+            "departures_mae": 1.9024930193203193,
+            "departures_mean_pred": 3.918562107376172,
+            "departures_mean_target": 3.8660886636280027
+          }
+        }
+      },
+      "validation_exact_median": {
+        "all": {
+          "rows": 9494606,
+          "mean_mae": 1.2781389770149494,
+          "departures": {
+            "mae": 1.2824729114615183,
+            "rmse": 2.614337869456406,
+            "bias": -0.17106249590556996
+          },
+          "arrivals": {
+            "mae": 1.2738050425683805,
+            "rmse": 2.610935662439206,
+            "bias": -0.21185281411361356
+          },
+          "mae_delta_vs_four_week": -0.08072591267074336,
+          "mean_rmse": 2.612636765947806,
+          "mean_bias": -0.19145765500959178
+        },
+        "empty": {
+          "rows": 820771,
+          "mean_mae": 1.4659052281330602,
+          "departures": {
+            "mae": 1.5052688265058098,
+            "rmse": 3.046965111182158,
+            "bias": 0.2943878377769195
+          },
+          "arrivals": {
+            "mae": 1.4265416297603106,
+            "rmse": 2.8473944011535375,
+            "bias": 0.1507777443403824
+          },
+          "mae_delta_vs_four_week": -0.10187286770555692,
+          "mean_rmse": 2.9471797561678477,
+          "mean_bias": 0.22258279105865098
+        },
+        "full": {
+          "rows": 1049339,
+          "mean_mae": 1.5799922617952826,
+          "departures": {
+            "mae": 1.5591796359422456,
+            "rmse": 3.2203867201529977,
+            "bias": 0.07296783975435965
+          },
+          "arrivals": {
+            "mae": 1.6008048876483196,
+            "rmse": 3.309003392158171,
+            "bias": 0.09229905683482649
+          },
+          "mae_delta_vs_four_week": -0.10789656536053749,
+          "mean_rmse": 3.2646950561555843,
+          "mean_bias": 0.08263344829459307
+        },
+        "diagnostics": {
+          "history_nan": {
+            "rows": 66735,
+            "mean_mae": 1.326215628980295,
+            "departures_mae": 1.3167603206713119,
+            "departures_mean_pred": 0.7507454858769761,
+            "departures_mean_target": 1.1848804974900726
+          },
+          "history_zero": {
+            "rows": 2321007,
+            "mean_mae": 0.22394396053092472,
+            "departures_mae": 0.19728979705791494,
+            "departures_mean_pred": 0.016423043963245263,
+            "departures_mean_target": 0.193866283040077
+          },
+          "var_nan": {
+            "rows": 169308,
+            "mean_mae": 1.21241465258582,
+            "departures_mae": 1.2066824958064593,
+            "departures_mean_pred": 1.1518002693316323,
+            "departures_mean_target": 1.4687551680960145
+          },
+          "holiday": {
+            "rows": 148248,
+            "mean_mae": 1.3791214721277858,
+            "departures_mae": 1.3803828719443096,
+            "departures_mean_pred": 2.2628298526792943,
+            "departures_mean_target": 2.3066145917651504
+          },
+          "night_0_5": {
+            "rows": 2370422,
+            "mean_mae": 0.36158751479694334,
+            "departures_mae": 0.3533674594650235,
+            "departures_mean_pred": 0.2498622608126317,
+            "departures_mean_target": 0.4174518292523441
+          },
+          "rush_hr": {
+            "rows": 2374728,
+            "mean_mae": 1.8316590363191068,
+            "departures_mae": 1.8417587193143805,
+            "departures_mean_pred": 3.7136417307582175,
+            "departures_mean_target": 3.8660886636280027
+          }
+        }
+      }
+    },
+    {
+      "exp_id": "EXP-030-l1",
+      "description": "19-feature ablation adding departure/arrival weeks_observed (Track B direct L1)",
+      "track": "mae_median_19f",
+      "objective": "l1_direct",
+      "model_type": "datesafe_twotower",
+      "model_kwargs": {
+        "arch": "dcn_resnet",
+        "width": 128,
+        "num_blocks": 3,
+        "dropout": 0.1,
+        "calendar_mode": "linear_5flag",
+        "month_harmonics": 1,
+        "head_type": "direct_count"
+      },
+      "feature_count": 19,
+      "param_count": 109860,
+      "seed": 42,
+      "epochs": 5,
+      "evals_per_epoch": 2,
+      "batch_size": 16384,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "calendar_weight_decay": 0.1,
+      "best_step": 2.0,
+      "best_val_loss": 1.2787704513687932,
+      "fit_seconds": 52.974,
+      "checkpoint": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/processed/models/v005-nn-investigation/EXP-030-l1/model.pt",
+      "model_sha256": "80d68e732452b86f549a56e4dc71d02d03a4f02fca34a895478debd0a70133fc",
+      "history": [
+        {
+          "epoch": 1,
+          "step": 0.5,
+          "lr": 0.001,
+          "train_loss": 1.2669744078022793,
+          "val_loss": 1.280891635260318,
+          "val_mae": 1.2797539951380883,
+          "val_rmse": 2.6196025003618755,
+          "val_bias": -0.3248770698503189
+        },
+        {
+          "epoch": 1,
+          "step": 1.0,
+          "lr": 0.00097577,
+          "train_loss": 1.2490258045707363,
+          "val_loss": 1.2796359903181516,
+          "val_mae": 1.2789778753087389,
+          "val_rmse": 2.6164979761438274,
+          "val_bias": -0.29069039679822517
+        },
+        {
+          "epoch": 2,
+          "step": 1.5,
+          "lr": 0.00090546,
+          "train_loss": 1.243578439652011,
+          "val_loss": 1.279164599702161,
+          "val_mae": 1.278099276769999,
+          "val_rmse": 2.623580727668607,
+          "val_bias": -0.33035291539102596
+        },
+        {
+          "epoch": 2,
+          "step": 2.0,
+          "lr": 0.00079595,
+          "train_loss": 1.2396581996331832,
+          "val_loss": 1.2787704513687932,
+          "val_mae": 1.278032641803878,
+          "val_rmse": 2.628358412376597,
+          "val_bias": -0.3241472782256445
+        },
+        {
+          "epoch": 3,
+          "step": 2.5,
+          "lr": 0.00065796,
+          "train_loss": 1.2381902355868397,
+          "val_loss": 1.2810903713961241,
+          "val_mae": 1.280093965269074,
+          "val_rmse": 2.628069637855398,
+          "val_bias": -0.3050438800324591
+        },
+        {
+          "epoch": 3,
+          "step": 3.0,
+          "lr": 0.000505,
+          "train_loss": 1.2358733827258135,
+          "val_loss": 1.2836519561855857,
+          "val_mae": 1.2830150156349418,
+          "val_rmse": 2.6376381079560467,
+          "val_bias": -0.3091065589113111
+        },
+        {
+          "epoch": 4,
+          "step": 3.5,
+          "lr": 0.00035204,
+          "train_loss": 1.2351027272185908,
+          "val_loss": 1.2801481087713202,
+          "val_mae": 1.279615641736736,
+          "val_rmse": 2.627857677073146,
+          "val_bias": -0.30519782846851473
+        },
+        {
+          "epoch": 4,
+          "step": 4.0,
+          "lr": 0.00021405,
+          "train_loss": 1.2335146034744329,
+          "val_loss": 1.2809621154659545,
+          "val_mae": 1.280409256402712,
+          "val_rmse": 2.632651864491284,
+          "val_bias": -0.31271956298385056
+        },
+        {
+          "epoch": 5,
+          "step": 4.5,
+          "lr": 0.00010454,
+          "train_loss": 1.2330468403555992,
+          "val_loss": 1.280880293371884,
+          "val_mae": 1.2802022718901631,
+          "val_rmse": 2.6311128244580937,
+          "val_bias": -0.3155216355786009
+        },
+        {
+          "epoch": 5,
+          "step": 5.0,
+          "lr": 3.423e-05,
+          "train_loss": 1.2325988787694173,
+          "val_loss": 1.2811671595459309,
+          "val_mae": 1.2805654089504364,
+          "val_rmse": 2.632066276572932,
+          "val_bias": -0.3075603450793611
+        }
+      ],
+      "validation": {
+        "all": {
+          "rows": 9494606,
+          "mean_mae": 1.2780326418038783,
+          "departures": {
+            "mae": 1.2807146120402155,
+            "rmse": 2.629871109331291,
+            "bias": -0.3193367318574967
+          },
+          "arrivals": {
+            "mae": 1.2753506715675411,
+            "rmse": 2.6268448443212127,
+            "bias": -0.3289578245937922
+          },
+          "mae_delta_vs_four_week": -0.08083224788181442,
+          "mean_rmse": 2.628357976826252,
+          "mean_bias": -0.3241472782256445
+        },
+        "empty": {
+          "rows": 820771,
+          "mean_mae": 1.4255924486978624,
+          "departures": {
+            "mae": 1.4566116390084223,
+            "rmse": 3.0193830670751214,
+            "bias": 0.10745551933969776
+          },
+          "arrivals": {
+            "mae": 1.3945732583873027,
+            "rmse": 2.8382678713814005,
+            "bias": -0.0018333114176021191
+          },
+          "mae_delta_vs_four_week": -0.14218564714075477,
+          "mean_rmse": 2.928825469228261,
+          "mean_bias": 0.052811103961047816
+        },
+        "full": {
+          "rows": 1049339,
+          "mean_mae": 1.5529168805659812,
+          "departures": {
+            "mae": 1.5301529379612493,
+            "rmse": 3.211396372251416,
+            "bias": -0.10985714515936561
+          },
+          "arrivals": {
+            "mae": 1.575680823170713,
+            "rmse": 3.306719685145319,
+            "bias": -0.0529839696746492
+          },
+          "mae_delta_vs_four_week": -0.1349719465898389,
+          "mean_rmse": 3.2590580286983677,
+          "mean_bias": -0.0814205574170074
+        },
+        "diagnostics": {
+          "history_nan": {
+            "rows": 66735,
+            "mean_mae": 1.1866321756409788,
+            "departures_mae": 1.1838518515038314,
+            "departures_mean_pred": 0.2039984406286691,
+            "departures_mean_target": 1.1848804974900726
+          },
+          "history_zero": {
+            "rows": 2321007,
+            "mean_mae": 0.22117177414260583,
+            "departures_mae": 0.1947245894383021,
+            "departures_mean_pred": 0.0049315048459036715,
+            "departures_mean_target": 0.193866283040077
+          },
+          "var_nan": {
+            "rows": 169308,
+            "mean_mae": 1.1168543577337255,
+            "departures_mae": 1.1149852306274188,
+            "departures_mean_pred": 0.8061168053546673,
+            "departures_mean_target": 1.4687551680960145
+          },
+          "holiday": {
+            "rows": 148248,
+            "mean_mae": 1.4434047475423317,
+            "departures_mae": 1.4442936475736237,
+            "departures_mean_pred": 1.6672068914476652,
+            "departures_mean_target": 2.3066145917651504
+          },
+          "night_0_5": {
+            "rows": 2370422,
+            "mean_mae": 0.35931115280988823,
+            "departures_mae": 0.34964881694566596,
+            "departures_mean_pred": 0.19766279013119056,
+            "departures_mean_target": 0.4174518292523441
+          },
+          "rush_hr": {
+            "rows": 2374728,
+            "mean_mae": 1.8347899267283845,
+            "departures_mae": 1.8441844940990337,
+            "departures_mean_pred": 3.551619260732865,
+            "departures_mean_target": 3.8660886636280027
+          }
+        }
+      }
+    }
+  ],
+  "ensembles": [
+    {
+      "exp_id": "EXP-031-trackA",
+      "description": "3-seed stability & ensemble for Track A Poisson DCN-ResNet (17 features)",
+      "track": "mean_calibrated",
+      "objective": "poisson_nll_log_link",
+      "feature_count": 17,
+      "model_kwargs": {
+        "arch": "dcn_resnet",
+        "width": 128,
+        "num_blocks": 3,
+        "dropout": 0.1,
+        "calendar_mode": "linear_5flag",
+        "month_harmonics": 1,
+        "head_type": "poisson"
+      },
+      "seeds": [
+        {
+          "exp_id": "EXP-031-trackA-seed42",
+          "reused_from": "EXP-024",
+          "seed": 42,
+          "best_step": 0.5,
+          "checkpoint": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/processed/models/v005-nn-investigation/EXP-024/model.pt",
+          "model_sha256": "2fcca545766fa6a06a6897d1f6de99cd21306452a8c4a34961659d54eb2f8fbe",
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.3510945158859444,
+              "departures": {
+                "mae": 1.3537921687684662,
+                "rmse": 2.591169917518215,
+                "bias": 0.024407588246521752
+              },
+              "arrivals": {
+                "mae": 1.3483968630034224,
+                "rmse": 2.5886151514623483,
+                "bias": 0.0013522655407568948
+              },
+              "mae_delta_vs_four_week": -0.00777037379974832,
+              "mean_rmse": 2.5898925344902817,
+              "mean_bias": 0.012879926893639324
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.5563005816689142,
+              "departures": {
+                "mae": 1.596726589946528,
+                "rmse": 3.0589266781700077,
+                "bias": 0.4906326635807847
+              },
+              "arrivals": {
+                "mae": 1.5158745733913006,
+                "rmse": 2.8533891641507365,
+                "bias": 0.366375085987853
+              },
+              "mae_delta_vs_four_week": -0.011477514169702996,
+              "mean_rmse": 2.956157921160372,
+              "mean_bias": 0.42850387478431884
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.6687169192646072,
+              "departures": {
+                "mae": 1.642468523912614,
+                "rmse": 3.2151515592801934,
+                "bias": 0.2668481318232048
+              },
+              "arrivals": {
+                "mae": 1.6949653146166004,
+                "rmse": 3.3088029272696673,
+                "bias": 0.3009514537794674
+              },
+              "mae_delta_vs_four_week": -0.019171907891212925,
+              "mean_rmse": 3.2619772432749303,
+              "mean_bias": 0.28389979280133615
+            },
+            "diagnostics": {
+              "history_nan": {
+                "rows": 66735,
+                "mean_mae": 1.4396986505487126,
+                "departures_mae": 1.4336864052999507,
+                "departures_mean_pred": 0.9782431716460132,
+                "departures_mean_target": 1.1848804974900726
+              },
+              "history_zero": {
+                "rows": 2321007,
+                "mean_mae": 0.33139576802287213,
+                "departures_mae": 0.30320418293437834,
+                "departures_mean_pred": 0.18427112087794686,
+                "departures_mean_target": 0.193866283040077
+              },
+              "var_nan": {
+                "rows": 169308,
+                "mean_mae": 1.3102222679374347,
+                "departures_mae": 1.3049477006464274,
+                "departures_mean_pred": 1.3111711967639934,
+                "departures_mean_target": 1.4687551680960145
+              },
+              "holiday": {
+                "rows": 148248,
+                "mean_mae": 1.4381985211690174,
+                "departures_mae": 1.4365558629117934,
+                "departures_mean_pred": 2.440158900939106,
+                "departures_mean_target": 2.3066145917651504
+              },
+              "night_0_5": {
+                "rows": 2370422,
+                "mean_mae": 0.4573106088932453,
+                "departures_mae": 0.44838705515403326,
+                "departures_mean_pred": 0.42355966227498365,
+                "departures_mean_target": 0.4174518292523441
+              },
+              "rush_hr": {
+                "rows": 2374728,
+                "mean_mae": 1.8943970225875975,
+                "departures_mae": 1.9015039864456542,
+                "departures_mean_pred": 3.9254472853076328,
+                "departures_mean_target": 3.8660886636280027
+              }
+            }
+          },
+          "validation_exact_median": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.2776932502517746,
+              "departures": {
+                "mae": 1.2807637304802326,
+                "rmse": 2.61011919113816,
+                "bias": -0.17643291359325494
+              },
+              "arrivals": {
+                "mae": 1.2746227700233164,
+                "rmse": 2.6094860756058935,
+                "bias": -0.20296861186235637
+              },
+              "mae_delta_vs_four_week": -0.08117163943391814,
+              "mean_rmse": 2.609802633372027,
+              "mean_bias": -0.18970076272780567
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.4652643672839318,
+              "departures": {
+                "mae": 1.5029027585038945,
+                "rmse": 3.0488598695980125,
+                "bias": 0.2901795994254183
+              },
+              "arrivals": {
+                "mae": 1.4276259760639691,
+                "rmse": 2.8506534724420005,
+                "bias": 0.16214997849582893
+              },
+              "mae_delta_vs_four_week": -0.10251372855468532,
+              "mean_rmse": 2.9497566710200065,
+              "mean_bias": 0.22616478896062364
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.5789477947546027,
+              "departures": {
+                "mae": 1.5556393119859264,
+                "rmse": 3.217606671657619,
+                "bias": 0.06537544111102322
+              },
+              "arrivals": {
+                "mae": 1.602256277523279,
+                "rmse": 3.309064590815176,
+                "bias": 0.09694865053142979
+              },
+              "mae_delta_vs_four_week": -0.10894103240121744,
+              "mean_rmse": 3.2633356312363975,
+              "mean_bias": 0.0811620458212265
+            },
+            "diagnostics": {
+              "history_nan": {
+                "rows": 66735,
+                "mean_mae": 1.3281186783546866,
+                "departures_mae": 1.3275792312879298,
+                "departures_mean_pred": 0.7856297295272345,
+                "departures_mean_target": 1.1848804974900726
+              },
+              "history_zero": {
+                "rows": 2321007,
+                "mean_mae": 0.22260316319597484,
+                "departures_mae": 0.1953776959742043,
+                "departures_mean_pred": 0.010747059358287157,
+                "departures_mean_target": 0.193866283040077
+              },
+              "var_nan": {
+                "rows": 169308,
+                "mean_mae": 1.2138056087131146,
+                "departures_mae": 1.2103798993550217,
+                "departures_mean_pred": 1.1157358187445365,
+                "departures_mean_target": 1.4687551680960145
+              },
+              "holiday": {
+                "rows": 148248,
+                "mean_mae": 1.3550907938049754,
+                "departures_mae": 1.3545275484323567,
+                "departures_mean_pred": 2.229945766553343,
+                "departures_mean_target": 2.3066145917651504
+              },
+              "night_0_5": {
+                "rows": 2370422,
+                "mean_mae": 0.3616598647835702,
+                "departures_mae": 0.3531636982781969,
+                "departures_mean_pred": 0.24579252133164475,
+                "departures_mean_target": 0.4174518292523441
+              },
+              "rush_hr": {
+                "rows": 2374728,
+                "mean_mae": 1.8309686414612536,
+                "departures_mae": 1.8391285233508847,
+                "departures_mean_pred": 3.7202210105746847,
+                "departures_mean_target": 3.8660886636280027
+              }
+            }
+          }
+        },
+        {
+          "exp_id": "EXP-031-trackA-seed123",
+          "description": "3-seed stability & ensemble for Track A Poisson DCN-ResNet (17 features) (seed=123)",
+          "track": "mean_calibrated",
+          "objective": "poisson_nll_log_link",
+          "model_type": "datesafe_twotower",
+          "model_kwargs": {
+            "arch": "dcn_resnet",
+            "width": 128,
+            "num_blocks": 3,
+            "dropout": 0.1,
+            "calendar_mode": "linear_5flag",
+            "month_harmonics": 1,
+            "head_type": "poisson"
+          },
+          "feature_count": 17,
+          "param_count": 109162,
+          "seed": 123,
+          "epochs": 5,
+          "evals_per_epoch": 2,
+          "batch_size": 16384,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "calendar_weight_decay": 0.1,
+          "best_step": 0.5,
+          "best_val_loss": 1.5447897207796926,
+          "fit_seconds": 52.553,
+          "checkpoint": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/processed/models/v005-nn-investigation/EXP-031-trackA-seed123/model.pt",
+          "model_sha256": "8d6a7a5f3f02f76147432720ea8ace8a440ce3c39add0d288460aa44cb94b481",
+          "history": [
+            {
+              "epoch": 1,
+              "step": 0.5,
+              "lr": 0.001,
+              "train_loss": 1.5195773464328133,
+              "val_loss": 1.5447897207796926,
+              "val_mae": 1.3484678267754326,
+              "val_rmse": 2.5889645574756277,
+              "val_bias": -0.016164150259178965
+            },
+            {
+              "epoch": 1,
+              "step": 1.0,
+              "lr": 0.00097577,
+              "train_loss": 1.512121048949416,
+              "val_loss": 1.5465226873384186,
+              "val_mae": 1.3494070195025476,
+              "val_rmse": 2.5878312898285274,
+              "val_bias": -0.0022191554951320387
+            },
+            {
+              "epoch": 2,
+              "step": 1.5,
+              "lr": 0.00090546,
+              "train_loss": 1.5094391055520469,
+              "val_loss": 1.5473936908030268,
+              "val_mae": 1.3566316115798243,
+              "val_rmse": 2.59553323491494,
+              "val_bias": 0.040373711833352255
+            },
+            {
+              "epoch": 2,
+              "step": 2.0,
+              "lr": 0.00079595,
+              "train_loss": 1.5062567080479652,
+              "val_loss": 1.5489142905472923,
+              "val_mae": 1.3567455974116462,
+              "val_rmse": 2.590869138982262,
+              "val_bias": 0.03406665041813142
+            },
+            {
+              "epoch": 3,
+              "step": 2.5,
+              "lr": 0.00065796,
+              "train_loss": 1.505855420543073,
+              "val_loss": 1.5518279851037906,
+              "val_mae": 1.3555190321385364,
+              "val_rmse": 2.601211966636739,
+              "val_bias": 0.017431475436414073
+            },
+            {
+              "epoch": 3,
+              "step": 3.0,
+              "lr": 0.000505,
+              "train_loss": 1.5043478207178023,
+              "val_loss": 1.5515543560569416,
+              "val_mae": 1.3609949266614743,
+              "val_rmse": 2.6028905895185757,
+              "val_bias": 0.046780435750037555
+            },
+            {
+              "epoch": 4,
+              "step": 3.5,
+              "lr": 0.00035204,
+              "train_loss": 1.5039621322547727,
+              "val_loss": 1.5511861517337624,
+              "val_mae": 1.3603048031860465,
+              "val_rmse": 2.603125106427649,
+              "val_bias": 0.039024096285453724
+            },
+            {
+              "epoch": 4,
+              "step": 4.0,
+              "lr": 0.00021405,
+              "train_loss": 1.5030248401861368,
+              "val_loss": 1.5512852654444194,
+              "val_mae": 1.3564004991547236,
+              "val_rmse": 2.598161292402304,
+              "val_bias": 0.01886312029530385
+            },
+            {
+              "epoch": 5,
+              "step": 4.5,
+              "lr": 0.00010454,
+              "train_loss": 1.5025754794424393,
+              "val_loss": 1.5520352368858068,
+              "val_mae": 1.3587608090890853,
+              "val_rmse": 2.6006889504710524,
+              "val_bias": 0.024258400167268282
+            },
+            {
+              "epoch": 5,
+              "step": 5.0,
+              "lr": 3.423e-05,
+              "train_loss": 1.5028127083968223,
+              "val_loss": 1.5519181102459143,
+              "val_mae": 1.3590919205526795,
+              "val_rmse": 2.600942960777012,
+              "val_bias": 0.03106346621508773
+            }
+          ],
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.3484678267754329,
+              "departures": {
+                "mae": 1.3501306074359352,
+                "rmse": 2.590837658771437,
+                "bias": -0.02808733121560283
+              },
+              "arrivals": {
+                "mae": 1.3468050461149306,
+                "rmse": 2.587090100018237,
+                "bias": -0.004240969302755096
+              },
+              "mae_delta_vs_four_week": -0.01039706291025988,
+              "mean_rmse": 2.588963879394837,
+              "mean_bias": -0.016164150259178965
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.5458157757940363,
+              "departures": {
+                "mae": 1.5799743298125604,
+                "rmse": 3.013373677087429,
+                "bias": 0.43045583695606954
+              },
+              "arrivals": {
+                "mae": 1.5116572217755122,
+                "rmse": 2.838999349153585,
+                "bias": 0.35562518267807536
+              },
+              "mae_delta_vs_four_week": -0.021962320044580874,
+              "mean_rmse": 2.926186513120507,
+              "mean_bias": 0.39304050981707245
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.6602675305663426,
+              "departures": {
+                "mae": 1.6309341212734725,
+                "rmse": 3.1858849102912123,
+                "bias": 0.19375444690535634
+              },
+              "arrivals": {
+                "mae": 1.689600939859213,
+                "rmse": 3.2929007776318797,
+                "bias": 0.28703707255028316
+              },
+              "mae_delta_vs_four_week": -0.02762129658947754,
+              "mean_rmse": 3.239392843961546,
+              "mean_bias": 0.24039575972781974
+            },
+            "diagnostics": {
+              "history_nan": {
+                "rows": 66735,
+                "mean_mae": 1.4741140173680731,
+                "departures_mae": 1.4703355383012655,
+                "departures_mean_pred": 1.0387893801599555,
+                "departures_mean_target": 1.1848804974900726
+              },
+              "history_zero": {
+                "rows": 2321007,
+                "mean_mae": 0.33050130886457624,
+                "departures_mae": 0.3051277079853642,
+                "departures_mean_pred": 0.18643725074550652,
+                "departures_mean_target": 0.193866283040077
+              },
+              "var_nan": {
+                "rows": 169308,
+                "mean_mae": 1.3185702829467183,
+                "departures_mae": 1.3202921537138104,
+                "departures_mean_pred": 1.2894131582689137,
+                "departures_mean_target": 1.4687551680960145
+              },
+              "holiday": {
+                "rows": 148248,
+                "mean_mae": 1.4255845419861812,
+                "departures_mae": 1.4200369803986084,
+                "departures_mean_pred": 2.4319954277134075,
+                "departures_mean_target": 2.3066145917651504
+              },
+              "night_0_5": {
+                "rows": 2370422,
+                "mean_mae": 0.45629371726013734,
+                "departures_mae": 0.44614502510401866,
+                "departures_mean_pred": 0.41119073182918975,
+                "departures_mean_target": 0.4174518292523441
+              },
+              "rush_hr": {
+                "rows": 2374728,
+                "mean_mae": 1.8905909883095957,
+                "departures_mae": 1.8961978875066026,
+                "departures_mean_pred": 3.825541670014158,
+                "departures_mean_target": 3.8660886636280027
+              }
+            }
+          },
+          "validation_exact_median": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.2764352728275403,
+              "departures": {
+                "mae": 1.2787426882168675,
+                "rmse": 2.613471824533096,
+                "bias": -0.23053658045420736
+              },
+              "arrivals": {
+                "mae": 1.2741278574382129,
+                "rmse": 2.608334487491564,
+                "bias": -0.2072562042068939
+              },
+              "mae_delta_vs_four_week": -0.08242961685815242,
+              "mean_rmse": 2.61090315601233,
+              "mean_bias": -0.21889639233055064
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.4564117153261993,
+              "departures": {
+                "mae": 1.4878108510169097,
+                "rmse": 3.0070450553672305,
+                "bias": 0.229082167864118
+              },
+              "arrivals": {
+                "mae": 1.425012579635489,
+                "rmse": 2.8372591591176954,
+                "bias": 0.1525212269926691
+              },
+              "mae_delta_vs_four_week": -0.11136638051241787,
+              "mean_rmse": 2.922152107242463,
+              "mean_bias": 0.19080169742839354
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.5720777556156782,
+              "departures": {
+                "mae": 1.5462553092947084,
+                "rmse": 3.192255198660014,
+                "bias": -0.008351924401933027
+              },
+              "arrivals": {
+                "mae": 1.5979002019366477,
+                "rmse": 3.294163937879752,
+                "bias": 0.0843874095978516
+              },
+              "mae_delta_vs_four_week": -0.11581107154014192,
+              "mean_rmse": 3.243209568269883,
+              "mean_bias": 0.038017742597959286
+            },
+            "diagnostics": {
+              "history_nan": {
+                "rows": 66735,
+                "mean_mae": 1.3716265827526786,
+                "departures_mae": 1.3676331759946054,
+                "departures_mean_pred": 0.8597887165655204,
+                "departures_mean_target": 1.1848804974900726
+              },
+              "history_zero": {
+                "rows": 2321007,
+                "mean_mae": 0.2228138476101106,
+                "departures_mae": 0.19630617227780872,
+                "departures_mean_pred": 0.011887512618445355,
+                "departures_mean_target": 0.193866283040077
+              },
+              "var_nan": {
+                "rows": 169308,
+                "mean_mae": 1.232762184893803,
+                "departures_mae": 1.2366515462943275,
+                "departures_mean_pred": 1.1152396815271577,
+                "departures_mean_target": 1.4687551680960145
+              },
+              "holiday": {
+                "rows": 148248,
+                "mean_mae": 1.3404599050240138,
+                "departures_mae": 1.3363283147158815,
+                "departures_mean_pred": 2.22104176784847,
+                "departures_mean_target": 2.3066145917651504
+              },
+              "night_0_5": {
+                "rows": 2370422,
+                "mean_mae": 0.36116480525408556,
+                "departures_mae": 0.35151799974856796,
+                "departures_mean_pred": 0.23314371871337677,
+                "departures_mean_target": 0.4174518292523441
+              },
+              "rush_hr": {
+                "rows": 2374728,
+                "mean_mae": 1.8294869980898865,
+                "departures_mae": 1.8369779612654586,
+                "departures_mean_pred": 3.6179916184085084,
+                "departures_mean_target": 3.8660886636280027
+              }
+            }
+          }
+        },
+        {
+          "exp_id": "EXP-031-trackA-seed777",
+          "description": "3-seed stability & ensemble for Track A Poisson DCN-ResNet (17 features) (seed=777)",
+          "track": "mean_calibrated",
+          "objective": "poisson_nll_log_link",
+          "model_type": "datesafe_twotower",
+          "model_kwargs": {
+            "arch": "dcn_resnet",
+            "width": 128,
+            "num_blocks": 3,
+            "dropout": 0.1,
+            "calendar_mode": "linear_5flag",
+            "month_harmonics": 1,
+            "head_type": "poisson"
+          },
+          "feature_count": 17,
+          "param_count": 109162,
+          "seed": 777,
+          "epochs": 5,
+          "evals_per_epoch": 2,
+          "batch_size": 16384,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "calendar_weight_decay": 0.1,
+          "best_step": 1.0,
+          "best_val_loss": 1.543411879329971,
+          "fit_seconds": 56.219,
+          "checkpoint": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/processed/models/v005-nn-investigation/EXP-031-trackA-seed777/model.pt",
+          "model_sha256": "bd8603912dc4d80b572420c040c3b047678718715889ade58aad45339e92093d",
+          "history": [
+            {
+              "epoch": 1,
+              "step": 0.5,
+              "lr": 0.001,
+              "train_loss": 1.5198413045319432,
+              "val_loss": 1.5464009565176797,
+              "val_mae": 1.3458689492891134,
+              "val_rmse": 2.594993765703038,
+              "val_bias": -0.0382965167844481
+            },
+            {
+              "epoch": 1,
+              "step": 1.0,
+              "lr": 0.00097577,
+              "train_loss": 1.5123874425856472,
+              "val_loss": 1.543411879329971,
+              "val_mae": 1.3478917566675412,
+              "val_rmse": 2.5856865250224987,
+              "val_bias": 0.003460730765800871
+            },
+            {
+              "epoch": 2,
+              "step": 1.5,
+              "lr": 0.00090546,
+              "train_loss": 1.5082776958091018,
+              "val_loss": 1.549753692404398,
+              "val_mae": 1.3541842758178744,
+              "val_rmse": 2.601032514783023,
+              "val_bias": 0.006593242701728713
+            },
+            {
+              "epoch": 2,
+              "step": 2.0,
+              "lr": 0.00079595,
+              "train_loss": 1.507200234414711,
+              "val_loss": 1.5496862971191168,
+              "val_mae": 1.3564423756072834,
+              "val_rmse": 2.596516249043567,
+              "val_bias": 0.021875741333950746
+            },
+            {
+              "epoch": 3,
+              "step": 2.5,
+              "lr": 0.00065796,
+              "train_loss": 1.5052777767450025,
+              "val_loss": 1.552633967218041,
+              "val_mae": 1.3591997148290296,
+              "val_rmse": 2.597364793640705,
+              "val_bias": 0.03012950215262972
+            },
+            {
+              "epoch": 3,
+              "step": 3.0,
+              "lr": 0.000505,
+              "train_loss": 1.5047235271161066,
+              "val_loss": 1.5517944071894452,
+              "val_mae": 1.3601531585865652,
+              "val_rmse": 2.599740917656137,
+              "val_bias": 0.04042895452416531
+            },
+            {
+              "epoch": 4,
+              "step": 3.5,
+              "lr": 0.00035204,
+              "train_loss": 1.503690371343288,
+              "val_loss": 1.552336379140641,
+              "val_mae": 1.358851150798245,
+              "val_rmse": 2.600154498531474,
+              "val_bias": 0.02497710477652166
+            },
+            {
+              "epoch": 4,
+              "step": 4.0,
+              "lr": 0.00021405,
+              "train_loss": 1.5033584783274632,
+              "val_loss": 1.5521628288409932,
+              "val_mae": 1.3592332926075976,
+              "val_rmse": 2.6004550791010024,
+              "val_bias": 0.03473840925634353
+            },
+            {
+              "epoch": 5,
+              "step": 4.5,
+              "lr": 0.00010454,
+              "train_loss": 1.5022724604627473,
+              "val_loss": 1.5513075573893411,
+              "val_mae": 1.356970206882189,
+              "val_rmse": 2.5967797064248797,
+              "val_bias": 0.0149890086161669
+            },
+            {
+              "epoch": 5,
+              "step": 5.0,
+              "lr": 3.423e-05,
+              "train_loss": 1.5031011251192126,
+              "val_loss": 1.551248442260971,
+              "val_mae": 1.3590926976148268,
+              "val_rmse": 2.597748187347281,
+              "val_bias": 0.03307176513719726
+            }
+          ],
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.3478917566675426,
+              "departures": {
+                "mae": 1.3525374352639747,
+                "rmse": 2.5892875993680056,
+                "bias": 0.02608449137655933
+              },
+              "arrivals": {
+                "mae": 1.3432460780711102,
+                "rmse": 2.582080428483796,
+                "bias": -0.019163029844957588
+              },
+              "mae_delta_vs_four_week": -0.010973133018150172,
+              "mean_rmse": 2.585684013925901,
+              "mean_bias": 0.003460730765800871
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.5461659038870623,
+              "departures": {
+                "mae": 1.5911438957127184,
+                "rmse": 3.0417569573956205,
+                "bias": 0.48992153126237553
+              },
+              "arrivals": {
+                "mae": 1.5011879120614064,
+                "rmse": 2.823653886700064,
+                "bias": 0.33478054512451644
+              },
+              "mae_delta_vs_four_week": -0.021612191951554838,
+              "mean_rmse": 2.9327054220478423,
+              "mean_bias": 0.412351038193446
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.658186314520567,
+              "departures": {
+                "mae": 1.6350991521823683,
+                "rmse": 3.2012794741032957,
+                "bias": 0.2529830938357118
+              },
+              "arrivals": {
+                "mae": 1.681273476858766,
+                "rmse": 3.28584495644677,
+                "bias": 0.2683208856576106
+              },
+              "mae_delta_vs_four_week": -0.02970251263525303,
+              "mean_rmse": 3.243562215275033,
+              "mean_bias": 0.2606519897466612
+            },
+            "diagnostics": {
+              "history_nan": {
+                "rows": 66735,
+                "mean_mae": 1.5056763340289283,
+                "departures_mae": 1.5078301490964208,
+                "departures_mean_pred": 1.1742939099278702,
+                "departures_mean_target": 1.1848804974900726
+              },
+              "history_zero": {
+                "rows": 2321007,
+                "mean_mae": 0.3294663826849632,
+                "departures_mae": 0.3026168598422084,
+                "departures_mean_pred": 0.18256071054698939,
+                "departures_mean_target": 0.193866283040077
+              },
+              "var_nan": {
+                "rows": 169308,
+                "mean_mae": 1.3194042318481078,
+                "departures_mae": 1.3151423595011125,
+                "departures_mean_pred": 1.3832385424422737,
+                "departures_mean_target": 1.4687551680960145
+              },
+              "holiday": {
+                "rows": 148248,
+                "mean_mae": 1.4136696583573687,
+                "departures_mae": 1.413392567223898,
+                "departures_mean_pred": 2.343370174474467,
+                "departures_mean_target": 2.3066145917651504
+              },
+              "night_0_5": {
+                "rows": 2370422,
+                "mean_mae": 0.4545668612287815,
+                "departures_mae": 0.4450432334726484,
+                "departures_mean_pred": 0.41332885244156525,
+                "departures_mean_target": 0.4174518292523441
+              },
+              "rush_hr": {
+                "rows": 2374728,
+                "mean_mae": 1.8882047932847366,
+                "departures_mae": 1.898514138566096,
+                "departures_mean_pred": 3.933094227258169,
+                "departures_mean_target": 3.8660886636280027
+              }
+            }
+          },
+          "validation_exact_median": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.2750225233148167,
+              "departures": {
+                "mae": 1.2793041649121617,
+                "rmse": 2.608411388908837,
+                "bias": -0.17569586352503727
+              },
+              "arrivals": {
+                "mae": 1.270740881717472,
+                "rmse": 2.6042493761927576,
+                "bias": -0.22334323298934153
+              },
+              "mae_delta_vs_four_week": -0.08384236637087605,
+              "mean_rmse": 2.606330382550797,
+              "mean_bias": -0.1995195482571894
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.4557007983956547,
+              "departures": {
+                "mae": 1.4965075520455766,
+                "rmse": 3.0316127055548905,
+                "bias": 0.2876880396602706
+              },
+              "arrivals": {
+                "mae": 1.414894044745733,
+                "rmse": 2.822775537848173,
+                "bias": 0.1309865967486668
+              },
+              "mae_delta_vs_four_week": -0.11207729744296246,
+              "mean_rmse": 2.9271941217015316,
+              "mean_bias": 0.20933731820446871
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.5690477529187423,
+              "departures": {
+                "mae": 1.54811838690833,
+                "rmse": 3.2043381315649757,
+                "bias": 0.050569930213210414
+              },
+              "arrivals": {
+                "mae": 1.5899771189291545,
+                "rmse": 3.2880993881984812,
+                "bias": 0.06443580196676194
+              },
+              "mae_delta_vs_four_week": -0.11884107423707779,
+              "mean_rmse": 3.2462187598817285,
+              "mean_bias": 0.05750286608998617
+            },
+            "diagnostics": {
+              "history_nan": {
+                "rows": 66735,
+                "mean_mae": 1.3951299917584477,
+                "departures_mae": 1.3960140855622987,
+                "departures_mean_pred": 0.9715441672285907,
+                "departures_mean_target": 1.1848804974900726
+              },
+              "history_zero": {
+                "rows": 2321007,
+                "mean_mae": 0.22201764148061595,
+                "departures_mae": 0.19495805053582346,
+                "departures_mean_pred": 0.008485971821713593,
+                "departures_mean_target": 0.193866283040077
+              },
+              "var_nan": {
+                "rows": 169308,
+                "mean_mae": 1.2271422496278972,
+                "departures_mae": 1.2220686559406526,
+                "departures_mean_pred": 1.1833345146124223,
+                "departures_mean_target": 1.4687551680960145
+              },
+              "holiday": {
+                "rows": 148248,
+                "mean_mae": 1.338561059845664,
+                "departures_mae": 1.3383249689709136,
+                "departures_mean_pred": 2.1308145809724244,
+                "departures_mean_target": 2.3066145917651504
+              },
+              "night_0_5": {
+                "rows": 2370422,
+                "mean_mae": 0.3607313381330413,
+                "departures_mae": 0.3519723492272684,
+                "departures_mean_pred": 0.23810696998256006,
+                "departures_mean_target": 0.4174518292523441
+              },
+              "rush_hr": {
+                "rows": 2374728,
+                "mean_mae": 1.825918168312329,
+                "departures_mae": 1.8361723953227485,
+                "departures_mean_pred": 3.7265973197772544,
+                "departures_mean_target": 3.8660886636280027
+              }
+            }
+          }
+        }
+      ],
+      "stability_ddof1": {
+        "mean_mae": {
+          "mean": 1.3491513664429735,
+          "std": 0.0017072892287455174
+        },
+        "mean_rmse": {
+          "mean": 2.5881801426036732,
+          "std": 0.002211016475192271
+        },
+        "mean_bias": {
+          "mean": 5.883580008707659e-05,
+          "std": 0.014817870003243618
+        },
+        "empty_mae": {
+          "mean": 1.5494274204500043,
+          "std": 0.005954906067792073
+        },
+        "full_mae": {
+          "mean": 1.6623902547838387,
+          "std": 0.005576995395951049
+        }
+      },
+      "ensemble_mean": {
+        "all": {
+          "rows": 9494606,
+          "mean_mae": 1.3473763355497872,
+          "departures": {
+            "mae": 1.3501950565403154,
+            "rmse": 2.5846542685055915,
+            "bias": 0.007468249395290652
+          },
+          "arrivals": {
+            "mae": 1.3445576145592588,
+            "rmse": 2.5812436162232664,
+            "bias": -0.007350577889889246
+          },
+          "mae_delta_vs_four_week": -0.011488554135905549,
+          "mean_rmse": 2.582948942364429,
+          "mean_bias": 5.883575270070312e-05
+        },
+        "empty": {
+          "rows": 820771,
+          "mean_mae": 1.547642892669201,
+          "departures": {
+            "mae": 1.5872508793227298,
+            "rmse": 3.0316068994171235,
+            "bias": 0.47033667676476776
+          },
+          "arrivals": {
+            "mae": 1.5080349060156721,
+            "rmse": 2.834093602999082,
+            "bias": 0.35226027105980434
+          },
+          "mae_delta_vs_four_week": -0.020135203169416194,
+          "mean_rmse": 2.9328502512081025,
+          "mean_bias": 0.411298473912286
+        },
+        "full": {
+          "rows": 1049339,
+          "mean_mae": 1.6602597403474688,
+          "departures": {
+            "mae": 1.633869545652247,
+            "rmse": 3.1936310194301187,
+            "bias": 0.2378618911243306
+          },
+          "arrivals": {
+            "mae": 1.6866499350426907,
+            "rmse": 3.289566391496991,
+            "bias": 0.28543647067219674
+          },
+          "mae_delta_vs_four_week": -0.0276290868083513,
+          "mean_rmse": 3.241598705463555,
+          "mean_bias": 0.26164918089826367
+        },
+        "diagnostics": {
+          "history_nan": {
+            "rows": 66735,
+            "mean_mae": 1.468766328164917,
+            "departures_mae": 1.4658127893934967,
+            "departures_mean_pred": 1.0637754876488397,
+            "departures_mean_target": 1.1848804974900726
+          },
+          "history_zero": {
+            "rows": 2321007,
+            "mean_mae": 0.3304022078556174,
+            "departures_mae": 0.3036163477903424,
+            "departures_mean_pred": 0.18442302717782355,
+            "departures_mean_target": 0.193866283040077
+          },
+          "var_nan": {
+            "rows": 169308,
+            "mean_mae": 1.3102469760912752,
+            "departures_mae": 1.3070029065355386,
+            "departures_mean_pred": 1.3279409654091112,
+            "departures_mean_target": 1.4687551680960145
+          },
+          "holiday": {
+            "rows": 148248,
+            "mean_mae": 1.4171170093083512,
+            "departures_mae": 1.4145394740544297,
+            "departures_mean_pred": 2.4051748341569894,
+            "departures_mean_target": 2.3066145917651504
+          },
+          "night_0_5": {
+            "rows": 2370422,
+            "mean_mae": 0.455664493178803,
+            "departures_mae": 0.446115955222547,
+            "departures_mean_pred": 0.41602641553573244,
+            "departures_mean_target": 0.4174518292523441
+          },
+          "rush_hr": {
+            "rows": 2374728,
+            "mean_mae": 1.8877888734661292,
+            "departures_mae": 1.895090552692346,
+            "departures_mean_pred": 3.8946943942365704,
+            "departures_mean_target": 3.8660886636280027
+          }
+        }
+      },
+      "ensemble_poisson_exact_median": {
+        "all": {
+          "rows": 9494606,
+          "mean_mae": 1.2744940127057407,
+          "departures": {
+            "mae": 1.2774708081620239,
+            "rmse": 2.6049799929851005,
+            "bias": -0.19448916574315986
+          },
+          "arrivals": {
+            "mae": 1.2715172172494573,
+            "rmse": 2.6027740725479704,
+            "bias": -0.2111176598586608
+          },
+          "mae_delta_vs_four_week": -0.08437087697995205,
+          "mean_rmse": 2.6038770327665355,
+          "mean_bias": -0.20280341280091033
+        },
+        "empty": {
+          "rows": 820771,
+          "mean_mae": 1.4574077300489416,
+          "departures": {
+            "mae": 1.4934567619957333,
+            "rmse": 3.0228376570813587,
+            "bias": 0.2683476877228849
+          },
+          "arrivals": {
+            "mae": 1.4213586981021502,
+            "rmse": 2.832550777072582,
+            "bias": 0.14910858205272848
+          },
+          "mae_delta_vs_four_week": -0.11037036578967552,
+          "mean_rmse": 2.9276942170769704,
+          "mean_bias": 0.2087281348878067
+        },
+        "full": {
+          "rows": 1049339,
+          "mean_mae": 1.571260574514051,
+          "departures": {
+            "mae": 1.5474884665489417,
+            "rmse": 3.197299041480867,
+            "bias": 0.03584351672814982
+          },
+          "arrivals": {
+            "mae": 1.5950326824791607,
+            "rmse": 3.291013035070309,
+            "bias": 0.0824728710168973
+          },
+          "mae_delta_vs_four_week": -0.11662825264176901,
+          "mean_rmse": 3.244156038275588,
+          "mean_bias": 0.059158193872523565
+        },
+        "diagnostics": {
+          "history_nan": {
+            "rows": 66735,
+            "mean_mae": 1.3606877950101146,
+            "departures_mae": 1.352498688843935,
+            "departures_mean_pred": 0.8631153068105192,
+            "departures_mean_target": 1.1848804974900726
+          },
+          "history_zero": {
+            "rows": 2321007,
+            "mean_mae": 0.22229101420202524,
+            "departures_mae": 0.1953341803794646,
+            "departures_mean_pred": 0.009841848818206924,
+            "departures_mean_target": 0.193866283040077
+          },
+          "var_nan": {
+            "rows": 169308,
+            "mean_mae": 1.2180316346540034,
+            "departures_mae": 1.212588891251447,
+            "departures_mean_pred": 1.1313641410919744,
+            "departures_mean_target": 1.4687551680960145
+          },
+          "holiday": {
+            "rows": 148248,
+            "mean_mae": 1.3353805784900976,
+            "departures_mae": 1.3330432788300686,
+            "departures_mean_pred": 2.193850844530786,
+            "departures_mean_target": 2.3066145917651504
+          },
+          "night_0_5": {
+            "rows": 2370422,
+            "mean_mae": 0.3606554022870189,
+            "departures_mae": 0.35166354345344414,
+            "departures_mean_pred": 0.23871614421398385,
+            "departures_mean_target": 0.4174518292523441
+          },
+          "rush_hr": {
+            "rows": 2374728,
+            "mean_mae": 1.8253882128816437,
+            "departures_mae": 1.8335822039408303,
+            "departures_mean_pred": 3.687570113292975,
+            "departures_mean_target": 3.8660886636280027
+          }
+        }
+      }
+    },
+    {
+      "exp_id": "EXP-031-l1",
+      "description": "3-seed stability & ensemble for Track B direct L1 DCN-ResNet (17 features)",
+      "track": "mae_median",
+      "objective": "l1_direct",
+      "feature_count": 17,
+      "model_kwargs": {
+        "arch": "dcn_resnet",
+        "width": 128,
+        "num_blocks": 3,
+        "dropout": 0.1,
+        "calendar_mode": "linear_5flag",
+        "month_harmonics": 1,
+        "head_type": "direct_count"
+      },
+      "seeds": [
+        {
+          "exp_id": "EXP-031-l1-seed42",
+          "reused_from": "EXP-027",
+          "seed": 42,
+          "best_step": 2.0,
+          "checkpoint": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/processed/models/v005-nn-investigation/EXP-027/model.pt",
+          "model_sha256": "64d6742726c17c67ee1c5f637bcfb7f6adf36f8059f1d24c132fad430574cd5f",
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.2789638662817246,
+              "departures": {
+                "mae": 1.2817619802712268,
+                "rmse": 2.6292942145166056,
+                "bias": -0.3129615912108186
+              },
+              "arrivals": {
+                "mae": 1.2761657522922225,
+                "rmse": 2.626249656667484,
+                "bias": -0.3131981516784082
+              },
+              "mae_delta_vs_four_week": -0.0799010234039681,
+              "mean_rmse": 2.627771935592045,
+              "mean_bias": -0.3130798714446134
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.4293755163960837,
+              "departures": {
+                "mae": 1.4599380201882546,
+                "rmse": 3.0265969475077306,
+                "bias": 0.1176323531310813
+              },
+              "arrivals": {
+                "mae": 1.3988130126039129,
+                "rmse": 2.8479082899216834,
+                "bias": 0.017041771277601373
+              },
+              "mae_delta_vs_four_week": -0.13840257944253342,
+              "mean_rmse": 2.937252618714707,
+              "mean_bias": 0.06733706220434134
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.5559106461526797,
+              "departures": {
+                "mae": 1.5320984589036775,
+                "rmse": 3.2166354330806484,
+                "bias": -0.0985079453220177
+              },
+              "arrivals": {
+                "mae": 1.5797228334016817,
+                "rmse": 3.3168509159302957,
+                "bias": -0.031039771986627187
+              },
+              "mae_delta_vs_four_week": -0.1319781810031404,
+              "mean_rmse": 3.2667431745054722,
+              "mean_bias": -0.06477385865432245
+            },
+            "diagnostics": {
+              "history_nan": {
+                "rows": 66735,
+                "mean_mae": 1.1848805708064205,
+                "departures_mae": 1.1849743140344897,
+                "departures_mean_pred": 0.19650701282890207,
+                "departures_mean_target": 1.1848804974900726
+              },
+              "history_zero": {
+                "rows": 2321007,
+                "mean_mae": 0.2218508752111189,
+                "departures_mae": 0.19609734617616695,
+                "departures_mean_pred": 0.006551843144826146,
+                "departures_mean_target": 0.193866283040077
+              },
+              "var_nan": {
+                "rows": 169308,
+                "mean_mae": 1.120697199368252,
+                "departures_mae": 1.1202368571312298,
+                "departures_mean_pred": 0.7810711502283363,
+                "departures_mean_target": 1.4687551680960145
+              },
+              "holiday": {
+                "rows": 148248,
+                "mean_mae": 1.4088258128461455,
+                "departures_mae": 1.3969475436950867,
+                "departures_mean_pred": 1.7458113222970724,
+                "departures_mean_target": 2.3066145917651504
+              },
+              "night_0_5": {
+                "rows": 2370422,
+                "mean_mae": 0.3600028837402144,
+                "departures_mae": 0.35103247190018844,
+                "departures_mean_pred": 0.19695793683018328,
+                "departures_mean_target": 0.4174518292523441
+              },
+              "rush_hr": {
+                "rows": 2374728,
+                "mean_mae": 1.8351611239086223,
+                "departures_mae": 1.8440954557964737,
+                "departures_mean_pred": 3.559658093793918,
+                "departures_mean_target": 3.8660886636280027
+              }
+            }
+          }
+        },
+        {
+          "exp_id": "EXP-031-l1-seed123",
+          "description": "3-seed stability & ensemble for Track B direct L1 DCN-ResNet (17 features) (seed=123)",
+          "track": "mae_median",
+          "objective": "l1_direct",
+          "model_type": "datesafe_twotower",
+          "model_kwargs": {
+            "arch": "dcn_resnet",
+            "width": 128,
+            "num_blocks": 3,
+            "dropout": 0.1,
+            "calendar_mode": "linear_5flag",
+            "month_harmonics": 1,
+            "head_type": "direct_count"
+          },
+          "feature_count": 17,
+          "param_count": 109162,
+          "seed": 123,
+          "epochs": 5,
+          "evals_per_epoch": 2,
+          "batch_size": 16384,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "calendar_weight_decay": 0.1,
+          "best_step": 0.5,
+          "best_val_loss": 1.282333727228866,
+          "fit_seconds": 54.321,
+          "checkpoint": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/processed/models/v005-nn-investigation/EXP-031-l1-seed123/model.pt",
+          "model_sha256": "9890a4c3a87b9d946b770d66e25778b674db7eba3ff494fd531e79b69897776c",
+          "history": [
+            {
+              "epoch": 1,
+              "step": 0.5,
+              "lr": 0.001,
+              "train_loss": 1.2670786147819095,
+              "val_loss": 1.282333727228866,
+              "val_mae": 1.2819263102110847,
+              "val_rmse": 2.614854436940367,
+              "val_bias": -0.29647041720481687
+            },
+            {
+              "epoch": 1,
+              "step": 1.0,
+              "lr": 0.00097577,
+              "train_loss": 1.2506926264602614,
+              "val_loss": 1.2828029434430506,
+              "val_mae": 1.2823905274292622,
+              "val_rmse": 2.6225630563428814,
+              "val_bias": -0.3097212917327079
+            },
+            {
+              "epoch": 2,
+              "step": 1.5,
+              "lr": 0.00090546,
+              "train_loss": 1.2461707145175187,
+              "val_loss": 1.2876489717103774,
+              "val_mae": 1.2874890466880538,
+              "val_rmse": 2.628490471482272,
+              "val_bias": -0.3014540849022665
+            },
+            {
+              "epoch": 2,
+              "step": 2.0,
+              "lr": 0.00079595,
+              "train_loss": 1.2415979010895637,
+              "val_loss": 1.2836019053126513,
+              "val_mae": 1.2833734318826742,
+              "val_rmse": 2.621684797341933,
+              "val_bias": -0.309975568024774
+            },
+            {
+              "epoch": 3,
+              "step": 2.5,
+              "lr": 0.00065796,
+              "train_loss": 1.24061245275342,
+              "val_loss": 1.2844017269566685,
+              "val_mae": 1.2841189023107205,
+              "val_rmse": 2.62938016933763,
+              "val_bias": -0.31791654249457973
+            },
+            {
+              "epoch": 3,
+              "step": 3.0,
+              "lr": 0.000505,
+              "train_loss": 1.2384875866835439,
+              "val_loss": 1.2848788267504887,
+              "val_mae": 1.2845043429136804,
+              "val_rmse": 2.6322340469852534,
+              "val_bias": -0.34036108844888624
+            },
+            {
+              "epoch": 4,
+              "step": 3.5,
+              "lr": 0.00035204,
+              "train_loss": 1.2374655598460285,
+              "val_loss": 1.2836695292299707,
+              "val_mae": 1.2831366595342295,
+              "val_rmse": 2.631117969347271,
+              "val_bias": -0.32322912368007434
+            },
+            {
+              "epoch": 4,
+              "step": 4.0,
+              "lr": 0.00021405,
+              "train_loss": 1.2362397783421513,
+              "val_loss": 1.2852794740686333,
+              "val_mae": 1.2847852066280518,
+              "val_rmse": 2.637851430521654,
+              "val_bias": -0.33645328441505085
+            },
+            {
+              "epoch": 5,
+              "step": 4.5,
+              "lr": 0.00010454,
+              "train_loss": 1.235428231337094,
+              "val_loss": 1.2846199530712215,
+              "val_mae": 1.284161194753009,
+              "val_rmse": 2.636292895845246,
+              "val_bias": -0.3245927671544366
+            },
+            {
+              "epoch": 5,
+              "step": 5.0,
+              "lr": 3.423e-05,
+              "train_loss": 1.2353675186197097,
+              "val_loss": 1.2838595690040058,
+              "val_mae": 1.2834634615235714,
+              "val_rmse": 2.632553208844599,
+              "val_bias": -0.31997285391434654
+            }
+          ],
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.2819263102110847,
+              "departures": {
+                "mae": 1.2843300045872803,
+                "rmse": 2.6173703823193772,
+                "bias": -0.3043848824338786
+              },
+              "arrivals": {
+                "mae": 1.2795226158348891,
+                "rmse": 2.612336068451469,
+                "bias": -0.2885559519757552
+              },
+              "mae_delta_vs_four_week": -0.07693857947460803,
+              "mean_rmse": 2.6148532253854233,
+              "mean_bias": -0.2964704172048169
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.4353334741856911,
+              "departures": {
+                "mae": 1.4646826131746604,
+                "rmse": 3.0194928395846294,
+                "bias": 0.11703263311928232
+              },
+              "arrivals": {
+                "mae": 1.4059843351967218,
+                "rmse": 2.8404227450888273,
+                "bias": 0.03402715087228131
+              },
+              "mae_delta_vs_four_week": -0.13244462165292603,
+              "mean_rmse": 2.9299577923367286,
+              "mean_bias": 0.0755298919957818
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.559535381256288,
+              "departures": {
+                "mae": 1.5343627034082752,
+                "rmse": 3.201749641871863,
+                "bias": -0.08931815402590348
+              },
+              "arrivals": {
+                "mae": 1.5847080591043008,
+                "rmse": 3.3010813250015176,
+                "bias": -0.0044379763631185055
+              },
+              "mae_delta_vs_four_week": -0.12835344589953213,
+              "mean_rmse": 3.2514154834366904,
+              "mean_bias": -0.046878065194510994
+            },
+            "diagnostics": {
+              "history_nan": {
+                "rows": 66735,
+                "mean_mae": 1.241684928424994,
+                "departures_mae": 1.239427335765859,
+                "departures_mean_pred": 0.41613303662382495,
+                "departures_mean_target": 1.1848804974900726
+              },
+              "history_zero": {
+                "rows": 2321007,
+                "mean_mae": 0.22630182144471817,
+                "departures_mae": 0.19970347008193373,
+                "departures_mean_pred": 0.010888891682850984,
+                "departures_mean_target": 0.193866283040077
+              },
+              "var_nan": {
+                "rows": 169308,
+                "mean_mae": 1.1416094543069004,
+                "departures_mae": 1.1402658837677702,
+                "departures_mean_pred": 0.8199662424075519,
+                "departures_mean_target": 1.4687551680960145
+              },
+              "holiday": {
+                "rows": 148248,
+                "mean_mae": 1.3940808631093862,
+                "departures_mae": 1.3817834485479845,
+                "departures_mean_pred": 2.1692373502414948,
+                "departures_mean_target": 2.3066145917651504
+              },
+              "night_0_5": {
+                "rows": 2370422,
+                "mean_mae": 0.3672299502525832,
+                "departures_mae": 0.3581013484089233,
+                "departures_mean_pred": 0.19936936430523633,
+                "departures_mean_target": 0.4174518292523441
+              },
+              "rush_hr": {
+                "rows": 2374728,
+                "mean_mae": 1.8348951454121263,
+                "departures_mae": 1.84288161132751,
+                "departures_mean_pred": 3.575130990101905,
+                "departures_mean_target": 3.8660886636280027
+              }
+            }
+          }
+        },
+        {
+          "exp_id": "EXP-031-l1-seed777",
+          "description": "3-seed stability & ensemble for Track B direct L1 DCN-ResNet (17 features) (seed=777)",
+          "track": "mae_median",
+          "objective": "l1_direct",
+          "model_type": "datesafe_twotower",
+          "model_kwargs": {
+            "arch": "dcn_resnet",
+            "width": 128,
+            "num_blocks": 3,
+            "dropout": 0.1,
+            "calendar_mode": "linear_5flag",
+            "month_harmonics": 1,
+            "head_type": "direct_count"
+          },
+          "feature_count": 17,
+          "param_count": 109162,
+          "seed": 777,
+          "epochs": 5,
+          "evals_per_epoch": 2,
+          "batch_size": 16384,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "calendar_weight_decay": 0.1,
+          "best_step": 2.5,
+          "best_val_loss": 1.2798764258907285,
+          "fit_seconds": 53.969,
+          "checkpoint": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/processed/models/v005-nn-investigation/EXP-031-l1-seed777/model.pt",
+          "model_sha256": "f1a92047afaacf607b90c8a9c199e06193b4054cbad25cff8c433dacdf7e6dc5",
+          "history": [
+            {
+              "epoch": 1,
+              "step": 0.5,
+              "lr": 0.001,
+              "train_loss": 1.2670146153358246,
+              "val_loss": 1.2857917530460374,
+              "val_mae": 1.2838818836234502,
+              "val_rmse": 2.6183187347487524,
+              "val_bias": -0.2895843834088628
+            },
+            {
+              "epoch": 1,
+              "step": 1.0,
+              "lr": 0.00097577,
+              "train_loss": 1.2520122474791973,
+              "val_loss": 1.2844800452648673,
+              "val_mae": 1.2839968666892452,
+              "val_rmse": 2.6254348936140257,
+              "val_bias": -0.3170415662583122
+            },
+            {
+              "epoch": 2,
+              "step": 1.5,
+              "lr": 0.00090546,
+              "train_loss": 1.2436973451948636,
+              "val_loss": 1.2821302369818983,
+              "val_mae": 1.281404087259574,
+              "val_rmse": 2.6259902353732967,
+              "val_bias": -0.31618869367644664
+            },
+            {
+              "epoch": 2,
+              "step": 2.0,
+              "lr": 0.00079595,
+              "train_loss": 1.2412616002921344,
+              "val_loss": 1.2846234404781618,
+              "val_mae": 1.2838722456427072,
+              "val_rmse": 2.6321503754399416,
+              "val_bias": -0.31859838678152114
+            },
+            {
+              "epoch": 3,
+              "step": 2.5,
+              "lr": 0.00065796,
+              "train_loss": 1.2385719686758974,
+              "val_loss": 1.2798764258907285,
+              "val_mae": 1.2792676457831333,
+              "val_rmse": 2.6305556236475343,
+              "val_bias": -0.34394654800236796
+            },
+            {
+              "epoch": 3,
+              "step": 3.0,
+              "lr": 0.000505,
+              "train_loss": 1.2374510217267924,
+              "val_loss": 1.282582056418026,
+              "val_mae": 1.2820247199652008,
+              "val_rmse": 2.634119804631934,
+              "val_bias": -0.3151830402764604
+            },
+            {
+              "epoch": 4,
+              "step": 3.5,
+              "lr": 0.00035204,
+              "train_loss": 1.2360294664351164,
+              "val_loss": 1.2822415747077045,
+              "val_mae": 1.2816169005407716,
+              "val_rmse": 2.6357580774072806,
+              "val_bias": -0.32831582449795
+            },
+            {
+              "epoch": 4,
+              "step": 4.0,
+              "lr": 0.00021405,
+              "train_loss": 1.2352391100185611,
+              "val_loss": 1.281009953871506,
+              "val_mae": 1.2805444755469602,
+              "val_rmse": 2.628488590493367,
+              "val_bias": -0.3098033085677368
+            },
+            {
+              "epoch": 5,
+              "step": 4.5,
+              "lr": 0.00010454,
+              "train_loss": 1.2340398651957913,
+              "val_loss": 1.2805276648219184,
+              "val_mae": 1.2801217177016964,
+              "val_rmse": 2.6288291294388304,
+              "val_bias": -0.3171757272741858
+            },
+            {
+              "epoch": 5,
+              "step": 5.0,
+              "lr": 3.423e-05,
+              "train_loss": 1.234580016724122,
+              "val_loss": 1.2819973340629771,
+              "val_mae": 1.2815731459186959,
+              "val_rmse": 2.632242177343417,
+              "val_bias": -0.31818852304184475
+            }
+          ],
+          "validation": {
+            "all": {
+              "rows": 9494606,
+              "mean_mae": 1.2792676457831333,
+              "departures": {
+                "mae": 1.281883726238634,
+                "rmse": 2.632847476923177,
+                "bias": -0.34389780727113733
+              },
+              "arrivals": {
+                "mae": 1.2766515653276327,
+                "rmse": 2.6282617718720402,
+                "bias": -0.3439952887335986
+              },
+              "mae_delta_vs_four_week": -0.0795972439025594,
+              "mean_rmse": 2.6305546243976083,
+              "mean_bias": -0.34394654800236796
+            },
+            "empty": {
+              "rows": 820771,
+              "mean_mae": 1.4227027679555704,
+              "departures": {
+                "mae": 1.4529448330597778,
+                "rmse": 3.012026125514947,
+                "bias": 0.08400226721787114
+              },
+              "arrivals": {
+                "mae": 1.3924607028513631,
+                "rmse": 2.828218703547654,
+                "bias": -0.015487931914042569
+              },
+              "mae_delta_vs_four_week": -0.14507532788304678,
+              "mean_rmse": 2.9201224145313005,
+              "mean_bias": 0.034257167651914285
+            },
+            "full": {
+              "rows": 1049339,
+              "mean_mae": 1.5497392742000624,
+              "departures": {
+                "mae": 1.52714455213249,
+                "rmse": 3.2068675283295685,
+                "bias": -0.13745165092461722
+              },
+              "arrivals": {
+                "mae": 1.5723339962676346,
+                "rmse": 3.3009824148076676,
+                "bias": -0.07649037716022275
+              },
+              "mae_delta_vs_four_week": -0.1381495529557577,
+              "mean_rmse": 3.253924971568618,
+              "mean_bias": -0.10697101404241999
+            },
+            "diagnostics": {
+              "history_nan": {
+                "rows": 66735,
+                "mean_mae": 1.1898030134884348,
+                "departures_mae": 1.1878657334733476,
+                "departures_mean_pred": 0.14810503289754395,
+                "departures_mean_target": 1.1848804974900726
+              },
+              "history_zero": {
+                "rows": 2321007,
+                "mean_mae": 0.2210929259679868,
+                "departures_mae": 0.19448998231412112,
+                "departures_mean_pred": 0.0032715822661982612,
+                "departures_mean_target": 0.193866283040077
+              },
+              "var_nan": {
+                "rows": 169308,
+                "mean_mae": 1.1264334630759565,
+                "departures_mae": 1.125726451882239,
+                "departures_mean_pred": 0.7197590829993282,
+                "departures_mean_target": 1.4687551680960145
+              },
+              "holiday": {
+                "rows": 148248,
+                "mean_mae": 1.4494645863537339,
+                "departures_mae": 1.4522032833374052,
+                "departures_mean_pred": 1.586799766896497,
+                "departures_mean_target": 2.3066145917651504
+              },
+              "night_0_5": {
+                "rows": 2370422,
+                "mean_mae": 0.35995326675161887,
+                "departures_mae": 0.3502347717171739,
+                "departures_mean_pred": 0.18924933219882145,
+                "departures_mean_target": 0.4174518292523441
+              },
+              "rush_hr": {
+                "rows": 2374728,
+                "mean_mae": 1.834141060712442,
+                "departures_mae": 1.8431225368196709,
+                "departures_mean_pred": 3.5160254743785373,
+                "departures_mean_target": 3.8660886636280027
+              }
+            }
+          }
+        }
+      ],
+      "stability_ddof1": {
+        "mean_mae": {
+          "mean": 1.2800526074253142,
+          "std": 0.0016297674967375182
+        },
+        "mean_rmse": {
+          "mean": 2.6243932617916923,
+          "std": 0.00837824923369157
+        },
+        "mean_bias": {
+          "mean": -0.3178322788839328,
+          "std": 0.02409221412051032
+        },
+        "empty_mae": {
+          "mean": 1.4291372528457817,
+          "std": 0.006318723139009546
+        },
+        "full_mae": {
+          "mean": 1.55506176720301,
+          "std": 0.004952915804619776
+        }
+      },
+      "ensemble_mean": {
+        "all": {
+          "rows": 9494606,
+          "mean_mae": 1.2769251220849354,
+          "departures": {
+            "mae": 1.279516612023987,
+            "rmse": 2.6174144057618736,
+            "bias": -0.32041476036394617
+          },
+          "arrivals": {
+            "mae": 1.274333632145884,
+            "rmse": 2.613168028968211,
+            "bias": -0.3152497974644151
+          },
+          "mae_delta_vs_four_week": -0.08193976760075738,
+          "mean_rmse": 2.6152912173650424,
+          "mean_bias": -0.31783227891418064
+        },
+        "empty": {
+          "rows": 820771,
+          "mean_mae": 1.4260578874381102,
+          "departures": {
+            "mae": 1.455989665794808,
+            "rmse": 3.009299977746595,
+            "bias": 0.10622241781712985
+          },
+          "arrivals": {
+            "mae": 1.3961261090814125,
+            "rmse": 2.829674184760515,
+            "bias": 0.011860329947150706
+          },
+          "mae_delta_vs_four_week": -0.14172020840050692,
+          "mean_rmse": 2.919487081253555,
+          "mean_bias": 0.05904137388214028
+        },
+        "full": {
+          "rows": 1049339,
+          "mean_mae": 1.5512425233731055,
+          "departures": {
+            "mae": 1.5274428766063584,
+            "rmse": 3.1971951240881795,
+            "bias": -0.10842591675405448
+          },
+          "arrivals": {
+            "mae": 1.575042170139853,
+            "rmse": 3.2947142346408342,
+            "bias": -0.03732270797894905
+          },
+          "mae_delta_vs_four_week": -0.13664630378271458,
+          "mean_rmse": 3.245954679364507,
+          "mean_bias": -0.07287431236650177
+        },
+        "diagnostics": {
+          "history_nan": {
+            "rows": 66735,
+            "mean_mae": 1.1957609416920085,
+            "departures_mae": 1.1936091723326843,
+            "departures_mean_pred": 0.2535816970077306,
+            "departures_mean_target": 1.1848804974900726
+          },
+          "history_zero": {
+            "rows": 2321007,
+            "mean_mae": 0.22303056670318414,
+            "departures_mae": 0.19675298177485798,
+            "departures_mean_pred": 0.006904105692195963,
+            "departures_mean_target": 0.193866283040077
+          },
+          "var_nan": {
+            "rows": 169308,
+            "mean_mae": 1.123657587942636,
+            "departures_mae": 1.1224307468391652,
+            "departures_mean_pred": 0.7735988263788466,
+            "departures_mean_target": 1.4687551680960145
+          },
+          "holiday": {
+            "rows": 148248,
+            "mean_mae": 1.3796945533074532,
+            "departures_mae": 1.3753687303479825,
+            "departures_mean_pred": 1.833949480177178,
+            "departures_mean_target": 2.3066145917651504
+          },
+          "night_0_5": {
+            "rows": 2370422,
+            "mean_mae": 0.36189948873187816,
+            "departures_mae": 0.35269212659619764,
+            "departures_mean_pred": 0.19519221114171237,
+            "departures_mean_target": 0.4174518292523441
+          },
+          "rush_hr": {
+            "rows": 2374728,
+            "mean_mae": 1.8290422938216582,
+            "departures_mae": 1.8375978688069987,
+            "departures_mean_pred": 3.5502715194564507,
+            "departures_mean_target": 3.8660886636280027
+          }
+        }
+      },
+      "ensemble_median_of_preds": {
+        "all": {
+          "rows": 9494606,
+          "mean_mae": 1.2771593487321824,
+          "departures": {
+            "mae": 1.279775983022565,
+            "rmse": 2.622451953864375,
+            "bias": -0.32429662267278075
+          },
+          "arrivals": {
+            "mae": 1.2745427144417996,
+            "rmse": 2.6185356825551556,
+            "bias": -0.3201550055421263
+          },
+          "mae_delta_vs_four_week": -0.08170554095351035,
+          "mean_rmse": 2.6204938182097655,
+          "mean_bias": -0.32222581410745355
+        },
+        "empty": {
+          "rows": 820771,
+          "mean_mae": 1.425380945242694,
+          "departures": {
+            "mae": 1.4553319026239542,
+            "rmse": 3.012479117236217,
+            "bias": 0.10294079412735183
+          },
+          "arrivals": {
+            "mae": 1.395429987861434,
+            "rmse": 2.8338068848781637,
+            "bias": 0.0075932296805748326
+          },
+          "mae_delta_vs_four_week": -0.14239715059592317,
+          "mean_rmse": 2.9231430010571904,
+          "mean_bias": 0.055267011903963326
+        },
+        "full": {
+          "rows": 1049339,
+          "mean_mae": 1.551291416764556,
+          "departures": {
+            "mae": 1.5276245290456476,
+            "rmse": 3.2024825415201006,
+            "bias": -0.11308524877578852
+          },
+          "arrivals": {
+            "mae": 1.5749583044834643,
+            "rmse": 3.300025765051463,
+            "bias": -0.04312322307631728
+          },
+          "mae_delta_vs_four_week": -0.13659741039126416,
+          "mean_rmse": 3.2512541532857817,
+          "mean_bias": -0.0781042359260529
+        },
+        "diagnostics": {
+          "history_nan": {
+            "rows": 66735,
+            "mean_mae": 1.1870163157547673,
+            "departures_mae": 1.1870574678366859,
+            "departures_mean_pred": 0.20246364095911798,
+            "departures_mean_target": 1.1848804974900726
+          },
+          "history_zero": {
+            "rows": 2321007,
+            "mean_mae": 0.22202449131650528,
+            "departures_mae": 0.1960138787012878,
+            "departures_mean_pred": 0.0056115946435525334,
+            "departures_mean_target": 0.193866283040077
+          },
+          "var_nan": {
+            "rows": 169308,
+            "mean_mae": 1.1205448705267271,
+            "departures_mae": 1.1197135909554439,
+            "departures_mean_pred": 0.754433593284117,
+            "departures_mean_target": 1.4687551680960145
+          },
+          "holiday": {
+            "rows": 148248,
+            "mean_mae": 1.4062733848214208,
+            "departures_mae": 1.397395858025187,
+            "departures_mean_pred": 1.7636825708305222,
+            "departures_mean_target": 2.3066145917651504
+          },
+          "night_0_5": {
+            "rows": 2370422,
+            "mean_mae": 0.3604394879680215,
+            "departures_mae": 0.3513046104369951,
+            "departures_mean_pred": 0.19387946586735594,
+            "departures_mean_target": 0.4174518292523441
+          },
+          "rush_hr": {
+            "rows": 2374728,
+            "mean_mae": 1.8305982999522155,
+            "departures_mae": 1.8392774663118137,
+            "departures_mean_pred": 3.542510786378483,
+            "departures_mean_target": 3.8660886636280027
+          }
+        }
+      }
+    }
+  ]
+}

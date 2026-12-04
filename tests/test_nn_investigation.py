@@ -10,6 +10,7 @@ import torch
 
 from citibike_spark.model_grid import FEATURES, score
 from citibike_spark.nn_eval import (
+    DevelopmentData,
     _read_labeled_split,
     nb_exact_median,
     poisson_exact_median,
@@ -21,16 +22,19 @@ from citibike_spark.nn_models import (
     BasicStandardizedMLP,
     DateSafeFeatureFrontend,
     DateSafeTwoTowerModel,
+    JointSAEPoissonModel,
     NormalizedMLP,
     RichFeatureFrontend,
     build_model,
     fit_feature_stats,
+    joint_sae_loss_fn,
     l1_loss_fn,
     nb_loss_fn,
     poisson_loss_fn,
     smooth_l1_loss_fn,
     zinb_loss_fn,
 )
+from citibike_spark.nn_train import summarize_multiseed_ensemble
 
 
 def _exact_poisson_median(lam: float) -> int:
@@ -419,6 +423,89 @@ class Branch3LossAndHeadTests(unittest.TestCase):
                     pred = rebuilt.predict_mean(raw)
                     self.assertTrue((pred >= 0).all())
                     self.assertTrue(torch.allclose(model.predict_mean(raw), pred))
+
+
+class Branch4SAEAndEnsembleTests(unittest.TestCase):
+    def test_joint_sae_loss_grads_and_19_feature_support(self):
+        x, y = Branch1ModelTests()._synthetic_batch()
+        stats = fit_feature_stats(x, y, FEATURES)
+        kwargs = {"latent_dim": 8, "width": 32, "dropout": 0.0, "month_harmonics": 1}
+        model = build_model("joint_sae_poisson", FEATURES, stats, kwargs)
+        self.assertIsInstance(model, JointSAEPoissonModel)
+
+        raw = torch.tensor(x)
+        targets = torch.tensor(y)
+        model.train()
+        train_loss = joint_sae_loss_fn(model, raw, targets)
+        model.eval()
+        eval_loss = joint_sae_loss_fn(model, raw, targets)
+        self.assertNotEqual(float(train_loss.detach()), float(eval_loss.detach()))
+
+        model.train()
+        train_loss.backward()
+        for param in model.parameters():
+            if param.grad is not None:
+                self.assertTrue(torch.isfinite(param.grad).all())
+
+        # Check 19-feature extra columns
+        feats19 = (*FEATURES, "departure_weeks_observed", "arrival_weeks_observed")
+        extra = np.full((len(x), 2), 4.0, dtype=np.float32)
+        x19 = np.hstack((x, extra))
+        stats19 = fit_feature_stats(x19, y, feats19)
+        m19 = build_model(
+            "datesafe_twotower",
+            feats19,
+            stats19,
+            {"arch": "dcn_resnet", "width": 32, "num_blocks": 1, "calendar_mode": "linear_5flag"},
+        )
+        self.assertEqual(m19.frontend.cont_dim, 10)
+        self.assertTrue(torch.isfinite(poisson_loss_fn(m19, torch.tensor(x19), targets)))
+
+    def test_multiseed_ensemble_summary(self):
+        x, y = Branch1ModelTests()._synthetic_batch()
+        slices = {"empty": np.zeros(len(x), dtype=bool), "full": np.zeros(len(x), dtype=bool)}
+        slices["empty"][0] = True
+        slices["full"][1] = True
+        baseline = score_extended(y, np.ones_like(y), x, FEATURES, slices)
+        data = DevelopmentData(
+            dataset=Path("."),
+            manifest_sha256="abc",
+            feature_names=FEATURES,
+            x_train=x,
+            y_train=y,
+            x_valid=x,
+            y_valid=y,
+            slices=slices,
+            baseline_metrics=baseline,
+            fallback_mean=y.mean(axis=0),
+        )
+        p1 = np.full_like(y, 1.0)
+        p2 = np.full_like(y, 2.0)
+        p3 = np.full_like(y, 6.0)
+        records = [
+            {"validation": score_extended(y, p, x, FEATURES, slices, baseline=baseline)}
+            for p in (p1, p2, p3)
+        ]
+        summary = summarize_multiseed_ensemble(
+            [p1, p2, p3],
+            records,
+            data,
+            include_poisson_median=True,
+            include_median_ensemble=True,
+            device="cpu",
+        )
+        self.assertAlmostEqual(
+            summary["ensemble_mean"]["all"]["mean_mae"],
+            float(np.abs(3.0 - y).mean()),
+            places=5,
+        )
+        self.assertAlmostEqual(
+            summary["ensemble_median_of_preds"]["all"]["mean_mae"],
+            float(np.abs(2.0 - y).mean()),
+            places=5,
+        )
+        self.assertIn("ensemble_poisson_exact_median", summary)
+        self.assertGreater(summary["stability_ddof1"]["mean_mae"]["std"], 0.0)
 
 
 if __name__ == "__main__":
