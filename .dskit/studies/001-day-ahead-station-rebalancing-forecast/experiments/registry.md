@@ -26,3 +26,6 @@ ones. Create records with `dskit experiment "<title>"`.
 | EXP-017 | Completed | Verify the uncompressed Poisson fit at double precision | Full-data penalized gradient and validation MAE | All final gradient magnitudes below 0.001. Full 24-cell table verified. | [EXP-017.md](EXP-017.md) |
 
 Allowed statuses: `Planned`, `Running`, `Completed`, `Failed`, `Abandoned`.
+| EXP-018 | Completed | Neural log-link Poisson with cosine LR and best-val checkpointing (64-32) | Mean validation MAE | `1.36001` MAE (`+0.00114` vs baseline), `2.59939` RMSE, `+0.02985` bias at epoch 4 | [EXP-018.md](EXP-018.md) |
+| EXP-019 | Completed | Neural feature engineering: missingness flags, log1p scaling, zero flags, calendar embeddings (64-32) | Mean validation MAE | **`1.35149` MAE (`-0.00737` vs baseline)**, beats XGBoost (`1.35515`), `2.59502` RMSE, `+0.00582` bias at epoch 1 | [EXP-019.md](EXP-019.md) |
+| EXP-020 | Completed | Neural feature-engineered wider normalized MLP (256-128-64) | Mean validation MAE | `1.36966` MAE (`+0.01080` vs baseline), `2.62608` RMSE; overfit 956 train calendar dates | [EXP-020.md](EXP-020.md) |
