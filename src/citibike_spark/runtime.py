@@ -2,6 +2,7 @@
 
 import json
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -13,14 +14,20 @@ ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "data" / "interim" / "spark_eda"
 
 
-def session(threads=12, memory="28g"):
-    """Start local Spark with explicit memory, time and shuffle settings."""
+def session(threads=12, memory="28g", gpu=False):
+    """Start local Spark with explicit memory, time and shuffle settings.
+
+    With ``gpu=True`` the driver advertises the local NVIDIA GPU so
+    TorchDistributor and xgboost.spark can train on it in local mode.
+    """
     os.environ["TZ"] = "UTC"
     time.tzset()
     java = list((ROOT / "data/tools").glob("jdk*/bin/java"))
     if "JAVA_HOME" not in os.environ and java:
         os.environ["JAVA_HOME"] = str(java[0].parent.parent)
     os.environ.setdefault("SPARK_LOCAL_IP", "127.0.0.1")
+    # Python UDF workers must use this interpreter (and its packages), not PATH python3.
+    os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     scratch = Path(
         os.environ.get(
@@ -28,9 +35,16 @@ def session(threads=12, memory="28g"):
         )
     )
     scratch.mkdir(parents=True, exist_ok=True)
+    builder = SparkSession.builder.master(f"local[{threads}]")
+    if gpu:
+        discovery = Path(__file__).with_name("gpu_discovery.sh")
+        builder = (
+            builder.config("spark.driver.resource.gpu.amount", "1")
+            .config("spark.driver.resource.gpu.discoveryScript", str(discovery))
+            .config("spark.sql.execution.arrow.pyspark.enabled", "true")
+        )
     spark = (
-        SparkSession.builder.master(f"local[{threads}]")
-        .appName("CitiBike expanded-data exploration")
+        builder.appName("CitiBike expanded-data exploration")
         .config("spark.driver.memory", memory)
         .config("spark.sql.session.timeZone", "UTC")
         .config("spark.sql.shuffle.partitions", "192")

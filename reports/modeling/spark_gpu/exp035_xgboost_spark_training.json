@@ -1,0 +1,42 @@
+{
+  "experiment": "EXP-035",
+  "launcher": "xgboost.spark.SparkXGBRegressor(num_workers=1, device='cuda')",
+  "dataset_manifest_sha256": "d28b6d991a2d52fa9ff0732696ff3d03f65c8723975446b68634ce690659cb38",
+  "params": {
+    "objective": "count:poisson",
+    "tree_method": "hist",
+    "device": "cuda",
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "n_estimators": 100,
+    "max_bin": 256,
+    "random_state": 42
+  },
+  "runs": [
+    {
+      "target": "departures",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-035-xgboost-departures",
+      "rounds": 100,
+      "booster_device": "cuda:0",
+      "fit_seconds": 43.2
+    },
+    {
+      "target": "arrivals",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-035-xgboost-arrivals",
+      "rounds": 100,
+      "booster_device": "cuda:0",
+      "fit_seconds": 38.9
+    }
+  ],
+  "runtime": {
+    "python": "3.14.8",
+    "pyspark": "4.3.0",
+    "torch": "2.15.0",
+    "xgboost": "3.4.1",
+    "java_home": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/tools/jdk-21.0.13.1+2-jre",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 615.78.08, 16303 MiB",
+    "spark_master": "local[12]",
+    "spark_driver_memory": "28g",
+    "spark_driver_gpu": "1"
+  }
+}

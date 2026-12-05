@@ -33,6 +33,7 @@ evidence.
 | W-022 | Done | W-021 | Modeling and Evaluation | Compare three 64-neuron hidden layers with the earlier network | EXP-013 and reports/modeling/v005_nn_64_64_64.json. |
 | W-023 | Done | W-021, W-022 | Modeling and Evaluation | Fill the missing full-data grid combinations | EXP-016, EXP-017, and reports/modeling/v005_missing_grid.json. |
 | W-024 | Done | W-023 | Modeling and Evaluation | Investigate and improve neural network optimization, features, architectures, losses, and ensembles on v005 | EXP-018–EXP-031 across branches exp/nn-*; reports/modeling/nn_investigation/branch{1..4}_*.json; history/041-08-evaluation.md. |
-| W-025 | Proposed | W-024 | Modeling and Evaluation | Migrate full-scale modeling, feature reduction, and evaluation pipelines to Apache Spark under the 2026-12-05 big-data principle | .dskit/memory/principles.md (2026-12-05 owner decision; prior standalone runs EXP-010–EXP-031 remain prior evidence) |
+| W-025 | Done | W-024 | Modeling and Evaluation | Migrate full-scale modeling and evaluation to Apache Spark with GPU training | EXP-032–EXP-035; src/citibike_spark/spark_gpu.py; reports/modeling/spark_gpu/. Spark prep and statistics, TorchDistributor (GPU) networks, xgboost.spark (GPU), Spark GPU scoring. Feature reductions (PCA/SVD/ICA/AE) not migrated: EXP-010/016/017 showed no gain and none is shortlisted. |
+| W-026 | Proposed | W-025 | Modeling and Evaluation | Stabilize Track A training (spread across seeds and row orders) on the Spark GPU path, then write a new test pre-registration | EXP-034 (Track A ensemble 1.35217 vs prior 1.34738; best checkpoints at step 0.5–1.0); EXP-036 blocked |
 
 Allowed statuses: `Proposed`, `Ready`, `In progress`, `Blocked`, `Done`, `Abandoned`.

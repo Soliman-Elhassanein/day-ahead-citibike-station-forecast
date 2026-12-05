@@ -93,17 +93,18 @@ def _predict_chunks(
     return np.concatenate(chunks)
 
 
-def fit_and_eval_nn(
+def train_checkpoint(
     exp_id: str,
-    description: str,
     model_type: str,
     model_kwargs: dict,
     loss_fn: Callable[[nn.Module, torch.Tensor, torch.Tensor], torch.Tensor],
     objective_name: str,
-    data: DevelopmentData,
+    feature_names: tuple[str, ...],
     stats: dict,
     x_train_dev: torch.Tensor,
     y_train_dev: torch.Tensor,
+    x_valid,
+    y_valid,
     models_dir: Path,
     *,
     epochs: int,
@@ -112,18 +113,19 @@ def fit_and_eval_nn(
     weight_decay: float = 1e-4,
     calendar_weight_decay: float = 1e-2,
     evals_per_epoch: int = 1,
-    track_name: str = "mean_calibrated",
-    decode_median_fn: Callable[[nn.Module, torch.Tensor], torch.Tensor] | None = None,
     seed: int = DEFAULT_SEED,
     device: str = "cuda",
 ) -> dict:
-    """Train one neural model, checkpoint best val loss, reload, and score validation."""
+    """Train one model and keep the checkpoint with the lowest validation loss.
+
+    Validation inputs may be host arrays or tensors already on ``device``.
+    """
     exp_dir = models_dir / exp_id
     exp_dir.mkdir(parents=True, exist_ok=True)
     ckpt_path = exp_dir / "model.pt"
 
     torch.manual_seed(seed)
-    model = build_model(model_type, data.feature_names, stats, model_kwargs).to(device)
+    model = build_model(model_type, feature_names, stats, model_kwargs).to(device)
     param_count = sum(p.numel() for p in model.parameters() if p.requires_grad)
     if hasattr(model, "param_groups"):
         groups = model.param_groups(lr, station_wd=weight_decay, calendar_wd=calendar_weight_decay)
@@ -161,7 +163,7 @@ def fit_and_eval_nn(
             scheduler.step()
 
             val_loss, val_mae, val_rmse, val_bias = _eval_epoch(
-                model, loss_fn, lambda m, x: m.predict_mean(x), data.x_valid, data.y_valid, device
+                model, loss_fn, lambda m, x: m.predict_mean(x), x_valid, y_valid, device
             )
             step_progress = (epoch - 1) + sub_idx / evals_per_epoch
             history.append(
@@ -189,7 +191,7 @@ def fit_and_eval_nn(
                     {
                         "model": model.state_dict(),
                         "model_type": model_type,
-                        "feature_names": data.feature_names,
+                        "feature_names": feature_names,
                         "stats": stats,
                         "model_kwargs": model_kwargs,
                         "objective": objective_name,
@@ -203,6 +205,70 @@ def fit_and_eval_nn(
     del optimizer, scheduler, model, order, chunks
     if device == "cuda":
         torch.cuda.empty_cache()
+
+    return {
+        "param_count": param_count,
+        "best_step": round(best_step, 4),
+        "best_val_loss": best_val_loss,
+        "fit_seconds": round(train_seconds, 3),
+        "checkpoint_path": ckpt_path,
+        "history": history,
+    }
+
+
+def fit_and_eval_nn(
+    exp_id: str,
+    description: str,
+    model_type: str,
+    model_kwargs: dict,
+    loss_fn: Callable[[nn.Module, torch.Tensor, torch.Tensor], torch.Tensor],
+    objective_name: str,
+    data: DevelopmentData,
+    stats: dict,
+    x_train_dev: torch.Tensor,
+    y_train_dev: torch.Tensor,
+    models_dir: Path,
+    *,
+    epochs: int,
+    batch_size: int,
+    lr: float,
+    weight_decay: float = 1e-4,
+    calendar_weight_decay: float = 1e-2,
+    evals_per_epoch: int = 1,
+    track_name: str = "mean_calibrated",
+    decode_median_fn: Callable[[nn.Module, torch.Tensor], torch.Tensor] | None = None,
+    seed: int = DEFAULT_SEED,
+    device: str = "cuda",
+) -> dict:
+    """Train one neural model, checkpoint best val loss, reload, and score validation."""
+    trained = train_checkpoint(
+        exp_id,
+        model_type,
+        model_kwargs,
+        loss_fn,
+        objective_name,
+        data.feature_names,
+        stats,
+        x_train_dev,
+        y_train_dev,
+        data.x_valid,
+        data.y_valid,
+        models_dir,
+        epochs=epochs,
+        batch_size=batch_size,
+        lr=lr,
+        weight_decay=weight_decay,
+        calendar_weight_decay=calendar_weight_decay,
+        evals_per_epoch=evals_per_epoch,
+        seed=seed,
+        device=device,
+    )
+    ckpt_path = trained["checkpoint_path"]
+    param_count = trained["param_count"]
+    best_step = trained["best_step"]
+    best_val_loss = trained["best_val_loss"]
+    train_seconds = trained["fit_seconds"]
+    history = trained["history"]
 
     ckpt = torch.load(ckpt_path, map_location=device, weights_only=True)
     restored = build_model(

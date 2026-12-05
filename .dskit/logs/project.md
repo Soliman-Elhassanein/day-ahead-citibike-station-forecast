@@ -593,3 +593,18 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Whole-project big-data Spark principle updated (2026-12-05) in .dskit/memory/principles.md so Apache Spark is required across full-scale data processing, feature reduction, modeling, and evaluation. Prior standalone runs (EXP-010..031, best Track A EXP-031-trackA 1.34738 MAE, best Track B EXP-025 nb_exact_median 1.26938 MAE) remain preserved as prior evidence; W-025 added as Proposed for migrating full-scale modeling and evaluation to Spark. The 9.67M-row v005 test split remains strictly sealed.
+
+## 2026-12-05T09:44:21+00:00 — iteration — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Evaluate the Spark pipeline with GPU training (EXP-032..036), date-clustered uncertainty, and the test-unseal decision
+
+## 2026-12-05T09:44:44+00:00 — decision — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Owner delegated decisions; GPU training is the priority. Spark pipeline built: Spark prep (v006), TorchDistributor GPU NN training, xgboost.spark GPU, Spark GPU scoring (EXP-032..035). Spark MLlib rejected as CPU-only. CHK-005 passed: only median forecasts beat four-week with a 204-date CI below 0. Track A did not reproduce (1.35217), so the pre-registered test unseal (EXP-036) is blocked; W-026 opened.
+
+## 2026-12-05T09:45:17+00:00 — handoff — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Spark pipeline with GPU training is in place (src/citibike_spark/spark_gpu.py): Spark builds v006 and train statistics, TorchDistributor trains the networks on the RTX 5070 Ti, xgboost.spark trains on cuda, and Spark predict_batch_udf scores on the GPU (EXP-032..035). Validation: NB median 1.26967 MAE (clearly beats four-week, 204-date CI of the gap [-0.109, -0.071]); Spark Track A ensemble 1.35217 did not reproduce 1.34738; no mean model beats four-week with a CI below 0. CHK-005 passed. Test stays sealed: the pre-registered Track A unseal condition failed (EXP-036 blocked).

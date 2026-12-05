@@ -1,0 +1,184 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 09:15:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/05 09:15:52 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+Started local training with 1 processes
+Finished local training with 1 processes
+[EXP-034-trackA-seed42] step  0.50/5 lr=0.00100 train_loss=1.51996 val_loss=1.54492 val_mae=1.35623 val_bias=+0.06143
+[EXP-034-trackA-seed42] step  1.00/5 lr=0.00098 train_loss=1.51042 val_loss=1.54598 val_mae=1.35237 val_bias=+0.01822
+[EXP-034-trackA-seed42] step  1.50/5 lr=0.00091 train_loss=1.50819 val_loss=1.54882 val_mae=1.35299 val_bias=-0.00467
+[EXP-034-trackA-seed42] step  2.00/5 lr=0.00080 train_loss=1.50568 val_loss=1.55204 val_mae=1.35916 val_bias=+0.00073
+[EXP-034-trackA-seed42] step  2.50/5 lr=0.00066 train_loss=1.50453 val_loss=1.55150 val_mae=1.35998 val_bias=+0.03122
+[EXP-034-trackA-seed42] step  3.00/5 lr=0.00051 train_loss=1.50444 val_loss=1.55164 val_mae=1.35761 val_bias=+0.00692
+[EXP-034-trackA-seed42] step  3.50/5 lr=0.00035 train_loss=1.50315 val_loss=1.55157 val_mae=1.35549 val_bias=+0.00310
+[EXP-034-trackA-seed42] step  4.00/5 lr=0.00021 train_loss=1.50316 val_loss=1.55345 val_mae=1.36086 val_bias=+0.02968
+[EXP-034-trackA-seed42] step  4.50/5 lr=0.00010 train_loss=1.50243 val_loss=1.55171 val_mae=1.35824 val_bias=+0.01547
+[EXP-034-trackA-seed42] step  5.00/5 lr=0.00003 train_loss=1.50239 val_loss=1.55256 val_mae=1.35989 val_bias=+0.02404
+[EXP-034-trackA-seed123] step  0.50/5 lr=0.00100 train_loss=1.51931 val_loss=1.54662 val_mae=1.35142 val_bias=-0.00822
+[EXP-034-trackA-seed123] step  1.00/5 lr=0.00098 train_loss=1.51229 val_loss=1.54586 val_mae=1.35638 val_bias=+0.04092
+[EXP-034-trackA-seed123] step  1.50/5 lr=0.00091 train_loss=1.50911 val_loss=1.54924 val_mae=1.35813 val_bias=+0.03810
+[EXP-034-trackA-seed123] step  2.00/5 lr=0.00080 train_loss=1.50697 val_loss=1.54775 val_mae=1.35408 val_bias=+0.00905
+[EXP-034-trackA-seed123] step  2.50/5 lr=0.00066 train_loss=1.50562 val_loss=1.54968 val_mae=1.35936 val_bias=+0.04546
+[EXP-034-trackA-seed123] step  3.00/5 lr=0.00051 train_loss=1.50435 val_loss=1.55129 val_mae=1.35682 val_bias=-0.00982
+[EXP-034-trackA-seed123] step  3.50/5 lr=0.00035 train_loss=1.50365 val_loss=1.55428 val_mae=1.36079 val_bias=+0.02905
+[EXP-034-trackA-seed123] step  4.00/5 lr=0.00021 train_loss=1.50328 val_loss=1.55210 val_mae=1.35886 val_bias=+0.02091
+[EXP-034-trackA-seed123] step  4.50/5 lr=0.00010 train_loss=1.50283 val_loss=1.55198 val_mae=1.36107 val_bias=+0.03823
+[EXP-034-trackA-seed123] step  5.00/5 lr=0.00003 train_loss=1.50247 val_loss=1.55156 val_mae=1.35878 val_bias=+0.02280
+[EXP-034-trackA-seed777] step  0.50/5 lr=0.00100 train_loss=1.52007 val_loss=1.54645 val_mae=1.34934 val_bias=-0.01039
+[EXP-034-trackA-seed777] step  1.00/5 lr=0.00098 train_loss=1.51239 val_loss=1.54470 val_mae=1.34961 val_bias=-0.01136
+[EXP-034-trackA-seed777] step  1.50/5 lr=0.00091 train_loss=1.50940 val_loss=1.54561 val_mae=1.34841 val_bias=-0.02016
+[EXP-034-trackA-seed777] step  2.00/5 lr=0.00080 train_loss=1.50675 val_loss=1.54971 val_mae=1.35680 val_bias=+0.01094
+[EXP-034-trackA-seed777] step  2.50/5 lr=0.00066 train_loss=1.50573 val_loss=1.54975 val_mae=1.35504 val_bias=+0.01895
+[EXP-034-trackA-seed777] step  3.00/5 lr=0.00051 train_loss=1.50472 val_loss=1.55091 val_mae=1.35933 val_bias=+0.02978
+[EXP-034-trackA-seed777] step  3.50/5 lr=0.00035 train_loss=1.50403 val_loss=1.55094 val_mae=1.36132 val_bias=+0.05169
+[EXP-034-trackA-seed777] step  4.00/5 lr=0.00021 train_loss=1.50342 val_loss=1.55027 val_mae=1.35841 val_bias=+0.03650
+[EXP-034-trackA-seed777] step  4.50/5 lr=0.00010 train_loss=1.50251 val_loss=1.54990 val_mae=1.35549 val_bias=+0.01510
+[EXP-034-trackA-seed777] step  5.00/5 lr=0.00003 train_loss=1.50324 val_loss=1.55038 val_mae=1.35661 val_bias=+0.01857
+[EXP-034-nb-seed42] step  0.50/5 lr=0.00100 train_loss=1.41096 val_loss=1.43216 val_mae=1.35503 val_bias=+0.04515
+[EXP-034-nb-seed42] step  1.00/5 lr=0.00098 train_loss=1.40561 val_loss=1.43114 val_mae=1.35067 val_bias=+0.02930
+[EXP-034-nb-seed42] step  1.50/5 lr=0.00091 train_loss=1.40361 val_loss=1.43341 val_mae=1.35892 val_bias=+0.04264
+[EXP-034-nb-seed42] step  2.00/5 lr=0.00080 train_loss=1.40167 val_loss=1.43399 val_mae=1.35770 val_bias=+0.00100
+[EXP-034-nb-seed42] step  2.50/5 lr=0.00066 train_loss=1.40090 val_loss=1.43453 val_mae=1.35976 val_bias=+0.02302
+[EXP-034-nb-seed42] step  3.00/5 lr=0.00051 train_loss=1.40115 val_loss=1.43512 val_mae=1.35535 val_bias=-0.00749
+[EXP-034-nb-seed42] step  3.50/5 lr=0.00035 train_loss=1.40017 val_loss=1.43493 val_mae=1.36034 val_bias=+0.03805
+[EXP-034-nb-seed42] step  4.00/5 lr=0.00021 train_loss=1.40031 val_loss=1.43530 val_mae=1.35799 val_bias=+0.01539
+[EXP-034-nb-seed42] step  4.50/5 lr=0.00010 train_loss=1.39983 val_loss=1.43511 val_mae=1.35898 val_bias=+0.02336
+[EXP-034-nb-seed42] step  5.00/5 lr=0.00003 train_loss=1.39980 val_loss=1.43534 val_mae=1.35935 val_bias=+0.02324
+{
+  "experiment": "EXP-034",
+  "launcher": "pyspark.ml.torch.distributor.TorchDistributor(num_processes=1, local_mode=True, use_gpu=True)",
+  "dataset_manifest_sha256": "d28b6d991a2d52fa9ff0732696ff3d03f65c8723975446b68634ce690659cb38",
+  "model_type": "datesafe_twotower",
+  "base_kwargs": {
+    "arch": "dcn_resnet",
+    "width": 128,
+    "num_blocks": 3,
+    "dropout": 0.1,
+    "calendar_mode": "linear_5flag",
+    "month_harmonics": 1
+  },
+  "training": {
+    "epochs": 5,
+    "batch_size": 16384,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "calendar_weight_decay": 0.1,
+    "evals_per_epoch": 2
+  },
+  "gpu_load_seconds": 2.4,
+  "runs": [
+    {
+      "exp_id": "EXP-034-trackA-seed42",
+      "head_type": "poisson",
+      "loss": "poisson",
+      "seed": 42,
+      "param_count": 109162,
+      "best_step": 0.5,
+      "best_val_loss": 1.5449176036276102,
+      "fit_seconds": 58.543,
+      "history": [
+        {
+          "epoch": 1,
+          "step": 0.5,
+          "lr": 0.001,
+          "train_loss": 1.5199605319263436,
+          "val_loss": 1.5449176036276102,
+          "val_mae": 1.3562258439438697,
+          "val_rmse": 2.593914798141887,
+          "val_bias": 0.06143408168828863
+        },
+        {
+          "epoch": 1,
+          "step": 1.0,
+          "lr": 0.00097577,
+          "train_loss": 1.510424467695533,
+          "val_loss": 1.5459804112731999,
+          "val_mae": 1.3523703580324689,
+          "val_rmse": 2.591658679525592,
+          "val_bias": 0.0182200047097629
+        },
+        {
+          "epoch": 2,
+          "step": 1.5,
+          "lr": 0.00090546,
+          "train_loss": 1.5081896076509125,
+          "val_loss": 1.5488175306733571,
+          "val_mae": 1.352988475562649,
+          "val_rmse": 2.59509677380629,
+          "val_bias": -0.004674806451563475
+        },
+        {
+          "epoch": 2,
+          "step": 2.0,
+          "lr": 0.00079595,
+          "train_loss": 1.5056761235549465,
+          "val_loss": 1.552039773127144,
+          "val_mae": 1.3591567519604373,
+          "val_rmse": 2.598112585905645,
+          "val_bias": 0.000729898375480666
+        },
+        {
+          "epoch": 3,
+          "step": 2.5,
+          "lr": 0.00065796,
+          "train_loss": 1.5045286074954949,
+          "val_loss": 1.5514979523632295,
+          "val_mae": 1.3599766050588964,
+          "val_rmse": 2.601663294047815,
+          "val_bias": 0.031222566786538453
+        },
+        {
+          "epoch": 3,
+          "step": 3.0,
+          "lr": 0.000505,
+          "train_loss": 1.5044399886491107,
+          "val_loss": 1.551636440329773,
+          "val_mae": 1.3576066783701706,
+          "val_rmse": 2.600115529503216,
+          "val_bias": 0.00692123378942977
+        },
+        {
+          "epoch": 4,
+          "step": 3.5,
+          "lr": 0.00035204,
+          "train_loss": 1.503148371460758,
+          "val_loss": 1.5515653343870661,
+          "val_mae": 1.3554937895890744,
+          "val_rmse": 2.600377175083772,
+          "val_bias": 0.0031029167439195976
+        },
+        {
+          "epoch": 4,
+          "step": 4.0,
+          "lr": 0.00021405,
+          "train_loss": 1.5031587146798926,
+          "val_loss": 1.5534499172734113,
+          "val_mae": 1.360860406845389,
+          "val_rmse": 2.607151772365871,
+          "val_bias": 0.029676737974476862
+        },
+        {
+          "epoch": 5,
+          "step": 4.5,
+          "lr": 0.00010454,
+          "train_loss": 1.502428857014548,
+          "val_loss": 1.5517067517423768,
+          "val_mae": 1.3582397194367846,
+          "val_rmse": 2.6010987157287873,
+          "val_bias": 0.015465536688124747
+        },
+        {
+          "epoch": 5,
+          "step": 5.0,
+          "lr": 3.423e-05,
+          "train_loss": 1.5023886968399853,
+          "val_loss": 1.5525570239589743,
+          "val_mae": 1.3598871634512384,
+          "val_rmse": 2.6047218858032033,
+          "val_bias": 0.024043288978873915
+        }
+      ],
+      "objective": "poisson_nll_log_link",
+

@@ -183,6 +183,34 @@ PYTHONPATH=src .venv/bin/python -m citibike_spark.nn_train \
 
 Pass `--suite branch1`, `branch2`, `branch3`, or `branch4`. Reports land under `reports/modeling/nn_investigation/`.
 
+### Spark pipeline with GPU training
+
+The current pipeline runs every full-scale stage through Spark and trains
+on the local NVIDIA GPU. Run the four stages in order:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_gpu prepare    # Spark: dataset v006 + train statistics
+PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_gpu train-nn   # TorchDistributor, GPU
+PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_gpu train-xgb  # xgboost.spark, device=cuda
+PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_gpu score --split validation
+```
+
+- **`prepare`** rebuilds the v005 rows from v003 and keeps the New York
+  date only as a grouping key, never as a model input. It also computes
+  the normalization statistics in Spark, then writes shuffled Parquet
+  shards to `data/processed/training_data/v006`.
+- **`train-nn`** passes the GPU to PyTorch through
+  `spark.driver.resource.gpu.discoveryScript`
+  (`src/citibike_spark/gpu_discovery.sh`). The training process streams
+  the shards into GPU memory.
+- **`score`** uses Spark `predict_batch_udf` with the models on the GPU.
+  It writes per-row predictions to `data/processed/predictions/v006` and
+  writes metrics with 95% intervals to `reports/modeling/spark_gpu/`. The
+  intervals come from resampling whole forecast dates.
+- **Test split:** `score --split test` refuses to run unless
+  `reports/modeling/spark_gpu/test_preregistration.json` lists the same
+  candidates and you pass `--unseal-test`.
+
 ## Data sources
 
 - Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>

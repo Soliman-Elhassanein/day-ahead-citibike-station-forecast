@@ -1,0 +1,164 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 09:15:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/05 09:15:02 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/05 09:15:05 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+{
+  "purpose": "Spark GPU pipeline export: v005 rows plus forecast_date_ny as a grouping key",
+  "source": "data/processed/training_data/v003",
+  "source_manifest_sha256": "15ad3c62da3034b6ebc333dca53c9ea81097a61666f16a6cbe3f430ed3778495",
+  "matches_manifest": "data/processed/training_data/v005",
+  "matches_manifest_sha256": "753092c821aab4dfbb37218a7ae4b142d85b1a32e59a46c54da7ffdfee90260a",
+  "features": [
+    "target_hour_ny",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "days_since_previous_holiday",
+    "days_until_next_holiday",
+    "days_until_next_summer_break",
+    "days_since_previous_small_break",
+    "days_until_next_small_break",
+    "days_since_previous_medium_break",
+    "days_until_next_medium_break",
+    "days_since_previous_large_break",
+    "days_until_next_large_break",
+    "departures_mean_4w",
+    "departures_variance_4w",
+    "arrivals_mean_4w",
+    "arrivals_variance_4w"
+  ],
+  "targets": [
+    "departures",
+    "arrivals"
+  ],
+  "non_input_keys": [
+    "forecast_date_ny",
+    "station_id",
+    "was_empty",
+    "was_full"
+  ],
+  "missing_inputs": "float32 NaN",
+  "shuffle": "rows hashed by xxhash64(station_id, forecast_date_ny, target_hour_ny, 42)",
+  "splits": [
+    {
+      "split": "train",
+      "shards": 64,
+      "rows": 44618527,
+      "dates": 956,
+      "first_date": "2023-01-01",
+      "last_date": "2026-09-27",
+      "departures": 108038669,
+      "arrivals": 107767128
+    },
+    {
+      "split": "validation",
+      "shards": 16,
+      "rows": 9494606,
+      "dates": 204,
+      "first_date": "2023-01-05",
+      "last_date": "2026-09-13",
+      "departures": 23074882,
+      "arrivals": 23019734
+    },
+    {
+      "split": "test",
+      "shards": 16,
+      "rows": 9674736,
+      "dates": 206,
+      "first_date": "2023-01-02",
+      "last_date": "2026-09-26",
+      "departures": 23147738,
+      "arrivals": 23097121
+    }
+  ],
+  "train_stats": {
+    "raw_mean": [
+      11.501848077593417,
+      3.9606476699690245,
+      0.28593016977005986,
+      6.368193665380303,
+      25.647188061587062,
+      25.75212469474844,
+      113.67415556130732,
+      33.21533335244348,
+      33.2151269583597,
+      148.87897814286876,
+      154.99845086773036,
+      86.92731795023175,
+      93.61371553121867,
+      2.3994947675410767,
+      5.3914503927459,
+      2.393524218938678,
+      5.368872999625554
+    ],
+    "raw_scale": [
+      6.9214941666618115,
+      2.000227440154558,
+      0.4518562910764012,
+      3.4013082722043233,
+      23.443494103648597,
+      23.525000971970915,
+      94.59601926975701,
+      26.951603534405383,
+      26.462708562953175,
+      97.64542061996745,
+      98.98710611555279,
+      75.2785977755889,
+      79.01618909192358,
+      4.39422225554237,
+      27.300859799110658,
+      4.449509921851817,
+      27.070982711775773
+    ],
+    "cont_mean": [
+      0.8040413776512052,
+      0.8866965752494886,
+      0.79826728853003,
+      0.8790939137301571,
+      2.8236778161179585,
+      2.8298954714012687,
+      3.723789231928224,
+      3.0631372622565585,
+      3.0708388677092646,
+      4.639618417660665,
+      4.688823142221808,
+      3.7997346733115362,
+      3.878462307636281,
+      1.157786052216914,
+      0.005774089067896506,
+      0.401698630137807,
+      0.39854941925182524
+    ],
+    "cont_scale": [
+      0.8146639751495761,
+      1.0632905104588979,
+      0.8147024499836043,
+      1.0620751428381785,
+      1.075259903079396,
+      1.074129422852548,
+      2.059110434524377,
+      1.1485314991604603,
+      1.1426822744222858,
+      1.0664333977968437,
+      1.0603614176902065,
+      1.4940207577669617,
+      1.5016656141193445,
+      1.0034770024761834,
+      0.37086297784262157,
+      0.4442012743422947,
+      0.44241456950786767
+    ],
+    "station_cont_mean": [
+      0.8040413776512052,
+      0.8866965752494886,
+      0.79826728853003,
+      0.8790939137301571,
+      1.157786052216914,
+      0.005774089067896506,
+      0.401698630137807,
+      0.39854941925182524
+    ],
+  

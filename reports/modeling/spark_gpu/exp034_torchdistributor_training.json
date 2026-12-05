@@ -1,0 +1,509 @@
+{
+  "experiment": "EXP-034",
+  "launcher": "pyspark.ml.torch.distributor.TorchDistributor(num_processes=1, local_mode=True, use_gpu=True)",
+  "dataset_manifest_sha256": "d28b6d991a2d52fa9ff0732696ff3d03f65c8723975446b68634ce690659cb38",
+  "model_type": "datesafe_twotower",
+  "base_kwargs": {
+    "arch": "dcn_resnet",
+    "width": 128,
+    "num_blocks": 3,
+    "dropout": 0.1,
+    "calendar_mode": "linear_5flag",
+    "month_harmonics": 1
+  },
+  "training": {
+    "epochs": 5,
+    "batch_size": 16384,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "calendar_weight_decay": 0.1,
+    "evals_per_epoch": 2
+  },
+  "gpu_load_seconds": 2.4,
+  "runs": [
+    {
+      "exp_id": "EXP-034-trackA-seed42",
+      "head_type": "poisson",
+      "loss": "poisson",
+      "seed": 42,
+      "param_count": 109162,
+      "best_step": 0.5,
+      "best_val_loss": 1.5449176036276102,
+      "fit_seconds": 58.543,
+      "history": [
+        {
+          "epoch": 1,
+          "step": 0.5,
+          "lr": 0.001,
+          "train_loss": 1.5199605319263436,
+          "val_loss": 1.5449176036276102,
+          "val_mae": 1.3562258439438697,
+          "val_rmse": 2.593914798141887,
+          "val_bias": 0.06143408168828863
+        },
+        {
+          "epoch": 1,
+          "step": 1.0,
+          "lr": 0.00097577,
+          "train_loss": 1.510424467695533,
+          "val_loss": 1.5459804112731999,
+          "val_mae": 1.3523703580324689,
+          "val_rmse": 2.591658679525592,
+          "val_bias": 0.0182200047097629
+        },
+        {
+          "epoch": 2,
+          "step": 1.5,
+          "lr": 0.00090546,
+          "train_loss": 1.5081896076509125,
+          "val_loss": 1.5488175306733571,
+          "val_mae": 1.352988475562649,
+          "val_rmse": 2.59509677380629,
+          "val_bias": -0.004674806451563475
+        },
+        {
+          "epoch": 2,
+          "step": 2.0,
+          "lr": 0.00079595,
+          "train_loss": 1.5056761235549465,
+          "val_loss": 1.552039773127144,
+          "val_mae": 1.3591567519604373,
+          "val_rmse": 2.598112585905645,
+          "val_bias": 0.000729898375480666
+        },
+        {
+          "epoch": 3,
+          "step": 2.5,
+          "lr": 0.00065796,
+          "train_loss": 1.5045286074954949,
+          "val_loss": 1.5514979523632295,
+          "val_mae": 1.3599766050588964,
+          "val_rmse": 2.601663294047815,
+          "val_bias": 0.031222566786538453
+        },
+        {
+          "epoch": 3,
+          "step": 3.0,
+          "lr": 0.000505,
+          "train_loss": 1.5044399886491107,
+          "val_loss": 1.551636440329773,
+          "val_mae": 1.3576066783701706,
+          "val_rmse": 2.600115529503216,
+          "val_bias": 0.00692123378942977
+        },
+        {
+          "epoch": 4,
+          "step": 3.5,
+          "lr": 0.00035204,
+          "train_loss": 1.503148371460758,
+          "val_loss": 1.5515653343870661,
+          "val_mae": 1.3554937895890744,
+          "val_rmse": 2.600377175083772,
+          "val_bias": 0.0031029167439195976
+        },
+        {
+          "epoch": 4,
+          "step": 4.0,
+          "lr": 0.00021405,
+          "train_loss": 1.5031587146798926,
+          "val_loss": 1.5534499172734113,
+          "val_mae": 1.360860406845389,
+          "val_rmse": 2.607151772365871,
+          "val_bias": 0.029676737974476862
+        },
+        {
+          "epoch": 5,
+          "step": 4.5,
+          "lr": 0.00010454,
+          "train_loss": 1.502428857014548,
+          "val_loss": 1.5517067517423768,
+          "val_mae": 1.3582397194367846,
+          "val_rmse": 2.6010987157287873,
+          "val_bias": 0.015465536688124747
+        },
+        {
+          "epoch": 5,
+          "step": 5.0,
+          "lr": 3.423e-05,
+          "train_loss": 1.5023886968399853,
+          "val_loss": 1.5525570239589743,
+          "val_mae": 1.3598871634512384,
+          "val_rmse": 2.6047218858032033,
+          "val_bias": 0.024043288978873915
+        }
+      ],
+      "objective": "poisson_nll_log_link",
+      "checkpoint": "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed42/model.pt",
+      "model_sha256": "46bee57adb05a712b45fe1dc2a79d7ad792a0d8f77deec79c5065b334a61dd8a",
+      "cuda_device": "NVIDIA GeForce RTX 5070 Ti",
+      "cuda_visible_devices": "0",
+      "peak_gpu_memory_gb": 6.169
+    },
+    {
+      "exp_id": "EXP-034-trackA-seed123",
+      "head_type": "poisson",
+      "loss": "poisson",
+      "seed": 123,
+      "param_count": 109162,
+      "best_step": 1.0,
+      "best_val_loss": 1.5458640746688015,
+      "fit_seconds": 63.933,
+      "history": [
+        {
+          "epoch": 1,
+          "step": 0.5,
+          "lr": 0.001,
+          "train_loss": 1.5193090670119203,
+          "val_loss": 1.5466227024341572,
+          "val_mae": 1.3514190481492745,
+          "val_rmse": 2.5934540017995356,
+          "val_bias": -0.00822475215322368
+        },
+        {
+          "epoch": 1,
+          "step": 1.0,
+          "lr": 0.00097577,
+          "train_loss": 1.5122898014066763,
+          "val_loss": 1.5458640746688015,
+          "val_mae": 1.3563820337247157,
+          "val_rmse": 2.593515134061761,
+          "val_bias": 0.040916078551199615
+        },
+        {
+          "epoch": 2,
+          "step": 1.5,
+          "lr": 0.00090546,
+          "train_loss": 1.5091130197613358,
+          "val_loss": 1.549236197558114,
+          "val_mae": 1.35812642639149,
+          "val_rmse": 2.5998558723326917,
+          "val_bias": 0.038098864502433646
+        },
+        {
+          "epoch": 2,
+          "step": 2.0,
+          "lr": 0.00079595,
+          "train_loss": 1.506969608565814,
+          "val_loss": 1.5477523947962801,
+          "val_mae": 1.3540821932901757,
+          "val_rmse": 2.5928217639706927,
+          "val_bias": 0.009054436584793154
+        },
+        {
+          "epoch": 3,
+          "step": 2.5,
+          "lr": 0.00065796,
+          "train_loss": 1.5056196233392538,
+          "val_loss": 1.5496776553212306,
+          "val_mae": 1.359358823366882,
+          "val_rmse": 2.600676821110656,
+          "val_bias": 0.04545675257813291
+        },
+        {
+          "epoch": 3,
+          "step": 3.0,
+          "lr": 0.000505,
+          "train_loss": 1.5043492712200688,
+          "val_loss": 1.5512933716378148,
+          "val_mae": 1.3568193688100165,
+          "val_rmse": 2.596542672692398,
+          "val_bias": -0.009820030415322254
+        },
+        {
+          "epoch": 4,
+          "step": 3.5,
+          "lr": 0.00035204,
+          "train_loss": 1.5036470994788649,
+          "val_loss": 1.5542786030504434,
+          "val_mae": 1.3607921798236151,
+          "val_rmse": 2.6104975412631255,
+          "val_bias": 0.02905159406108523
+        },
+        {
+          "epoch": 4,
+          "step": 4.0,
+          "lr": 0.00021405,
+          "train_loss": 1.5032820399803113,
+          "val_loss": 1.5520969220876695,
+          "val_mae": 1.3588577051757236,
+          "val_rmse": 2.6025515946108,
+          "val_bias": 0.020912503598709078
+        },
+        {
+          "epoch": 5,
+          "step": 4.5,
+          "lr": 0.00010454,
+          "train_loss": 1.5028348540752843,
+          "val_loss": 1.5519782278464593,
+          "val_mae": 1.3610740222441962,
+          "val_rmse": 2.6018296454464456,
+          "val_bias": 0.03822595672163769
+        },
+        {
+          "epoch": 5,
+          "step": 5.0,
+          "lr": 3.423e-05,
+          "train_loss": 1.5024728424935774,
+          "val_loss": 1.5515568023819386,
+          "val_mae": 1.3587822370609945,
+          "val_rmse": 2.599556883854873,
+          "val_bias": 0.0228046939714776
+        }
+      ],
+      "objective": "poisson_nll_log_link",
+      "checkpoint": "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed123/model.pt",
+      "model_sha256": "20d9c648c59d0dd80565d3b249dcf4cf3955e1db6df61de8db525e324aab8744",
+      "cuda_device": "NVIDIA GeForce RTX 5070 Ti",
+      "cuda_visible_devices": "0",
+      "peak_gpu_memory_gb": 6.169
+    },
+    {
+      "exp_id": "EXP-034-trackA-seed777",
+      "head_type": "poisson",
+      "loss": "poisson",
+      "seed": 777,
+      "param_count": 109162,
+      "best_step": 1.0,
+      "best_val_loss": 1.5447016494325103,
+      "fit_seconds": 65.6,
+      "history": [
+        {
+          "epoch": 1,
+          "step": 0.5,
+          "lr": 0.001,
+          "train_loss": 1.520072148544892,
+          "val_loss": 1.5464464177541681,
+          "val_mae": 1.3493427582758963,
+          "val_rmse": 2.595630092695554,
+          "val_bias": -0.01038546246548651
+        },
+        {
+          "epoch": 1,
+          "step": 1.0,
+          "lr": 0.00097577,
+          "train_loss": 1.5123895601170645,
+          "val_loss": 1.5447016494325103,
+          "val_mae": 1.3496131291560793,
+          "val_rmse": 2.588259295676254,
+          "val_bias": -0.0113560364408286
+        },
+        {
+          "epoch": 2,
+          "step": 1.5,
+          "lr": 0.00090546,
+          "train_loss": 1.5094033332263284,
+          "val_loss": 1.5456113057109593,
+          "val_mae": 1.3484070328553628,
+          "val_rmse": 2.5866846214311376,
+          "val_bias": -0.020155387510190793
+        },
+        {
+          "epoch": 2,
+          "step": 2.0,
+          "lr": 0.00079595,
+          "train_loss": 1.506754143042324,
+          "val_loss": 1.5497086863476517,
+          "val_mae": 1.3568026708217649,
+          "val_rmse": 2.602371738436632,
+          "val_bias": 0.010936563619870656
+        },
+        {
+          "epoch": 3,
+          "step": 2.5,
+          "lr": 0.00065796,
+          "train_loss": 1.505731960717589,
+          "val_loss": 1.549747253454831,
+          "val_mae": 1.3550385454538263,
+          "val_rmse": 2.5946823405671435,
+          "val_bias": 0.01895125333544699
+        },
+        {
+          "epoch": 3,
+          "step": 3.0,
+          "lr": 0.000505,
+          "train_loss": 1.5047205401366823,
+          "val_loss": 1.5509139813192123,
+          "val_mae": 1.35933209849481,
+          "val_rmse": 2.6011201665654946,
+          "val_bias": 0.029780606262446885
+        },
+        {
+          "epoch": 4,
+          "step": 3.5,
+          "lr": 0.00035204,
+          "train_loss": 1.5040342820406911,
+          "val_loss": 1.5509372800744516,
+          "val_mae": 1.3613196103661565,
+          "val_rmse": 2.595340941494979,
+          "val_bias": 0.05168755337550828
+        },
+        {
+          "epoch": 4,
+          "step": 4.0,
+          "lr": 0.00021405,
+          "train_loss": 1.503424350256714,
+          "val_loss": 1.5502717036729934,
+          "val_mae": 1.3584120707291507,
+          "val_rmse": 2.5977752279651924,
+          "val_bias": 0.03649721355998238
+        },
+        {
+          "epoch": 5,
+          "step": 4.5,
+          "lr": 0.00010454,
+          "train_loss": 1.5025136524919511,
+          "val_loss": 1.549895009433,
+          "val_mae": 1.3554871480509814,
+          "val_rmse": 2.5942899765884615,
+          "val_bias": 0.015096382648224315
+        },
+        {
+          "epoch": 5,
+          "step": 5.0,
+          "lr": 3.423e-05,
+          "train_loss": 1.503240479929927,
+          "val_loss": 1.5503826841353285,
+          "val_mae": 1.3566083563589237,
+          "val_rmse": 2.594585226451857,
+          "val_bias": 0.018572967894898738
+        }
+      ],
+      "objective": "poisson_nll_log_link",
+      "checkpoint": "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed777/model.pt",
+      "model_sha256": "1654771971738a0940beff348407ce3ca8f96645e45b536d2514268eca3dd4d9",
+      "cuda_device": "NVIDIA GeForce RTX 5070 Ti",
+      "cuda_visible_devices": "0",
+      "peak_gpu_memory_gb": 6.169
+    },
+    {
+      "exp_id": "EXP-034-nb-seed42",
+      "head_type": "nb",
+      "loss": "nb",
+      "seed": 42,
+      "param_count": 109488,
+      "best_step": 1.0,
+      "best_val_loss": 1.4311400634168778,
+      "fit_seconds": 65.508,
+      "history": [
+        {
+          "epoch": 1,
+          "step": 0.5,
+          "lr": 0.001,
+          "train_loss": 1.410959027514896,
+          "val_loss": 1.432158265097186,
+          "val_mae": 1.3550332825051434,
+          "val_rmse": 2.6008856229550283,
+          "val_bias": 0.04514748738529547
+        },
+        {
+          "epoch": 1,
+          "step": 1.0,
+          "lr": 0.00097577,
+          "train_loss": 1.4056085893608392,
+          "val_loss": 1.4311400634168778,
+          "val_mae": 1.3506721508613848,
+          "val_rmse": 2.590015232140851,
+          "val_bias": 0.02930268078676398
+        },
+        {
+          "epoch": 2,
+          "step": 1.5,
+          "lr": 0.00090546,
+          "train_loss": 1.403612508684505,
+          "val_loss": 1.43341204455218,
+          "val_mae": 1.3589169853536571,
+          "val_rmse": 2.602716181478764,
+          "val_bias": 0.04264338150243341
+        },
+        {
+          "epoch": 2,
+          "step": 2.0,
+          "lr": 0.00079595,
+          "train_loss": 1.401668035838621,
+          "val_loss": 1.4339910717499729,
+          "val_mae": 1.3577032460291576,
+          "val_rmse": 2.5999468753371895,
+          "val_bias": 0.0010049079749256953
+        },
+        {
+          "epoch": 3,
+          "step": 2.5,
+          "lr": 0.00065796,
+          "train_loss": 1.4008993845145894,
+          "val_loss": 1.4345343823027987,
+          "val_mae": 1.3597633326827034,
+          "val_rmse": 2.6021948995597617,
+          "val_bias": 0.023022658094179832
+        },
+        {
+          "epoch": 3,
+          "step": 3.0,
+          "lr": 0.000505,
+          "train_loss": 1.4011497788793357,
+          "val_loss": 1.4351153524267197,
+          "val_mae": 1.3553471006505915,
+          "val_rmse": 2.602574845222592,
+          "val_bias": -0.007491157634328567
+        },
+        {
+          "epoch": 4,
+          "step": 3.5,
+          "lr": 0.00035204,
+          "train_loss": 1.4001684037133875,
+          "val_loss": 1.4349281869148927,
+          "val_mae": 1.3603431612506132,
+          "val_rmse": 2.607836081691261,
+          "val_bias": 0.03805113587857634
+        },
+        {
+          "epoch": 4,
+          "step": 4.0,
+          "lr": 0.00021405,
+          "train_loss": 1.400306651056519,
+          "val_loss": 1.4353006411838403,
+          "val_mae": 1.3579940378168096,
+          "val_rmse": 2.602636779183778,
+          "val_bias": 0.015385310092312199
+        },
+        {
+          "epoch": 5,
+          "step": 4.5,
+          "lr": 0.00010454,
+          "train_loss": 1.3998333825946696,
+          "val_loss": 1.4351080573070993,
+          "val_mae": 1.3589811605053352,
+          "val_rmse": 2.602526366196574,
+          "val_bias": 0.023359970434679724
+        },
+        {
+          "epoch": 5,
+          "step": 5.0,
+          "lr": 3.423e-05,
+          "train_loss": 1.3998021448036932,
+          "val_loss": 1.435341912518182,
+          "val_mae": 1.3593501469288116,
+          "val_rmse": 2.604899598086185,
+          "val_bias": 0.023241129187762357
+        }
+      ],
+      "objective": "negative_binomial_nll",
+      "checkpoint": "data/processed/models/v006-spark-gpu/EXP-034-nb-seed42/model.pt",
+      "model_sha256": "703bf69db3adcb28ea3fe6fc8fc018600e5382c25bc597c28da80e096beaf6e9",
+      "cuda_device": "NVIDIA GeForce RTX 5070 Ti",
+      "cuda_visible_devices": "0",
+      "peak_gpu_memory_gb": 6.169
+    }
+  ],
+  "seconds": 260.7,
+  "runtime": {
+    "python": "3.14.8",
+    "pyspark": "4.3.0",
+    "torch": "2.15.0",
+    "xgboost": "3.4.1",
+    "java_home": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/tools/jdk-21.0.13.1+2-jre",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 615.78.08, 16303 MiB",
+    "spark_master": "local[12]",
+    "spark_driver_memory": "28g",
+    "spark_driver_gpu": "1"
+  }
+}

@@ -1,0 +1,130 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 09:40:54 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/05 09:40:54 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/05 09:40:58 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/05 09:40:58 WARN DAGScheduler: Broadcasting large task binary with size 1311.5 KiB
+2026-12-05 09:40:59,846 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-05 09:41:01,007 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/05 09:42:00 WARN DAGScheduler: Broadcasting large task binary with size 1077.9 KiB
+26/12/05 09:42:18 WARN DAGScheduler: Broadcasting large task binary with size 2035.5 KiB
+{
+  "split": "validation",
+  "dataset_manifest_sha256": "d28b6d991a2d52fa9ff0732696ff3d03f65c8723975446b68634ce690659cb38",
+  "predictions": "data/processed/predictions/v006/split=validation",
+  "rows": 9494606,
+  "candidates": {
+    "four_week": {
+      "kind": "baseline",
+      "decode": null,
+      "sources": null,
+      "sha256": null
+    },
+    "xgboost_spark_gpu": {
+      "kind": "xgboost",
+      "decode": null,
+      "sources": "data/processed/models/v006-spark-gpu",
+      "sha256": null
+    },
+    "spark_trackA_ensemble": {
+      "kind": "nn",
+      "decode": "mean",
+      "sources": [
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed42/model.pt",
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed123/model.pt",
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed777/model.pt"
+      ],
+      "sha256": [
+        "46bee57adb05a712b45fe1dc2a79d7ad792a0d8f77deec79c5065b334a61dd8a",
+        "20d9c648c59d0dd80565d3b249dcf4cf3955e1db6df61de8db525e324aab8744",
+        "1654771971738a0940beff348407ce3ca8f96645e45b536d2514268eca3dd4d9"
+      ]
+    },
+    "spark_trackB_nb_median": {
+      "kind": "nn",
+      "decode": "nb_median",
+      "sources": [
+        "data/processed/models/v006-spark-gpu/EXP-034-nb-seed42/model.pt"
+      ],
+      "sha256": [
+        "703bf69db3adcb28ea3fe6fc8fc018600e5382c25bc597c28da80e096beaf6e9"
+      ]
+    },
+    "spark_trackA_seed42": {
+      "kind": "nn",
+      "decode": "mean",
+      "sources": [
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed42/model.pt"
+      ],
+      "sha256": [
+        "46bee57adb05a712b45fe1dc2a79d7ad792a0d8f77deec79c5065b334a61dd8a"
+      ]
+    },
+    "spark_trackA_seed123": {
+      "kind": "nn",
+      "decode": "mean",
+      "sources": [
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed123/model.pt"
+      ],
+      "sha256": [
+        "20d9c648c59d0dd80565d3b249dcf4cf3955e1db6df61de8db525e324aab8744"
+      ]
+    },
+    "spark_trackA_seed777": {
+      "kind": "nn",
+      "decode": "mean",
+      "sources": [
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed777/model.pt"
+      ],
+      "sha256": [
+        "1654771971738a0940beff348407ce3ca8f96645e45b536d2514268eca3dd4d9"
+      ]
+    },
+    "spark_trackA_ensemble_poisson_median": {
+      "kind": "nn",
+      "decode": "poisson_median",
+      "sources": [
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed42/model.pt",
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed123/model.pt",
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed777/model.pt"
+      ],
+      "sha256": [
+        "46bee57adb05a712b45fe1dc2a79d7ad792a0d8f77deec79c5065b334a61dd8a",
+        "20d9c648c59d0dd80565d3b249dcf4cf3955e1db6df61de8db525e324aab8744",
+        "1654771971738a0940beff348407ce3ca8f96645e45b536d2514268eca3dd4d9"
+      ]
+    },
+    "spark_nb_mean": {
+      "kind": "nn",
+      "decode": "mean",
+      "sources": [
+        "data/processed/models/v006-spark-gpu/EXP-034-nb-seed42/model.pt"
+      ],
+      "sha256": [
+        "703bf69db3adcb28ea3fe6fc8fc018600e5382c25bc597c28da80e096beaf6e9"
+      ]
+    },
+    "prior_EXP031_trackA_ensemble": {
+      "kind": "nn",
+      "decode": "mean",
+      "sources": [
+        "data/processed/models/v005-nn-investigation/EXP-024/model.pt",
+        "data/processed/models/v005-nn-investigation/EXP-031-trackA-seed123/model.pt",
+        "data/processed/models/v005-nn-investigation/EXP-031-trackA-seed777/model.pt"
+      ],
+      "sha256": [
+        "2fcca545766fa6a06a6897d1f6de99cd21306452a8c4a34961659d54eb2f8fbe",
+        "8d6a7a5f3f02f76147432720ea8ace8a440ce3c39add0d288460aa44cb94b481",
+        "bd8603912dc4d80b572420c040c3b047678718715889ade58aad45339e92093d"
+      ]
+    },
+    "prior_EXP025_nb_median": {
+      "kind": "nn",
+      "decode": "nb_median",
+      "sources": [
+        "data/processed/models/v005-nn-investigation/EXP-025/model.pt"
+      ],
+      "sha256": [
+        "ae642b44e8b

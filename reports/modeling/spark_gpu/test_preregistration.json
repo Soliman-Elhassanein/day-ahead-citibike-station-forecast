@@ -1,0 +1,31 @@
+{
+  "experiment": "EXP-036",
+  "written": "2026-12-05, before any validation score of the EXP-034/EXP-035 Spark-trained models was seen",
+  "decided_by": "agent under the owner's 2026-12-05 delegation ('take the decisions you see correct')",
+  "split": "v006 test (9,674,736 rows, 206 New York dates); scored exactly once",
+  "candidates": [
+    "four_week",
+    "spark_trackA_ensemble",
+    "spark_trackB_nb_median",
+    "xgboost_spark_gpu"
+  ],
+  "roles": {
+    "spark_trackA_ensemble": "Track A primary: unbiased expected counts (mean of 3 Poisson DCN-ResNet seeds, EXP-034)",
+    "spark_trackB_nb_median": "Track B primary: minimum-MAE integer forecast (exact NB median, EXP-034)",
+    "four_week": "Reference baseline (four-week same-hour average, train-mean fallback)",
+    "xgboost_spark_gpu": "Model comparator (EXP-035)"
+  },
+  "primary_measure": "mean MAE over departures and arrivals",
+  "success_rule": {
+    "track_a": "test mean MAE below four_week AND date-clustered 95% CI of the paired MAE delta vs four_week entirely below 0 AND |mean bias| <= 0.02",
+    "track_b": "test mean MAE below four_week AND date-clustered 95% CI of the paired MAE delta vs four_week entirely below 0 (bias reported, not gated: medians are biased low by design)",
+    "secondary": "paired MAE delta vs xgboost_spark_gpu with its date-clustered 95% CI, reported for both tracks"
+  },
+  "uncertainty": "2,000 bootstrap resamples of whole forecast dates, seed 42, percentile 95% intervals",
+  "unseal_conditions": [
+    "Spark scorer reproduces the prior standalone checkpoints on validation within 1e-4 mean MAE (EXP-031 Track A ensemble 1.34738, EXP-025 NB median 1.26938)",
+    "Spark-trained Track A ensemble validation mean MAE <= 1.34938 (prior 1.34738 + 0.002)",
+    "Spark-trained NB median validation mean MAE <= 1.27138 (prior 1.26938 + 0.002)",
+    "No model, feature, or decoding change after validation scoring"
+  ]
+}

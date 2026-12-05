@@ -1,0 +1,266 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 09:28:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/05 09:28:36 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+2026-12-05 09:28:38,442 WARNING SparkXGBRegressor: _validate_gpu_params You have enabled GPU in spark local mode. Please make sure your local node has at least 1 GPUs
+2026-12-05 09:28:38,883 INFO XGBoost-PySpark: _fit Running xgboost-3.4.1 on 1 workers with
+	booster params: {'objective': 'count:poisson', 'device': 'cuda', 'learning_rate': 0.1, 'max_bin': 256, 'max_depth': 6, 'random_state': 42, 'tree_method': 'hist', 'nthread': 1}
+	train_call_kwargs_params: {'verbose_eval': True, 'num_boost_round': 100}
+	dmatrix_kwargs: {'nthread': 1, 'missing': nan}
+2026-12-05 09:28:44,829 INFO XGBoost-PySpark: _train_booster Leveraging cuda:0 to train with QDM: off
+[09:28:45] Task 0 got rank 0
+[09:29:10] [0]	training-poisson-nloglik:3.48599
+[09:29:10] [1]	training-poisson-nloglik:3.35975
+[09:29:10] [2]	training-poisson-nloglik:3.23911
+[09:29:10] [3]	training-poisson-nloglik:3.12414
+[09:29:10] [4]	training-poisson-nloglik:3.01457
+[09:29:10] [5]	training-poisson-nloglik:2.91056
+[09:29:10] [6]	training-poisson-nloglik:2.81198
+[09:29:10] [7]	training-poisson-nloglik:2.71880
+[09:29:10] [8]	training-poisson-nloglik:2.63089
+[09:29:10] [9]	training-poisson-nloglik:2.54811
+[09:29:10] [10]	training-poisson-nloglik:2.47036
+[09:29:11] [11]	training-poisson-nloglik:2.39756
+[09:29:11] [12]	training-poisson-nloglik:2.32952
+[09:29:11] [13]	training-poisson-nloglik:2.26614
+[09:29:11] [14]	training-poisson-nloglik:2.20717
+[09:29:11] [15]	training-poisson-nloglik:2.15249
+[09:29:11] [16]	training-poisson-nloglik:2.10183
+[09:29:11] [17]	training-poisson-nloglik:2.05509
+[09:29:11] [18]	training-poisson-nloglik:2.01194
+[09:29:11] [19]	training-poisson-nloglik:1.97227
+[09:29:11] [20]	training-poisson-nloglik:1.93579
+[09:29:11] [21]	training-poisson-nloglik:1.90233
+[09:29:12] [22]	training-poisson-nloglik:1.87163
+[09:29:12] [23]	training-poisson-nloglik:1.84353
+[09:29:12] [24]	training-poisson-nloglik:1.81788
+[09:29:12] [25]	training-poisson-nloglik:1.79436
+[09:29:12] [26]	training-poisson-nloglik:1.77286
+[09:29:12] [27]	training-poisson-nloglik:1.75321
+[09:29:12] [28]	training-poisson-nloglik:1.73527
+[09:29:12] [29]	training-poisson-nloglik:1.71891
+[09:29:12] [30]	training-poisson-nloglik:1.70395
+[09:29:12] [31]	training-poisson-nloglik:1.69022
+[09:29:12] [32]	training-poisson-nloglik:1.67771
+[09:29:13] [33]	training-poisson-nloglik:1.66615
+[09:29:13] [34]	training-poisson-nloglik:1.65554
+[09:29:13] [35]	training-poisson-nloglik:1.64585
+[09:29:13] [36]	training-poisson-nloglik:1.63701
+[09:29:13] [37]	training-poisson-nloglik:1.62884
+[09:29:13] [38]	training-poisson-nloglik:1.62135
+[09:29:13] [39]	training-poisson-nloglik:1.61446
+[09:29:13] [40]	training-poisson-nloglik:1.60800
+[09:29:13] [41]	training-poisson-nloglik:1.60210
+[09:29:13] [42]	training-poisson-nloglik:1.59661
+[09:29:13] [43]	training-poisson-nloglik:1.59157
+[09:29:14] [44]	training-poisson-nloglik:1.58695
+[09:29:14] [45]	training-poisson-nloglik:1.58251
+[09:29:14] [46]	training-poisson-nloglik:1.57852
+[09:29:14] [47]	training-poisson-nloglik:1.57465
+[09:29:14] [48]	training-poisson-nloglik:1.57128
+[09:29:14] [49]	training-poisson-nloglik:1.56807
+[09:29:14] [50]	training-poisson-nloglik:1.56510
+[09:29:14] [51]	training-poisson-nloglik:1.56229
+[09:29:14] [52]	training-poisson-nloglik:1.55974
+[09:29:14] [53]	training-poisson-nloglik:1.55731
+[09:29:14] [54]	training-poisson-nloglik:1.55515
+[09:29:15] [55]	training-poisson-nloglik:1.55296
+[09:29:15] [56]	training-poisson-nloglik:1.55093
+[09:29:15] [57]	training-poisson-nloglik:1.54907
+[09:29:15] [58]	training-poisson-nloglik:1.54734
+[09:29:15] [59]	training-poisson-nloglik:1.54572
+[09:29:15] [60]	training-poisson-nloglik:1.54419
+[09:29:15] [61]	training-poisson-nloglik:1.54285
+[09:29:15] [62]	training-poisson-nloglik:1.54158
+[09:29:15] [63]	training-poisson-nloglik:1.54028
+[09:29:15] [64]	training-poisson-nloglik:1.53897
+[09:29:15] [65]	training-poisson-nloglik:1.53775
+[09:29:15] [66]	training-poisson-nloglik:1.53668
+[09:29:16] [67]	training-poisson-nloglik:1.53561
+[09:29:16] [68]	training-poisson-nloglik:1.53469
+[09:29:16] [69]	training-poisson-nloglik:1.53379
+[09:29:16] [70]	training-poisson-nloglik:1.53297
+[09:29:16] [71]	training-poisson-nloglik:1.53204
+[09:29:16] [72]	training-poisson-nloglik:1.53122
+[09:29:16] [73]	training-poisson-nloglik:1.53048
+[09:29:16] [74]	training-poisson-nloglik:1.52980
+[09:29:16] [75]	training-poisson-nloglik:1.52899
+[09:29:16] [76]	training-poisson-nloglik:1.52829
+[09:29:16] [77]	training-poisson-nloglik:1.52764
+[09:29:16] [78]	training-poisson-nloglik:1.52698
+[09:29:17] [79]	training-poisson-nloglik:1.52634
+[09:29:17] [80]	training-poisson-nloglik:1.52588
+[09:29:17] [81]	training-poisson-nloglik:1.52533
+[09:29:17] [82]	training-poisson-nloglik:1.52485
+[09:29:17] [83]	training-poisson-nloglik:1.52403
+[09:29:17] [84]	training-poisson-nloglik:1.52355
+[09:29:17] [85]	training-poisson-nloglik:1.52306
+[09:29:17] [86]	training-poisson-nloglik:1.52252
+[09:29:17] [87]	training-poisson-nloglik:1.52179
+[09:29:17] [88]	training-poisson-nloglik:1.52102
+[09:29:17] [89]	training-poisson-nloglik:1.52064
+[09:29:17] [90]	training-poisson-nloglik:1.52024
+[09:29:17] [91]	training-poisson-nloglik:1.51980
+[09:29:18] [92]	training-poisson-nloglik:1.51934
+[09:29:18] [93]	training-poisson-nloglik:1.51889
+[09:29:18] [94]	training-poisson-nloglik:1.51857
+[09:29:18] [95]	training-poisson-nloglik:1.51807
+[09:29:18] [96]	training-poisson-nloglik:1.51781
+[09:29:18] [97]	training-poisson-nloglik:1.51717
+[09:29:18] [98]	training-poisson-nloglik:1.51656
+[09:29:18] [99]	training-poisson-nloglik:1.51608
+2026-12-05 09:29:20,105 INFO XGBoost-PySpark: _fit Finished xgboost training!
+2026-12-05 09:29:20,256 WARNING SparkXGBRegressorModel: _validate_gpu_params You have enabled GPU in spark local mode. Please make sure your local node has at least 1 GPUs
+2026-12-05 09:29:21,602 WARNING SparkXGBRegressor: _validate_gpu_params You have enabled GPU in spark local mode. Please make sure your local node has at least 1 GPUs
+2026-12-05 09:29:21,641 INFO XGBoost-PySpark: _fit Running xgboost-3.4.1 on 1 workers with
+	booster params: {'objective': 'count:poisson', 'device': 'cuda', 'learning_rate': 0.1, 'max_bin': 256, 'max_depth': 6, 'random_state': 42, 'tree_method': 'hist', 'nthread': 1}
+	train_call_kwargs_params: {'verbose_eval': True, 'num_boost_round': 100}
+	dmatrix_kwargs: {'nthread': 1, 'missing': nan}
+2026-12-05 09:29:26,433 INFO XGBoost-PySpark: _train_booster Leveraging cuda:0 to train with QDM: off
+[09:29:27] Task 0 got rank 0
+[09:29:51] [0]	training-poisson-nloglik:3.50890
+[09:29:51] [1]	training-poisson-nloglik:3.38183
+[09:29:51] [2]	training-poisson-nloglik:3.26030
+[09:29:51] [3]	training-poisson-nloglik:3.14441
+[09:29:51] [4]	training-poisson-nloglik:3.03390
+[09:29:51] [5]	training-poisson-nloglik:2.92890
+[09:29:51] [6]	training-poisson-nloglik:2.82932
+[09:29:51] [7]	training-poisson-nloglik:2.73503
+[09:29:51] [8]	training-poisson-nloglik:2.64602
+[09:29:52] [9]	training-poisson-nloglik:2.56214
+[09:29:52] [10]	training-poisson-nloglik:2.48326
+[09:29:52] [11]	training-poisson-nloglik:2.40922
+[09:29:52] [12]	training-poisson-nloglik:2.33999
+[09:29:52] [13]	training-poisson-nloglik:2.27531
+[09:29:52] [14]	training-poisson-nloglik:2.21505
+[09:29:52] [15]	training-poisson-nloglik:2.15902
+[09:29:52] [16]	training-poisson-nloglik:2.10712
+[09:29:52] [17]	training-poisson-nloglik:2.05907
+[09:29:52] [18]	training-poisson-nloglik:2.01466
+[09:29:52] [19]	training-poisson-nloglik:1.97369
+[09:29:52] [20]	training-poisson-nloglik:1.93611
+[09:29:52] [21]	training-poisson-nloglik:1.90151
+[09:29:52] [22]	training-poisson-nloglik:1.86982
+[09:29:53] [23]	training-poisson-nloglik:1.84081
+[09:29:53] [24]	training-poisson-nloglik:1.81428
+[09:29:53] [25]	training-poisson-nloglik:1.79003
+[09:29:53] [26]	training-poisson-nloglik:1.76782
+[09:29:53] [27]	training-poisson-nloglik:1.74755
+[09:29:53] [28]	training-poisson-nloglik:1.72913
+[09:29:53] [29]	training-poisson-nloglik:1.71227
+[09:29:53] [30]	training-poisson-nloglik:1.69685
+[09:29:53] [31]	training-poisson-nloglik:1.68277
+[09:29:53] [32]	training-poisson-nloglik:1.66999
+[09:29:53] [33]	training-poisson-nloglik:1.65822
+[09:29:53] [34]	training-poisson-nloglik:1.64748
+[09:29:54] [35]	training-poisson-nloglik:1.63769
+[09:29:54] [36]	training-poisson-nloglik:1.62870
+[09:29:54] [37]	training-poisson-nloglik:1.62042
+[09:29:54] [38]	training-poisson-nloglik:1.61280
+[09:29:54] [39]	training-poisson-nloglik:1.60583
+[09:29:54] [40]	training-poisson-nloglik:1.59927
+[09:29:54] [41]	training-poisson-nloglik:1.59325
+[09:29:54] [42]	training-poisson-nloglik:1.58782
+[09:29:54] [43]	training-poisson-nloglik:1.58277
+[09:29:54] [44]	training-poisson-nloglik:1.57808
+[09:29:54] [45]	training-poisson-nloglik:1.57371
+[09:29:54] [46]	training-poisson-nloglik:1.56968
+[09:29:54] [47]	training-poisson-nloglik:1.56598
+[09:29:54] [48]	training-poisson-nloglik:1.56251
+[09:29:55] [49]	training-poisson-nloglik:1.55920
+[09:29:55] [50]	training-poisson-nloglik:1.55623
+[09:29:55] [51]	training-poisson-nloglik:1.55325
+[09:29:55] [52]	training-poisson-nloglik:1.55066
+[09:29:55] [53]	training-poisson-nloglik:1.54816
+[09:29:55] [54]	training-poisson-nloglik:1.54589
+[09:29:55] [55]	training-poisson-nloglik:1.54376
+[09:29:55] [56]	training-poisson-nloglik:1.54174
+[09:29:55] [57]	training-poisson-nloglik:1.53994
+[09:29:55] [58]	training-poisson-nloglik:1.53818
+[09:29:55] [59]	training-poisson-nloglik:1.53650
+[09:29:55] [60]	training-poisson-nloglik:1.53495
+[09:29:56] [61]	training-poisson-nloglik:1.53337
+[09:29:56] [62]	training-poisson-nloglik:1.53200
+[09:29:56] [63]	training-poisson-nloglik:1.53082
+[09:29:56] [64]	training-poisson-nloglik:1.52953
+[09:29:56] [65]	training-poisson-nloglik:1.52842
+[09:29:56] [66]	training-poisson-nloglik:1.52721
+[09:29:56] [67]	training-poisson-nloglik:1.52612
+[09:29:56] [68]	training-poisson-nloglik:1.52514
+[09:29:56] [69]	training-poisson-nloglik:1.52434
+[09:29:56] [70]	training-poisson-nloglik:1.52337
+[09:29:56] [71]	training-poisson-nloglik:1.52236
+[09:29:56] [72]	training-poisson-nloglik:1.52160
+[09:29:56] [73]	training-poisson-nloglik:1.52061
+[09:29:57] [74]	training-poisson-nloglik:1.51977
+[09:29:57] [75]	training-poisson-nloglik:1.51898
+[09:29:57] [76]	training-poisson-nloglik:1.51830
+[09:29:57] [77]	training-poisson-nloglik:1.51772
+[09:29:57] [78]	training-poisson-nloglik:1.51717
+[09:29:57] [79]	training-poisson-nloglik:1.51658
+[09:29:57] [80]	training-poisson-nloglik:1.51595
+[09:29:57] [81]	training-poisson-nloglik:1.51538
+[09:29:57] [82]	training-poisson-nloglik:1.51465
+[09:29:57] [83]	training-poisson-nloglik:1.51397
+[09:29:57] [84]	training-poisson-nloglik:1.51340
+[09:29:57] [85]	training-poisson-nloglik:1.51295
+[09:29:57] [86]	training-poisson-nloglik:1.51247
+[09:29:57] [87]	training-poisson-nloglik:1.51206
+[09:29:58] [88]	training-poisson-nloglik:1.51168
+[09:29:58] [89]	training-poisson-nloglik:1.51112
+[09:29:58] [90]	training-poisson-nloglik:1.51071
+[09:29:58] [91]	training-poisson-nloglik:1.51025
+[09:29:58] [92]	training-poisson-nloglik:1.50959
+[09:29:58] [93]	training-poisson-nloglik:1.50892
+[09:29:58] [94]	training-poisson-nloglik:1.50831
+[09:29:58] [95]	training-poisson-nloglik:1.50798
+[09:29:58] [96]	training-poisson-nloglik:1.50744
+[09:29:58] [97]	training-poisson-nloglik:1.50716
+[09:29:58] [98]	training-poisson-nloglik:1.50681
+[09:29:58] [99]	training-poisson-nloglik:1.50625
+2026-12-05 09:30:00,214 INFO XGBoost-PySpark: _fit Finished xgboost training!
+2026-12-05 09:30:00,232 WARNING SparkXGBRegressorModel: _validate_gpu_params You have enabled GPU in spark local mode. Please make sure your local node has at least 1 GPUs
+{
+  "experiment": "EXP-035",
+  "launcher": "xgboost.spark.SparkXGBRegressor(num_workers=1, device='cuda')",
+  "dataset_manifest_sha256": "d28b6d991a2d52fa9ff0732696ff3d03f65c8723975446b68634ce690659cb38",
+  "params": {
+    "objective": "count:poisson",
+    "tree_method": "hist",
+    "device": "cuda",
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "n_estimators": 100,
+    "max_bin": 256,
+    "random_state": 42
+  },
+  "runs": [
+    {
+      "target": "departures",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-035-xgboost-departures",
+      "rounds": 100,
+      "booster_device": "cuda:0",
+      "fit_seconds": 43.2
+    },
+    {
+      "target": "arrivals",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-035-xgboost-arrivals",
+      "rounds": 100,
+      "booster_device": "cuda:0",
+      "fit_seconds": 38.9
+    }
+  ],
+  "runtime": {
+    "python": "3.14.8",
+    "pyspark": "4.3.0",
+    "torch": "2.15.0",
+    "xgboost": "3.4.1",
+    "java_home": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/tools/jdk-21.0.13.1+2-jre",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 615.78.08, 16303 MiB",
+    "spark_master": "local[12]",
+    "spark_driver_memory": "28g",
+    "spark_driver_gpu": "1"
+  }
+}
