@@ -33,5 +33,6 @@ evidence.
 | W-022 | Done | W-021 | Modeling and Evaluation | Compare three 64-neuron hidden layers with the earlier network | EXP-013 and reports/modeling/v005_nn_64_64_64.json. |
 | W-023 | Done | W-021, W-022 | Modeling and Evaluation | Fill the missing full-data grid combinations | EXP-016, EXP-017, and reports/modeling/v005_missing_grid.json. |
 | W-024 | Done | W-023 | Modeling and Evaluation | Investigate and improve neural network optimization, features, architectures, losses, and ensembles on v005 | EXP-018–EXP-031 across branches exp/nn-*; reports/modeling/nn_investigation/branch{1..4}_*.json; history/041-08-evaluation.md. |
+| W-025 | Proposed | W-024 | Modeling and Evaluation | Migrate full-scale modeling, feature reduction, and evaluation pipelines to Apache Spark under the 2026-12-05 big-data principle | .dskit/memory/principles.md (2026-12-05 owner decision; prior standalone runs EXP-010–EXP-031 remain prior evidence) |
 
 Allowed statuses: `Proposed`, `Ready`, `In progress`, `Blocked`, `Done`, `Abandoned`.

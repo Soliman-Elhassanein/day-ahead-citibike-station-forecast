@@ -3,7 +3,7 @@
 These rules govern every study in this project. Replace every `[TODO]` with a
 specific, testable statement.
 
-Rules below include owner decisions from 2026-11-30 and the Spark processing decision from 2026-12-01. Items marked
+Rules below include owner decisions from 2026-11-30, the Spark decision from 2026-12-01, and the whole-project big-data Spark revision from 2026-12-05. Items marked
 `[TODO]` are not decided.
 
 ## Business and Decision Standard
@@ -51,12 +51,12 @@ produces a machine-learning model.
   output.
 - Pushing remains an explicit user-authorized action.
 
-## Large-Data Processing Standard
+## Big-Data and Apache Spark Standard
 
-Owner decision, 2026-12-01: treat this as a large-data project and use Apache Spark.
+Owner decision, 2026-12-01 (expanded 2026-12-05): treat the whole project as a big-data project and use Apache Spark end to end across full-scale data processing, modeling, and evaluation.
 
-- Apache Spark is the required engine for full-scale ingestion, data-quality aggregation, joins, hourly aggregation and feature preparation. Record Spark execution and row counts when these pipeline stages are implemented.
-- Use explicit schemas, preserve raw inputs, and write reproducible Parquet stages with partitioning justified by the actual queries and data sizes. Avoid unbounded collect() or toPandas() on raw or full-resolution station data; any driver-side extraction must be explicitly bounded or aggregated.
-- Record the Spark, Python and Java versions, resource settings and source fingerprints with pipeline runs. Pin compatible versions when the runtime is selected and tested.
-- Existing pandas/DuckDB exploration remains prior evidence. New full-scale pipeline work follows the Spark decision; small summaries and plots may use local tools.
-- The owner has not selected a cluster, cloud service, paid infrastructure or modeling library. Resolve execution resources during setup; model and evaluation decisions remain open.
+- Apache Spark is the required engine across every full-scale stage of the project: ingestion, data-quality aggregation, joins, hourly aggregation, feature preparation, feature reduction, model training, and model evaluation/scoring. Record Spark execution details and row counts for every full-scale run.
+- Use explicit schemas, preserve raw inputs, and write reproducible Parquet stages with partitioning justified by the actual queries and data sizes. Avoid unbounded `collect()`, `toPandas()`, or loading full raw or prepared splits (such as full train/validation/test Parquet tables) into local driver memory (NumPy/PyArrow/pandas); any driver-side extraction must be explicitly bounded or aggregated.
+- Record the Spark, Python, and Java versions, resource settings, and source fingerprints with pipeline and modeling runs. Pin compatible versions when the runtime is selected and tested.
+- Existing pandas/DuckDB exploration and prior standalone local Python modeling runs (`EXP-010`–`EXP-031` using standalone PyTorch, XGBoost, and scikit-learn) remain preserved as prior evidence, not Spark-compliant full-scale pipelines. All new full-scale data, modeling, and evaluation work must run on Apache Spark (for example Spark MLlib, Spark-integrated XGBoost, or Spark-distributed PyTorch/scoring); small bounded summaries and plots may still use local tools.
+- Execution uses local Apache Spark unless the owner approves a multi-node cluster, cloud service, or paid infrastructure. Specific Spark modeling libraries and evaluation criteria remain open for study-level selection.

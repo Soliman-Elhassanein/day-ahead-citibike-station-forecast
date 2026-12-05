@@ -583,3 +583,13 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Neural network investigation (EXP-018..031 across 4 preserved exp/nn-* branches, merged into main at 72d5742) beat both the four-week average (1.35886 MAE) and XGBoost (1.35515 MAE). Best Track A mean-calibrated model: 3-seed 5-flag DCN-ResNet Poisson ensemble (EXP-031-trackA: 1.34738 MAE, 2.58295 RMSE, +0.00006 bias); best single-seed Track A: Joint 8-dim SAE Poisson (EXP-029: 1.34812 MAE, 2.58647 RMSE); best Track B MAE: Negative Binomial exact median (EXP-025: 1.26938 MAE) and 3-seed direct L1 (EXP-031-l1: 1.27693 MAE). The 9.67M-row v005 test split remains strictly sealed.
+
+## 2026-12-05T08:04:30+00:00 — decision — Principles
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Owner expanded the 2026-12-01 Spark rule on 2026-12-05: treat the entire project as a big-data project requiring Apache Spark end to end across full-scale data processing, feature reduction, modeling, and evaluation. Prior standalone local Python runs (EXP-010–EXP-031) remain preserved as prior evidence; added proposed work item W-025 for Spark modeling migration.
+
+## 2026-12-05T08:04:30+00:00 — handoff — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Whole-project big-data Spark principle updated (2026-12-05) in .dskit/memory/principles.md so Apache Spark is required across full-scale data processing, feature reduction, modeling, and evaluation. Prior standalone runs (EXP-010..031, best Track A EXP-031-trackA 1.34738 MAE, best Track B EXP-025 nb_exact_median 1.26938 MAE) remain preserved as prior evidence; W-025 added as Proposed for migrating full-scale modeling and evaluation to Spark. The 9.67M-row v005 test split remains strictly sealed.
