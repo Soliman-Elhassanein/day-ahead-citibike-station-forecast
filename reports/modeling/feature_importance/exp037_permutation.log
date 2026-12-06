@@ -1,0 +1,91 @@
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-12-06 19:22:09,375 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:22:09,375 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+unpermuted MAE: {'spark_trackB_nb_median': 1.269672959573046, 'spark_trackA_ensemble': 1.352168802339821, 'xgboost_spark_gpu': 1.3541733585401303}
+2026-12-06 19:22:25,566 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:22:25,572 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+target_hour_ny: {'spark_trackB_nb_median': 0.05281, 'spark_trackA_ensemble': 0.057, 'xgboost_spark_gpu': 0.02135} (21.3 s)
+2026-12-06 19:22:48,803 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:22:48,803 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+day_of_week: {'spark_trackB_nb_median': 0.01014, 'spark_trackA_ensemble': 0.00561, 'xgboost_spark_gpu': 0.00064} (22.9 s)
+2026-12-06 19:23:10,811 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:23:10,812 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+is_weekend: {'spark_trackB_nb_median': 0.00317, 'spark_trackA_ensemble': 0.00046, 'xgboost_spark_gpu': 0.0} (20.8 s)
+2026-12-06 19:23:31,396 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:23:31,396 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+month: {'spark_trackB_nb_median': 0.03827, 'spark_trackA_ensemble': 0.03597, 'xgboost_spark_gpu': 0.00403} (20.6 s)
+2026-12-06 19:23:52,040 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:23:52,040 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+days_since_previous_holiday: {'spark_trackB_nb_median': 0.0, 'spark_trackA_ensemble': 0.0, 'xgboost_spark_gpu': 0.00291} (20.4 s)
+2026-12-06 19:24:11,620 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:24:11,624 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+days_until_next_holiday: {'spark_trackB_nb_median': 0.01039, 'spark_trackA_ensemble': 0.00992, 'xgboost_spark_gpu': 0.014} (19.7 s)
+2026-12-06 19:24:32,145 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:24:32,148 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+days_until_next_summer_break: {'spark_trackB_nb_median': 0.00193, 'spark_trackA_ensemble': 0.00377, 'xgboost_spark_gpu': 0.00481} (20.6 s)
+2026-12-06 19:24:53,091 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:24:53,092 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+days_since_previous_small_break: {'spark_trackB_nb_median': 0.0, 'spark_trackA_ensemble': 0.0, 'xgboost_spark_gpu': 0.00035} (21.7 s)
+2026-12-06 19:25:14,433 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:25:14,435 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+days_until_next_small_break: {'spark_trackB_nb_median': 0.00021, 'spark_trackA_ensemble': 0.00023, 'xgboost_spark_gpu': 0.00412} (21.1 s)
+2026-12-06 19:25:35,665 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:25:35,666 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+days_since_previous_medium_break: {'spark_trackB_nb_median': 0.0, 'spark_trackA_ensemble': 0.0, 'xgboost_spark_gpu': 0.00694} (20.6 s)
+2026-12-06 19:25:56,273 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:25:56,273 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+days_until_next_medium_break: {'spark_trackB_nb_median': 0.0013, 'spark_trackA_ensemble': 0.0015, 'xgboost_spark_gpu': 0.00365} (21.4 s)
+2026-12-06 19:26:17,594 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:26:17,608 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+days_since_previous_large_break: {'spark_trackB_nb_median': 0.0, 'spark_trackA_ensemble': 0.0, 'xgboost_spark_gpu': 0.00211} (21.1 s)
+2026-12-06 19:26:38,324 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:26:38,325 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+days_until_next_large_break: {'spark_trackB_nb_median': 0.00141, 'spark_trackA_ensemble': 0.00128, 'xgboost_spark_gpu': 0.00368} (18.4 s)
+2026-12-06 19:26:56,177 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:26:56,182 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+departures_mean_4w: {'spark_trackB_nb_median': 0.94726, 'spark_trackA_ensemble': 0.85643, 'xgboost_spark_gpu': 0.8627} (21.2 s)
+2026-12-06 19:27:22,641 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:27:22,665 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+departures_variance_4w: {'spark_trackB_nb_median': 0.01344, 'spark_trackA_ensemble': -0.00234, 'xgboost_spark_gpu': 0.00588} (29.3 s)
+2026-12-06 19:27:50,000 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:27:50,003 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+arrivals_mean_4w: {'spark_trackB_nb_median': 0.87781, 'spark_trackA_ensemble': 0.86435, 'xgboost_spark_gpu': 0.87146} (30.8 s)
+2026-12-06 19:28:23,634 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:28:23,637 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+arrivals_variance_4w: {'spark_trackB_nb_median': 0.01279, 'spark_trackA_ensemble': -0.00421, 'xgboost_spark_gpu': 0.0053} (32.5 s)
+2026-12-06 19:28:53,918 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:28:53,924 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+hour: {'spark_trackB_nb_median': 0.05281, 'spark_trackA_ensemble': 0.057, 'xgboost_spark_gpu': 0.02135} (29.0 s)
+2026-12-06 19:29:26,089 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:29:26,090 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+weekday_and_weekend: {'spark_trackB_nb_median': 0.01052, 'spark_trackA_ensemble': 0.00454, 'xgboost_spark_gpu': 0.00064} (31.6 s)
+2026-12-06 19:29:55,458 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:29:55,463 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+federal_holidays: {'spark_trackB_nb_median': 0.01039, 'spark_trackA_ensemble': 0.00992, 'xgboost_spark_gpu': 0.01946} (30.8 s)
+2026-12-06 19:30:26,891 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:30:26,895 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+summer_break: {'spark_trackB_nb_median': 0.00193, 'spark_trackA_ensemble': 0.00377, 'xgboost_spark_gpu': 0.00481} (30.4 s)
+2026-12-06 19:31:00,864 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:31:00,887 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+school_breaks: {'spark_trackB_nb_median': 0.00287, 'spark_trackA_ensemble': 0.00295, 'xgboost_spark_gpu': 0.02029} (35.1 s)
+2026-12-06 19:31:32,621 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:31:32,623 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+departure_history: {'spark_trackB_nb_median': 0.88223, 'spark_trackA_ensemble': 0.84759, 'xgboost_spark_gpu': 0.89127} (29.7 s)
+2026-12-06 19:32:01,972 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:32:01,974 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+arrival_history: {'spark_trackB_nb_median': 0.80132, 'spark_trackA_ensemble': 0.83492, 'xgboost_spark_gpu': 0.90059} (32.1 s)
+2026-12-06 19:32:36,616 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:32:36,618 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+all_history: {'spark_trackB_nb_median': 1.92721, 'spark_trackA_ensemble': 1.94992, 'xgboost_spark_gpu': 2.07693} (35.8 s)
+2026-12-06 19:33:12,951 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 19:33:12,982 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+all_calendar: {'spark_trackB_nb_median': 0.09154, 'spark_trackA_ensemble': 0.09697, 'xgboost_spark_gpu': 0.07206} (34.7 s)
+{
+  "unpermuted_mean_mae": {
+    "spark_trackB_nb_median": 1.269672959573046,
+    "spark_trackA_ensemble": 1.352168802339821,
+    "xgboost_spark_gpu": 1.3541733585401303
+  },
+  "seconds": 734.0
+}

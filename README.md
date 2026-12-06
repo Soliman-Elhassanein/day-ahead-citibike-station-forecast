@@ -211,6 +211,22 @@ PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_gpu score --split valida
   `reports/modeling/spark_gpu/test_preregistration.json` lists the same
   candidates and you pass `--unseal-test`.
 
+### Feature importance
+
+Measure which inputs the shortlisted Spark-trained models use (validation
+split only):
+
+```bash
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_importance permutation
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_importance xgboost
+```
+
+`permutation` shuffles each feature, and each group of related features,
+across all validation rows in Spark, rescores on the GPU, and reports the MAE
+rise with date-clustered 95% intervals. `xgboost` reports booster gain and
+mean |TreeSHAP| over the full split. Reports land in
+`reports/modeling/feature_importance/`.
+
 ## Data sources
 
 - Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>

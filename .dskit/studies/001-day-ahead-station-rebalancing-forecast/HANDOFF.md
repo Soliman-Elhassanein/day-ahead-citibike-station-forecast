@@ -1,15 +1,15 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-05T09:45:17+00:00
-- Git base commit: 4d99bbb58d1daaac9f605084254f61c8de0c2775
+- Updated: 2026-12-06T19:34:35+00:00
+- Git base commit: 77e169e00e2ee56a19f5f0fe2645acb006deefb9
 - Git branch: main
-- Working tree at handoff: clean
+- Working tree at handoff: dirty
 - Current IBM stage: 08 — Evaluation
 - Next IBM stage: Business Understanding
 
 ## Current state
 
-Spark pipeline with GPU training is in place (src/citibike_spark/spark_gpu.py): Spark builds v006 and train statistics, TorchDistributor trains the networks on the RTX 5070 Ti, xgboost.spark trains on cuda, and Spark predict_batch_udf scores on the GPU (EXP-032..035). Validation: NB median 1.26967 MAE (clearly beats four-week, 204-date CI of the gap [-0.109, -0.071]); Spark Track A ensemble 1.35217 did not reproduce 1.34738; no mean model beats four-week with a CI below 0. CHK-005 passed. Test stays sealed: the pre-registered Track A unseal condition failed (EXP-036 blocked).
+EXP-037 feature importance done on v006 validation: four-week history dominates every shortlisted model; calendar inputs worth 0.07-0.10 MAE, led by hour. Spark pipeline state unchanged: Track B NB median shortlisted, Track A unstable, test sealed.
 
 ## Decisions and evidence
 
@@ -26,8 +26,8 @@ Track A run-to-run instability; business thresholds (CHK-001); midnight-as-of le
 
 ## Most recent experiment
 
-EXP-036
+EXP-037
 
 ## Exact next action
 
-W-026: stabilize Track A training (more seeds or a lower learning rate and longer schedule, checkpoint selection less sensitive to early noise) on the Spark GPU path, then write a new test pre-registration. Owner items still open: CHK-001, CHK-003, CHK-007, CHK-008.
+W-026: stabilize Track A training on the Spark GPU path (EXP-037 suggests also testing Track A without variance inputs), then write a new test pre-registration. Owner items still open: CHK-001, CHK-003, CHK-007, CHK-008.

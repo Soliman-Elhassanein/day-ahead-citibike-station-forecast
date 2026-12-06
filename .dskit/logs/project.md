@@ -608,3 +608,13 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Spark pipeline with GPU training is in place (src/citibike_spark/spark_gpu.py): Spark builds v006 and train statistics, TorchDistributor trains the networks on the RTX 5070 Ti, xgboost.spark trains on cuda, and Spark predict_batch_udf scores on the GPU (EXP-032..035). Validation: NB median 1.26967 MAE (clearly beats four-week, 204-date CI of the gap [-0.109, -0.071]); Spark Track A ensemble 1.35217 did not reproduce 1.34738; no mean model beats four-week with a CI below 0. CHK-005 passed. Test stays sealed: the pre-registered Track A unseal condition failed (EXP-036 blocked).
+
+## 2026-12-06T19:34:30+00:00 — progress
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-037 feature importance on v006 validation (Spark permutation over 9.49M rows, GPU scoring; XGBoost gain and TreeSHAP in Spark). Four-week history dominates (+1.93 to +2.08 MAE when permuted); calendar inputs together +0.07 to +0.10, led by hour of day. Test split not read.
+
+## 2026-12-06T19:34:35+00:00 — handoff — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-037 feature importance done on v006 validation: four-week history dominates every shortlisted model; calendar inputs worth 0.07-0.10 MAE, led by hour. Spark pipeline state unchanged: Track B NB median shortlisted, Track A unstable, test sealed.

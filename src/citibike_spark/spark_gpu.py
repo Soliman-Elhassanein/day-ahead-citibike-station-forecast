@@ -599,40 +599,8 @@ def score(spark, split, unseal_test=False):
         if sorted(registered) != sorted(candidates("test")):
             raise ValueError("Test candidates differ from the pre-registration")
     started = perf_counter()
-    manifest = json.loads((DATASET / "manifest.json").read_text())
-    fallback = manifest["train_stats"]["target_mean"]
-    frame = _read(spark, DATASET / f"split={split}")
     chosen = candidates(split)
-    for name, (kind, source, _decode) in chosen.items():
-        if kind == "baseline":
-            frame = frame.withColumn(
-                name,
-                F.struct(
-                    *(
-                        F.when(F.isnan(h), F.lit(fallback[i]))
-                        .otherwise(F.col(h).cast("double"))
-                        .alias(t)
-                        for i, (t, h) in enumerate(zip(TARGETS, HISTORY_MEANS, strict=True))
-                    )
-                ),
-            )
-        elif kind == "xgboost":
-            from xgboost.spark import SparkXGBRegressorModel
-
-            for t in TARGETS:
-                frame = SparkXGBRegressorModel.load(str(source / f"EXP-035-xgboost-{t}")).transform(
-                    frame
-                )
-            frame = frame.withColumn(
-                name, F.struct(*(F.col(f"xgb_{t}").cast("double").alias(t) for t in TARGETS))
-            ).drop(*(f"xgb_{t}" for t in TARGETS))
-    networks = {name: (src, dec) for name, (kind, src, dec) in chosen.items() if kind == "nn"}
-    frame = frame.withColumn("_nn", _nn_udf(networks)(F.array(*FEATURES)))
-    for name in networks:
-        frame = frame.withColumn(
-            name, F.struct(*(F.col(f"_nn.{name}__{t}").alias(t) for t in TARGETS))
-        )
-    frame = frame.drop("_nn")
+    frame = add_predictions(_read(spark, DATASET / f"split={split}"), chosen)
     keep = [
         "forecast_date_ny",
         "station_id",
@@ -688,21 +656,7 @@ def score(spark, split, unseal_test=False):
         "dataset_manifest_sha256": file_sha256(DATASET / "manifest.json"),
         "predictions": str(output.relative_to(ROOT)),
         "rows": int(totals["all__n"]),
-        "candidates": {
-            name: {
-                "kind": kind,
-                "decode": decode,
-                "sources": None
-                if source is None
-                else (
-                    [str(Path(p).relative_to(ROOT)) for p in source]
-                    if isinstance(source, list)
-                    else str(Path(source).relative_to(ROOT))
-                ),
-                "sha256": [file_sha256(p) for p in source] if isinstance(source, list) else None,
-            }
-            for name, (kind, source, decode) in chosen.items()
-        },
+        "candidates": describe_candidates(chosen),
         "scorer": "Spark predict_batch_udf (CUDA) + Spark aggregation",
         "metrics": _metrics(totals, names, groups),
         "date_clustered_bootstrap": date_bootstrap(per_date, names),
@@ -712,6 +666,61 @@ def score(spark, split, unseal_test=False):
     save_json(REPORTS / f"score_{split}.json", report)
     save_json(REPORTS / f"score_{split}_per_date.json", per_date)
     return report
+
+
+def describe_candidates(chosen):
+    return {
+        name: {
+            "kind": kind,
+            "decode": decode,
+            "sources": None
+            if source is None
+            else (
+                [str(Path(p).relative_to(ROOT)) for p in source]
+                if isinstance(source, list)
+                else str(Path(source).relative_to(ROOT))
+            ),
+            "sha256": [file_sha256(p) for p in source] if isinstance(source, list) else None,
+        }
+        for name, (kind, source, decode) in chosen.items()
+    }
+
+
+def add_predictions(frame, chosen):
+    """Add one struct column per candidate with a prediction for each target."""
+    fallback = json.loads((DATASET / "manifest.json").read_text())["train_stats"]["target_mean"]
+    for name, (kind, source, _decode) in chosen.items():
+        if kind == "baseline":
+            frame = frame.withColumn(
+                name,
+                F.struct(
+                    *(
+                        F.when(F.isnan(h), F.lit(fallback[i]))
+                        .otherwise(F.col(h).cast("double"))
+                        .alias(t)
+                        for i, (t, h) in enumerate(zip(TARGETS, HISTORY_MEANS, strict=True))
+                    )
+                ),
+            )
+        elif kind == "xgboost":
+            from xgboost.spark import SparkXGBRegressorModel
+
+            for t in TARGETS:
+                frame = SparkXGBRegressorModel.load(str(source / f"EXP-035-xgboost-{t}")).transform(
+                    frame
+                )
+            frame = frame.withColumn(
+                name, F.struct(*(F.col(f"xgb_{t}").cast("double").alias(t) for t in TARGETS))
+            ).drop(*(f"xgb_{t}" for t in TARGETS))
+    networks = {name: (src, dec) for name, (kind, src, dec) in chosen.items() if kind == "nn"}
+    if not networks:
+        return frame
+    frame = frame.withColumn("_nn", _nn_udf(networks)(F.array(*FEATURES)))
+    for name in networks:
+        frame = frame.withColumn(
+            name, F.struct(*(F.col(f"_nn.{name}__{t}").alias(t) for t in TARGETS))
+        )
+    return frame.drop("_nn")
 
 
 def main():
