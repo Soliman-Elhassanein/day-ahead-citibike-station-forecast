@@ -1,7 +1,7 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-07T00:00:21+00:00
-- Git base commit: 27ccef2efd4f49f13c2d55652fdc20b86622f479
+- Updated: 2026-12-07T05:57:19+00:00
+- Git base commit: 8cbc00db1a6dccf26acc1251e1e933a18767d06f
 - Git branch: main
 - Working tree at handoff: dirty
 - Current IBM stage: 08 — Evaluation
@@ -9,7 +9,7 @@
 
 ## Current state
 
-Feature-importance study complete (EXP-037..042, history/043): six literature methods on v006 validation, Spark + GPU. Four-week history dominates by every method; hour is the only calendar input with clear unique value; remaining calendar inputs are largely redundant on average (all 13 worth 0.017-0.025 MAE after retraining) but matter on holidays (+0.35). is_weekend, days_since_previous_* and Track B variances can be dropped without measurable loss. Test split still sealed; Track B shortlisted; Track A unstable.
+Feature-importance study complete (EXP-037..042, history/043) and documentation audited (README, report indexes, records). Four-week history dominates by every method; hour is the only calendar input with clear unique value; other calendar inputs matter little on average but a lot on holidays. Test split still sealed; Track B shortlisted; Track A unstable.
 
 ## Decisions and evidence
 

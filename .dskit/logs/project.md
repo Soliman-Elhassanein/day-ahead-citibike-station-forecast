@@ -633,3 +633,13 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Feature-importance study complete (EXP-037..042, history/043): six literature methods on v006 validation, Spark + GPU. Four-week history dominates by every method; hour is the only calendar input with clear unique value; remaining calendar inputs are largely redundant on average (all 13 worth 0.017-0.025 MAE after retraining) but matter on holidays (+0.35). is_weekend, days_since_previous_* and Track B variances can be dropped without measurable loss. Test split still sealed; Track B shortlisted; Track A unstable.
+
+## 2026-12-07T05:57:19+00:00 — progress
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Documentation audit: README rewritten in pipeline order with current status, dataset-version table, Open Bus and rebalancing commands, and corrected paths for the older standalone runs (which also predate the Poisson retirement). Added indexes for reports/modeling and reports/modeling/feature_importance; corrected EXP-040 shape descriptions and EXP-037 log note; CHK-005/006 evidence now cites EXP-032..042 and history 042/043; figures and methods survey registered (ART-073..078).
+
+## 2026-12-07T05:57:19+00:00 — handoff — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Feature-importance study complete (EXP-037..042, history/043) and documentation audited (README, report indexes, records). Four-week history dominates by every method; hour is the only calendar input with clear unique value; other calendar inputs matter little on average but a lot on holidays. Test split still sealed; Track B shortlisted; Track A unstable.

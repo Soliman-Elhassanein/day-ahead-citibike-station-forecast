@@ -1,276 +1,219 @@
 # Citi Bike Station-Hour Forecast
 
-Course project to forecast hourly departures and arrivals for Citi Bike
-stations from New York midnight. The preparation pipeline also records whether
-an observed station hour reached zero available bikes or zero free docks. Those
-flags are evaluation fields. Forecasts are for coursework.
+Course project that forecasts hourly departures and arrivals at New York Citi Bike stations. Each forecast is made at New York midnight for the next 24 hours. The data pipeline also records whether a station hour reached zero available bikes or zero free docks. Those empty/full flags are used only to evaluate forecasts, never as model inputs. The work is for coursework only, with no live use.
 
-The large-data exploration uses **Apache Spark / PySpark** for full scans, parsing, quality checks, joins, hourly aggregation and coverage diagnostics. The notebooks display bounded aggregates; raw tables remain in Spark. This is local Spark execution on one machine, with no cloud deployment.
+The whole project runs as a big-data project on **Apache Spark (PySpark)**, locally on one machine, with model training and scoring on one NVIDIA GPU. The study follows the IBM Data Science Methodology and is recorded with DataScienceKit under `.dskit/`.
 
-## Project contents
+## Current status (2026-12-07)
 
-- `download_citibike.py` lists and downloads all listed NYC and `JC-` trip
-  archives from Citi Bike's public S3 bucket. Downloads run four at a time by
-  default and resume partial files.
-- `download_station_status.py` downloads the station status archive used in the
-  project.
-- `src/citibike_spark/` contains the reusable Spark ingestion and exploration code.
-- `notebooks/citibike.ipynb` explores all downloaded 2013–2026 trip records, with NYC and Jersey City separate.
-- `notebooks/station_status.ipynb` explores the 2016–2026 annual station archive and separate supplemental sources.
-- `notebooks/rebalancing.ipynb` compares candidate bike additions and removals across the available history with official monthly totals.
-- `reports/spark_eda/` holds the bounded, reproducible exploration evidence and figures.
-- `.dskit/` records the study plan, decisions, evidence, and handoff.
+- **Best model: Track B**, a negative-binomial DCN-ResNet network whose forecast is the exact median count. Validation MAE is **1.2697** trips per station-hour, against **1.3589** for the four-week same-slot average. The 95% interval of the gap is −0.109 to −0.071, from resampling the 204 validation dates (EXP-034).
+- The Track A Poisson ensemble (1.3522) and XGBoost (1.3542) are not clearly better than the four-week average. Track A also gives different results from run to run (W-026).
+- **The test split is still sealed.** A pre-registered condition for Track A failed, so nothing has been scored on test (EXP-036).
+- **Feature importance (EXP-037 to EXP-042):** six methods agree. The four-week history drives the forecasts. Hour of day is the only calendar input with clear value of its own. The other calendar inputs matter little on average but a lot on holidays.
+- **Next step:** make Track A training stable, then write a new test pre-registration. The exact next action is in the [handoff](.dskit/studies/001-day-ahead-station-rebalancing-forecast/HANDOFF.md).
 
-Read the [expanded-data exploration report](reports/spark_eda/README.md) for measured coverage, missingness, outcomes and limitations.
+## Repository layout
 
-## Setup and Spark exploration
+| Path | Contents |
+|---|---|
+| `download_citibike.py`, `download_station_status.py` | Downloaders for the trip archives and the Kaggle station-status files |
+| `src/citibike_spark/` | All pipeline code: Spark ingestion, exploration, datasets, modeling, scoring and feature importance |
+| `src/citibike_spark/calendars/` | Curated federal holiday, school break and summer break dates |
+| `notebooks/` | Exploration notebooks (`citibike`, `station_status`, `rebalancing`); they plot bounded Spark aggregates |
+| `tests/` | Unit tests (`unittest`) |
+| `reports/spark_eda/` | Exploration evidence and figures; start with its [README](reports/spark_eda/README.md) |
+| `reports/modeling/` | Modeling and evaluation reports, by stage |
+| `.dskit/` | Study records: plan, decisions, experiments, evidence gates, artifacts, handoff |
+| `data/` | Raw, interim and processed data, models and the local Java runtime. Not in Git |
 
-Use Python 3.11 or newer (tested here with 3.14.8):
+## Setup
+
+Use Python 3.11 or newer (tested with 3.14.8).
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -r requirements.txt            # Spark, pandas, notebooks
+.venv/bin/pip install -r requirements-modeling.txt   # adds PyTorch, XGBoost, scikit-learn
+.venv/bin/pip install -r requirements-dev.txt        # adds Ruff
 PYTHONPATH=src .venv/bin/python -m citibike_spark.bootstrap
 ```
 
-The bootstrap installs a checksum-pinned Eclipse Temurin Java 21 runtime under ignored `data/tools/`; it does not change system Java. The exact release and checksum are in `spark-runtime.json`. Spark is pinned to 4.3.0 and pandas to 2.3.3 for compatibility with Spark's current pandas integration. See the [official Spark installation requirements](https://spark.apache.org/docs/4.3.0/api/python/getting_started/install.html).
+The bootstrap installs a checksum-pinned Eclipse Temurin Java 21 runtime under the ignored `data/tools/` folder. It does not change the system Java. The release and checksum are in `spark-runtime.json`. Spark is pinned to 4.3.0, and pandas to 2.3.3 to match Spark's pandas support (see the [Spark install notes](https://spark.apache.org/docs/4.3.0/api/python/getting_started/install.html)).
 
-Run the full exploration after downloading the raw data:
+**Machine notes:**
+- Defaults were chosen for a 62 GiB RAM, 24-thread machine with an RTX 5070 Ti (16 GB). Lower `--threads` and `--memory` on smaller machines.
+- Spark shuffle files go to `~/.cache/citibike-spark/shuffle` on the Linux filesystem, to avoid slow NTFS writes. Set `CITIBIKE_SPARK_LOCAL_DIR` to move them.
+- Keep several hundred GB free for extracted CSVs, Parquet outputs and shuffle files.
+- GPU stages need about 9 GB of free GPU memory. Another program holding the GPU can make them fail with `CUBLAS_STATUS_ALLOC_FAILED`.
+
+Start Jupyter Lab with `.venv/bin/jupyter lab`.
+
+## Pipeline
+
+Run the steps in order. Every full-scale step runs in Spark. Outputs under `data/` are not in Git.
+
+### 1. Download the data
+
+```bash
+.venv/bin/python download_citibike.py --list   # list the 178 NYC and JC trip archives
+.venv/bin/python download_citibike.py          # download to data/raw/, 4 at a time, resumable
+.venv/bin/python download_station_status.py --from 2016 --to 2026
+```
+
+- The trip downloader resumes partial files. `--only FILENAME ...` limits a run to named archives.
+- The station downloader defaults to 2016–2020. The 2021–2026 files (18.32 GB) passed size, Parquet marker, metadata and SHA-256 checks.
+- [`DATA_DOWNLOAD_STATUS.md`](DATA_DOWNLOAD_STATUS.md) is a dated snapshot of what was downloaded. Refresh it after new downloads.
+- The Open Bus station snapshots (March 2015 – November 2018, 45 files) were downloaded by hand from [The Open Bus](https://www.theopenbus.com/raw-data.html). No script in this repository downloads them. [History entry 025](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/025-04-data-collection.md) describes the procedure and checks, and `reports/open_bus_station_archive.json` lists the files.
+
+### 2. Spark exploration
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m citibike_spark.eda --stage all --threads 12 --memory 28g
 PYTHONPATH=src .venv/bin/python -m citibike_spark.presentation
+PYTHONPATH=src .venv/bin/python -m citibike_spark.open_bus          # Open Bus station-hours (EXP-007)
 ```
 
-`all` runs source profiling, station summaries, trip profiles, trip/status matching and supplementary diagnostics. You can resume individual stages with `--stage stations`, `station-summary`, `trips`, `trip-summary` or `diagnostics`. Matching successful caches are reused; incomplete years are rebuilt. `--years` bounds the annual raw-file profiling stages for development; a published full report requires all eleven station years and all 26 trip geography/year groups.
+- `all` runs, in order: station profiles, station summary, trip profiles, trip summary and diagnostics. Run one with `--stage stations`, `station-summary`, `trips`, `trip-summary` or `diagnostics`.
+- Finished stages are cached and reused; incomplete years are rebuilt. `--years` limits the raw-file stages for development runs. A full report needs all 11 station years and all 26 trip geography/year groups.
+- Outputs go to the ignored `data/interim/spark_eda/`; raw files are never changed. `presentation` writes the bounded summaries in `reports/spark_eda/`.
 
-The defaults were selected for a 62 GiB RAM / 24 logical CPU machine. Lower `--threads` and `--memory` for smaller machines. Run full stages sequentially unless the combined memory budget is known. Extraction and Spark products are stored under ignored `data/interim/spark_eda/`; raw source files are preserved. Temporary shuffle uses `~/.cache/citibike-spark/shuffle` on the native Linux filesystem to avoid NTFS contention. Override it with `CITIBIKE_SPARK_LOCAL_DIR` on other machines/clusters. Keep several hundred GB free for extracted CSVs and Parquet products, plus room on the shuffle filesystem.
+### 3. Rebalancing screen (exploratory)
 
-For verification:
+These stages look for station inventory changes that recorded trips cannot explain, which are likely truck rebalancing (EXP-002, EXP-003). Their results are **not** used in the training data.
 
 ```bash
-.venv/bin/pip install -r requirements-dev.txt
-PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
-.venv/bin/ruff check --config .dskit/quality/ruff.toml src tests notebooks
-.venv/bin/ruff format --check --config .dskit/quality/ruff.toml src tests notebooks
+PYTHONPATH=src .venv/bin/python -m citibike_spark.rebalancing               # one-week pilot, July 2025
+PYTHONPATH=src .venv/bin/python -m citibike_spark.rebalancing_history       # every annual station file
+PYTHONPATH=src .venv/bin/python -m citibike_spark.rebalancing_legacy        # trajectory gaps in older bike-ID archives
+PYTHONPATH=src .venv/bin/python -m citibike_spark.rebalancing_supplements   # supplemental snapshots
+PYTHONPATH=src .venv/bin/python -m citibike_spark.verify_rebalancing        # independent reconciliation
 ```
 
-Download the Citi Bike trip archives:
+`notebooks/rebalancing.ipynb` compares the candidates with Citi Bike's official monthly totals.
+
+### 4. Training datasets
+
+One row is one station and target hour for one midnight forecast. Station ID is a key only, never a model input. The 17 inputs are: target hour, day of week, weekend flag, month, distances to holidays and to small, medium, large and summer school breaks, and the mean and variance of the same station's departures and arrivals at the same weekday and hour over the previous four weeks. Targets are the hour's departures and arrivals.
+
+| Version | What changed | Command |
+|---|---|---|
+| v001 | Built from trips and status: 65,600,025 rows, 1,366 dates. Time split: 2023–2024 train, 2025 validation, Jan 1 – Sep 27 2026 test | `python -m citibike_spark.training_data --output data/processed/training_data/v001` |
+| v002 | Whole dates assigned at random (seed 42, 70/15/15) | `python -m citibike_spark.random_split data/processed/training_data/v001 data/processed/training_data/v002` |
+| v003 | v002 with revised calendar inputs | no command: rebuilt from the v001 annual stages with the v002 date allocation by the Python steps in EXP-008 |
+| v004 | v003 without the date and UTC timestamp columns | `python -m citibike_spark.training_export data/processed/training_data/v003 data/processed/training_data/v004` |
+| v005 | Only rows with known departure and arrival counts: 63,787,869 rows | same as v004 plus `--known-targets-only`, output `v005` |
+| v006 | v005 rows rebuilt in Spark, with the date kept as a grouping key and train-only normalization statistics | `python -m citibike_spark.spark_gpu prepare` |
+
+Prefix each command with `PYTHONPATH=src .venv/bin/`.
+
+- **Current split (v002 onward):** whole forecast dates are assigned at random. v006 has 44,618,527 train rows, 9,494,606 validation rows (204 dates) and 9,674,736 test rows (206 dates). Because dates are mixed, a training row's history can use counts from a validation or test date. Results measure performance within 2023–2026, not forward in time; v001 keeps the time-ordered split for that.
+- **Calendar inputs:** a zero in a `days_until_next_*` input means the holiday or break is on that day. The summer distance is missing when the curated calendar has no later summer break.
+- **Known limit:** the history uses trips as recorded in the public monthly archives. Their publication delay means these counts may not have been known at midnight. The dataset is therefore retrospective (CHK-003 is open). Details are in the [data preparation record](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/023-06-data-preparation.md).
+
+### 5. Spark pipeline with GPU training (current)
 
 ```bash
-.venv/bin/python download_citibike.py --list
-.venv/bin/python download_citibike.py
+PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_gpu prepare                    # Spark: v006 + train statistics
+PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_gpu train-nn                   # TorchDistributor on the GPU
+PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_gpu train-xgb                  # xgboost.spark, device="cuda"
+PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_gpu score --split validation
 ```
 
-The downloader saves archives under `data/raw/`. Re-run it to resume an
-interrupted download. The raw archives, derived data, virtual environment, and
-local caches are excluded from Git; users must download the data separately.
+- **`prepare`** rebuilds the v005 rows from v003 in Spark, checks the counts and totals against the v005 manifest, computes the normalization statistics, and writes shuffled Parquet shards to `data/processed/training_data/v006`.
+- **`train-nn`** gives the GPU to PyTorch through `TorchDistributor` (`local_mode=True`, `use_gpu=True`) and Spark's GPU discovery script `src/citibike_spark/gpu_discovery.sh`. The training process streams the shards into GPU memory (about 3.5 GB) and trains three Track A seeds and one Track B network.
+- **`train-xgb`** trains Poisson XGBoost boosters with `xgboost.spark` on the GPU.
+- **`score`** runs the networks on the GPU with Spark `predict_batch_udf`. It writes per-row predictions to `data/processed/predictions/v006`, and metrics with 95% date-resampled intervals to `reports/modeling/spark_gpu/`.
+- **Test split:** `score --split test` refuses to run unless `reports/modeling/spark_gpu/test_preregistration.json` lists the same candidates and you pass `--unseal-test`.
 
-Start Jupyter Lab with:
+### 6. Feature importance
+
+Every stage reads only the validation split. Reports and figures are written to `reports/modeling/feature_importance/`.
 
 ```bash
-.venv/bin/jupyter lab
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_importance permutation   # EXP-037 marginal permutation
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_importance xgboost       # EXP-037 gain and TreeSHAP
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_importance conditional   # EXP-038 conditional permutation
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_loco train-nn            # EXP-039 drop-group retraining
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_loco train-xgb
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_loco score
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_effects ale              # EXP-040 accumulated local effects
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_effects interactions     # EXP-040 XGBoost SHAP interactions
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_sage                     # EXP-041 SAGE
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_importance regimes       # EXP-042 by regime, across models
+PYTHONPATH=src .venv/bin/python -m citibike_spark.importance_figures               # figures from the reports
 ```
 
-## Retrospective station-hour dataset
+- Run the GPU stages one at a time. They take from 15 seconds (`interactions`) to about 20 minutes (`feature_loco train-nn`).
+- The permutation stages and `feature_loco score` cache finished passes under `data/interim/spark_eda/feature_importance_cells/` and resume after an interruption. Delete a cache file to force a full rerun.
+- These stages score XGBoost and the networks in separate Spark jobs and start Python workers without Spark's fork daemon. Both changes avoid a hang seen when the two prediction UDFs ran in one task (EXP-042).
+- `methods_survey.md` lists the methods from the literature that were considered and which were run.
+- The combined results are in [evaluation entry 043](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/043-08-evaluation.md).
 
-After Spark exploration has built the normalized trip and station-hour inputs,
-run:
+### 7. Earlier standalone experiments (prior evidence)
 
-```bash
-PYTHONPATH=src .venv/bin/python -m citibike_spark.training_data \
-  --output data/processed/training_data/v001
-```
-
-The builder resumes from completed annual stages beside the destination. It
-checks the written dataset before publishing one Snappy Parquet directory with
-`split=train`, `split=validation`, and `split=test`. The manifest holds the
-schema, split checks, and source and calendar fingerprints. For a small July
-2024 development run, add `--development` and use an unused output path.
-
-The most recent four matching weeks use recorded trips. Public archive
-publication timing does not establish whether those trips were known at
-midnight. See the [data preparation record](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/023-06-data-preparation.md) for the coverage rule and split dates.
-
-Version 002 assigns whole New York forecast dates at random, with seed 42
-and a 70% / 15% / 15% target by date. It reuses all rows from version 001:
+These runs used standalone PyTorch, XGBoost and scikit-learn outside Spark (EXP-010 to EXP-031). They are kept as evidence but are **not** Spark pipelines, and new full-scale work must use steps 5 and 6. The commands below are the ones that produced the committed reports, with one difference. The EXP-010 and EXP-016/017 reports also contain a standalone Poisson regression that was retired on 2026-12-04 (commit `03c6db9`, [history entry 039](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/039-08-evaluation.md)). The current `model_grid` and `full_grid` code fits XGBoost and the networks only. To reproduce those two reports exactly, check out the commit that wrote them (`16f619f` and `d0716db`).
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m citibike_spark.random_split \
-  data/processed/training_data/v001 data/processed/training_data/v002
-```
-
-The version 002 manifest holds the exact date assignments. Its split is for
-random-date retrospective testing. A training row's historical features can
-reuse trip counts from a date assigned to validation or test. Version 001
-retains the chronological split for forward-in-time evaluation.
-
-Version 003 uses the same random-date allocation with updated calendar
-features. A zero in `days_until_next_holiday` marks a federal holiday. A zero
-in `days_until_next_summer_break` marks a day during summer break. The summer
-distance is null when the curated calendar has no later summer break.
-
-Version 004 drops the New York forecast date and both UTC timestamp columns
-from the Parquet rows. Use version 003 when joining back to a specific
-station-hour. To recreate the training export from version 003, run
-
-```bash
-PYTHONPATH=src .venv/bin/python -m citibike_spark.training_export \
-  data/processed/training_data/v003 data/processed/training_data/v004
-```
-
-Version 005 keeps rows with known departure and arrival counts across all
-three splits. Zero counts and gaps in input features remain valid.
-
-```bash
-PYTHONPATH=src .venv/bin/python -m citibike_spark.training_export \
-  data/processed/training_data/v003 data/processed/training_data/v005 \
-  --known-targets-only
-```
-
-## Count forecast experiments
-
-Install the modeling dependencies and run the validation grid.
-
-```bash
-uv pip install --python .venv/bin/python -r requirements-modeling.txt
+# EXP-010: six input representations x XGBoost, a small network (and the retired Poisson model), 100k/30k-row sample
 PYTHONPATH=src .venv/bin/python -m citibike_spark.model_grid \
-  data/processed/training_data/v005 reports/modeling/history_comparison_sample.json
-```
+  data/processed/training_data/v004 reports/modeling/retrospective_grid.json
 
-The grid crosses six feature representations (none, PCA, AE, VAE, DAE,
-and sparse AE) with XGBoost and a feed-forward neural network. Defaults
-sample 100,000 training and 30,000 validation rows with
-known trip counts and use CUDA when available. Use `--device cpu` to run
-on CPU. The four-week historical average is the baseline. Each report gives
-the validation errors and the model-minus-baseline MAE for all hours and
-for observed empty and full hours. A negative difference favors the model.
-
-Train the shortlisted XGBoost and neural network using all labeled v005
-training rows and a CUDA GPU. The command saves fitted weights and scores
-the entire validation split.
-
-```bash
+# EXP-012: shortlisted XGBoost and network on all v005 training rows
 PYTHONPATH=src .venv/bin/python -m citibike_spark.full_training \
-  data/processed/training_data/v005 data/processed/models/v005-history-full \
-  reports/modeling/v005_history_full.json
-```
+  data/processed/training_data/v005 data/processed/models/v005-full \
+  reports/modeling/v005_full_training.json
+# EXP-013: same, network only, three 64-unit layers
+#   add --neural-only --hidden-widths 64 64 64 with data/processed/models/v005-nn-64-64-64
+#   and reports/modeling/v005_nn_64_64_64.json
 
-For a neural-only run, choose new output paths and pass
-`--neural-only --hidden-widths 64 64 64` for three 64-neuron hidden layers.
-
-To compare reduced representations at full scale, run XGBoost and both
-neural architectures on each of the five representations.
-
-```bash
+# EXP-016/017: reduced representations at full scale (resumes finished runs; --reductions for a subset)
 PYTHONPATH=src .venv/bin/python -m citibike_spark.full_grid \
-  data/processed/training_data/v005 data/processed/models/v005-history-grid \
-  reports/modeling/v005_history_grid.json
-```
+  data/processed/training_data/v005 data/processed/models/v005-completed-grid \
+  reports/modeling/v005_missing_grid.json
 
-The grid can reuse completed representation runs in the model directory.
-Pass `--reductions` followed by the desired names for a subset run.
-
-To reproduce the neural network investigation suites (`branch1` through `branch4`) on `v005` while keeping `split=test` sealed:
-
-```bash
-PYTHONPATH=src .venv/bin/python -m citibike_spark.nn_train \
-  --suite branch4 \
+# EXP-018 to EXP-031: neural network investigation, suites branch1 to branch4
+PYTHONPATH=src .venv/bin/python -m citibike_spark.nn_train --suite branch4 \
   --dataset data/processed/training_data/v005 \
   --models-dir data/processed/models/v005-nn-investigation \
   --report reports/modeling/nn_investigation/branch4_sae_ensemble.json
 ```
 
-Pass `--suite branch1`, `branch2`, `branch3`, or `branch4`. Reports land under `reports/modeling/nn_investigation/`.
+`model_grid` uses CUDA when available (`--device cpu` forces the CPU). Each report gives validation errors and the model-minus-baseline MAE for all hours and for observed empty and full hours; a negative difference favors the model.
 
-### Spark pipeline with GPU training
-
-The current pipeline runs every full-scale stage through Spark and trains
-on the local NVIDIA GPU. Run the four stages in order:
+## Verification
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_gpu prepare    # Spark: dataset v006 + train statistics
-PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_gpu train-nn   # TorchDistributor, GPU
-PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_gpu train-xgb  # xgboost.spark, device=cuda
-PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_gpu score --split validation
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
+.venv/bin/ruff check --config .dskit/quality/ruff.toml src tests notebooks
+.venv/bin/ruff format --check --config .dskit/quality/ruff.toml src tests notebooks
 ```
 
-- **`prepare`** rebuilds the v005 rows from v003 and keeps the New York
-  date only as a grouping key, never as a model input. It also computes
-  the normalization statistics in Spark, then writes shuffled Parquet
-  shards to `data/processed/training_data/v006`.
-- **`train-nn`** passes the GPU to PyTorch through
-  `spark.driver.resource.gpu.discoveryScript`
-  (`src/citibike_spark/gpu_discovery.sh`). The training process streams
-  the shards into GPU memory.
-- **`score`** uses Spark `predict_batch_udf` with the models on the GPU.
-  It writes per-row predictions to `data/processed/predictions/v006` and
-  writes metrics with 95% intervals to `reports/modeling/spark_gpu/`. The
-  intervals come from resampling whole forecast dates.
-- **Test split:** `score --split test` refuses to run unless
-  `reports/modeling/spark_gpu/test_preregistration.json` lists the same
-  candidates and you pass `--unseal-test`.
+The tests start small local Spark sessions and run on the CPU.
 
-### Feature importance
+## Study records
 
-Measure which inputs the shortlisted Spark-trained models use (validation
-split only):
+The study lives in `.dskit/studies/001-day-ahead-station-rebalancing-forecast/`:
 
-```bash
-PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_importance permutation
-PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_importance xgboost
-```
+| File | What it holds |
+|---|---|
+| `HANDOFF.md` | Current state, blockers and the exact next action |
+| `work/plan.md` | Work items and their evidence |
+| `work/checks.md` | Evidence gates (CHK-001 to CHK-008) |
+| `experiments/registry.md` | One row per experiment, EXP-001 to EXP-042; each has its own record |
+| `artifacts/manifest.md` | Fingerprinted data and report artifacts |
+| `history/` | Numbered methodology entries, in order; later entries supersede earlier ones |
 
-`permutation` shuffles each feature, and each group of related features,
-across all validation rows in Spark, rescores on the GPU, and reports the MAE
-rise with date-clustered 95% intervals. `xgboost` reports booster gain and
-mean |TreeSHAP| over the full split. Reports land in
-`reports/modeling/feature_importance/`.
-
-Further methods (EXP-038 to EXP-042), chosen from the literature survey in
-`reports/modeling/feature_importance/methods_survey.md`:
-
-```bash
-PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_importance conditional  # conditional permutation
-PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_importance regimes      # by regime, across models
-PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_effects ale             # accumulated local effects
-PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_effects interactions    # XGBoost SHAP interactions
-PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_sage                    # SAGE
-PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_loco train-nn           # drop-group retraining
-PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_loco train-xgb
-PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_loco score
-PYTHONPATH=src .venv/bin/python -m citibike_spark.importance_figures              # figures from the reports
-```
-
-Run the stages one at a time; each needs about 9 GB of free GPU memory. The
-permutation-based stages cache finished passes under `data/interim/` and
-resume after an interruption. The summary is in
-`.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/043-08-evaluation.md`.
+Project-wide rules are in `.dskit/memory/principles.md`, including the Spark and GPU requirements and the leakage rule. Ideas that are not approved work are in `.dskit/thoughts/backlog.md`.
 
 ## Data sources
 
-- Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>
-- Station status archive: [Ethan Rosenthal / Kaggle](https://www.kaggle.com/datasets/rosenthal/citi-bike-stations), annual files 2016–2026. All eleven files are downloaded locally; the available 2026 file ends September 27 by footer statistics.
-- Supplemental March 2024 station status: NYC Comptroller's
-  [`citi-bike-gbfs` sample-data branch](https://github.com/NYCComptroller/citi-bike-gbfs/tree/sample-data)
+Review each source's current terms and credit requirements before reuse.
 
-Review each source's current terms and attribution requirements before reuse.
+- **Citi Bike trip data:** <https://s3.amazonaws.com/tripdata/index.html> (NYC and Jersey City archives, 2013–2026).
+- **Station status archive:** [Ethan Rosenthal / Kaggle](https://www.kaggle.com/datasets/rosenthal/citi-bike-stations), annual files 2016–2026. The 2026 file ends September 27.
+- **The Open Bus station snapshots:** <https://www.theopenbus.com/raw-data.html>, March 2015 – November 2018. The source asks to be credited.
+- **Supplemental March 2024 station status:** NYC Comptroller's [`citi-bike-gbfs` sample-data branch](https://github.com/NYCComptroller/citi-bike-gbfs/tree/sample-data).
+- **Calendars:** OPM federal holiday schedules and NYC Public Schools calendars; sources and fingerprints are in `reports/spark_eda/forecast_calendar_sources.json`.
+- **Also checked:** [Max Halford's monthly archive](https://github.com/MaxHalford/bike-sharing-history/blob/main/ARCHIVES.md) has later 2026 data. Only an October sample was checked; it is not used.
 
-See [`DATA_DOWNLOAD_STATUS.md`](DATA_DOWNLOAD_STATUS.md) for the archive-by-archive
-download inventory. It is a timestamped snapshot; refresh it after any future
-authorized downloads. The downloader's `--only FILENAME ...` option limits a run
-to explicitly named archives.
-
-The [Spark processing decision](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/019-02-analytic-approach.md) records the owner's processing requirement; setup and execution details are above.
-
-The study's [data requirements and API endpoints](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/015-03-data-requirements.md)
-and [collection coverage and provenance](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/018-04-data-collection.md)
-are documented in the DataScienceKit records.
-
-The station downloader defaults to 2016–2020. The six later annual files (18.32 GB) are now complete locally. To reproduce that download:
-
-```bash
-.venv/bin/python download_station_status.py --from 2021 --to 2026
-```
-
-The six later files passed size, Parquet marker and metadata checks, and full-file SHA-256 fingerprints are recorded. The Spark exploration report measures observed station-hour completeness; source availability does not imply uninterrupted history. [Max Halford's monthly archive](https://github.com/MaxHalford/bike-sharing-history/blob/main/ARCHIVES.md) also offers later 2026 data, with an October sample checked separately.
+Source coverage and provenance are recorded in [data requirements](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/015-03-data-requirements.md) and [data collection](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/018-04-data-collection.md). Observed station-hour coverage has gaps; downloaded files do not mean complete history.
