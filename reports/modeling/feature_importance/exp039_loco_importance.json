@@ -1,0 +1,951 @@
+{
+  "experiment": "EXP-039",
+  "split": "validation",
+  "dataset_manifest_sha256": "d28b6d991a2d52fa9ff0732696ff3d03f65c8723975446b68634ce690659cb38",
+  "method": "Leave-group-out retraining: inputs set to NaN in train and validation; importance = validation mean MAE of the retrained model minus the full-input reference with the same seed. nb_seed_mean averages the two NB seeds' absolute errors.",
+  "groups": {
+    "is_weekend": [
+      "is_weekend"
+    ],
+    "days_since_previous": [
+      "days_since_previous_holiday",
+      "days_since_previous_small_break",
+      "days_since_previous_medium_break",
+      "days_since_previous_large_break"
+    ],
+    "history_variances": [
+      "departures_variance_4w",
+      "arrivals_variance_4w"
+    ],
+    "hour": [
+      "target_hour_ny"
+    ],
+    "month": [
+      "month"
+    ],
+    "weekday_and_weekend": [
+      "day_of_week",
+      "is_weekend"
+    ],
+    "all_calendar_distances": [
+      "days_since_previous_holiday",
+      "days_until_next_holiday",
+      "days_until_next_summer_break",
+      "days_since_previous_small_break",
+      "days_until_next_small_break",
+      "days_since_previous_medium_break",
+      "days_until_next_medium_break",
+      "days_since_previous_large_break",
+      "days_until_next_large_break"
+    ],
+    "all_calendar": [
+      "target_hour_ny",
+      "day_of_week",
+      "is_weekend",
+      "month",
+      "days_since_previous_holiday",
+      "days_until_next_holiday",
+      "days_until_next_summer_break",
+      "days_since_previous_small_break",
+      "days_until_next_small_break",
+      "days_since_previous_medium_break",
+      "days_until_next_medium_break",
+      "days_since_previous_large_break",
+      "days_until_next_large_break"
+    ],
+    "all_history": [
+      "departures_mean_4w",
+      "departures_variance_4w",
+      "arrivals_mean_4w",
+      "arrivals_variance_4w"
+    ]
+  },
+  "candidates": {
+    "full": {
+      "nb_seed42": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-full-seed42/model.pt"
+        ],
+        "sha256": [
+          "427e3e695b2ffdaaa6282ed3fc427b31fd1251a8e9757705349f36a9c420b528"
+        ]
+      },
+      "nb_seed123": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-full-seed123/model.pt"
+        ],
+        "sha256": [
+          "fe6b4b6821de03a8a4416fc63e7f68748f41681030d5e3acd7ebc09d54bf6067"
+        ]
+      },
+      "xgboost": {
+        "kind": "xgboost",
+        "decode": null,
+        "sources": {
+          "departures": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-full/departures",
+          "arrivals": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-full/arrivals"
+        },
+        "sha256": null
+      }
+    },
+    "is_weekend": {
+      "nb_seed42": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-is_weekend-seed42/model.pt"
+        ],
+        "sha256": [
+          "eaab73f23b19d25e9f099b8b9009b6009168b67241a32961843f7310a3eacac2"
+        ]
+      },
+      "nb_seed123": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-is_weekend-seed123/model.pt"
+        ],
+        "sha256": [
+          "060ef80a68baae28d52c5c83511e9a1740f0bbfd8c9aa5b3ce4ab9e7ff497109"
+        ]
+      },
+      "xgboost": {
+        "kind": "xgboost",
+        "decode": null,
+        "sources": {
+          "departures": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-is_weekend/departures",
+          "arrivals": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-is_weekend/arrivals"
+        },
+        "sha256": null
+      }
+    },
+    "days_since_previous": {
+      "nb_seed42": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-days_since_previous-seed42/model.pt"
+        ],
+        "sha256": [
+          "7d568628f7e4fb1d6b9f86291e668e5e90a457bd4ec644677505aef999e62d1f"
+        ]
+      },
+      "nb_seed123": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-days_since_previous-seed123/model.pt"
+        ],
+        "sha256": [
+          "ef197364e414a82c2bf48686488b27160c955936ae0ad6875927238b25d8eb91"
+        ]
+      },
+      "xgboost": {
+        "kind": "xgboost",
+        "decode": null,
+        "sources": {
+          "departures": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-days_since_previous/departures",
+          "arrivals": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-days_since_previous/arrivals"
+        },
+        "sha256": null
+      }
+    },
+    "history_variances": {
+      "nb_seed42": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-history_variances-seed42/model.pt"
+        ],
+        "sha256": [
+          "9dee3d49549590cbe1bea2fc326b64790b1f1f9e7eb94bc1824830c92659afc5"
+        ]
+      },
+      "nb_seed123": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-history_variances-seed123/model.pt"
+        ],
+        "sha256": [
+          "c9db22195c22d11eedef9475329df06d9b0bd091b16964757a5a31aa401af9e4"
+        ]
+      },
+      "xgboost": {
+        "kind": "xgboost",
+        "decode": null,
+        "sources": {
+          "departures": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-history_variances/departures",
+          "arrivals": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-history_variances/arrivals"
+        },
+        "sha256": null
+      }
+    },
+    "hour": {
+      "nb_seed42": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-hour-seed42/model.pt"
+        ],
+        "sha256": [
+          "bbe01b9daaf1bb38bce59d8c7a1499a95ce0d7c8051aa952eb2fbdcd0d279a53"
+        ]
+      },
+      "nb_seed123": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-hour-seed123/model.pt"
+        ],
+        "sha256": [
+          "9987b50f890d8c9a12da796ccbae13b200cc6c3b1369a7e8fc3c49c29a55f861"
+        ]
+      },
+      "xgboost": {
+        "kind": "xgboost",
+        "decode": null,
+        "sources": {
+          "departures": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-hour/departures",
+          "arrivals": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-hour/arrivals"
+        },
+        "sha256": null
+      }
+    },
+    "month": {
+      "nb_seed42": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-month-seed42/model.pt"
+        ],
+        "sha256": [
+          "bc01e0691a7a6e0cfa025f8aa716e66d3e793ebabc8e44cf09781db5eb29e72a"
+        ]
+      },
+      "nb_seed123": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-month-seed123/model.pt"
+        ],
+        "sha256": [
+          "d0cc688692a5016b13c5b85b77f16afd4e87af1b410004a2430ae737727b6e24"
+        ]
+      },
+      "xgboost": {
+        "kind": "xgboost",
+        "decode": null,
+        "sources": {
+          "departures": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-month/departures",
+          "arrivals": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-month/arrivals"
+        },
+        "sha256": null
+      }
+    },
+    "weekday_and_weekend": {
+      "nb_seed42": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-weekday_and_weekend-seed42/model.pt"
+        ],
+        "sha256": [
+          "ba328b82fea7085e2710bd8e5832089ac37ac7d96c2ed9967b0d87c5cdf74a7d"
+        ]
+      },
+      "nb_seed123": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-weekday_and_weekend-seed123/model.pt"
+        ],
+        "sha256": [
+          "e834372cc8c3d5406ff9f1d9e7badba394f3c30ced7a4d120063de0f1f4b4c24"
+        ]
+      },
+      "xgboost": {
+        "kind": "xgboost",
+        "decode": null,
+        "sources": {
+          "departures": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-weekday_and_weekend/departures",
+          "arrivals": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-weekday_and_weekend/arrivals"
+        },
+        "sha256": null
+      }
+    },
+    "all_calendar_distances": {
+      "nb_seed42": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-all_calendar_distances-seed42/model.pt"
+        ],
+        "sha256": [
+          "35170ad3f9927056453d6fed51523eb8abf7db7a3e8fbac71b324c52d1813606"
+        ]
+      },
+      "nb_seed123": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-all_calendar_distances-seed123/model.pt"
+        ],
+        "sha256": [
+          "c85bc4a4722c232fd7cbd34625525bef4b83c3669a4e8639444e7341c96b6ae4"
+        ]
+      },
+      "xgboost": {
+        "kind": "xgboost",
+        "decode": null,
+        "sources": {
+          "departures": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-all_calendar_distances/departures",
+          "arrivals": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-all_calendar_distances/arrivals"
+        },
+        "sha256": null
+      }
+    },
+    "all_calendar": {
+      "nb_seed42": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-all_calendar-seed42/model.pt"
+        ],
+        "sha256": [
+          "cf79ec4f224a099fdd061f9d8279006d2201c2941043d45148280614cc0c412b"
+        ]
+      },
+      "nb_seed123": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-all_calendar-seed123/model.pt"
+        ],
+        "sha256": [
+          "c1643c65751a3db023eef20bc86ba0e4513dacee63defb6633dd8d139b2ea014"
+        ]
+      },
+      "xgboost": {
+        "kind": "xgboost",
+        "decode": null,
+        "sources": {
+          "departures": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-all_calendar/departures",
+          "arrivals": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-all_calendar/arrivals"
+        },
+        "sha256": null
+      }
+    },
+    "all_history": {
+      "nb_seed42": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-all_history-seed42/model.pt"
+        ],
+        "sha256": [
+          "8ea9cf3076e4084c784c63e1c61e791cca4b0f63f08e1cedc518be74144ce013"
+        ]
+      },
+      "nb_seed123": {
+        "kind": "nn",
+        "decode": "nb_median",
+        "sources": [
+          "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-nb-all_history-seed123/model.pt"
+        ],
+        "sha256": [
+          "75c338d4643bacfbdb86b0583d24eee4cd3a7a1d4b7e040e9f53be37c7797054"
+        ]
+      },
+      "xgboost": {
+        "kind": "xgboost",
+        "decode": null,
+        "sources": {
+          "departures": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-all_history/departures",
+          "arrivals": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-all_history/arrivals"
+        },
+        "sha256": null
+      }
+    }
+  },
+  "uncertainty": "2000 paired bootstrap resamples of whole forecast dates, seed 42",
+  "mean_mae": {
+    "full": {
+      "nb_seed42": 1.2696854930051864,
+      "nb_seed123": 1.2757478825345676,
+      "nb_seed_mean": 1.272716687769877,
+      "xgboost": 1.3541733585401303
+    },
+    "is_weekend": {
+      "nb_seed42": 1.2700874580788293,
+      "nb_seed123": 1.26964352180596,
+      "nb_seed_mean": 1.2698654899423947,
+      "xgboost": 1.3541512803016496
+    },
+    "days_since_previous": {
+      "nb_seed42": 1.269678120398045,
+      "nb_seed123": 1.2757520427914544,
+      "nb_seed_mean": 1.2727150815947497,
+      "xgboost": 1.3512914736253328
+    },
+    "history_variances": {
+      "nb_seed42": 1.272361380767143,
+      "nb_seed123": 1.273144509629994,
+      "nb_seed_mean": 1.2727529451985686,
+      "xgboost": 1.3562331424946386
+    },
+    "hour": {
+      "nb_seed42": 1.2763448530670993,
+      "nb_seed123": 1.2772415200799274,
+      "nb_seed_mean": 1.2767931865735134,
+      "xgboost": 1.3606414585312745
+    },
+    "month": {
+      "nb_seed42": 1.2791900474859095,
+      "nb_seed123": 1.2811102956773561,
+      "nb_seed_mean": 1.2801501715816328,
+      "xgboost": 1.3548287357148454
+    },
+    "weekday_and_weekend": {
+      "nb_seed42": 1.2687006180140599,
+      "nb_seed123": 1.2671798598067154,
+      "nb_seed_mean": 1.2679402389103875,
+      "xgboost": 1.3540170503025784
+    },
+    "all_calendar_distances": {
+      "nb_seed42": 1.277200075495497,
+      "nb_seed123": 1.2762312095941633,
+      "nb_seed_mean": 1.2767156425448303,
+      "xgboost": 1.3612586773532769
+    },
+    "all_calendar": {
+      "nb_seed42": 1.2898707961130773,
+      "nb_seed123": 1.2886618465263329,
+      "nb_seed_mean": 1.289266321319705,
+      "xgboost": 1.3786387310666623
+    },
+    "all_history": {
+      "nb_seed42": 2.191732073979689,
+      "nb_seed123": 2.190753044412796,
+      "nb_seed_mean": 2.1912425591962426,
+      "xgboost": 2.548970606629394
+    }
+  },
+  "seed_noise": {
+    "mae_rise": 0.006062389529381209,
+    "mae_rise_ci95": {
+      "low": 0.0014356658516564375,
+      "high": 0.010777033225295062
+    },
+    "relative_rise": 0.004774717489314848,
+    "base_mae": 1.2696854930051864,
+    "per_target_mae_rise": {
+      "departures": 0.005487536818273449,
+      "arrivals": 0.006637242240488968
+    }
+  },
+  "results": {
+    "is_weekend": {
+      "nb_seed42": {
+        "mae_rise": 0.0004019650736428663,
+        "mae_rise_ci95": {
+          "low": -0.0010127848730775136,
+          "high": 0.0022523725021222673
+        },
+        "relative_rise": 0.0003165863324873196,
+        "base_mae": 1.2696854930051864,
+        "per_target_mae_rise": {
+          "departures": 0.0002458237866847766,
+          "arrivals": 0.0005581063606009559
+        }
+      },
+      "nb_seed123": {
+        "mae_rise": -0.00610436072860738,
+        "mae_rise_ci95": {
+          "low": -0.012361921203905975,
+          "high": -0.00021388861263735247
+        },
+        "relative_rise": -0.004784927188340425,
+        "base_mae": 1.2757478825345676,
+        "per_target_mae_rise": {
+          "departures": -0.006767421418013554,
+          "arrivals": -0.005441300039201205
+        }
+      },
+      "nb_seed_mean": {
+        "mae_rise": -0.002851197827482257,
+        "mae_rise_ci95": {
+          "low": -0.005686123091643513,
+          "high": 1.1932235666146525e-05
+        },
+        "relative_rise": -0.0022402454960170908,
+        "base_mae": 1.272716687769877,
+        "per_target_mae_rise": {
+          "departures": -0.003260798815664389,
+          "arrivals": -0.002441596839300125
+        }
+      },
+      "xgboost": {
+        "mae_rise": -2.2078238480728266e-05,
+        "mae_rise_ci95": {
+          "low": -0.001281848959257637,
+          "high": 0.0015323591036828484
+        },
+        "relative_rise": -1.6303849386410734e-05,
+        "base_mae": 1.3541733585401303,
+        "per_target_mae_rise": {
+          "departures": 2.4048644852191424e-05,
+          "arrivals": -6.820512181364796e-05
+        }
+      }
+    },
+    "days_since_previous": {
+      "nb_seed42": {
+        "mae_rise": -7.3726071413600524e-06,
+        "mae_rise_ci95": {
+          "low": -2.03227157298561e-05,
+          "high": 6.226064180450887e-06
+        },
+        "relative_rise": -5.8066404491320254e-06,
+        "base_mae": 1.2696854930051864,
+        "per_target_mae_rise": {
+          "departures": -4.844856121465177e-06,
+          "arrivals": -9.900358161254927e-06
+        }
+      },
+      "nb_seed123": {
+        "mae_rise": 4.160256886910315e-06,
+        "mae_rise_ci95": {
+          "low": -6.488947546275532e-06,
+          "high": 1.5020856411069743e-05
+        },
+        "relative_rise": 3.2610337386137804e-06,
+        "base_mae": 1.2757478825345676,
+        "per_target_mae_rise": {
+          "departures": 1.516650611936925e-05,
+          "arrivals": -6.84599234554862e-06
+        }
+      },
+      "nb_seed_mean": {
+        "mae_rise": -1.6061751272248685e-06,
+        "mae_rise_ci95": {
+          "low": -8.538550515117117e-06,
+          "high": 5.476369983284604e-06
+        },
+        "relative_rise": -1.262005238604434e-06,
+        "base_mae": 1.272716687769877,
+        "per_target_mae_rise": {
+          "departures": 5.160824998952036e-06,
+          "arrivals": -8.373175253401773e-06
+        }
+      },
+      "xgboost": {
+        "mae_rise": -0.0028818849147974526,
+        "mae_rise_ci95": {
+          "low": -0.005918459717598105,
+          "high": 0.00015091496627689683
+        },
+        "relative_rise": -0.002128150651187138,
+        "base_mae": 1.3541733585401303,
+        "per_target_mae_rise": {
+          "departures": -0.0031334813863897856,
+          "arrivals": -0.0026302884432051195
+        }
+      }
+    },
+    "history_variances": {
+      "nb_seed42": {
+        "mae_rise": 0.002675887761956631,
+        "mae_rise_ci95": {
+          "low": -0.0005122322765912978,
+          "high": 0.005704611539257705
+        },
+        "relative_rise": 0.0021075201510124685,
+        "base_mae": 1.2696854930051864,
+        "per_target_mae_rise": {
+          "departures": 0.0023824053362509197,
+          "arrivals": 0.002969370187662342
+        }
+      },
+      "nb_seed123": {
+        "mae_rise": -0.0026033729045733967,
+        "mae_rise_ci95": {
+          "low": -0.008767553981959888,
+          "high": 0.0032207507249682535
+        },
+        "relative_rise": -0.0020406641000267197,
+        "base_mae": 1.2757478825345676,
+        "per_target_mae_rise": {
+          "departures": -0.0032103491182256536,
+          "arrivals": -0.00199639669092114
+        }
+      },
+      "nb_seed_mean": {
+        "mae_rise": 3.625742869161711e-05,
+        "mae_rise_ci95": {
+          "low": -0.003461176046573967,
+          "high": 0.003246709427622375
+        },
+        "relative_rise": 2.8488216615709926e-05,
+        "base_mae": 1.272716687769877,
+        "per_target_mae_rise": {
+          "departures": -0.00041397189098736696,
+          "arrivals": 0.00048648674837060117
+        }
+      },
+      "xgboost": {
+        "mae_rise": 0.002059783954508295,
+        "mae_rise_ci95": {
+          "low": 0.0003787983168211788,
+          "high": 0.0036907311227851363
+        },
+        "relative_rise": 0.0015210637113174709,
+        "base_mae": 1.3541733585401303,
+        "per_target_mae_rise": {
+          "departures": 0.0031283594550770514,
+          "arrivals": 0.000991208453939538
+        }
+      }
+    },
+    "hour": {
+      "nb_seed42": {
+        "mae_rise": 0.006659360061913048,
+        "mae_rise_ci95": {
+          "low": 0.002327638379156748,
+          "high": 0.01096985610976998
+        },
+        "relative_rise": 0.005244889461681709,
+        "base_mae": 1.2696854930051864,
+        "per_target_mae_rise": {
+          "departures": 0.0058608013855445925,
+          "arrivals": 0.0074579187382815045
+        }
+      },
+      "nb_seed123": {
+        "mae_rise": 0.0014936375453599654,
+        "mae_rise_ci95": {
+          "low": -0.0034584034447977525,
+          "high": 0.00635468631424301
+        },
+        "relative_rise": 0.0011707936699785146,
+        "base_mae": 1.2757478825345676,
+        "per_target_mae_rise": {
+          "departures": 0.0009187321727726248,
+          "arrivals": 0.002068542917947306
+        }
+      },
+      "nb_seed_mean": {
+        "mae_rise": 0.004076498803636507,
+        "mae_rise_ci95": {
+          "low": 4.2659300808775505e-05,
+          "high": 0.008232218243829869
+        },
+        "relative_rise": 0.003202989984188522,
+        "base_mae": 1.272716687769877,
+        "per_target_mae_rise": {
+          "departures": 0.0033897667791586085,
+          "arrivals": 0.004763230828114405
+        }
+      },
+      "xgboost": {
+        "mae_rise": 0.006468099991144275,
+        "mae_rise_ci95": {
+          "low": 0.004896164447246781,
+          "high": 0.008166974585397774
+        },
+        "relative_rise": 0.004776419466793546,
+        "base_mae": 1.3541733585401303,
+        "per_target_mae_rise": {
+          "departures": 0.006796765256230013,
+          "arrivals": 0.006139434726058537
+        }
+      }
+    },
+    "month": {
+      "nb_seed42": {
+        "mae_rise": 0.009504554480723055,
+        "mae_rise_ci95": {
+          "low": -0.0011906038476378936,
+          "high": 0.02059100949989171
+        },
+        "relative_rise": 0.007485754963008175,
+        "base_mae": 1.2696854930051864,
+        "per_target_mae_rise": {
+          "departures": 0.008063209784587164,
+          "arrivals": 0.010945899176858944
+        }
+      },
+      "nb_seed123": {
+        "mae_rise": 0.005362413142788653,
+        "mae_rise_ci95": {
+          "low": -0.0043561276472025975,
+          "high": 0.015624302996397969
+        },
+        "relative_rise": 0.004203348652348912,
+        "base_mae": 1.2757478825345676,
+        "per_target_mae_rise": {
+          "departures": 0.0048490690398316685,
+          "arrivals": 0.005875757245745637
+        }
+      },
+      "nb_seed_mean": {
+        "mae_rise": 0.007433483811755854,
+        "mae_rise_ci95": {
+          "low": -0.0026668862921267727,
+          "high": 0.0177219132254321
+        },
+        "relative_rise": 0.005840642998703196,
+        "base_mae": 1.272716687769877,
+        "per_target_mae_rise": {
+          "departures": 0.006456139412209416,
+          "arrivals": 0.00841082821130229
+        }
+      },
+      "xgboost": {
+        "mae_rise": 0.0006553771747151517,
+        "mae_rise_ci95": {
+          "low": -0.0005039425711258785,
+          "high": 0.001903983948748749
+        },
+        "relative_rise": 0.0004839684450901342,
+        "base_mae": 1.3541733585401303,
+        "per_target_mae_rise": {
+          "departures": 5.334156150641018e-05,
+          "arrivals": 0.0012574127879238933
+        }
+      }
+    },
+    "weekday_and_weekend": {
+      "nb_seed42": {
+        "mae_rise": -0.0009848749911265406,
+        "mae_rise_ci95": {
+          "low": -0.007875239296284298,
+          "high": 0.005683882501974808
+        },
+        "relative_rise": -0.0007756842119976223,
+        "base_mae": 1.2696854930051864,
+        "per_target_mae_rise": {
+          "departures": -0.0014003740650217608,
+          "arrivals": -0.0005693759172313206
+        }
+      },
+      "nb_seed123": {
+        "mae_rise": -0.008568022727852004,
+        "mae_rise_ci95": {
+          "low": -0.013979572202315707,
+          "high": -0.002971692414662203
+        },
+        "relative_rise": -0.00671607834522104,
+        "base_mae": 1.2757478825345676,
+        "per_target_mae_rise": {
+          "departures": -0.009199960482825722,
+          "arrivals": -0.007936084972878284
+        }
+      },
+      "nb_seed_mean": {
+        "mae_rise": -0.004776448859489272,
+        "mae_rise_ci95": {
+          "low": -0.010301508039857854,
+          "high": 0.0006821444496765503
+        },
+        "relative_rise": -0.0037529553162839596,
+        "base_mae": 1.272716687769877,
+        "per_target_mae_rise": {
+          "departures": -0.005300167273923742,
+          "arrivals": -0.004252730445054803
+        }
+      },
+      "xgboost": {
+        "mae_rise": -0.00015630823755197247,
+        "mae_rise_ci95": {
+          "low": -0.0011982256891561551,
+          "high": 0.000945861268233012
+        },
+        "relative_rise": -0.00011542705117200129,
+        "base_mae": 1.3541733585401303,
+        "per_target_mae_rise": {
+          "departures": -0.0003921403359705103,
+          "arrivals": 7.952386086656533e-05
+        }
+      }
+    },
+    "all_calendar_distances": {
+      "nb_seed42": {
+        "mae_rise": 0.007514582490310814,
+        "mae_rise_ci95": {
+          "low": 0.0010248212010119519,
+          "high": 0.015415658922528388
+        },
+        "relative_rise": 0.005918459753781025,
+        "base_mae": 1.2696854930051864,
+        "per_target_mae_rise": {
+          "departures": 0.007609794445393521,
+          "arrivals": 0.007419370535228107
+        }
+      },
+      "nb_seed123": {
+        "mae_rise": 0.00048332705959573257,
+        "mae_rise_ci95": {
+          "low": -0.007756188924926539,
+          "high": 0.01051915239725256
+        },
+        "relative_rise": 0.0003788578183923706,
+        "base_mae": 1.2757478825345676,
+        "per_target_mae_rise": {
+          "departures": -0.0005741154503936235,
+          "arrivals": 0.0015407695695850887
+        }
+      },
+      "nb_seed_mean": {
+        "mae_rise": 0.003998954774953273,
+        "mae_rise_ci95": {
+          "low": -0.002662478660964483,
+          "high": 0.012367781570895207
+        },
+        "relative_rise": 0.003142062026357538,
+        "base_mae": 1.272716687769877,
+        "per_target_mae_rise": {
+          "departures": 0.003517839497499949,
+          "arrivals": 0.004480070052406598
+        }
+      },
+      "xgboost": {
+        "mae_rise": 0.007085318813146513,
+        "mae_rise_ci95": {
+          "low": -0.0018371727479175955,
+          "high": 0.017260103524742103
+        },
+        "relative_rise": 0.005232209575282781,
+        "base_mae": 1.3541733585401303,
+        "per_target_mae_rise": {
+          "departures": 0.007060309255277631,
+          "arrivals": 0.007110328371015395
+        }
+      }
+    },
+    "all_calendar": {
+      "nb_seed42": {
+        "mae_rise": 0.020185303107890944,
+        "mae_rise_ci95": {
+          "low": 0.005971329954845447,
+          "high": 0.03462583808927135
+        },
+        "relative_rise": 0.015897876457668946,
+        "base_mae": 1.2696854930051864,
+        "per_target_mae_rise": {
+          "departures": 0.018982356929818887,
+          "arrivals": 0.021388249285962998
+        }
+      },
+      "nb_seed123": {
+        "mae_rise": 0.012913963991765429,
+        "mae_rise_ci95": {
+          "low": 6.0837237691670424e-05,
+          "high": 0.026559123572733774
+        },
+        "relative_rise": 0.010122661513738012,
+        "base_mae": 1.2757478825345676,
+        "per_target_mae_rise": {
+          "departures": 0.013061732103470117,
+          "arrivals": 0.012766195880060742
+        }
+      },
+      "nb_seed_mean": {
+        "mae_rise": 0.016549633549828188,
+        "mae_rise_ci95": {
+          "low": 0.003140098152669087,
+          "high": 0.030487642422771567
+        },
+        "relative_rise": 0.013003391649423055,
+        "base_mae": 1.272716687769877,
+        "per_target_mae_rise": {
+          "departures": 0.016022044516644504,
+          "arrivals": 0.01707722258301187
+        }
+      },
+      "xgboost": {
+        "mae_rise": 0.024465372526532102,
+        "mae_rise_ci95": {
+          "low": 0.009876848478877159,
+          "high": 0.041696469207131506
+        },
+        "relative_rise": 0.01806664735518579,
+        "base_mae": 1.3541733585401303,
+        "per_target_mae_rise": {
+          "departures": 0.024133495359536163,
+          "arrivals": 0.024797249693528044
+        }
+      }
+    },
+    "all_history": {
+      "nb_seed42": {
+        "mae_rise": 0.9220465809745028,
+        "mae_rise_ci95": {
+          "low": 0.857130968522688,
+          "high": 0.989112827174072
+        },
+        "relative_rise": 0.726200768658177,
+        "base_mae": 1.2696854930051864,
+        "per_target_mae_rise": {
+          "departures": 0.9158798163925918,
+          "arrivals": 0.9282133455564138
+        }
+      },
+      "nb_seed123": {
+        "mae_rise": 0.9150051618782286,
+        "mae_rise_ci95": {
+          "low": 0.8516978434237286,
+          "high": 0.980834236949883
+        },
+        "relative_rise": 0.7172303982667482,
+        "base_mae": 1.2757478825345676,
+        "per_target_mae_rise": {
+          "departures": 0.9101192824641696,
+          "arrivals": 0.9198910412922874
+        }
+      },
+      "nb_seed_mean": {
+        "mae_rise": 0.9185258714263657,
+        "mae_rise_ci95": {
+          "low": 0.8546187997772439,
+          "high": 0.98491181490682
+        },
+        "relative_rise": 0.7217049012187122,
+        "base_mae": 1.272716687769877,
+        "per_target_mae_rise": {
+          "departures": 0.9129995494283807,
+          "arrivals": 0.9240521934243506
+        }
+      },
+      "xgboost": {
+        "mae_rise": 1.194797248089264,
+        "mae_rise_ci95": {
+          "low": 1.1303022964706664,
+          "high": 1.263625367880835
+        },
+        "relative_rise": 0.8823074538826534,
+        "base_mae": 1.3541733585401303,
+        "per_target_mae_rise": {
+          "departures": 1.184134334288737,
+          "arrivals": 1.205460161889791
+        }
+      }
+    }
+  },
+  "seconds": 1011.3,
+  "runtime": {
+    "python": "3.14.8",
+    "pyspark": "4.3.0",
+    "torch": "2.15.0",
+    "xgboost": "3.4.1",
+    "java_home": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/tools/jdk-21.0.13.1+2-jre",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 615.78.08, 16303 MiB",
+    "spark_master": "local[4]",
+    "spark_driver_memory": "28g",
+    "spark_driver_gpu": "1"
+  }
+}

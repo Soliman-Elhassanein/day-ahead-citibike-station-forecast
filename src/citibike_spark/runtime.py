@@ -14,11 +14,14 @@ ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "data" / "interim" / "spark_eda"
 
 
-def session(threads=12, memory="28g", gpu=False):
+def session(threads=12, memory="28g", gpu=False, python_daemon=True):
     """Start local Spark with explicit memory, time and shuffle settings.
 
     With ``gpu=True`` the driver advertises the local NVIDIA GPU so
     TorchDistributor and xgboost.spark can train on it in local mode.
+    ``python_daemon=False`` starts each Python worker as a fresh process
+    instead of forking it from Spark's daemon, which avoids fork-after-thread
+    deadlocks in long runs of GPU UDFs.
     """
     os.environ["TZ"] = "UTC"
     time.tzset()
@@ -51,6 +54,7 @@ def session(threads=12, memory="28g", gpu=False):
         .config("spark.sql.adaptive.enabled", "true")
         .config("spark.local.dir", str(scratch))
         .config("spark.ui.showConsoleProgress", "false")
+        .config("spark.python.use.daemon", str(python_daemon).lower())
         .getOrCreate()
     )
     spark.sparkContext.setLogLevel("WARN")

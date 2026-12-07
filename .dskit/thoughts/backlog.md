@@ -12,3 +12,11 @@ evidence, tradeoffs, and decision are recorded in the appropriate IBM stage.
 - Thought: Test day-ahead weather forecasts as an extra input; needs owner approval because the stated input is 14 days of history, and only forecasts issued before 00:00 may be used.
 - Evidence needed: Not assessed
 - Decision: Not evaluated
+
+## TH-20261207-89c497 — Proposed
+
+- Captured: 2026-12-07T00:00:09+00:00
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Thought: Reduced-input retraining: EXP-039 shows is_weekend, the four days_since_previous inputs and (for Track B) the variances can be dropped without measurable loss, and all 13 calendar inputs are worth only 0.017-0.025 MAE after retraining. Test a reduced set (two means, two variances, hour, month, five active-today flags) against the full model with several seeds under a pre-registered rule, before any test unseal.
+- Evidence needed: Not assessed
+- Decision: Not evaluated

@@ -1,7 +1,7 @@
 # Handoff — 001-day-ahead-station-rebalancing-forecast
 
-- Updated: 2026-12-06T19:34:35+00:00
-- Git base commit: 77e169e00e2ee56a19f5f0fe2645acb006deefb9
+- Updated: 2026-12-07T00:00:21+00:00
+- Git base commit: 27ccef2efd4f49f13c2d55652fdc20b86622f479
 - Git branch: main
 - Working tree at handoff: dirty
 - Current IBM stage: 08 — Evaluation
@@ -9,7 +9,7 @@
 
 ## Current state
 
-EXP-037 feature importance done on v006 validation: four-week history dominates every shortlisted model; calendar inputs worth 0.07-0.10 MAE, led by hour. Spark pipeline state unchanged: Track B NB median shortlisted, Track A unstable, test sealed.
+Feature-importance study complete (EXP-037..042, history/043): six literature methods on v006 validation, Spark + GPU. Four-week history dominates by every method; hour is the only calendar input with clear unique value; remaining calendar inputs are largely redundant on average (all 13 worth 0.017-0.025 MAE after retraining) but matter on holidays (+0.35). is_weekend, days_since_previous_* and Track B variances can be dropped without measurable loss. Test split still sealed; Track B shortlisted; Track A unstable.
 
 ## Decisions and evidence
 
@@ -17,7 +17,7 @@ See the numbered IBM artifacts, experiment records, evidence gates, and artifact
 
 ## Blockers and unknowns
 
-Track A run-to-run instability; business thresholds (CHK-001); midnight-as-of leakage evidence (CHK-003); deployment owner and feedback plan.
+Track A run-to-run instability; business thresholds (CHK-001); midnight-as-of leakage evidence (CHK-003); deployment owner and feedback plan; GPU shared with another project (runs need about 9 GB free).
 
 ## Open work and checks
 
@@ -26,8 +26,8 @@ Track A run-to-run instability; business thresholds (CHK-001); midnight-as-of le
 
 ## Most recent experiment
 
-EXP-037
+EXP-042
 
 ## Exact next action
 
-W-026: stabilize Track A training on the Spark GPU path (EXP-037 suggests also testing Track A without variance inputs), then write a new test pre-registration. Owner items still open: CHK-001, CHK-003, CHK-007, CHK-008.
+W-026: stabilize Track A training on the Spark GPU path, then write a new test pre-registration that adds holiday-date and rush-hour error slices. Optional (thought TH-20261207-89c497): reduced-input retraining. Owner items still open: CHK-001, CHK-003, CHK-007, CHK-008.

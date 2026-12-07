@@ -1,0 +1,16 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/06 22:51:47 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/06 22:51:47 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/06 22:51:55 WARN DAGScheduler: Broadcasting large task binary with size 1487.9 KiB
+26/12/06 22:53:31 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/06 22:53:31 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+2026-12-06 22:53:34,387 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:53:34,388 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:55:20 WARN DAGScheduler: Broadcasting large task binary with size 1739.0 KiB
+{
+  "sampled_rows": 947959,
+  "seconds": 212.0
+}

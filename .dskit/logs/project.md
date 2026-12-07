@@ -618,3 +618,18 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: EXP-037 feature importance done on v006 validation: four-week history dominates every shortlisted model; calendar inputs worth 0.07-0.10 MAE, led by hour. Spark pipeline state unchanged: Track B NB median shortlisted, Track A unstable, test sealed.
+
+## 2026-12-06T23:58:55+00:00 — iteration — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Evaluate feature importance of the Spark-trained models across six methods (EXP-037..042)
+
+## 2026-12-07T00:00:09+00:00 — progress
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: EXP-038..042 feature-importance study on v006 validation (conditional permutation, drop-group retraining with 20 NB networks and 20 XGBoost boosters on the GPU via Spark, ALE and TreeSHAP interactions, SAGE, regime and cross-model stability). History dominates by every method; hour is the only calendar input with clear unique value; other calendar inputs are largely redundant on average but matter on holidays. Test split not read.
+
+## 2026-12-07T00:00:21+00:00 — handoff — 08 — Evaluation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Feature-importance study complete (EXP-037..042, history/043): six literature methods on v006 validation, Spark + GPU. Four-week history dominates by every method; hour is the only calendar input with clear unique value; remaining calendar inputs are largely redundant on average (all 13 worth 0.017-0.025 MAE after retraining) but matter on holidays (+0.35). is_weekend, days_since_previous_* and Track B variances can be dropped without measurable loss. Test split still sealed; Track B shortlisted; Track A unstable.

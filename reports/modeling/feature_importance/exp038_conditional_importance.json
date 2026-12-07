@@ -1,0 +1,1103 @@
+{
+  "experiment": "EXP-038",
+  "split": "validation",
+  "rows": 9494606,
+  "dates": 204,
+  "dataset_manifest_sha256": "d28b6d991a2d52fa9ff0732696ff3d03f65c8723975446b68634ce690659cb38",
+  "candidates": {
+    "spark_trackB_nb_median": {
+      "kind": "nn",
+      "decode": "nb_median",
+      "sources": [
+        "data/processed/models/v006-spark-gpu/EXP-034-nb-seed42/model.pt"
+      ],
+      "sha256": [
+        "703bf69db3adcb28ea3fe6fc8fc018600e5382c25bc597c28da80e096beaf6e9"
+      ]
+    },
+    "spark_trackA_ensemble": {
+      "kind": "nn",
+      "decode": "mean",
+      "sources": [
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed42/model.pt",
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed123/model.pt",
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed777/model.pt"
+      ],
+      "sha256": [
+        "46bee57adb05a712b45fe1dc2a79d7ad792a0d8f77deec79c5065b334a61dd8a",
+        "20d9c648c59d0dd80565d3b249dcf4cf3955e1db6df61de8db525e324aab8744",
+        "1654771971738a0940beff348407ce3ca8f96645e45b536d2514268eca3dd4d9"
+      ]
+    },
+    "xgboost_spark_gpu": {
+      "kind": "xgboost",
+      "decode": null,
+      "sources": "data/processed/models/v006-spark-gpu",
+      "sha256": null
+    }
+  },
+  "method": "Conditional permutation importance (Chamma, Engemann & Thirion 2023): x_j is replaced by nu_j(x_-j) + r_donor, where nu_j is a GPU xgboost.spark regressor of x_j on the other 16 inputs and r_donor is the residual of the EXP-037 donor row. Integer features are rounded; values are clipped to the train range; missing stays missing.",
+  "aux_model": {
+    "params": {
+      "objective": "reg:squarederror",
+      "tree_method": "hist",
+      "device": "cuda",
+      "max_depth": 8,
+      "learning_rate": 0.1,
+      "n_estimators": 200,
+      "max_bin": 256,
+      "random_state": 42
+    },
+    "train_fraction": 0.25,
+    "train_sample": "pmod(xxhash64(station_id, forecast_date_ny, target_hour_ny, 42), 100) < 25",
+    "fit_seconds": {
+      "target_hour_ny": 19.4,
+      "day_of_week": 16.3,
+      "is_weekend": 13.5,
+      "month": 15.1,
+      "days_since_previous_holiday": 15.8,
+      "days_until_next_holiday": 15.6,
+      "days_until_next_summer_break": 16.4,
+      "days_since_previous_small_break": 15.6,
+      "days_until_next_small_break": 15.8,
+      "days_since_previous_medium_break": 15.7,
+      "days_until_next_medium_break": 15.5,
+      "days_since_previous_large_break": 16.2,
+      "days_until_next_large_break": 15.6,
+      "departures_mean_4w": 15.7,
+      "departures_variance_4w": 15.7,
+      "arrivals_mean_4w": 16.1,
+      "arrivals_variance_4w": 15.0
+    },
+    "paths": {
+      "target_hour_ny": "data/processed/models/v006-spark-gpu/EXP-038-conditional/target_hour_ny",
+      "day_of_week": "data/processed/models/v006-spark-gpu/EXP-038-conditional/day_of_week",
+      "is_weekend": "data/processed/models/v006-spark-gpu/EXP-038-conditional/is_weekend",
+      "month": "data/processed/models/v006-spark-gpu/EXP-038-conditional/month",
+      "days_since_previous_holiday": "data/processed/models/v006-spark-gpu/EXP-038-conditional/days_since_previous_holiday",
+      "days_until_next_holiday": "data/processed/models/v006-spark-gpu/EXP-038-conditional/days_until_next_holiday",
+      "days_until_next_summer_break": "data/processed/models/v006-spark-gpu/EXP-038-conditional/days_until_next_summer_break",
+      "days_since_previous_small_break": "data/processed/models/v006-spark-gpu/EXP-038-conditional/days_since_previous_small_break",
+      "days_until_next_small_break": "data/processed/models/v006-spark-gpu/EXP-038-conditional/days_until_next_small_break",
+      "days_since_previous_medium_break": "data/processed/models/v006-spark-gpu/EXP-038-conditional/days_since_previous_medium_break",
+      "days_until_next_medium_break": "data/processed/models/v006-spark-gpu/EXP-038-conditional/days_until_next_medium_break",
+      "days_since_previous_large_break": "data/processed/models/v006-spark-gpu/EXP-038-conditional/days_since_previous_large_break",
+      "days_until_next_large_break": "data/processed/models/v006-spark-gpu/EXP-038-conditional/days_until_next_large_break",
+      "departures_mean_4w": "data/processed/models/v006-spark-gpu/EXP-038-conditional/departures_mean_4w",
+      "departures_variance_4w": "data/processed/models/v006-spark-gpu/EXP-038-conditional/departures_variance_4w",
+      "arrivals_mean_4w": "data/processed/models/v006-spark-gpu/EXP-038-conditional/arrivals_mean_4w",
+      "arrivals_variance_4w": "data/processed/models/v006-spark-gpu/EXP-038-conditional/arrivals_variance_4w"
+    }
+  },
+  "aux_fit": {
+    "target_hour_ny": {
+      "observed_rows": 9494606,
+      "missing_rows": 0,
+      "validation_r2": 0.16962790238774328,
+      "residual_rmse": 6.306260117919856
+    },
+    "day_of_week": {
+      "observed_rows": 9494606,
+      "missing_rows": 0,
+      "validation_r2": 0.9119116795071391,
+      "residual_rmse": 0.5797057156984052
+    },
+    "is_weekend": {
+      "observed_rows": 9494606,
+      "missing_rows": 0,
+      "validation_r2": 0.9999999999996584,
+      "residual_rmse": 2.6121190714817034e-07
+    },
+    "month": {
+      "observed_rows": 9494606,
+      "missing_rows": 0,
+      "validation_r2": 0.9981605277125175,
+      "residual_rmse": 0.1372375396471258
+    },
+    "days_since_previous_holiday": {
+      "observed_rows": 9494606,
+      "missing_rows": 0,
+      "validation_r2": 0.9830056697067875,
+      "residual_rmse": 3.1712370323840173
+    },
+    "days_until_next_holiday": {
+      "observed_rows": 9494606,
+      "missing_rows": 0,
+      "validation_r2": 0.9979353587659474,
+      "residual_rmse": 1.0334804740885706
+    },
+    "days_until_next_summer_break": {
+      "observed_rows": 9438158,
+      "missing_rows": 56448,
+      "validation_r2": 0.9999456206204193,
+      "residual_rmse": 0.6762784353534822
+    },
+    "days_since_previous_small_break": {
+      "observed_rows": 9494606,
+      "missing_rows": 0,
+      "validation_r2": 0.9285980494166287,
+      "residual_rmse": 7.2647878341734655
+    },
+    "days_until_next_small_break": {
+      "observed_rows": 9494606,
+      "missing_rows": 0,
+      "validation_r2": 0.9625197355386138,
+      "residual_rmse": 5.603548176913978
+    },
+    "days_since_previous_medium_break": {
+      "observed_rows": 9494606,
+      "missing_rows": 0,
+      "validation_r2": 0.9069063925094966,
+      "residual_rmse": 28.340261787702204
+    },
+    "days_until_next_medium_break": {
+      "observed_rows": 9494606,
+      "missing_rows": 0,
+      "validation_r2": 0.9055591334046569,
+      "residual_rmse": 29.316230295051906
+    },
+    "days_since_previous_large_break": {
+      "observed_rows": 9494606,
+      "missing_rows": 0,
+      "validation_r2": 0.9339790751919137,
+      "residual_rmse": 17.51183344138042
+    },
+    "days_until_next_large_break": {
+      "observed_rows": 9494606,
+      "missing_rows": 0,
+      "validation_r2": 0.806813283519629,
+      "residual_rmse": 35.24021323265986
+    },
+    "departures_mean_4w": {
+      "observed_rows": 9427871,
+      "missing_rows": 66735,
+      "validation_r2": 0.8853730330865404,
+      "residual_rmse": 1.4704186730552709
+    },
+    "departures_variance_4w": {
+      "observed_rows": 9325298,
+      "missing_rows": 169308,
+      "validation_r2": 0.6014433890097344,
+      "residual_rmse": 16.254015173394603
+    },
+    "arrivals_mean_4w": {
+      "observed_rows": 9427871,
+      "missing_rows": 66735,
+      "validation_r2": 0.8798356736299664,
+      "residual_rmse": 1.5249065681104104
+    },
+    "arrivals_variance_4w": {
+      "observed_rows": 9325298,
+      "missing_rows": 169308,
+      "validation_r2": 0.6108631135073106,
+      "residual_rmse": 15.757612230995221
+    }
+  },
+  "feature_bounds": {
+    "target_hour_ny": {
+      "min": 0.0,
+      "max": 23.0,
+      "integer": true
+    },
+    "day_of_week": {
+      "min": 1.0,
+      "max": 7.0,
+      "integer": true
+    },
+    "is_weekend": {
+      "min": 0.0,
+      "max": 1.0,
+      "integer": true
+    },
+    "month": {
+      "min": 1.0,
+      "max": 12.0,
+      "integer": true
+    },
+    "days_since_previous_holiday": {
+      "min": 0.0,
+      "max": 97.0,
+      "integer": true
+    },
+    "days_until_next_holiday": {
+      "min": 0.0,
+      "max": 97.0,
+      "integer": true
+    },
+    "days_until_next_summer_break": {
+      "min": 0.0,
+      "max": 296.0,
+      "integer": true
+    },
+    "days_since_previous_small_break": {
+      "min": 0.0,
+      "max": 116.0,
+      "integer": true
+    },
+    "days_until_next_small_break": {
+      "min": 0.0,
+      "max": 116.0,
+      "integer": true
+    },
+    "days_since_previous_medium_break": {
+      "min": 0.0,
+      "max": 362.0,
+      "integer": true
+    },
+    "days_until_next_medium_break": {
+      "min": 0.0,
+      "max": 362.0,
+      "integer": true
+    },
+    "days_since_previous_large_break": {
+      "min": 0.0,
+      "max": 254.0,
+      "integer": true
+    },
+    "days_until_next_large_break": {
+      "min": 0.0,
+      "max": 257.0,
+      "integer": true
+    },
+    "departures_mean_4w": {
+      "min": 0.0,
+      "max": 174.75,
+      "integer": false
+    },
+    "departures_variance_4w": {
+      "min": 0.0,
+      "max": 10428.3330078125,
+      "integer": false
+    },
+    "arrivals_mean_4w": {
+      "min": 0.0,
+      "max": 153.3333282470703,
+      "integer": false
+    },
+    "arrivals_variance_4w": {
+      "min": 0.0,
+      "max": 12001.6669921875,
+      "integer": false
+    }
+  },
+  "permutation_fixed_points": 1,
+  "uncertainty": "2000 paired bootstrap resamples of whole forecast dates, seed 42",
+  "unchanged_mean_mae": {
+    "spark_trackB_nb_median": 1.269672959573046,
+    "spark_trackA_ensemble": 1.352168802339821,
+    "xgboost_spark_gpu": 1.3541733585401303
+  },
+  "results": {
+    "target_hour_ny": {
+      "features": [
+        "target_hour_ny"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.031597677670879655,
+          "mae_rise_ci95": {
+            "low": 0.02595342415847583,
+            "high": 0.03760051668367649
+          },
+          "relative_rise": 0.024886469726428634,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 0.030912604483008563,
+            "arrivals": 0.03228275085875075
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.038038580704468056,
+          "mae_rise_ci95": {
+            "low": 0.031108868750848232,
+            "high": 0.044833256163609156
+          },
+          "relative_rise": 0.028131532570966955,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.03858829063131514,
+            "arrivals": 0.03748887077762096
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 0.017101649727620682,
+          "mae_rise_ci95": {
+            "low": 0.014979171367011147,
+            "high": 0.019151906656362842
+          },
+          "relative_rise": 0.01262884816022164,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": 0.018246414439966618,
+            "arrivals": 0.015956885015274744
+          }
+        }
+      }
+    },
+    "day_of_week": {
+      "features": [
+        "day_of_week"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": -0.0005094471534679796,
+          "mae_rise_ci95": {
+            "low": -0.0027020579012799646,
+            "high": 0.0013791099899348042
+          },
+          "relative_rise": -0.0004012428158187222,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": -0.0005624246019266097,
+            "arrivals": -0.0004564697050093495
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": -0.0007597410668716583,
+          "mae_rise_ci95": {
+            "low": -0.002956324057377101,
+            "high": 0.001157997145499097
+          },
+          "relative_rise": -0.0005618685075095554,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": -0.0008010474550483587,
+            "arrivals": -0.0007184346786949579
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 2.5731640411160566e-05,
+          "mae_rise_ci95": {
+            "low": -6.91563713773045e-05,
+            "high": 0.00012886136074129106
+          },
+          "relative_rise": 1.9001732864469153e-05,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": 4.417021932291995e-05,
+            "arrivals": 7.29306149940118e-06
+          }
+        }
+      }
+    },
+    "is_weekend": {
+      "features": [
+        "is_weekend"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.0,
+          "mae_rise_ci95": {
+            "low": 0.0,
+            "high": 0.0
+          },
+          "relative_rise": 0.0,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 0.0,
+            "arrivals": 0.0
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.0,
+          "mae_rise_ci95": {
+            "low": 0.0,
+            "high": 0.0
+          },
+          "relative_rise": 0.0,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.0,
+            "arrivals": 0.0
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 0.0,
+          "mae_rise_ci95": {
+            "low": 0.0,
+            "high": 0.0
+          },
+          "relative_rise": 0.0,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": 0.0,
+            "arrivals": 0.0
+          }
+        }
+      }
+    },
+    "month": {
+      "features": [
+        "month"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.002475089540313732,
+          "mae_rise_ci95": {
+            "low": 5.019938705734784e-05,
+            "high": 0.007021682700048408
+          },
+          "relative_rise": 0.0019493913937853984,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 0.0023845117954341653,
+            "arrivals": 0.002565667285193298
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.002788480466109993,
+          "mae_rise_ci95": {
+            "low": -7.440538592162325e-06,
+            "high": 0.008138205882960423
+          },
+          "relative_rise": 0.002062228074841505,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.00276225692352097,
+            "arrivals": 0.002814704008699016
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 6.955433202519635e-05,
+          "mae_rise_ci95": {
+            "low": -8.789694859146405e-06,
+            "high": 0.0001936302088998229
+          },
+          "relative_rise": 5.136294521417816e-05,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": 6.026010761975764e-05,
+            "arrivals": 7.884855643063508e-05
+          }
+        }
+      }
+    },
+    "days_since_previous_holiday": {
+      "features": [
+        "days_since_previous_holiday"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.0,
+          "mae_rise_ci95": {
+            "low": 0.0,
+            "high": 0.0
+          },
+          "relative_rise": 0.0,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 0.0,
+            "arrivals": 0.0
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.0,
+          "mae_rise_ci95": {
+            "low": 0.0,
+            "high": 0.0
+          },
+          "relative_rise": 0.0,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.0,
+            "arrivals": 0.0
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": -0.0005585888858358994,
+          "mae_rise_ci95": {
+            "low": -0.0025160800345370815,
+            "high": 0.0006294926677269134
+          },
+          "relative_rise": -0.0004124943695821098,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": -0.0005171087948577165,
+            "arrivals": -0.0006000689768140822
+          }
+        }
+      }
+    },
+    "days_until_next_holiday": {
+      "features": [
+        "days_until_next_holiday"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.0026773622833849028,
+          "mae_rise_ci95": {
+            "low": 0.0008287862966893663,
+            "high": 0.005608414145455189
+          },
+          "relative_rise": 0.002108702294711562,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 0.0026442382127283637,
+            "arrivals": 0.0027104863540414422
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.002275143166117686,
+          "mae_rise_ci95": {
+            "low": 0.00034265828821868137,
+            "high": 0.0055030835861277095
+          },
+          "relative_rise": 0.0016825881222675236,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.0022523909204098637,
+            "arrivals": 0.0022978954118255085
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 0.0013786447892359648,
+          "mae_rise_ci95": {
+            "low": 0.00047339311441592824,
+            "high": 0.002579001588775395
+          },
+          "relative_rise": 0.0010180711210581014,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": 0.0013167279178265341,
+            "arrivals": 0.0014405616606453955
+          }
+        }
+      }
+    },
+    "days_until_next_summer_break": {
+      "features": [
+        "days_until_next_summer_break"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.00015392950481568166,
+          "mae_rise_ci95": {
+            "low": -0.00038563260277076896,
+            "high": 0.0007317020674338466
+          },
+          "relative_rise": 0.00012123555412839828,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 5.0344374479572925e-05,
+            "arrivals": 0.0002575146351517904
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.0014935702012060376,
+          "mae_rise_ci95": {
+            "low": 0.000916017440963065,
+            "high": 0.0021705143980587397
+          },
+          "relative_rise": 0.001104573777047313,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.0014626069482397714,
+            "arrivals": 0.0015245334541723035
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 7.115128595870017e-05,
+          "mae_rise_ci95": {
+            "low": -0.00015790091061329897,
+            "high": 0.00042632763080455513
+          },
+          "relative_rise": 5.254222844511206e-05,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": -3.8931714496238674e-05,
+            "arrivals": 0.00018123428641363901
+          }
+        }
+      }
+    },
+    "days_since_previous_small_break": {
+      "features": [
+        "days_since_previous_small_break"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.0,
+          "mae_rise_ci95": {
+            "low": 0.0,
+            "high": 0.0
+          },
+          "relative_rise": 0.0,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 0.0,
+            "arrivals": 0.0
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.0,
+          "mae_rise_ci95": {
+            "low": 0.0,
+            "high": 0.0
+          },
+          "relative_rise": 0.0,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.0,
+            "arrivals": 0.0
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 0.00010236128990276648,
+          "mae_rise_ci95": {
+            "low": -0.0001564099292043107,
+            "high": 0.00038604601359029303
+          },
+          "relative_rise": 7.558950208052926e-05,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": 0.00013503049172889422,
+            "arrivals": 6.969208807663877e-05
+          }
+        }
+      }
+    },
+    "days_until_next_small_break": {
+      "features": [
+        "days_until_next_small_break"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 9.48959862052201e-05,
+          "mae_rise_ci95": {
+            "low": -0.0003338254511086053,
+            "high": 0.0004934213364026035
+          },
+          "relative_rise": 7.474049556598485e-05,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 8.194126222825886e-05,
+            "arrivals": 0.00010785071018218134
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.00019075773594195506,
+          "mae_rise_ci95": {
+            "low": -0.0002662572087430564,
+            "high": 0.0005804745938716177
+          },
+          "relative_rise": 0.0001410753861587872,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.00018620481359547258,
+            "arrivals": 0.0001953106582884375
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 0.0006594769217703068,
+          "mae_rise_ci95": {
+            "low": -0.0005508811431576381,
+            "high": 0.002109872885439747
+          },
+          "relative_rise": 0.00048699593564686386,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": 0.0006455077062895068,
+            "arrivals": 0.0006734461372511066
+          }
+        }
+      }
+    },
+    "days_since_previous_medium_break": {
+      "features": [
+        "days_since_previous_medium_break"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.0,
+          "mae_rise_ci95": {
+            "low": 0.0,
+            "high": 0.0
+          },
+          "relative_rise": 0.0,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 0.0,
+            "arrivals": 0.0
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.0,
+          "mae_rise_ci95": {
+            "low": 0.0,
+            "high": 0.0
+          },
+          "relative_rise": 0.0,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.0,
+            "arrivals": 0.0
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 0.0026165311440146427,
+          "mae_rise_ci95": {
+            "low": 5.264956829773653e-05,
+            "high": 0.007062957558126231
+          },
+          "relative_rise": 0.001932198065715456,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": 0.002719820282133883,
+            "arrivals": 0.002513242005895403
+          }
+        }
+      }
+    },
+    "days_until_next_medium_break": {
+      "features": [
+        "days_until_next_medium_break"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.0020668050891211286,
+          "mae_rise_ci95": {
+            "low": 0.00014708195108861566,
+            "high": 0.004919747881660215
+          },
+          "relative_rise": 0.001627824766636075,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 0.0020191464501001935,
+            "arrivals": 0.002114463728142063
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.001865337529049293,
+          "mae_rise_ci95": {
+            "low": 4.5298777985727055e-05,
+            "high": 0.005117248344302219
+          },
+          "relative_rise": 0.0013795152837585618,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.001846516963054045,
+            "arrivals": 0.0018841580950445407
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": -0.00026406130290199554,
+          "mae_rise_ci95": {
+            "low": -0.0016831470322401447,
+            "high": 0.0012304570163634225
+          },
+          "relative_rise": -0.0001949981523685176,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": -0.000510761239098293,
+            "arrivals": -1.736136670569808e-05
+          }
+        }
+      }
+    },
+    "days_since_previous_large_break": {
+      "features": [
+        "days_since_previous_large_break"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.0,
+          "mae_rise_ci95": {
+            "low": 0.0,
+            "high": 0.0
+          },
+          "relative_rise": 0.0,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 0.0,
+            "arrivals": 0.0
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.0,
+          "mae_rise_ci95": {
+            "low": 0.0,
+            "high": 0.0
+          },
+          "relative_rise": 0.0,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.0,
+            "arrivals": 0.0
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 0.0004169315626841331,
+          "mae_rise_ci95": {
+            "low": -3.135616893566454e-05,
+            "high": 0.0011391966745934578
+          },
+          "relative_rise": 0.0003078864017333845,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": 0.00039774731346690846,
+            "arrivals": 0.00043611581190135777
+          }
+        }
+      }
+    },
+    "days_until_next_large_break": {
+      "features": [
+        "days_until_next_large_break"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.0003955403731339668,
+          "mae_rise_ci95": {
+            "low": 1.7332881495874513e-06,
+            "high": 0.0008246432956126039
+          },
+          "relative_rise": 0.00031152933529196016,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 0.0003663132519664323,
+            "arrivals": 0.0004247674943015013
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.000443641809785055,
+          "mae_rise_ci95": {
+            "low": -0.00010034046322802566,
+            "high": 0.0010691985765192721
+          },
+          "relative_rise": 0.0003280964691814868,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.0004225012693624531,
+            "arrivals": 0.00046478235020765683
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 0.0020398522944914963,
+          "mae_rise_ci95": {
+            "low": 4.7714287072047555e-05,
+            "high": 0.005602404494069623
+          },
+          "relative_rise": 0.001506345019732602,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": 0.002263682145496387,
+            "arrivals": 0.0018160224434866053
+          }
+        }
+      }
+    },
+    "departures_mean_4w": {
+      "features": [
+        "departures_mean_4w"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.11659430628295687,
+          "mae_rise_ci95": {
+            "low": 0.11148532365577986,
+            "high": 0.12170072076792979
+          },
+          "relative_rise": 0.09183018776911192,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 0.21326940791434632,
+            "arrivals": 0.019919204651567428
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.12146351303299435,
+          "mae_rise_ci95": {
+            "low": 0.11644584083952514,
+            "high": 0.12648800283341421
+          },
+          "relative_rise": 0.08982866105386499,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.21647735495917053,
+            "arrivals": 0.026449671106818177
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 0.11702084855810851,
+          "mae_rise_ci95": {
+            "low": 0.11228223272373836,
+            "high": 0.12190374458543385
+          },
+          "relative_rise": 0.08641496882220687,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": 0.21994844341958322,
+            "arrivals": 0.01409325369663381
+          }
+        }
+      }
+    },
+    "departures_variance_4w": {
+      "features": [
+        "departures_variance_4w"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.002803117896624673,
+          "mae_rise_ci95": {
+            "low": 0.002347812675860459,
+            "high": 0.003282766755093556
+          },
+          "relative_rise": 0.002207747968080914,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 0.0034647040646025753,
+            "arrivals": 0.0021415317286467704
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.0013027066815298708,
+          "mae_rise_ci95": {
+            "low": 0.0007888621933723864,
+            "high": 0.0018031265529232124
+          },
+          "relative_rise": 0.0009634201582492068,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.0005534158941205201,
+            "arrivals": 0.0020519974689392215
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 0.00044978941141952835,
+          "mae_rise_ci95": {
+            "low": 6.0091862186994404e-05,
+            "high": 0.000831491844269557
+          },
+          "relative_rise": 0.0003321505393551863,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": -0.00026717800158914475,
+            "arrivals": 0.0011667568244282014
+          }
+        }
+      }
+    },
+    "arrivals_mean_4w": {
+      "features": [
+        "arrivals_mean_4w"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.11670931895436208,
+          "mae_rise_ci95": {
+            "low": 0.11125012286247381,
+            "high": 0.12217773087553384
+          },
+          "relative_rise": 0.09192077225430399,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 0.01863784553039905,
+            "arrivals": 0.21478079237832512
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.12497914099672959,
+          "mae_rise_ci95": {
+            "low": 0.11973140532499321,
+            "high": 0.13028685439451987
+          },
+          "relative_rise": 0.09242865297621353,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.02471789991636155,
+            "arrivals": 0.22524038207709765
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 0.12113110313177515,
+          "mae_rise_ci95": {
+            "low": 0.1159042018167082,
+            "high": 0.12627446587534902
+          },
+          "relative_rise": 0.08945021873887758,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": 0.014229132597023922,
+            "arrivals": 0.2280330736665264
+          }
+        }
+      }
+    },
+    "arrivals_variance_4w": {
+      "features": [
+        "arrivals_variance_4w"
+      ],
+      "kind": "single",
+      "models": {
+        "spark_trackB_nb_median": {
+          "mae_rise": 0.002053481734787099,
+          "mae_rise_ci95": {
+            "low": 0.0016082425885555356,
+            "high": 0.002516711942860823
+          },
+          "relative_rise": 0.0016173312342397407,
+          "base_mae": 1.269672959573046,
+          "per_target_mae_rise": {
+            "departures": 0.0008469019146239454,
+            "arrivals": 0.0032600615549502527
+          }
+        },
+        "spark_trackA_ensemble": {
+          "mae_rise": 0.0004638302001221065,
+          "mae_rise_ci95": {
+            "low": -1.0046911799004164e-05,
+            "high": 0.0009353175796289203
+          },
+          "relative_rise": 0.0003430268464406848,
+          "base_mae": 1.352168802339821,
+          "per_target_mae_rise": {
+            "departures": 0.001193009175068299,
+            "arrivals": -0.000265348774824086
+          }
+        },
+        "xgboost_spark_gpu": {
+          "mae_rise": 0.00035303902034582434,
+          "mae_rise_ci95": {
+            "low": -9.259186942462147e-06,
+            "high": 0.0007162979079085323
+          },
+          "relative_rise": 0.00026070444978065353,
+          "base_mae": 1.3541733585401303,
+          "per_target_mae_rise": {
+            "departures": 0.0013081293428124968,
+            "arrivals": -0.000602051302120848
+          }
+        }
+      }
+    }
+  },
+  "seconds": 611.5,
+  "runtime": {
+    "python": "3.14.8",
+    "pyspark": "4.3.0",
+    "torch": "2.15.0",
+    "xgboost": "3.4.1",
+    "java_home": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/tools/jdk-21.0.13.1+2-jre",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 615.78.08, 16303 MiB",
+    "spark_master": "local[4]",
+    "spark_driver_memory": "28g",
+    "spark_driver_gpu": "1"
+  }
+}

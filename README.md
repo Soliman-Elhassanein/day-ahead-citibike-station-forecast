@@ -227,6 +227,26 @@ rise with date-clustered 95% intervals. `xgboost` reports booster gain and
 mean |TreeSHAP| over the full split. Reports land in
 `reports/modeling/feature_importance/`.
 
+Further methods (EXP-038 to EXP-042), chosen from the literature survey in
+`reports/modeling/feature_importance/methods_survey.md`:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_importance conditional  # conditional permutation
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_importance regimes      # by regime, across models
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_effects ale             # accumulated local effects
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_effects interactions    # XGBoost SHAP interactions
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_sage                    # SAGE
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_loco train-nn           # drop-group retraining
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_loco train-xgb
+PYTHONPATH=src .venv/bin/python -m citibike_spark.feature_loco score
+PYTHONPATH=src .venv/bin/python -m citibike_spark.importance_figures              # figures from the reports
+```
+
+Run the stages one at a time; each needs about 9 GB of free GPU memory. The
+permutation-based stages cache finished passes under `data/interim/` and
+resume after an interruption. The summary is in
+`.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/043-08-evaluation.md`.
+
 ## Data sources
 
 - Citi Bike trip data: <https://s3.amazonaws.com/tripdata/index.html>

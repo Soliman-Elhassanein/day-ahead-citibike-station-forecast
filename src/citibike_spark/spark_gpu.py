@@ -294,7 +294,6 @@ def gpu_train_worker(config):
     import torch
 
     from .nn_models import l1_loss_fn, nb_loss_fn, poisson_loss_fn
-    from .nn_train import train_checkpoint
 
     if not torch.cuda.is_available():
         raise RuntimeError("TorchDistributor process has no CUDA device")
@@ -310,25 +309,23 @@ def gpu_train_worker(config):
     x_valid, y_valid = _load_split_to_gpu("validation", config["rows"]["validation"], feature_names)
     load_seconds = perf_counter() - load_started
     results = []
+    index = {name: i for i, name in enumerate(feature_names)}
     for spec in config["specs"]:
         objective, loss_fn = losses[spec["loss"]]
-        trained = train_checkpoint(
-            spec["exp_id"],
-            "datesafe_twotower",
-            {**BASE_KWARGS, "head_type": spec["head_type"]},
-            loss_fn,
-            objective,
-            feature_names,
-            config["stats"],
-            x_train,
-            y_train,
-            x_valid,
-            y_valid,
-            Path(config["models_dir"]),
-            seed=spec["seed"],
-            device="cuda",
-            **NN_TRAINING,
-        )
+        # Drop-column runs blank the listed inputs to NaN in train and validation,
+        # which every model maps to one constant (no information), then restore them.
+        masked = [index[name] for name in spec.get("mask", ())]
+        saved = (x_train[:, masked].clone(), x_valid[:, masked].clone()) if masked else None
+        if masked:
+            x_train[:, masked] = float("nan")
+            x_valid[:, masked] = float("nan")
+        try:
+            trained = _train_spec(
+                spec, objective, loss_fn, feature_names, config, x_train, y_train, x_valid, y_valid
+            )
+        finally:
+            if masked:
+                x_train[:, masked], x_valid[:, masked] = saved
         path = trained.pop("checkpoint_path")
         results.append(
             {
@@ -343,6 +340,30 @@ def gpu_train_worker(config):
             }
         )
     return {"gpu_load_seconds": round(load_seconds, 1), "runs": results}
+
+
+def _train_spec(
+    spec, objective, loss_fn, feature_names, config, x_train, y_train, x_valid, y_valid
+):
+    from .nn_train import train_checkpoint
+
+    return train_checkpoint(
+        spec["exp_id"],
+        "datesafe_twotower",
+        {**BASE_KWARGS, "head_type": spec["head_type"]},
+        loss_fn,
+        objective,
+        feature_names,
+        config["stats"],
+        x_train,
+        y_train,
+        x_valid,
+        y_valid,
+        Path(config["models_dir"]),
+        seed=spec["seed"],
+        device="cuda",
+        **NN_TRAINING,
+    )
 
 
 def train_nn(spark):
@@ -433,37 +454,15 @@ def _nn_udf(nn_candidates):
     def make_predict_fn():
         import torch
 
-        from .nn_eval import nb_exact_median, poisson_exact_median
-        from .nn_models import build_model
-
-        torch.set_float32_matmul_precision("high")
-        models = {}
-        for path in sorted({p for paths, _ in specs.values() for p in paths}):
-            ckpt = torch.load(path, map_location="cuda", weights_only=True)
-            if tuple(ckpt["feature_names"]) != features:
-                raise ValueError(f"{path} was trained on different features")
-            model = build_model(
-                ckpt["model_type"], features, ckpt["stats"], ckpt["model_kwargs"]
-            ).to("cuda")
-            model.load_state_dict(ckpt["model"])
-            models[path] = model.eval()
+        models = load_networks(specs, features)
 
         def predict(inputs):
             x = torch.as_tensor(inputs.astype(np.float32, copy=False), device="cuda")
             result = {}
-            with torch.inference_mode():
-                means = {path: model.predict_mean(x) for path, model in models.items()}
-                for name, (paths, decode) in specs.items():
-                    if decode == "nb_median":
-                        log_mu, r = models[paths[0]](x)
-                        out = nb_exact_median(torch.exp(log_mu), r)
-                    else:
-                        out = torch.stack([means[p] for p in paths]).mean(dim=0)
-                        if decode == "poisson_median":
-                            out = poisson_exact_median(out)
-                    out = out.to(torch.float64).cpu().numpy()
-                    for i, t in enumerate(TARGETS):
-                        result[f"{name}__{t}"] = out[:, i]
+            for name, out in network_outputs(models, specs, x).items():
+                out = out.to(torch.float64).cpu().numpy()
+                for i, t in enumerate(TARGETS):
+                    result[f"{name}__{t}"] = out[:, i]
             return result
 
         return predict
@@ -474,6 +473,53 @@ def _nn_udf(nn_candidates):
         batch_size=PREDICT_BATCH,
         input_tensor_shapes=[[len(FEATURES)]],
     )
+
+
+def load_networks(specs, features=tuple(FEATURES)):
+    """Load every checkpoint named in ``specs`` (name -> (paths, decode)) onto the GPU."""
+    import torch
+
+    from .nn_models import build_model
+
+    torch.set_float32_matmul_precision("high")
+    models = {}
+    for path in sorted({str(p) for paths, _ in specs.values() for p in paths}):
+        ckpt = torch.load(path, map_location="cuda", weights_only=True)
+        if tuple(ckpt["feature_names"]) != tuple(features):
+            raise ValueError(f"{path} was trained on different features")
+        model = build_model(ckpt["model_type"], features, ckpt["stats"], ckpt["model_kwargs"]).to(
+            "cuda"
+        )
+        model.load_state_dict(ckpt["model"])
+        models[path] = model.eval()
+    return models
+
+
+def network_outputs(models, specs, x):
+    """Decoded predictions (rows x targets) for each named network candidate."""
+    import torch
+
+    from .nn_eval import nb_exact_median, poisson_exact_median
+
+    out = {}
+    with torch.inference_mode():
+        means = {path: model.predict_mean(x) for path, model in models.items()}
+        for name, (paths, decode) in specs.items():
+            paths = [str(p) for p in paths]
+            if decode == "nb_median":
+                log_mu, r = models[paths[0]](x)
+                out[name] = nb_exact_median(torch.exp(log_mu), r)
+            else:
+                value = torch.stack([means[p] for p in paths]).mean(dim=0)
+                out[name] = poisson_exact_median(value) if decode == "poisson_median" else value
+    return out
+
+
+def xgboost_paths(source):
+    """Target -> saved SparkXGBRegressorModel path: a directory of EXP-035 models or a dict."""
+    if isinstance(source, dict):
+        return {t: Path(source[t]) for t in TARGETS}
+    return {t: Path(source) / f"EXP-035-xgboost-{t}" for t in TARGETS}
 
 
 def candidates(split):
@@ -675,6 +721,8 @@ def describe_candidates(chosen):
             "decode": decode,
             "sources": None
             if source is None
+            else {t: str(Path(p).relative_to(ROOT)) for t, p in source.items()}
+            if isinstance(source, dict)
             else (
                 [str(Path(p).relative_to(ROOT)) for p in source]
                 if isinstance(source, list)
@@ -705,10 +753,8 @@ def add_predictions(frame, chosen):
         elif kind == "xgboost":
             from xgboost.spark import SparkXGBRegressorModel
 
-            for t in TARGETS:
-                frame = SparkXGBRegressorModel.load(str(source / f"EXP-035-xgboost-{t}")).transform(
-                    frame
-                )
+            for path in xgboost_paths(source).values():
+                frame = SparkXGBRegressorModel.load(str(path)).transform(frame)
             frame = frame.withColumn(
                 name, F.struct(*(F.col(f"xgb_{t}").cast("double").alias(t) for t in TARGETS))
             ).drop(*(f"xgb_{t}" for t in TARGETS))

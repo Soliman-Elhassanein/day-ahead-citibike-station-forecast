@@ -1,0 +1,2351 @@
+{
+  "experiment": "EXP-040",
+  "split": "validation",
+  "rows": 947959,
+  "sample": "pmod(xxhash64(station_id, forecast_date_ny, target_hour_ny, 42), 1000) < 100",
+  "dataset_manifest_sha256": "d28b6d991a2d52fa9ff0732696ff3d03f65c8723975446b68634ce690659cb38",
+  "models": {
+    "departures": "data/processed/models/v006-spark-gpu/EXP-035-xgboost-departures",
+    "arrivals": "data/processed/models/v006-spark-gpu/EXP-035-xgboost-arrivals"
+  },
+  "method": "XGBoost pred_interactions (TreeSHAP interaction values) on the GPU",
+  "scale": "log-rate (margin) scale of the count:poisson boosters",
+  "interactions": {
+    "departures": {
+      "pairs": [
+        {
+          "pair": [
+            "target_hour_ny",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.10973232832852525,
+          "mean": -0.030860609444355418
+        },
+        {
+          "pair": [
+            "departures_mean_4w",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.10480320752145202,
+          "mean": -0.01165350835047297
+        },
+        {
+          "pair": [
+            "departures_mean_4w",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.08206375797043389,
+          "mean": -0.026944700245320224
+        },
+        {
+          "pair": [
+            "departures_mean_4w",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.03673384095765836,
+          "mean": -0.00723510644095641
+        },
+        {
+          "pair": [
+            "days_since_previous_medium_break",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.024392381591538045,
+          "mean": 0.0008280362501882887
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.02184722605793119,
+          "mean": -0.0039006235510084353
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.017419896143383875,
+          "mean": -0.002307830505092303
+        },
+        {
+          "pair": [
+            "days_until_next_large_break",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.015603803257115047,
+          "mean": 0.0012771001411378247
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.013985859338436558,
+          "mean": 0.002249877240444908
+        },
+        {
+          "pair": [
+            "departures_variance_4w",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.012353673661705063,
+          "mean": -0.0028481165861123656
+        },
+        {
+          "pair": [
+            "month",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.01217764292743993,
+          "mean": -0.0003887807910472299
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.01154687167086468,
+          "mean": -0.0007636084403275849
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.01020676185228267,
+          "mean": -0.0003309577646918255
+        },
+        {
+          "pair": [
+            "days_until_next_medium_break",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.009699169391283999,
+          "mean": 0.004455527843143477
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.009143242689908022,
+          "mean": -0.00024180587238107246
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.008962289829619158,
+          "mean": -0.0005827632621213696
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.00822926065108331,
+          "mean": 0.0005125664231735338
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0075789793398505535,
+          "mean": 0.0011523783127526277
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.007053699515480481,
+          "mean": -0.005046231923390136
+        },
+        {
+          "pair": [
+            "departures_variance_4w",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.006476746556930808,
+          "mean": 0.0030216867945851607
+        },
+        {
+          "pair": [
+            "days_since_previous_large_break",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.006138254114810741,
+          "mean": -0.0006958172495435547
+        },
+        {
+          "pair": [
+            "days_since_previous_medium_break",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.005974641775285082,
+          "mean": -0.0013919684011433056
+        },
+        {
+          "pair": [
+            "days_until_next_large_break",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.005714882311464684,
+          "mean": 0.00010101155871461282
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.005125477509720833,
+          "mean": -0.0024174273306885943
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "day_of_week"
+          ],
+          "mean_abs": 0.005122824321312298,
+          "mean": -0.000682904538393704
+        },
+        {
+          "pair": [
+            "month",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.004900396932512568,
+          "mean": -0.0003074620156488452
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.004563535010004599,
+          "mean": -0.0006943485461871512
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.004517839950086984,
+          "mean": 0.0007652242150745396
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_until_next_summer_break"
+          ],
+          "mean_abs": 0.004490748283255197,
+          "mean": 0.00032812048909037296
+        },
+        {
+          "pair": [
+            "arrivals_mean_4w",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.004377036291701352,
+          "mean": 0.003700380081184307
+        },
+        {
+          "pair": [
+            "days_until_next_medium_break",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.004113244554695107,
+          "mean": 0.0013194626231036797
+        },
+        {
+          "pair": [
+            "days_since_previous_medium_break",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.004050481774894579,
+          "mean": -0.002757292957225446
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.003877799859914601,
+          "mean": 0.0005742467986861949
+        },
+        {
+          "pair": [
+            "days_since_previous_medium_break",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0038640285653225915,
+          "mean": 0.00011782602359382497
+        },
+        {
+          "pair": [
+            "days_until_next_large_break",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.003747739873750824,
+          "mean": -0.0002458252142735324
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.0036625164626533533,
+          "mean": -0.00015641113118384958
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.003637395850239558,
+          "mean": -0.00010418583033019248
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0034154001223593794,
+          "mean": -0.0001267302889762742
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.00313092293260112,
+          "mean": -0.0006490189716025283
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.003117171239479618,
+          "mean": 0.001219742814412797
+        },
+        {
+          "pair": [
+            "days_until_next_medium_break",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0030664726315810724,
+          "mean": 0.0009499081711098389
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.003054637955031799,
+          "mean": 0.0003735544140408548
+        },
+        {
+          "pair": [
+            "days_until_next_medium_break",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0029806989205672313,
+          "mean": -0.0003152578837216433
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.0029162219597766827,
+          "mean": -0.00019190864437264828
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.002913191196583754,
+          "mean": 0.0011052699077375326
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.002866453455939333,
+          "mean": 0.00013571014905264145
+        },
+        {
+          "pair": [
+            "days_since_previous_medium_break",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.002762319275668471,
+          "mean": -0.001795004551064996
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.002742129489417852,
+          "mean": 0.0003696953783072914
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.0027406450935169137,
+          "mean": 8.448948360199673e-05
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_until_next_holiday"
+          ],
+          "mean_abs": 0.0027346565263716717,
+          "mean": 7.010366834730516e-07
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.002727370201839583,
+          "mean": 7.355309076008271e-05
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.0025909833571695112,
+          "mean": 0.00196950616540061
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.002589405291913409,
+          "mean": 0.0006897609364003667
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0025743631612726143,
+          "mean": -0.0020768986052373366
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.0025727017545558372,
+          "mean": -0.00023270702570912184
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "month"
+          ],
+          "mean_abs": 0.002552090480351678,
+          "mean": -0.00018834941649566503
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_since_previous_holiday"
+          ],
+          "mean_abs": 0.002540464444172378,
+          "mean": -0.00012277542585693475
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_until_next_holiday"
+          ],
+          "mean_abs": 0.002499463574270851,
+          "mean": -0.00021823592572284257
+        },
+        {
+          "pair": [
+            "days_until_next_large_break",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0024333263254678575,
+          "mean": -0.00032898354458327944
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0023382073749606547,
+          "mean": -0.00013444608754077365
+        },
+        {
+          "pair": [
+            "days_until_next_medium_break",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0023270730988718493,
+          "mean": 0.00039907043033782745
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.0022762745178399523,
+          "mean": 0.000147273983931807
+        },
+        {
+          "pair": [
+            "days_since_previous_medium_break",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.002262817423230724,
+          "mean": -5.366136770383858e-05
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.0020959216844786323,
+          "mean": -0.0008085433939711584
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0020378902765227956,
+          "mean": -0.0006952023213133431
+        },
+        {
+          "pair": [
+            "month",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.002020139199317984,
+          "mean": 0.0005688191219254016
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "days_until_next_summer_break"
+          ],
+          "mean_abs": 0.0019038666193018606,
+          "mean": 0.0003153228007658288
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0018418113797501498,
+          "mean": -0.00032677956953508454
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.001801471717428367,
+          "mean": 0.0003493125729289229
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0017525412398350462,
+          "mean": 0.00011337999699165323
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0016571682005883542,
+          "mean": -0.0005827698038254332
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.0016264699497016805,
+          "mean": 0.00027044036297178045
+        },
+        {
+          "pair": [
+            "month",
+            "days_since_previous_holiday"
+          ],
+          "mean_abs": 0.0016157659492303904,
+          "mean": -0.0003655375592320077
+        },
+        {
+          "pair": [
+            "days_since_previous_large_break",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.001573218379041249,
+          "mean": -4.7268076713011434e-05
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0015689481176052375,
+          "mean": -0.0004673252496213137
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.00149644567153391,
+          "mean": 0.000314070959300511
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_since_previous_small_break"
+          ],
+          "mean_abs": 0.0014761807681103085,
+          "mean": -0.00011755985190773838
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0014550303810330983,
+          "mean": 0.0005550905908628129
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.001445865968223859,
+          "mean": 0.00040601447334604276
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0013934063506938848,
+          "mean": 0.00021573715171108095
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0013614466771724853,
+          "mean": -0.0002748972487117229
+        },
+        {
+          "pair": [
+            "month",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.0013392059628254238,
+          "mean": -0.000329382450705176
+        },
+        {
+          "pair": [
+            "month",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.001338886517407043,
+          "mean": -8.207685244694014e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.0012865944258507837,
+          "mean": -0.00024126065198410012
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_until_next_summer_break"
+          ],
+          "mean_abs": 0.0012704285013769112,
+          "mean": -9.755608863860869e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_large_break",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0012471329645381318,
+          "mean": -0.0007572673746786857
+        },
+        {
+          "pair": [
+            "month",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.001213752144666787,
+          "mean": -8.180622968443637e-05
+        },
+        {
+          "pair": [
+            "month",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.001199560553259663,
+          "mean": 0.00033999597193950056
+        },
+        {
+          "pair": [
+            "days_since_previous_medium_break",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0011521303748749062,
+          "mean": -9.579488283151057e-05
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.001145101750726688,
+          "mean": 0.0006345750022083578
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0011128211413548323,
+          "mean": 0.00010917726365397745
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0010994907928277278,
+          "mean": 8.930819088995043e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.001046722260488721,
+          "mean": 5.361730648680471e-05
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0010204106288639488,
+          "mean": 0.00035740723616428297
+        },
+        {
+          "pair": [
+            "month",
+            "days_since_previous_small_break"
+          ],
+          "mean_abs": 0.0009567739171386715,
+          "mean": -7.692772816238414e-05
+        },
+        {
+          "pair": [
+            "days_until_next_medium_break",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0009398524718712829,
+          "mean": 0.0002449120492268958
+        },
+        {
+          "pair": [
+            "month",
+            "days_until_next_summer_break"
+          ],
+          "mean_abs": 0.0009119412731309772,
+          "mean": 3.448310329767391e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0009115971991147985,
+          "mean": 0.000244368010206723
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0008028985688525002,
+          "mean": -3.625443168287434e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_since_previous_small_break"
+          ],
+          "mean_abs": 0.0007694827919858535,
+          "mean": 0.0001690424665960195
+        },
+        {
+          "pair": [
+            "month",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0007374953108147774,
+          "mean": 0.0005164583439855179
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "days_since_previous_small_break"
+          ],
+          "mean_abs": 0.0007338048048204388,
+          "mean": -3.988304457172778e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.0006950735863117372,
+          "mean": 1.8674231691819946e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.0006848501468152732,
+          "mean": 0.00010010066520499765
+        },
+        {
+          "pair": [
+            "month",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.0006706258785777469,
+          "mean": 6.749076917111799e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_large_break",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0005868290785801601,
+          "mean": -1.556010121180952e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_until_next_holiday"
+          ],
+          "mean_abs": 0.0005631635853636689,
+          "mean": -4.484224977765709e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.000527177743743867,
+          "mean": 3.172408132596843e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_since_previous_holiday"
+          ],
+          "mean_abs": 0.0005202213831671583,
+          "mean": 7.009020536755159e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_until_next_summer_break"
+          ],
+          "mean_abs": 0.0005104854326647492,
+          "mean": -0.0001126922310617141
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "month"
+          ],
+          "mean_abs": 0.0004932061410946451,
+          "mean": 1.971971092821662e-05
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "days_since_previous_small_break"
+          ],
+          "mean_abs": 0.00045570206628896444,
+          "mean": -2.0038678981380004e-05
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0003925794552903551,
+          "mean": 7.366890566037505e-05
+        },
+        {
+          "pair": [
+            "month",
+            "days_until_next_holiday"
+          ],
+          "mean_abs": 0.0003253336592764306,
+          "mean": 2.5492785051455524e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.000304890346153561,
+          "mean": -1.6584805439624185e-05
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0002647778806595567,
+          "mean": -2.271257342975126e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.00021147699860371295,
+          "mean": 7.849431478392662e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_large_break",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.00017535602879328383,
+          "mean": 1.4770914209137132e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_since_previous_small_break"
+          ],
+          "mean_abs": 0.000123630995334228,
+          "mean": 1.8532076199469587e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.00010498210741291445,
+          "mean": -1.1884148890671254e-08
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "is_weekend"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "is_weekend"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "month"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_since_previous_holiday"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_until_next_holiday"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_until_next_summer_break"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_since_previous_small_break"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        }
+      ],
+      "per_feature": {
+        "target_hour_ny": {
+          "main_effect_mean_abs": 0.06422655714361146,
+          "interaction_mean_abs": 0.19832903211286826
+        },
+        "day_of_week": {
+          "main_effect_mean_abs": 0.0021609507590559748,
+          "interaction_mean_abs": 0.0177843907777384
+        },
+        "is_weekend": {
+          "main_effect_mean_abs": 0.0,
+          "interaction_mean_abs": 0.0
+        },
+        "month": {
+          "main_effect_mean_abs": 0.014532436472382088,
+          "interaction_mean_abs": 0.032452816847044715
+        },
+        "days_since_previous_holiday": {
+          "main_effect_mean_abs": 0.019883290510932565,
+          "interaction_mean_abs": 0.036580116628169325
+        },
+        "days_until_next_holiday": {
+          "main_effect_mean_abs": 0.028362340998421304,
+          "interaction_mean_abs": 0.046480733732489114
+        },
+        "days_until_next_summer_break": {
+          "main_effect_mean_abs": 0.007885019444944616,
+          "interaction_mean_abs": 0.04307789918868351
+        },
+        "days_since_previous_small_break": {
+          "main_effect_mean_abs": 0.0048124108911275516,
+          "interaction_mean_abs": 0.017570633259295372
+        },
+        "days_until_next_small_break": {
+          "main_effect_mean_abs": 0.01821863437657936,
+          "interaction_mean_abs": 0.043308664886499024
+        },
+        "days_since_previous_medium_break": {
+          "main_effect_mean_abs": 0.030903710257095977,
+          "interaction_mean_abs": 0.07164011793568215
+        },
+        "days_until_next_medium_break": {
+          "main_effect_mean_abs": 0.008126615677544425,
+          "interaction_mean_abs": 0.048687399001525834
+        },
+        "days_since_previous_large_break": {
+          "main_effect_mean_abs": 0.0064550764974864025,
+          "interaction_mean_abs": 0.01680242474404062
+        },
+        "days_until_next_large_break": {
+          "main_effect_mean_abs": 0.01542176963588681,
+          "interaction_mean_abs": 0.05844630024342264
+        },
+        "departures_mean_4w": {
+          "main_effect_mean_abs": 1.2395137117859922,
+          "interaction_mean_abs": 0.4522272584223434
+        },
+        "departures_variance_4w": {
+          "main_effect_mean_abs": 0.028021911012711752,
+          "interaction_mean_abs": 0.13704547175455317
+        },
+        "arrivals_mean_4w": {
+          "main_effect_mean_abs": 0.15958761674094027,
+          "interaction_mean_abs": 0.18246728281567912
+        },
+        "arrivals_variance_4w": {
+          "main_effect_mean_abs": 0.028938858499297695,
+          "interaction_mean_abs": 0.07426941744966904
+        }
+      }
+    },
+    "arrivals": {
+      "pairs": [
+        {
+          "pair": [
+            "target_hour_ny",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.10318158555242517,
+          "mean": -0.024208558204343283
+        },
+        {
+          "pair": [
+            "departures_mean_4w",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.10136622755832365,
+          "mean": -0.012014124208980037
+        },
+        {
+          "pair": [
+            "arrivals_mean_4w",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.08912415346654876,
+          "mean": -0.025946236411863704
+        },
+        {
+          "pair": [
+            "departures_variance_4w",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.04158288429698247,
+          "mean": -0.008618377180504183
+        },
+        {
+          "pair": [
+            "days_since_previous_medium_break",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.024617997873192854,
+          "mean": 0.0009747069614244394
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.019173175286431268,
+          "mean": -0.0021062699490447
+        },
+        {
+          "pair": [
+            "days_until_next_large_break",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.018105261547607745,
+          "mean": 0.0015382376635858777
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.017894799685535027,
+          "mean": -0.0022664166934542322
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.017485382020553396,
+          "mean": -0.0002642391312287549
+        },
+        {
+          "pair": [
+            "month",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.013883866951814268,
+          "mean": -0.0010284662849567026
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.013149756034478786,
+          "mean": -0.001592691945527202
+        },
+        {
+          "pair": [
+            "departures_mean_4w",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.011457906225969651,
+          "mean": 0.00044094293172143025
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.009625365066124702,
+          "mean": -0.00019413127536156276
+        },
+        {
+          "pair": [
+            "days_until_next_medium_break",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.00920183889365318,
+          "mean": 0.005397116780554833
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.00917371975725421,
+          "mean": -0.0002547408247588481
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.009137498171332097,
+          "mean": -0.007250783605318491
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.008194848207247715,
+          "mean": 0.0002454060639228642
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "day_of_week"
+          ],
+          "mean_abs": 0.007987569312518816,
+          "mean": -0.0009259665437872192
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.007908511245983681,
+          "mean": 0.00048620708376369563
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.00691461554508803,
+          "mean": -3.8263810882637305e-05
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.006816712493620752,
+          "mean": -0.0001169241408095883
+        },
+        {
+          "pair": [
+            "days_until_next_large_break",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.006029845455829983,
+          "mean": 0.00017173765256858775
+        },
+        {
+          "pair": [
+            "days_since_previous_large_break",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.005870884447469737,
+          "mean": -0.000435957381003332
+        },
+        {
+          "pair": [
+            "departures_variance_4w",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0058254202752490705,
+          "mean": 0.003611283576857494
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_until_next_summer_break"
+          ],
+          "mean_abs": 0.005806311264022231,
+          "mean": 0.000140223258818615
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.005292792285739638,
+          "mean": -0.002611332027604086
+        },
+        {
+          "pair": [
+            "days_until_next_medium_break",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.004880832705201401,
+          "mean": 0.001314055998507321
+        },
+        {
+          "pair": [
+            "days_until_next_large_break",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.004836705728719399,
+          "mean": -0.0004691954383066562
+        },
+        {
+          "pair": [
+            "departures_mean_4w",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.004613699215258226,
+          "mean": 0.0033393437105719015
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.004600428786325874,
+          "mean": 0.000876710077059396
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.004593590627626351,
+          "mean": -8.065394257714795e-05
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.004469470263281233,
+          "mean": -0.001724164800433691
+        },
+        {
+          "pair": [
+            "month",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.004113636539839979,
+          "mean": -0.0002783499093120257
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.003937086445076662,
+          "mean": -9.720489544981743e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.003914988410803237,
+          "mean": -0.0003605622438222854
+        },
+        {
+          "pair": [
+            "days_since_previous_medium_break",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.0038799949409112464,
+          "mean": -1.7017083508891615e-05
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.0036957328163884167,
+          "mean": -0.0006645219779957211
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.0035837478990932243,
+          "mean": 0.00035459611250871756
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.0035658118010690742,
+          "mean": 0.0003267781003553733
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0035542198169619225,
+          "mean": 0.001948825189477982
+        },
+        {
+          "pair": [
+            "days_since_previous_medium_break",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.003535709721000499,
+          "mean": -0.0003245160086422826
+        },
+        {
+          "pair": [
+            "days_until_next_large_break",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.003488924055142978,
+          "mean": -0.0002483763859264028
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0034333830651214017,
+          "mean": -0.0027732152023426737
+        },
+        {
+          "pair": [
+            "days_since_previous_medium_break",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.0033636730267922257,
+          "mean": -0.001725882354639202
+        },
+        {
+          "pair": [
+            "days_until_next_medium_break",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0031823797624812495,
+          "mean": 0.0013681305150359394
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.003078146705648729,
+          "mean": -0.000274400022739507
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.0030153371676288287,
+          "mean": -0.00010653393437950514
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0029041330677282567,
+          "mean": 1.60173570139463e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_until_next_holiday"
+          ],
+          "mean_abs": 0.002835050584300219,
+          "mean": -0.0002729593186184421
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0027090669555163783,
+          "mean": -0.001658295059792025
+        },
+        {
+          "pair": [
+            "days_since_previous_medium_break",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0026671846934814927,
+          "mean": -0.00027397948510618204
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_until_next_holiday"
+          ],
+          "mean_abs": 0.0025642851000197676,
+          "mean": -1.740473922163653e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.0023092465483597626,
+          "mean": 0.0003574605519326768
+        },
+        {
+          "pair": [
+            "days_until_next_medium_break",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0022936175496517308,
+          "mean": -0.00010298367645670546
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0022717060885005073,
+          "mean": 7.598732271615465e-05
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.002263303388593744,
+          "mean": 0.0019093230061204113
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "days_until_next_summer_break"
+          ],
+          "mean_abs": 0.0022354917188249527,
+          "mean": 0.0007330100790738493
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_since_previous_holiday"
+          ],
+          "mean_abs": 0.0022075307654076735,
+          "mean": -2.5208350249038617e-05
+        },
+        {
+          "pair": [
+            "month",
+            "days_since_previous_holiday"
+          ],
+          "mean_abs": 0.002135017651404029,
+          "mean": -0.0006351535091679481
+        },
+        {
+          "pair": [
+            "month",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0021247174740217424,
+          "mean": 0.0005142168505919949
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.0020941378369811604,
+          "mean": 0.000721501307152636
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.002070089765243161,
+          "mean": -0.000668908852034486
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.002044931085695177,
+          "mean": -0.0005603450269017281
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0020330643117882487,
+          "mean": 0.0003645275596112282
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.0019807475081337783,
+          "mean": 0.00029782141821701173
+        },
+        {
+          "pair": [
+            "days_since_previous_medium_break",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0019295348897996742,
+          "mean": 7.476532774025882e-05
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "month"
+          ],
+          "mean_abs": 0.0019108169945085845,
+          "mean": -0.00017274822141319355
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.0018947638287915842,
+          "mean": 0.001115910982599192
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0018702400391027282,
+          "mean": -0.0007073503014734913
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0018545873886511308,
+          "mean": -0.0006933284226442773
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.00178267075532254,
+          "mean": 0.00033999293486347516
+        },
+        {
+          "pair": [
+            "days_until_next_medium_break",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0017347132265566837,
+          "mean": 0.00044063223161948785
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.001694901786843209,
+          "mean": -0.00015800342266567038
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.00167524842636198,
+          "mean": 1.098726392121595e-07
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_until_next_summer_break"
+          ],
+          "mean_abs": 0.0016512017751370354,
+          "mean": 2.5971604574723992e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0015941272457002107,
+          "mean": 0.000648533093764038
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0015221989203017042,
+          "mean": 0.0004984527927320811
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.0014449654685802686,
+          "mean": -0.00027970875693420817
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0014333710197018817,
+          "mean": 0.00010774167704562773
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0013755345007045853,
+          "mean": 0.0002560744575355081
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.0013638695362302078,
+          "mean": 3.684236024917712e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_medium_break",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0012567515481674884,
+          "mean": -0.00010668375126859606
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_since_previous_small_break"
+          ],
+          "mean_abs": 0.0012172320641279058,
+          "mean": -0.00015874129293056382
+        },
+        {
+          "pair": [
+            "days_since_previous_large_break",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.001158702362928758,
+          "mean": -0.0001418691344108751
+        },
+        {
+          "pair": [
+            "month",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.0010958366251066116,
+          "mean": 0.000295742998489776
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.0010672938393006329,
+          "mean": -9.301178774921376e-06
+        },
+        {
+          "pair": [
+            "month",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0010471763090763053,
+          "mean": -1.7044047461224327e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0010438759547388482,
+          "mean": 4.628672854339215e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0010388773664812608,
+          "mean": 0.00023404962105734282
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0010267661702652157,
+          "mean": 0.0002323137191450596
+        },
+        {
+          "pair": [
+            "month",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.0009449810073955122,
+          "mean": -4.3900008349978664e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0009171741041924808,
+          "mean": 0.00012324471456284515
+        },
+        {
+          "pair": [
+            "days_since_previous_large_break",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0008600495283302506,
+          "mean": -0.00014435348699583906
+        },
+        {
+          "pair": [
+            "days_since_previous_large_break",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0008551328660504287,
+          "mean": 4.2245456144518803e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0008424353475379201,
+          "mean": -0.000107917719998619
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "days_since_previous_small_break"
+          ],
+          "mean_abs": 0.0008030119216695413,
+          "mean": -0.0001816906698147531
+        },
+        {
+          "pair": [
+            "days_until_next_medium_break",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0007769826310987864,
+          "mean": 0.0002701191816502299
+        },
+        {
+          "pair": [
+            "days_since_previous_holiday",
+            "days_since_previous_small_break"
+          ],
+          "mean_abs": 0.0007386413248120461,
+          "mean": -1.2463963578025295e-05
+        },
+        {
+          "pair": [
+            "month",
+            "days_until_next_summer_break"
+          ],
+          "mean_abs": 0.0007159731904610004,
+          "mean": 7.997351517345785e-05
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0007009065112017191,
+          "mean": -5.307345404572741e-05
+        },
+        {
+          "pair": [
+            "month",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.000670204863457872,
+          "mean": 2.2743043700305082e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.0006490461942462975,
+          "mean": 3.748996380172965e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_until_next_summer_break"
+          ],
+          "mean_abs": 0.0006433208963588733,
+          "mean": 3.814451399831176e-06
+        },
+        {
+          "pair": [
+            "month",
+            "days_since_previous_small_break"
+          ],
+          "mean_abs": 0.0006163695806434135,
+          "mean": 3.5848348599166674e-06
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "days_since_previous_small_break"
+          ],
+          "mean_abs": 0.0005968694698287957,
+          "mean": -4.336909120577336e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_until_next_holiday"
+          ],
+          "mean_abs": 0.0005932092762450246,
+          "mean": -5.3348586084019856e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.0005445525132579057,
+          "mean": 1.0291795746833003e-06
+        },
+        {
+          "pair": [
+            "month",
+            "days_until_next_holiday"
+          ],
+          "mean_abs": 0.0005410936394220324,
+          "mean": 8.287173309253375e-05
+        },
+        {
+          "pair": [
+            "days_until_next_small_break",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0005208276660865094,
+          "mean": 0.00017287170349685854
+        },
+        {
+          "pair": [
+            "month",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.0005155923126586061,
+          "mean": 5.6660043315475226e-05
+        },
+        {
+          "pair": [
+            "days_since_previous_large_break",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0005093797282404786,
+          "mean": 0.00011261332757255244
+        },
+        {
+          "pair": [
+            "days_since_previous_small_break",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0004320588712039177,
+          "mean": -0.00012786924272436775
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_since_previous_holiday"
+          ],
+          "mean_abs": 0.0004214141318813505,
+          "mean": -3.621432580571149e-06
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.00041521613664536906,
+          "mean": 9.876353077122905e-05
+        },
+        {
+          "pair": [
+            "month",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0003987137502743179,
+          "mean": 0.0003224876924326025
+        },
+        {
+          "pair": [
+            "days_until_next_summer_break",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.00035008413171220756,
+          "mean": 0.0002049540954629779
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0003160203207135465,
+          "mean": 4.501582910691523e-05
+        },
+        {
+          "pair": [
+            "days_until_next_holiday",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.00028525668799725444,
+          "mean": -4.595575930559892e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "month"
+          ],
+          "mean_abs": 0.0002570624110351265,
+          "mean": 1.1644550069254591e-05
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "days_since_previous_small_break"
+          ],
+          "mean_abs": 0.0002185955066711914,
+          "mean": 2.310167595549891e-05
+        },
+        {
+          "pair": [
+            "target_hour_ny",
+            "is_weekend"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "day_of_week",
+            "is_weekend"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "month"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_since_previous_holiday"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_until_next_holiday"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_until_next_summer_break"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_since_previous_small_break"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_until_next_small_break"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_since_previous_medium_break"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_until_next_medium_break"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_since_previous_large_break"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "days_until_next_large_break"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "departures_mean_4w"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "departures_variance_4w"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "arrivals_mean_4w"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        },
+        {
+          "pair": [
+            "is_weekend",
+            "arrivals_variance_4w"
+          ],
+          "mean_abs": 0.0,
+          "mean": 0.0
+        }
+      ],
+      "per_feature": {
+        "target_hour_ny": {
+          "main_effect_mean_abs": 0.056387679157829974,
+          "interaction_mean_abs": 0.19034488310806072
+        },
+        "day_of_week": {
+          "main_effect_mean_abs": 0.0026082757193208717,
+          "interaction_mean_abs": 0.027344349440789853
+        },
+        "is_weekend": {
+          "main_effect_mean_abs": 0.0,
+          "interaction_mean_abs": 0.0
+        },
+        "month": {
+          "main_effect_mean_abs": 0.015404514128604602,
+          "interaction_mean_abs": 0.030971059301119402
+        },
+        "days_since_previous_holiday": {
+          "main_effect_mean_abs": 0.0195981188049779,
+          "interaction_mean_abs": 0.036740229814466986
+        },
+        "days_until_next_holiday": {
+          "main_effect_mean_abs": 0.02843146641514617,
+          "interaction_mean_abs": 0.04968065542778464
+        },
+        "days_until_next_summer_break": {
+          "main_effect_mean_abs": 0.009934607727960747,
+          "interaction_mean_abs": 0.05012237688155104
+        },
+        "days_since_previous_small_break": {
+          "main_effect_mean_abs": 0.003900745163827201,
+          "interaction_mean_abs": 0.01650749363849196
+        },
+        "days_until_next_small_break": {
+          "main_effect_mean_abs": 0.01721848583878473,
+          "interaction_mean_abs": 0.04171754238330122
+        },
+        "days_since_previous_medium_break": {
+          "main_effect_mean_abs": 0.030004700011383213,
+          "interaction_mean_abs": 0.06748924487648117
+        },
+        "days_until_next_medium_break": {
+          "main_effect_mean_abs": 0.00730634439801639,
+          "interaction_mean_abs": 0.04832647776389893
+        },
+        "days_since_previous_large_break": {
+          "main_effect_mean_abs": 0.0074493344010421745,
+          "interaction_mean_abs": 0.015134186399013323
+        },
+        "days_until_next_large_break": {
+          "main_effect_mean_abs": 0.014389551418309462,
+          "interaction_mean_abs": 0.06440459828613997
+        },
+        "departures_mean_4w": {
+          "main_effect_mean_abs": 0.15868951176043083,
+          "interaction_mean_abs": 0.17662616030481734
+        },
+        "departures_variance_4w": {
+          "main_effect_mean_abs": 0.026986187838124665,
+          "interaction_mean_abs": 0.07709844254807201
+        },
+        "arrivals_mean_4w": {
+          "main_effect_mean_abs": 1.249607576934696,
+          "interaction_mean_abs": 0.46503900627383987
+        },
+        "arrivals_variance_4w": {
+          "main_effect_mean_abs": 0.033946824702383624,
+          "interaction_mean_abs": 0.14690366370984695
+        }
+      }
+    }
+  },
+  "seconds": 14.4,
+  "runtime": {
+    "python": "3.14.8",
+    "pyspark": "4.3.0",
+    "torch": "2.15.0",
+    "xgboost": "3.4.1",
+    "java_home": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/tools/jdk-21.0.13.1+2-jre",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 615.78.08, 16303 MiB",
+    "spark_master": "local[4]",
+    "spark_driver_memory": "28g",
+    "spark_driver_gpu": "1"
+  }
+}

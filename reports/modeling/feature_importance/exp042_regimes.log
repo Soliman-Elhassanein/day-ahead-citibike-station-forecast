@@ -1,0 +1,1144 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/06 21:46:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/06 21:46:36 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/06 21:46:49 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/06 21:46:49 WARN DAGScheduler: Broadcasting large task binary with size 1155.3 KiB
+2026-12-06 21:46:51,039 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 21:46:51,247 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 21:47:02 WARN DAGScheduler: Broadcasting large task binary with size 1138.2 KiB
+26/12/06 21:47:02 WARN DAGScheduler: Broadcasting large task binary with size 1138.2 KiB
+exp042_regimes unchanged MAE: {'spark_trackB_nb_median': 1.269672959573046, 'spark_trackA_ensemble': 1.352168802339821, 'xgboost_spark_gpu': 1.3541733585401303, 'spark_trackA_seed42': 1.3562258439438695, 'spark_trackA_seed123': 1.3563820337247154, 'spark_trackA_seed777': 1.3496131291560798}
+26/12/06 21:47:07 WARN DAGScheduler: Broadcasting large task binary with size 1169.5 KiB
+2026-12-06 21:47:07,086 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 21:47:07,087 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/06 22:10:08 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/06 22:10:08 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+exp042_regimes unchanged MAE: {'spark_trackB_nb_median': 1.269672959573046, 'spark_trackA_ensemble': 1.352168802339821, 'xgboost_spark_gpu': 1.3541733585401303, 'spark_trackA_seed42': 1.3562258439438695, 'spark_trackA_seed123': 1.3563820337247154, 'spark_trackA_seed777': 1.3496131291560798}
+26/12/06 22:10:22 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/06 22:10:24 WARN DAGScheduler: Broadcasting large task binary with size 1169.5 KiB
+2026-12-06 22:10:30,495 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:10:30,580 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:10:43 WARN DAGScheduler: Broadcasting large task binary with size 1165.1 KiB
+26/12/06 22:10:43 WARN DAGScheduler: Broadcasting large task binary with size 1165.1 KiB
+exp042_regimes target_hour_ny: {'spark_trackB_nb_median': 0.05281, 'spark_trackA_ensemble': 0.057, 'xgboost_spark_gpu': 0.02135, 'spark_trackA_seed42': 0.04807, 'spark_trackA_seed123': 0.06037, 'spark_trackA_seed777': 0.06504} (23.8 s)
+26/12/06 22:10:47 WARN DAGScheduler: Broadcasting large task binary with size 1169.5 KiB
+2026-12-06 22:10:51,591 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:10:51,601 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4327, in invoke_udf
+    run_process()
+    ~~~~~~~~~~~^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4222, in process
+    serializer.dump_stream(out_iter, outfile)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/pandas/serializers.py", line 73, in dump_stream
+    writer.write_batch(batch)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "pyarrow/ipc.pxi", line 594, in pyarrow.lib._CRecordBatchWriter.write_batch
+  File "pyarrow/error.pxi", line 89, in pyarrow.lib.check_status
+  File "/usr/lib/python3.14/socket.py", line 747, in write
+    return self._sock.send(b)
+           ~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker_util.py", line 253, in get_sock_file_to_executor
+    yield sock_file
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4369, in <module>
+    main(sock_file, sock_file)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/util.py", line 1025, in wrapper
+    return func(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4364, in main
+    invoke_udf(socket_reader, outfile)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4337, in invoke_udf
+    sys.exit(-1)
+    ~~~~~~~~^^^^
+SystemExit: -1
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4368, in <module>
+    with get_sock_file_to_executor() as sock_file:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker_util.py", line 255, in get_sock_file_to_executor
+    sock_file.close()
+    ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/socket.py", line 747, in write
+    return self._sock.send(b)
+           ~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out
+26/12/06 22:11:25 ERROR Executor: Exception in task 3.0 in stage 63.0 (TID 104)
+org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:1136)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:1118)
+	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+	at org.apache.spark.sql.execution.python.PythonArrowOutput$$anon$1.read(PythonArrowOutput.scala:151)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:1034)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:44)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:58)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:240)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:903)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:906)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(Unknown Source)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(Unknown Source)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderInputStream.read(PythonRunner.scala:1305)
+	at java.base/java.io.BufferedInputStream.fill(Unknown Source)
+	at java.base/java.io.BufferedInputStream.read1(Unknown Source)
+	at java.base/java.io.BufferedInputStream.implRead(Unknown Source)
+	at java.base/java.io.BufferedInputStream.read(Unknown Source)
+	at java.base/java.io.DataInputStream.read(Unknown Source)
+	at java.base/java.nio.channels.Channels$ReadableByteChannelImpl.read(Unknown Source)
+	at org.apache.arrow.vector.ipc.ReadChannel.readFully(ReadChannel.java:56)
+	at org.apache.arrow.vector.ipc.ReadChannel.readFully(ReadChannel.java:83)
+	at org.apache.arrow.vector.ipc.message.MessageSerializer.readMessageBody(MessageSerializer.java:748)
+	at org.apache.arrow.vector.ipc.message.MessageChannelReader.readNext(MessageChannelReader.java:62)
+	at org.apache.arrow.vector.ipc.ArrowStreamReader.loadNextBatch(ArrowStreamReader.java:144)
+	at org.apache.spark.sql.execution.python.ArrowOutputProcessorImpl.loadBatch(PythonArrowOutput.scala:185)
+	at org.apache.spark.sql.execution.python.PythonArrowOutput$$anon$1.read(PythonArrowOutput.scala:111)
+	... 23 more
+26/12/06 22:11:25 WARN TaskSetManager: Lost task 3.0 in stage 63.0 (TID 104) (localhost executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:1136)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:1118)
+	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+	at org.apache.spark.sql.execution.python.PythonArrowOutput$$anon$1.read(PythonArrowOutput.scala:151)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:1034)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:44)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:58)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:240)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:903)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:906)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(Unknown Source)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(Unknown Source)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderInputStream.read(PythonRunner.scala:1305)
+	at java.base/java.io.BufferedInputStream.fill(Unknown Source)
+	at java.base/java.io.BufferedInputStream.read1(Unknown Source)
+	at java.base/java.io.BufferedInputStream.implRead(Unknown Source)
+	at java.base/java.io.BufferedInputStream.read(Unknown Source)
+	at java.base/java.io.DataInputStream.read(Unknown Source)
+	at java.base/java.nio.channels.Channels$ReadableByteChannelImpl.read(Unknown Source)
+	at org.apache.arrow.vector.ipc.ReadChannel.readFully(ReadChannel.java:56)
+	at org.apache.arrow.vector.ipc.ReadChannel.readFully(ReadChannel.java:83)
+	at org.apache.arrow.vector.ipc.message.MessageSerializer.readMessageBody(MessageSerializer.java:748)
+	at org.apache.arrow.vector.ipc.message.MessageChannelReader.readNext(MessageChannelReader.java:62)
+	at org.apache.arrow.vector.ipc.ArrowStreamReader.loadNextBatch(ArrowStreamReader.java:144)
+	at org.apache.spark.sql.execution.python.ArrowOutputProcessorImpl.loadBatch(PythonArrowOutput.scala:185)
+	at org.apache.spark.sql.execution.python.PythonArrowOutput$$anon$1.read(PythonArrowOutput.scala:111)
+	... 23 more
+
+26/12/06 22:11:25 ERROR TaskSetManager: Task 3 in stage 63.0 failed 1 times; aborting job
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 716, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 712, in main
+    print(json.dumps(stage(spark), indent=2, default=str), flush=True)
+                     ~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 550, in regime_report
+    base, results = run_passes(frame, chosen, PASSES, permute, "exp042_regimes")
+                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 262, in run_passes
+    results[label] = cell_errors(add_predictions(changed, chosen), names)
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 166, in cell_errors
+    rows = bounded_rows(frame.groupBy("forecast_date_ny", "target_hour_ny").agg(*exprs), 10000)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/runtime.py", line 83, in bounded_rows
+    rows = frame.select(*columns).limit(limit + 1).collect()
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/sql/classic/dataframe.py", line 504, in collect
+    sock_info = self._jdf.collectToPython()
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+        answer, self.gateway_client, self.target_id, self.name)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/errors/exceptions/captured.py", line 256, in deco
+    return f(*a, **kw)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/py4j/protocol.py", line 327, in get_return_value
+    raise Py4JJavaError(
+        "An error occurred while calling {0}{1}{2}.\n".
+        format(target_id, ".", name), value)
+py4j.protocol.Py4JJavaError: An error occurred while calling o1116.collectToPython.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 3 in stage 63.0 failed 1 times, most recent failure: Lost task 3.0 in stage 63.0 (TID 104) (localhost executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:1136)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:1118)
+	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+	at org.apache.spark.sql.execution.python.PythonArrowOutput$$anon$1.read(PythonArrowOutput.scala:151)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:1034)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:44)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:58)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:240)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:903)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:906)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(Unknown Source)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(Unknown Source)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderInputStream.read(PythonRunner.scala:1305)
+	at java.base/java.io.BufferedInputStream.fill(Unknown Source)
+	at java.base/java.io.BufferedInputStream.read1(Unknown Source)
+	at java.base/java.io.BufferedInputStream.implRead(Unknown Source)
+	at java.base/java.io.BufferedInputStream.read(Unknown Source)
+	at java.base/java.io.DataInputStream.read(Unknown Source)
+	at java.base/java.nio.channels.Channels$ReadableByteChannelImpl.read(Unknown Source)
+	at org.apache.arrow.vector.ipc.ReadChannel.readFully(ReadChannel.java:56)
+	at org.apache.arrow.vector.ipc.ReadChannel.readFully(ReadChannel.java:83)
+	at org.apache.arrow.vector.ipc.message.MessageSerializer.readMessageBody(MessageSerializer.java:748)
+	at org.apache.arrow.vector.ipc.message.MessageChannelReader.readNext(MessageChannelReader.java:62)
+	at org.apache.arrow.vector.ipc.ArrowStreamReader.loadNextBatch(ArrowStreamReader.java:144)
+	at org.apache.spark.sql.execution.python.ArrowOutputProcessorImpl.loadBatch(PythonArrowOutput.scala:185)
+	at org.apache.spark.sql.execution.python.PythonArrowOutput$$anon$1.read(PythonArrowOutput.scala:111)
+	... 23 more
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:4568)
+	at scala.Option.getOrElse(Option.scala:201)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:4568)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:4560)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:4560)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:2054)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:2054)
+	at scala.Option.foreach(Option.scala:437)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:2054)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:4839)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:4767)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:4756)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
+Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed). Consider setting 'spark.sql.execution.pyspark.udf.faulthandler.enabled' or'spark.python.worker.faulthandler.enabled' configuration to 'true' for the better Python traceback.
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:1136)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:1118)
+	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
+	at org.apache.spark.sql.execution.python.PythonArrowOutput$$anon$1.read(PythonArrowOutput.scala:151)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:1034)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:44)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:58)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:240)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:903)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:906)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(Unknown Source)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(Unknown Source)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderInputStream.read(PythonRunner.scala:1305)
+	at java.base/java.io.BufferedInputStream.fill(Unknown Source)
+	at java.base/java.io.BufferedInputStream.read1(Unknown Source)
+	at java.base/java.io.BufferedInputStream.implRead(Unknown Source)
+	at java.base/java.io.BufferedInputStream.read(Unknown Source)
+	at java.base/java.io.DataInputStream.read(Unknown Source)
+	at java.base/java.nio.channels.Channels$ReadableByteChannelImpl.read(Unknown Source)
+	at org.apache.arrow.vector.ipc.ReadChannel.readFully(ReadChannel.java:56)
+	at org.apache.arrow.vector.ipc.ReadChannel.readFully(ReadChannel.java:83)
+	at org.apache.arrow.vector.ipc.message.MessageSerializer.readMessageBody(MessageSerializer.java:748)
+	at org.apache.arrow.vector.ipc.message.MessageChannelReader.readNext(MessageChannelReader.java:62)
+	at org.apache.arrow.vector.ipc.ArrowStreamReader.loadNextBatch(ArrowStreamReader.java:144)
+	at org.apache.spark.sql.execution.python.ArrowOutputProcessorImpl.loadBatch(PythonArrowOutput.scala:185)
+	at org.apache.spark.sql.execution.python.PythonArrowOutput$$anon$1.read(PythonArrowOutput.scala:111)
+	... 23 more
+
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/06 22:11:37 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/06 22:11:37 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+exp042_regimes unchanged MAE: {'spark_trackB_nb_median': 1.269672959573046, 'spark_trackA_ensemble': 1.352168802339821, 'xgboost_spark_gpu': 1.3541733585401303, 'spark_trackA_seed42': 1.3562258439438695, 'spark_trackA_seed123': 1.3563820337247154, 'spark_trackA_seed777': 1.3496131291560798}
+26/12/06 22:11:50 ERROR TaskSchedulerImpl: Exception in statusUpdate
+java.util.concurrent.RejectedExecutionException: Task org.apache.spark.scheduler.TaskResultGetter$$anon$3@4227dab1 rejected from java.util.concurrent.ThreadPoolExecutor@7995c907[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 33]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(Unknown Source)
+	at org.apache.spark.scheduler.TaskResultGetter.enqueueSuccessfulTask(TaskResultGetter.scala:62)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.statusUpdate(TaskSchedulerImpl.scala:875)
+	at org.apache.spark.scheduler.local.LocalEndpoint$$anonfun$receive$1.applyOrElse(LocalSchedulerBackend.scala:75)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:116)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:216)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:101)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:76)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:42)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+26/12/06 22:11:50 ERROR TaskSchedulerImpl: Exception in statusUpdate
+java.util.concurrent.RejectedExecutionException: Task org.apache.spark.scheduler.TaskResultGetter$$anon$3@600d3647 rejected from java.util.concurrent.ThreadPoolExecutor@7995c907[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 33]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(Unknown Source)
+	at org.apache.spark.scheduler.TaskResultGetter.enqueueSuccessfulTask(TaskResultGetter.scala:62)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.statusUpdate(TaskSchedulerImpl.scala:875)
+	at org.apache.spark.scheduler.local.LocalEndpoint$$anonfun$receive$1.applyOrElse(LocalSchedulerBackend.scala:75)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:116)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:216)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:101)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:76)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:42)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+26/12/06 22:11:50 ERROR TaskSchedulerImpl: Exception in statusUpdate
+java.util.concurrent.RejectedExecutionException: Task org.apache.spark.scheduler.TaskResultGetter$$anon$3@2137cf86 rejected from java.util.concurrent.ThreadPoolExecutor@7995c907[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 33]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(Unknown Source)
+	at org.apache.spark.scheduler.TaskResultGetter.enqueueSuccessfulTask(TaskResultGetter.scala:62)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.statusUpdate(TaskSchedulerImpl.scala:875)
+	at org.apache.spark.scheduler.local.LocalEndpoint$$anonfun$receive$1.applyOrElse(LocalSchedulerBackend.scala:75)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:116)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:216)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:101)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:76)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:42)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+26/12/06 22:11:50 ERROR TaskSchedulerImpl: Exception in statusUpdate
+java.util.concurrent.RejectedExecutionException: Task org.apache.spark.scheduler.TaskResultGetter$$anon$3@76f3a216 rejected from java.util.concurrent.ThreadPoolExecutor@7995c907[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 33]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(Unknown Source)
+	at org.apache.spark.scheduler.TaskResultGetter.enqueueSuccessfulTask(TaskResultGetter.scala:62)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.statusUpdate(TaskSchedulerImpl.scala:875)
+	at org.apache.spark.scheduler.local.LocalEndpoint$$anonfun$receive$1.applyOrElse(LocalSchedulerBackend.scala:75)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:116)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:216)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:101)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:76)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:42)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/06 22:12:33 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/06 22:12:33 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+exp042_regimes unchanged MAE: {'spark_trackB_nb_median': 1.269672959573046, 'spark_trackA_ensemble': 1.352168802339821, 'xgboost_spark_gpu': 1.3541733585401303, 'spark_trackA_seed42': 1.3562258439438695, 'spark_trackA_seed123': 1.3563820337247154, 'spark_trackA_seed777': 1.3496131291560798}
+26/12/06 22:13:18 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/06 22:13:20 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:13:23,996 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:13:24,018 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:13:31 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:13:31 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes day_of_week: {'spark_trackB_nb_median': 0.01014, 'spark_trackA_ensemble': 0.00561, 'xgboost_spark_gpu': 0.00064, 'spark_trackA_seed42': 0.00401, 'spark_trackA_seed123': 0.00926, 'spark_trackA_seed777': 0.00854} (46.6 s)
+26/12/06 22:14:05 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:14:09,477 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:14:09,477 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:14:16 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:14:16 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes is_weekend: {'spark_trackB_nb_median': 0.00317, 'spark_trackA_ensemble': 0.00046, 'xgboost_spark_gpu': 0.0, 'spark_trackA_seed42': 0.00166, 'spark_trackA_seed123': 0.00324, 'spark_trackA_seed777': 0.00109} (45.5 s)
+26/12/06 22:14:50 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:14:53,417 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:14:53,417 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:15:01 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:15:01 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes month: {'spark_trackB_nb_median': 0.03827, 'spark_trackA_ensemble': 0.03597, 'xgboost_spark_gpu': 0.00403, 'spark_trackA_seed42': 0.0346, 'spark_trackA_seed123': 0.0367, 'spark_trackA_seed777': 0.03727} (44.9 s)
+26/12/06 22:15:35 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:15:38,283 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:15:38,283 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:15:46 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:15:46 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes days_since_previous_holiday: {'spark_trackB_nb_median': 0.0, 'spark_trackA_ensemble': 0.0, 'xgboost_spark_gpu': 0.00291, 'spark_trackA_seed42': -0.0, 'spark_trackA_seed123': 0.0, 'spark_trackA_seed777': 0.0} (45.2 s)
+26/12/06 22:16:20 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:16:23,565 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:16:23,567 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:16:32 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:16:32 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes days_until_next_holiday: {'spark_trackB_nb_median': 0.01039, 'spark_trackA_ensemble': 0.00992, 'xgboost_spark_gpu': 0.014, 'spark_trackA_seed42': 0.00938, 'spark_trackA_seed123': 0.01091, 'spark_trackA_seed777': 0.00982} (45.3 s)
+26/12/06 22:17:06 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:17:09,490 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:17:09,490 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:17:17 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:17:17 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes days_until_next_summer_break: {'spark_trackB_nb_median': 0.00193, 'spark_trackA_ensemble': 0.00377, 'xgboost_spark_gpu': 0.00481, 'spark_trackA_seed42': 0.00368, 'spark_trackA_seed123': 0.00364, 'spark_trackA_seed777': 0.00396} (45.9 s)
+26/12/06 22:17:52 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:17:55,312 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:17:55,312 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:18:03 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:18:03 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes days_since_previous_small_break: {'spark_trackB_nb_median': 0.0, 'spark_trackA_ensemble': 0.0, 'xgboost_spark_gpu': 0.00035, 'spark_trackA_seed42': -0.0, 'spark_trackA_seed123': 0.0, 'spark_trackA_seed777': 0.0} (45.9 s)
+26/12/06 22:18:37 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:18:41,276 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:18:41,291 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:18:49 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:18:49 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes days_until_next_small_break: {'spark_trackB_nb_median': 0.00021, 'spark_trackA_ensemble': 0.00023, 'xgboost_spark_gpu': 0.00412, 'spark_trackA_seed42': 0.00015, 'spark_trackA_seed123': 0.00029, 'spark_trackA_seed777': 0.00025} (45.2 s)
+26/12/06 22:19:23 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:19:27,245 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:19:27,245 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:19:34 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:19:34 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes days_since_previous_medium_break: {'spark_trackB_nb_median': 0.0, 'spark_trackA_ensemble': 0.0, 'xgboost_spark_gpu': 0.00694, 'spark_trackA_seed42': -0.0, 'spark_trackA_seed123': 0.0, 'spark_trackA_seed777': 0.0} (45.6 s)
+26/12/06 22:20:08 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:20:11,436 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:20:11,454 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:20:20 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:20:20 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes days_until_next_medium_break: {'spark_trackB_nb_median': 0.0013, 'spark_trackA_ensemble': 0.0015, 'xgboost_spark_gpu': 0.00365, 'spark_trackA_seed42': 0.00176, 'spark_trackA_seed123': 0.00136, 'spark_trackA_seed777': 0.0014} (45.7 s)
+26/12/06 22:21:00 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:21:04,998 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:21:05,000 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:21:12 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:21:12 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes days_since_previous_large_break: {'spark_trackB_nb_median': 0.0, 'spark_trackA_ensemble': 0.0, 'xgboost_spark_gpu': 0.00211, 'spark_trackA_seed42': -0.0, 'spark_trackA_seed123': 0.0, 'spark_trackA_seed777': 0.0} (52.3 s)
+26/12/06 22:21:19 ERROR Executor: Exception in task 1.0 in stage 492.0 (TID 787)
+org.apache.spark.api.python.PythonException: [PYTHON_EXCEPTION] An exception was thrown from the Python worker: Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/ml/functions.py", line 823, in predict
+    preds = predict_fn(single_input)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 462, in predict
+    for name, out in network_outputs(models, specs, x).items():
+                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 506, in network_outputs
+    means = {path: model.predict_mean(x) for path, model in models.items()}
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 677, in predict_mean
+    out = self.forward(raw_x)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 659, in forward
+    anchor, h, residual = self._encode_station_and_calendar(raw_x)
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 648, in _encode_station_and_calendar
+    h = self.station_norm(self.station_blocks(self.station_stem(station_in)))
+                                              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUBLAS_STATUS_ALLOC_FAILED when calling `cublasCreate(handle)`
+ SQLSTATE: 38000
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.handlePythonException(PythonRunner.scala:1097)
+	at org.apache.spark.sql.execution.python.PythonArrowOutput$$anon$1.read(PythonArrowOutput.scala:145)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:1034)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:44)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:58)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:240)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:903)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:906)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+26/12/06 22:21:19 WARN TaskSetManager: Lost task 1.0 in stage 492.0 (TID 787) (localhost executor driver): org.apache.spark.api.python.PythonException: [PYTHON_EXCEPTION] An exception was thrown from the Python worker: Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/ml/functions.py", line 823, in predict
+    preds = predict_fn(single_input)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 462, in predict
+    for name, out in network_outputs(models, specs, x).items():
+                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 506, in network_outputs
+    means = {path: model.predict_mean(x) for path, model in models.items()}
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 677, in predict_mean
+    out = self.forward(raw_x)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 659, in forward
+    anchor, h, residual = self._encode_station_and_calendar(raw_x)
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 648, in _encode_station_and_calendar
+    h = self.station_norm(self.station_blocks(self.station_stem(station_in)))
+                                              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUBLAS_STATUS_ALLOC_FAILED when calling `cublasCreate(handle)`
+ SQLSTATE: 38000
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.handlePythonException(PythonRunner.scala:1097)
+	at org.apache.spark.sql.execution.python.PythonArrowOutput$$anon$1.read(PythonArrowOutput.scala:145)
+	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:1034)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:611)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.hashAgg_doAggregateWithKeys_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:44)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:58)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:240)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:903)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:906)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+26/12/06 22:21:19 ERROR TaskSetManager: Task 1 in stage 492.0 failed 1 times; aborting job
+26/12/06 22:21:19 WARN TaskSetManager: Lost task 4.0 in stage 492.0 (TID 790) (localhost executor driver): TaskKilled (Stage cancelled: [PYTHON_EXCEPTION] An exception was thrown from the Python worker: Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/ml/functions.py", line 823, in predict
+    preds = predict_fn(single_input)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 462, in predict
+    for name, out in network_outputs(models, specs, x).items():
+                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 506, in network_outputs
+    means = {path: model.predict_mean(x) for path, model in models.items()}
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 677, in predict_mean
+    out = self.forward(raw_x)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 659, in forward
+    anchor, h, residual = self._encode_station_and_calendar(raw_x)
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 648, in _encode_station_and_calendar
+    h = self.station_norm(self.station_blocks(self.station_stem(station_in)))
+                                              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUBLAS_STATUS_ALLOC_FAILED when calling `cublasCreate(handle)`
+ SQLSTATE: 38000)
+26/12/06 22:21:19 WARN TaskSetManager: Lost task 3.0 in stage 492.0 (TID 789) (localhost executor driver): TaskKilled (Stage cancelled: [PYTHON_EXCEPTION] An exception was thrown from the Python worker: Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/ml/functions.py", line 823, in predict
+    preds = predict_fn(single_input)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 462, in predict
+    for name, out in network_outputs(models, specs, x).items():
+                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 506, in network_outputs
+    means = {path: model.predict_mean(x) for path, model in models.items()}
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 677, in predict_mean
+    out = self.forward(raw_x)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 659, in forward
+    anchor, h, residual = self._encode_station_and_calendar(raw_x)
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 648, in _encode_station_and_calendar
+    h = self.station_norm(self.station_blocks(self.station_stem(station_in)))
+                                              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUBLAS_STATUS_ALLOC_FAILED when calling `cublasCreate(handle)`
+ SQLSTATE: 38000)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 748, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 744, in main
+    print(json.dumps(stage(spark), indent=2, default=str), flush=True)
+                     ~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 583, in regime_report
+    base, results = run_passes(frame, chosen, PASSES, permute, "exp042_regimes")
+                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 295, in run_passes
+    results[label] = score_cells(changed, chosen)
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 199, in score_cells
+    [cell_errors(add_predictions(frame, part), list(part)) for part in scoring_jobs(chosen)]
+     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 166, in cell_errors
+    rows = bounded_rows(frame.groupBy("forecast_date_ny", "target_hour_ny").agg(*exprs), 10000)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/runtime.py", line 83, in bounded_rows
+    rows = frame.select(*columns).limit(limit + 1).collect()
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/sql/classic/dataframe.py", line 504, in collect
+    sock_info = self._jdf.collectToPython()
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+        answer, self.gateway_client, self.target_id, self.name)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/errors/exceptions/captured.py", line 262, in deco
+    raise converted from None
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/ml/functions.py", line 823, in predict
+    preds = predict_fn(single_input)
+    ^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 462, in predict
+    for name, out in network_outputs(models, specs, x).items():
+    ^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 506, in network_outputs
+    means = {path: model.predict_mean(x) for path, model in models.items()}
+    ^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 677, in predict_mean
+    out = self.forward(raw_x)
+    ^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 659, in forward
+    anchor, h, residual = self._encode_station_and_calendar(raw_x)
+    ^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 648, in _encode_station_and_calendar
+    h = self.station_norm(self.station_blocks(self.station_stem(station_in)))
+    ^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+    ^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+    ^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+    ^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+    ^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+    ^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+    ^^^^^^^^^^^^^^^
+pyspark.errors.exceptions.captured.PythonException: An exception was thrown from the Python worker:
+Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/ml/functions.py", line 823, in predict
+    preds = predict_fn(single_input)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 462, in predict
+    for name, out in network_outputs(models, specs, x).items():
+                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 506, in network_outputs
+    means = {path: model.predict_mean(x) for path, model in models.items()}
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 677, in predict_mean
+    out = self.forward(raw_x)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 659, in forward
+    anchor, h, residual = self._encode_station_and_calendar(raw_x)
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 648, in _encode_station_and_calendar
+    h = self.station_norm(self.station_blocks(self.station_stem(station_in)))
+                                              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUBLAS_STATUS_ALLOC_FAILED when calling `cublasCreate(handle)`
+26/12/06 22:21:19 WARN TaskSetManager: Lost task 0.0 in stage 492.0 (TID 786) (localhost executor driver): TaskKilled (Stage cancelled: [PYTHON_EXCEPTION] An exception was thrown from the Python worker: Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/ml/functions.py", line 823, in predict
+    preds = predict_fn(single_input)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 462, in predict
+    for name, out in network_outputs(models, specs, x).items():
+                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 506, in network_outputs
+    means = {path: model.predict_mean(x) for path, model in models.items()}
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 677, in predict_mean
+    out = self.forward(raw_x)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 659, in forward
+    anchor, h, residual = self._encode_station_and_calendar(raw_x)
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 648, in _encode_station_and_calendar
+    h = self.station_norm(self.station_blocks(self.station_stem(station_in)))
+                                              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUBLAS_STATUS_ALLOC_FAILED when calling `cublasCreate(handle)`
+ SQLSTATE: 38000)
+26/12/06 22:21:19 WARN TaskSetManager: Lost task 2.0 in stage 492.0 (TID 788) (localhost executor driver): TaskKilled (Stage cancelled: [PYTHON_EXCEPTION] An exception was thrown from the Python worker: Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/ml/functions.py", line 823, in predict
+    preds = predict_fn(single_input)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 462, in predict
+    for name, out in network_outputs(models, specs, x).items():
+                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/spark_gpu.py", line 506, in network_outputs
+    means = {path: model.predict_mean(x) for path, model in models.items()}
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 677, in predict_mean
+    out = self.forward(raw_x)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 659, in forward
+    anchor, h, residual = self._encode_station_and_calendar(raw_x)
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/nn_models.py", line 648, in _encode_station_and_calendar
+    h = self.station_norm(self.station_blocks(self.station_stem(station_in)))
+                                              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: CUBLAS_STATUS_ALLOC_FAILED when calling `cublasCreate(handle)`
+ SQLSTATE: 38000)
+Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4327, in invoke_udf
+    run_process()
+    ~~~~~~~~~~~^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4222, in process
+    serializer.dump_stream(out_iter, outfile)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/pandas/serializers.py", line 73, in dump_stream
+    writer.write_batch(batch)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "pyarrow/ipc.pxi", line 594, in pyarrow.lib._CRecordBatchWriter.write_batch
+  File "pyarrow/error.pxi", line 89, in pyarrow.lib.check_status
+  File "/usr/lib/python3.14/socket.py", line 747, in write
+    return self._sock.send(b)
+           ~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker_util.py", line 253, in get_sock_file_to_executor
+    yield sock_file
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4369, in <module>
+    main(sock_file, sock_file)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/util.py", line 1025, in wrapper
+    return func(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4364, in main
+    invoke_udf(socket_reader, outfile)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4337, in invoke_udf
+    sys.exit(-1)
+    ~~~~~~~~^^^^
+SystemExit: -1
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4368, in <module>
+    with get_sock_file_to_executor() as sock_file:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker_util.py", line 255, in get_sock_file_to_executor
+    sock_file.close()
+    ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/socket.py", line 747, in write
+    return self._sock.send(b)
+           ~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4327, in invoke_udf
+    run_process()
+    ~~~~~~~~~~~^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4222, in process
+    serializer.dump_stream(out_iter, outfile)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/pandas/serializers.py", line 73, in dump_stream
+    writer.write_batch(batch)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "pyarrow/ipc.pxi", line 594, in pyarrow.lib._CRecordBatchWriter.write_batch
+  File "pyarrow/error.pxi", line 89, in pyarrow.lib.check_status
+  File "/usr/lib/python3.14/socket.py", line 747, in write
+    return self._sock.send(b)
+           ~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker_util.py", line 253, in get_sock_file_to_executor
+    yield sock_file
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4369, in <module>
+    main(sock_file, sock_file)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/util.py", line 1025, in wrapper
+    return func(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4364, in main
+    invoke_udf(socket_reader, outfile)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4337, in invoke_udf
+    sys.exit(-1)
+    ~~~~~~~~^^^^
+SystemExit: -1
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4368, in <module>
+    with get_sock_file_to_executor() as sock_file:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker_util.py", line 255, in get_sock_file_to_executor
+    sock_file.close()
+    ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/socket.py", line 747, in write
+    return self._sock.send(b)
+           ~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4327, in invoke_udf
+    run_process()
+    ~~~~~~~~~~~^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4222, in process
+    serializer.dump_stream(out_iter, outfile)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/pandas/serializers.py", line 73, in dump_stream
+    writer.write_batch(batch)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "pyarrow/ipc.pxi", line 594, in pyarrow.lib._CRecordBatchWriter.write_batch
+  File "pyarrow/error.pxi", line 89, in pyarrow.lib.check_status
+  File "/usr/lib/python3.14/socket.py", line 747, in write
+    return self._sock.send(b)
+           ~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker_util.py", line 253, in get_sock_file_to_executor
+    yield sock_file
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4369, in <module>
+    main(sock_file, sock_file)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/util.py", line 1025, in wrapper
+    return func(*args, **kwargs)
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4364, in main
+    invoke_udf(socket_reader, outfile)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4337, in invoke_udf
+    sys.exit(-1)
+    ~~~~~~~~^^^^
+SystemExit: -1
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker.py", line 4368, in <module>
+    with get_sock_file_to_executor() as sock_file:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/worker_util.py", line 255, in get_sock_file_to_executor
+    sock_file.close()
+    ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/socket.py", line 747, in write
+    return self._sock.send(b)
+           ~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/06 22:21:32 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/06 22:21:32 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/06 22:26:56 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/06 22:26:56 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+exp042_regimes unchanged MAE: {'spark_trackB_nb_median': 1.269672959573046, 'spark_trackA_ensemble': 1.352168802339821, 'xgboost_spark_gpu': 1.3541733585401303, 'spark_trackA_seed42': 1.3562258439438695, 'spark_trackA_seed123': 1.3563820337247154, 'spark_trackA_seed777': 1.3496131291560798}
+26/12/06 22:27:46 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/06 22:27:48 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:27:52,617 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:27:52,617 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:28:00 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:28:00 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes days_until_next_large_break: {'spark_trackB_nb_median': 0.00141, 'spark_trackA_ensemble': 0.00128, 'xgboost_spark_gpu': 0.00368, 'spark_trackA_seed42': 0.0012, 'spark_trackA_seed123': 0.00154, 'spark_trackA_seed777': 0.0011} (52.5 s)
+26/12/06 22:28:36 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:28:38,899 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:28:38,900 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:28:47 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:28:47 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes departures_mean_4w: {'spark_trackB_nb_median': 0.94726, 'spark_trackA_ensemble': 0.85643, 'xgboost_spark_gpu': 0.8627, 'spark_trackA_seed42': 0.838, 'spark_trackA_seed123': 0.86485, 'spark_trackA_seed777': 0.87627} (47.6 s)
+26/12/06 22:29:31 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:29:34,412 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:29:34,415 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:29:43 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:29:43 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes departures_variance_4w: {'spark_trackB_nb_median': 0.01344, 'spark_trackA_ensemble': -0.00234, 'xgboost_spark_gpu': 0.00588, 'spark_trackA_seed42': -0.00335, 'spark_trackA_seed123': -0.00104, 'spark_trackA_seed777': -0.00016} (55.5 s)
+26/12/06 22:30:23 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:30:26,199 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:30:26,202 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:30:34 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:30:34 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes arrivals_mean_4w: {'spark_trackB_nb_median': 0.87781, 'spark_trackA_ensemble': 0.86435, 'xgboost_spark_gpu': 0.87146, 'spark_trackA_seed42': 0.90162, 'spark_trackA_seed123': 0.8817, 'spark_trackA_seed777': 0.82194} (51.8 s)
+26/12/06 22:31:17 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:31:20,619 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:31:20,619 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:31:28 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:31:29 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes arrivals_variance_4w: {'spark_trackB_nb_median': 0.01279, 'spark_trackA_ensemble': -0.00421, 'xgboost_spark_gpu': 0.0053, 'spark_trackA_seed42': 0.00014, 'spark_trackA_seed123': -0.00338, 'spark_trackA_seed777': -0.00378} (54.1 s)
+26/12/06 22:32:09 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:32:12,500 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:32:12,501 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:32:20 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:32:20 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes hour: {'spark_trackB_nb_median': 0.05281, 'spark_trackA_ensemble': 0.057, 'xgboost_spark_gpu': 0.02135, 'spark_trackA_seed42': 0.04807, 'spark_trackA_seed123': 0.06037, 'spark_trackA_seed777': 0.06504} (51.9 s)
+26/12/06 22:33:04 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:33:08,392 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:33:08,415 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:33:15 WARN DAGScheduler: Broadcasting large task binary with size 1099.4 KiB
+26/12/06 22:33:15 WARN DAGScheduler: Broadcasting large task binary with size 1099.4 KiB
+exp042_regimes weekday_and_weekend: {'spark_trackB_nb_median': 0.01052, 'spark_trackA_ensemble': 0.00454, 'xgboost_spark_gpu': 0.00064, 'spark_trackA_seed42': 0.0035, 'spark_trackA_seed123': 0.00451, 'spark_trackA_seed777': 0.00585} (54.7 s)
+26/12/06 22:33:53 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:33:55,811 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:33:55,811 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:34:04 WARN DAGScheduler: Broadcasting large task binary with size 1099.4 KiB
+26/12/06 22:34:04 WARN DAGScheduler: Broadcasting large task binary with size 1099.4 KiB
+exp042_regimes federal_holidays: {'spark_trackB_nb_median': 0.01039, 'spark_trackA_ensemble': 0.00992, 'xgboost_spark_gpu': 0.01946, 'spark_trackA_seed42': 0.00938, 'spark_trackA_seed123': 0.01091, 'spark_trackA_seed777': 0.00982} (49.0 s)
+26/12/06 22:35:04 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:35:08,381 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:35:08,385 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:35:16 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:35:16 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes summer_break: {'spark_trackB_nb_median': 0.00193, 'spark_trackA_ensemble': 0.00377, 'xgboost_spark_gpu': 0.00481, 'spark_trackA_seed42': 0.00368, 'spark_trackA_seed123': 0.00364, 'spark_trackA_seed777': 0.00396} (72.0 s)
+26/12/06 22:36:15 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:36:19,074 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:36:19,083 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:36:27 WARN DAGScheduler: Broadcasting large task binary with size 1099.6 KiB
+26/12/06 22:36:27 WARN DAGScheduler: Broadcasting large task binary with size 1099.6 KiB
+exp042_regimes school_breaks: {'spark_trackB_nb_median': 0.00287, 'spark_trackA_ensemble': 0.00295, 'xgboost_spark_gpu': 0.02029, 'spark_trackA_seed42': 0.00304, 'spark_trackA_seed123': 0.00314, 'spark_trackA_seed777': 0.0027} (70.9 s)
+26/12/06 22:37:21 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:37:27,098 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:37:27,401 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:38:34 WARN DAGScheduler: Broadcasting large task binary with size 1099.4 KiB
+26/12/06 22:38:34 WARN DAGScheduler: Broadcasting large task binary with size 1099.4 KiB
+exp042_regimes departure_history: {'spark_trackB_nb_median': 0.88223, 'spark_trackA_ensemble': 0.84759, 'xgboost_spark_gpu': 0.89127, 'spark_trackA_seed42': 0.81003, 'spark_trackA_seed123': 0.84309, 'spark_trackA_seed777': 0.89295} (127.2 s)
+26/12/06 22:39:10 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:39:14,385 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:39:14,402 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:39:22 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+26/12/06 22:39:22 WARN DAGScheduler: Broadcasting large task binary with size 1099.3 KiB
+exp042_regimes arrival_history: {'spark_trackB_nb_median': 0.80132, 'spark_trackA_ensemble': 0.83492, 'xgboost_spark_gpu': 0.90059, 'spark_trackA_seed42': 0.87379, 'spark_trackA_seed123': 0.84167, 'spark_trackA_seed777': 0.79803} (47.6 s)
+26/12/06 22:40:04 WARN DAGScheduler: Broadcasting large task binary with size 1107.7 KiB
+2026-12-06 22:40:08,045 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:40:08,051 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:40:15 WARN DAGScheduler: Broadcasting large task binary with size 1099.5 KiB
+26/12/06 22:40:15 WARN DAGScheduler: Broadcasting large task binary with size 1099.5 KiB
+exp042_regimes all_history: {'spark_trackB_nb_median': 1.92721, 'spark_trackA_ensemble': 1.94992, 'xgboost_spark_gpu': 2.07693, 'spark_trackA_seed42': 1.9835, 'spark_trackA_seed123': 1.94932, 'spark_trackA_seed777': 1.9128} (53.8 s)
+26/12/06 22:40:58 WARN DAGScheduler: Broadcasting large task binary with size 1107.8 KiB
+2026-12-06 22:41:02,133 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:41:02,170 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:41:10 WARN DAGScheduler: Broadcasting large task binary with size 1099.9 KiB
+26/12/06 22:41:10 WARN DAGScheduler: Broadcasting large task binary with size 1099.9 KiB
+exp042_regimes all_calendar: {'spark_trackB_nb_median': 0.09154, 'spark_trackA_ensemble': 0.09697, 'xgboost_spark_gpu': 0.07206, 'spark_trackA_seed42': 0.08937, 'spark_trackA_seed123': 0.10199, 'spark_trackA_seed777': 0.1022} (54.5 s)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 748, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 744, in main
+    print(json.dumps(stage(spark), indent=2, default=str), flush=True)
+                     ~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 595, in regime_report
+    label: importance_bootstrap(base_dates, per_date(cells, keep), STABILITY_MODELS)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 226, in importance_bootstrap
+    raise ValueError("Permuted scoring changed the rows per date")
+ValueError: Permuted scoring changed the rows per date
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/06 22:49:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/06 22:49:03 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/06 22:49:05 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+exp042_regimes unchanged MAE: {'spark_trackB_nb_median': 1.269672959573046, 'spark_trackA_ensemble': 1.352168802339821, 'xgboost_spark_gpu': 1.3541733585401303, 'spark_trackA_seed42': 1.3562258439438695, 'spark_trackA_seed123': 1.3563820337247154, 'spark_trackA_seed777': 1.3496131291560798}
+26/12/06 22:49:52 WARN DAGScheduler: Broadcasting large task binary with size 1108.1 KiB
+2026-12-06 22:49:55,196 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:49:55,198 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:50:04 WARN DAGScheduler: Broadcasting large task binary with size 1099.6 KiB
+26/12/06 22:50:04 WARN DAGScheduler: Broadcasting large task binary with size 1099.6 KiB
+exp042_regimes target_hour_ny: {'spark_trackB_nb_median': 0.05281, 'spark_trackA_ensemble': 0.057, 'xgboost_spark_gpu': 0.02135, 'spark_trackA_seed42': 0.04807, 'spark_trackA_seed123': 0.06037, 'spark_trackA_seed777': 0.06504} (48.8 s)
+26/12/06 22:50:38 WARN DAGScheduler: Broadcasting large task binary with size 1108.1 KiB
+2026-12-06 22:50:41,009 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:50:41,009 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:50:49 WARN DAGScheduler: Broadcasting large task binary with size 1099.6 KiB
+26/12/06 22:50:49 WARN DAGScheduler: Broadcasting large task binary with size 1099.6 KiB
+exp042_regimes hour: {'spark_trackB_nb_median': 0.05281, 'spark_trackA_ensemble': 0.057, 'xgboost_spark_gpu': 0.02135, 'spark_trackA_seed42': 0.04807, 'spark_trackA_seed123': 0.06037, 'spark_trackA_seed777': 0.06504} (45.9 s)
+26/12/06 22:51:31 WARN DAGScheduler: Broadcasting large task binary with size 1108.1 KiB
+2026-12-06 22:51:34,424 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 22:51:34,428 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 22:51:42 WARN DAGScheduler: Broadcasting large task binary with size 1100.2 KiB
+26/12/06 22:51:42 WARN DAGScheduler: Broadcasting large task binary with size 1100.2 KiB
+exp042_regimes all_calendar: {'spark_trackB_nb_median': 0.09154, 'spark_trackA_ensemble': 0.09697, 'xgboost_spark_gpu': 0.07206, 'spark_trackA_seed42': 0.08937, 'spark_trackA_seed123': 0.10199, 'spark_trackA_seed777': 0.1022} (52.9 s)
+{
+  "regimes": [
+    "all",
+    "federal_holiday",
+    "school_or_summer_break",
+    "weekend",
+    "regular_weekday",
+    "rush_hours",
+    "night_0_5",
+    "month_01",
+    "month_02",
+    "month_03",
+    "month_04",
+    "month_05",
+    "month_06",
+    "month_07",
+    "month_08",
+    "month_09",
+    "month_10",
+    "month_11",
+    "month_12"
+  ],
+  "seconds": 159.7
+}

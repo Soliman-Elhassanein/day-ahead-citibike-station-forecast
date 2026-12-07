@@ -1,0 +1,279 @@
+{
+  "experiment": "EXP-039",
+  "launcher": "xgboost.spark.SparkXGBRegressor(num_workers=1, device='cuda')",
+  "params": {
+    "objective": "count:poisson",
+    "tree_method": "hist",
+    "device": "cuda",
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "n_estimators": 100,
+    "max_bin": 256,
+    "random_state": 42
+  },
+  "runs": [
+    {
+      "setting": "full",
+      "masked": [],
+      "target": "departures",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-full/departures",
+      "rounds": 100,
+      "fit_seconds": 46.9
+    },
+    {
+      "setting": "full",
+      "masked": [],
+      "target": "arrivals",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-full/arrivals",
+      "rounds": 100,
+      "fit_seconds": 47.8
+    },
+    {
+      "setting": "is_weekend",
+      "masked": [
+        "is_weekend"
+      ],
+      "target": "departures",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-is_weekend/departures",
+      "rounds": 100,
+      "fit_seconds": 48.0
+    },
+    {
+      "setting": "is_weekend",
+      "masked": [
+        "is_weekend"
+      ],
+      "target": "arrivals",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-is_weekend/arrivals",
+      "rounds": 100,
+      "fit_seconds": 47.9
+    },
+    {
+      "setting": "days_since_previous",
+      "masked": [
+        "days_since_previous_holiday",
+        "days_since_previous_small_break",
+        "days_since_previous_medium_break",
+        "days_since_previous_large_break"
+      ],
+      "target": "departures",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-days_since_previous/departures",
+      "rounds": 100,
+      "fit_seconds": 45.7
+    },
+    {
+      "setting": "days_since_previous",
+      "masked": [
+        "days_since_previous_holiday",
+        "days_since_previous_small_break",
+        "days_since_previous_medium_break",
+        "days_since_previous_large_break"
+      ],
+      "target": "arrivals",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-days_since_previous/arrivals",
+      "rounds": 100,
+      "fit_seconds": 45.8
+    },
+    {
+      "setting": "history_variances",
+      "masked": [
+        "departures_variance_4w",
+        "arrivals_variance_4w"
+      ],
+      "target": "departures",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-history_variances/departures",
+      "rounds": 100,
+      "fit_seconds": 47.2
+    },
+    {
+      "setting": "history_variances",
+      "masked": [
+        "departures_variance_4w",
+        "arrivals_variance_4w"
+      ],
+      "target": "arrivals",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-history_variances/arrivals",
+      "rounds": 100,
+      "fit_seconds": 47.5
+    },
+    {
+      "setting": "hour",
+      "masked": [
+        "target_hour_ny"
+      ],
+      "target": "departures",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-hour/departures",
+      "rounds": 100,
+      "fit_seconds": 47.6
+    },
+    {
+      "setting": "hour",
+      "masked": [
+        "target_hour_ny"
+      ],
+      "target": "arrivals",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-hour/arrivals",
+      "rounds": 100,
+      "fit_seconds": 47.9
+    },
+    {
+      "setting": "month",
+      "masked": [
+        "month"
+      ],
+      "target": "departures",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-month/departures",
+      "rounds": 100,
+      "fit_seconds": 50.4
+    },
+    {
+      "setting": "month",
+      "masked": [
+        "month"
+      ],
+      "target": "arrivals",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-month/arrivals",
+      "rounds": 100,
+      "fit_seconds": 49.7
+    },
+    {
+      "setting": "weekday_and_weekend",
+      "masked": [
+        "day_of_week",
+        "is_weekend"
+      ],
+      "target": "departures",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-weekday_and_weekend/departures",
+      "rounds": 100,
+      "fit_seconds": 47.8
+    },
+    {
+      "setting": "weekday_and_weekend",
+      "masked": [
+        "day_of_week",
+        "is_weekend"
+      ],
+      "target": "arrivals",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-weekday_and_weekend/arrivals",
+      "rounds": 100,
+      "fit_seconds": 49.1
+    },
+    {
+      "setting": "all_calendar_distances",
+      "masked": [
+        "days_since_previous_holiday",
+        "days_until_next_holiday",
+        "days_until_next_summer_break",
+        "days_since_previous_small_break",
+        "days_until_next_small_break",
+        "days_since_previous_medium_break",
+        "days_until_next_medium_break",
+        "days_since_previous_large_break",
+        "days_until_next_large_break"
+      ],
+      "target": "departures",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-all_calendar_distances/departures",
+      "rounds": 100,
+      "fit_seconds": 42.5
+    },
+    {
+      "setting": "all_calendar_distances",
+      "masked": [
+        "days_since_previous_holiday",
+        "days_until_next_holiday",
+        "days_until_next_summer_break",
+        "days_since_previous_small_break",
+        "days_until_next_small_break",
+        "days_since_previous_medium_break",
+        "days_until_next_medium_break",
+        "days_since_previous_large_break",
+        "days_until_next_large_break"
+      ],
+      "target": "arrivals",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-all_calendar_distances/arrivals",
+      "rounds": 100,
+      "fit_seconds": 43.5
+    },
+    {
+      "setting": "all_calendar",
+      "masked": [
+        "target_hour_ny",
+        "day_of_week",
+        "is_weekend",
+        "month",
+        "days_since_previous_holiday",
+        "days_until_next_holiday",
+        "days_until_next_summer_break",
+        "days_since_previous_small_break",
+        "days_until_next_small_break",
+        "days_since_previous_medium_break",
+        "days_until_next_medium_break",
+        "days_since_previous_large_break",
+        "days_until_next_large_break"
+      ],
+      "target": "departures",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-all_calendar/departures",
+      "rounds": 100,
+      "fit_seconds": 40.4
+    },
+    {
+      "setting": "all_calendar",
+      "masked": [
+        "target_hour_ny",
+        "day_of_week",
+        "is_weekend",
+        "month",
+        "days_since_previous_holiday",
+        "days_until_next_holiday",
+        "days_until_next_summer_break",
+        "days_since_previous_small_break",
+        "days_until_next_small_break",
+        "days_since_previous_medium_break",
+        "days_until_next_medium_break",
+        "days_since_previous_large_break",
+        "days_until_next_large_break"
+      ],
+      "target": "arrivals",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-all_calendar/arrivals",
+      "rounds": 100,
+      "fit_seconds": 40.2
+    },
+    {
+      "setting": "all_history",
+      "masked": [
+        "departures_mean_4w",
+        "departures_variance_4w",
+        "arrivals_mean_4w",
+        "arrivals_variance_4w"
+      ],
+      "target": "departures",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-all_history/departures",
+      "rounds": 100,
+      "fit_seconds": 47.3
+    },
+    {
+      "setting": "all_history",
+      "masked": [
+        "departures_mean_4w",
+        "departures_variance_4w",
+        "arrivals_mean_4w",
+        "arrivals_variance_4w"
+      ],
+      "target": "arrivals",
+      "model_path": "data/processed/models/v006-spark-gpu/EXP-039-loco/EXP-039-xgb-all_history/arrivals",
+      "rounds": 100,
+      "fit_seconds": 45.3
+    }
+  ],
+  "runtime": {
+    "python": "3.14.8",
+    "pyspark": "4.3.0",
+    "torch": "2.15.0",
+    "xgboost": "3.4.1",
+    "java_home": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/tools/jdk-21.0.13.1+2-jre",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 615.78.08, 16303 MiB",
+    "spark_master": "local[12]",
+    "spark_driver_memory": "28g",
+    "spark_driver_gpu": "1"
+  }
+}

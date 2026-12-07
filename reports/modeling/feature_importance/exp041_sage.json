@@ -1,0 +1,700 @@
+{
+  "experiment": "EXP-041",
+  "split": "validation",
+  "explained_rows": 16923,
+  "dates": 204,
+  "explain_sample": "pmod(xxhash64(keys, 53), 1e6) < 1800",
+  "background": "128 train rows, lowest xxhash64(keys, 49)",
+  "dataset_manifest_sha256": "d28b6d991a2d52fa9ff0732696ff3d03f65c8723975446b68634ce690659cb38",
+  "candidates": {
+    "spark_trackB_nb_median": {
+      "kind": "nn",
+      "decode": "nb_median",
+      "sources": [
+        "data/processed/models/v006-spark-gpu/EXP-034-nb-seed42/model.pt"
+      ],
+      "sha256": [
+        "703bf69db3adcb28ea3fe6fc8fc018600e5382c25bc597c28da80e096beaf6e9"
+      ]
+    },
+    "spark_trackA_ensemble": {
+      "kind": "nn",
+      "decode": "mean",
+      "sources": [
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed42/model.pt",
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed123/model.pt",
+        "data/processed/models/v006-spark-gpu/EXP-034-trackA-seed777/model.pt"
+      ],
+      "sha256": [
+        "46bee57adb05a712b45fe1dc2a79d7ad792a0d8f77deec79c5065b334a61dd8a",
+        "20d9c648c59d0dd80565d3b249dcf4cf3955e1db6df61de8db525e324aab8744",
+        "1654771971738a0940beff348407ce3ca8f96645e45b536d2514268eca3dd4d9"
+      ]
+    },
+    "xgboost_spark_gpu": {
+      "kind": "xgboost",
+      "decode": null,
+      "sources": "data/processed/models/v006-spark-gpu",
+      "sha256": null
+    }
+  },
+  "method": "SAGE permutation estimator (Covert, Lundberg & Lee 2020) with marginal imputation from the background sample; loss = absolute error averaged over departures and arrivals, applied to the background-averaged model output. One random player order per row.",
+  "players": {
+    "single": [
+      "target_hour_ny",
+      "day_of_week",
+      "is_weekend",
+      "month",
+      "days_since_previous_holiday",
+      "days_until_next_holiday",
+      "days_until_next_summer_break",
+      "days_since_previous_small_break",
+      "days_until_next_small_break",
+      "days_since_previous_medium_break",
+      "days_until_next_medium_break",
+      "days_since_previous_large_break",
+      "days_until_next_large_break",
+      "departures_mean_4w",
+      "departures_variance_4w",
+      "arrivals_mean_4w",
+      "arrivals_variance_4w"
+    ],
+    "group": [
+      "hour",
+      "weekday_and_weekend",
+      "month",
+      "federal_holidays",
+      "summer_break",
+      "school_breaks",
+      "departure_history",
+      "arrival_history"
+    ]
+  },
+  "group_members": {
+    "hour": [
+      "target_hour_ny"
+    ],
+    "weekday_and_weekend": [
+      "day_of_week",
+      "is_weekend"
+    ],
+    "month": [
+      "month"
+    ],
+    "federal_holidays": [
+      "days_since_previous_holiday",
+      "days_until_next_holiday"
+    ],
+    "summer_break": [
+      "days_until_next_summer_break"
+    ],
+    "school_breaks": [
+      "days_since_previous_small_break",
+      "days_until_next_small_break",
+      "days_since_previous_medium_break",
+      "days_until_next_medium_break",
+      "days_since_previous_large_break",
+      "days_until_next_large_break"
+    ],
+    "departure_history": [
+      "departures_mean_4w",
+      "departures_variance_4w"
+    ],
+    "arrival_history": [
+      "arrivals_mean_4w",
+      "arrivals_variance_4w"
+    ]
+  },
+  "uncertainty": "2000 bootstrap resamples of whole forecast dates, seed 42",
+  "results": {
+    "single": {
+      "spark_trackB_nb_median": {
+        "mae_no_features": 2.5970200965402115,
+        "mae_all_features": 1.236305619570998,
+        "sum_of_values": 1.3607144769692134,
+        "efficiency_gap": 0.0,
+        "values": {
+          "departures_mean_4w": {
+            "value": 0.6963484422088282,
+            "ci95": [
+              0.6639569469767629,
+              0.730367228971788
+            ]
+          },
+          "arrivals_mean_4w": {
+            "value": 0.6344481253323879,
+            "ci95": [
+              0.6033384334839337,
+              0.6673061116049928
+            ]
+          },
+          "target_hour_ny": {
+            "value": 0.055162076020800095,
+            "ci95": [
+              0.0495455624563019,
+              0.06106842121192204
+            ]
+          },
+          "month": {
+            "value": 0.008836670138273356,
+            "ci95": [
+              0.0004961376735009141,
+              0.01737157659234041
+            ]
+          },
+          "day_of_week": {
+            "value": 0.004236329625361934,
+            "ci95": [
+              0.0012128141414849353,
+              0.007562629839630911
+            ]
+          },
+          "days_until_next_holiday": {
+            "value": 0.0021882201737280626,
+            "ci95": [
+              -0.0005148107932473593,
+              0.006222737550983945
+            ]
+          },
+          "is_weekend": {
+            "value": 0.0011234248507947762,
+            "ci95": [
+              -0.0007885536748511422,
+              0.0028957074018234365
+            ]
+          },
+          "days_until_next_medium_break": {
+            "value": 0.0009609241121550553,
+            "ci95": [
+              -0.00046057666074773314,
+              0.002901912720173139
+            ]
+          },
+          "days_since_previous_holiday": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "days_since_previous_small_break": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "days_since_previous_medium_break": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "days_since_previous_large_break": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "days_until_next_small_break": {
+            "value": -9.232996513620517e-06,
+            "ci95": [
+              -0.00038276904295949006,
+              0.0003549625310973693
+            ]
+          },
+          "days_until_next_large_break": {
+            "value": -0.0011901332506056845,
+            "ci95": [
+              -0.0027099305890876,
+              0.0005112727813951729
+            ]
+          },
+          "days_until_next_summer_break": {
+            "value": -0.005255883265378479,
+            "ci95": [
+              -0.007561447770887976,
+              -0.002833726217079297
+            ]
+          },
+          "departures_variance_4w": {
+            "value": -0.017697576892394967,
+            "ci95": [
+              -0.02158849834846615,
+              -0.012755926187011258
+            ]
+          },
+          "arrivals_variance_4w": {
+            "value": -0.018436909088223128,
+            "ci95": [
+              -0.021218056822154455,
+              -0.015586700070406618
+            ]
+          }
+        }
+      },
+      "spark_trackA_ensemble": {
+        "mae_no_features": 2.77093137101643,
+        "mae_all_features": 1.3218886434803174,
+        "sum_of_values": 1.4490427273061848,
+        "efficiency_gap": -2.299278545336847e-10,
+        "values": {
+          "arrivals_mean_4w": {
+            "value": 0.6959856431846506,
+            "ci95": [
+              0.6628233679829137,
+              0.7295360017126669
+            ]
+          },
+          "departures_mean_4w": {
+            "value": 0.689498374587409,
+            "ci95": [
+              0.6585723496906588,
+              0.7216018280262644
+            ]
+          },
+          "target_hour_ny": {
+            "value": 0.0672150219484159,
+            "ci95": [
+              0.0604153870732263,
+              0.07400530594391744
+            ]
+          },
+          "month": {
+            "value": 0.007228450997250656,
+            "ci95": [
+              -0.004038824823437574,
+              0.019323582279552994
+            ]
+          },
+          "day_of_week": {
+            "value": 0.006943677704650756,
+            "ci95": [
+              0.0037280041596999772,
+              0.010267292206452132
+            ]
+          },
+          "days_until_next_holiday": {
+            "value": 0.0034872298046628655,
+            "ci95": [
+              -0.0007751669987524231,
+              0.008847535519466251
+            ]
+          },
+          "days_until_next_medium_break": {
+            "value": 0.0012693660320434658,
+            "ci95": [
+              -0.00045554511307300177,
+              0.0039020708938092203
+            ]
+          },
+          "days_since_previous_holiday": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "days_since_previous_small_break": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "days_since_previous_medium_break": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "days_since_previous_large_break": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "days_until_next_small_break": {
+            "value": -0.000250921147979335,
+            "ci95": [
+              -0.0008475578381810648,
+              0.00015469294383696882
+            ]
+          },
+          "is_weekend": {
+            "value": -0.0006500180098123319,
+            "ci95": [
+              -0.0027877879303012036,
+              0.0012316418074960502
+            ]
+          },
+          "days_until_next_large_break": {
+            "value": -0.0035907470846858734,
+            "ci95": [
+              -0.005943421521174515,
+              -0.000795670785767939
+            ]
+          },
+          "departures_variance_4w": {
+            "value": -0.00371896566743107,
+            "ci95": [
+              -0.00697484841980825,
+              -0.00030739927429478196
+            ]
+          },
+          "days_until_next_summer_break": {
+            "value": -0.005181400671316005,
+            "ci95": [
+              -0.008020906006912952,
+              -0.0023071225838252113
+            ]
+          },
+          "arrivals_variance_4w": {
+            "value": -0.009192984371673854,
+            "ci95": [
+              -0.01207539294915128,
+              -0.0062463158491344005
+            ]
+          }
+        }
+      },
+      "xgboost_spark_gpu": {
+        "mae_no_features": 2.771068792002763,
+        "mae_all_features": 1.3267745929031354,
+        "sum_of_values": 1.4442941988610047,
+        "efficiency_gap": -2.38622899217944e-10,
+        "values": {
+          "arrivals_mean_4w": {
+            "value": 0.688411248055698,
+            "ci95": [
+              0.6561519681806207,
+              0.7207353736735186
+            ]
+          },
+          "departures_mean_4w": {
+            "value": 0.6796029241067583,
+            "ci95": [
+              0.6497282394553483,
+              0.7106384874307174
+            ]
+          },
+          "target_hour_ny": {
+            "value": 0.03537629354541087,
+            "ci95": [
+              0.032534748089395785,
+              0.038028429466863335
+            ]
+          },
+          "arrivals_variance_4w": {
+            "value": 0.0214188555196647,
+            "ci95": [
+              0.019535958098853785,
+              0.023255483005234525
+            ]
+          },
+          "departures_variance_4w": {
+            "value": 0.01783229953581395,
+            "ci95": [
+              0.015880982082477037,
+              0.01979258235141083
+            ]
+          },
+          "days_since_previous_medium_break": {
+            "value": 0.00652845669058996,
+            "ci95": [
+              0.00191324336369805,
+              0.011614829173661792
+            ]
+          },
+          "month": {
+            "value": 0.0019591468064024085,
+            "ci95": [
+              -0.0010491610208396413,
+              0.0052594949247569125
+            ]
+          },
+          "days_since_previous_small_break": {
+            "value": 0.000772178922393802,
+            "ci95": [
+              0.0001545124265390394,
+              0.0014254826360686015
+            ]
+          },
+          "day_of_week": {
+            "value": 0.0004351113876721358,
+            "ci95": [
+              -0.00010541834099462887,
+              0.0010517876210247989
+            ]
+          },
+          "days_until_next_medium_break": {
+            "value": 0.00016601144402808896,
+            "ci95": [
+              -0.0019838743705359665,
+              0.0020861791270279143
+            ]
+          },
+          "is_weekend": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "days_until_next_summer_break": {
+            "value": -6.332000184691713e-05,
+            "ci95": [
+              -0.0016231619030622146,
+              0.0015933513740582113
+            ]
+          },
+          "days_until_next_large_break": {
+            "value": -0.0006413263090076806,
+            "ci95": [
+              -0.003525290280730237,
+              0.001977194299625427
+            ]
+          },
+          "days_since_previous_large_break": {
+            "value": -0.0008317100506354919,
+            "ci95": [
+              -0.0020408261876707495,
+              0.00042721343919051655
+            ]
+          },
+          "days_since_previous_holiday": {
+            "value": -0.0008352307913919463,
+            "ci95": [
+              -0.004101607571060212,
+              0.0026474300152120327
+            ]
+          },
+          "days_until_next_small_break": {
+            "value": -0.002690009962971425,
+            "ci95": [
+              -0.006008029550481005,
+              0.00031482724165520735
+            ]
+          },
+          "days_until_next_holiday": {
+            "value": -0.0031467300375739374,
+            "ci95": [
+              -0.008753744230504488,
+              0.0023571099797022174
+            ]
+          }
+        }
+      }
+    },
+    "group": {
+      "spark_trackB_nb_median": {
+        "mae_no_features": 2.5970200965402115,
+        "mae_all_features": 1.236305619570998,
+        "sum_of_values": 1.3607144769692134,
+        "efficiency_gap": 0.0,
+        "values": {
+          "departure_history": {
+            "value": 0.6809602685694026,
+            "ci95": [
+              0.6464132588831147,
+              0.7155418605911059
+            ]
+          },
+          "arrival_history": {
+            "value": 0.6129774844147019,
+            "ci95": [
+              0.584080998504685,
+              0.6437998055867943
+            ]
+          },
+          "hour": {
+            "value": 0.05581300227501034,
+            "ci95": [
+              0.04948994635314341,
+              0.06185172086868863
+            ]
+          },
+          "month": {
+            "value": 0.01024701035572889,
+            "ci95": [
+              0.0009330345277384026,
+              0.019834861890318994
+            ]
+          },
+          "weekday_and_weekend": {
+            "value": 0.0039893469686225844,
+            "ci95": [
+              0.00038163067479376014,
+              0.007871941407979484
+            ]
+          },
+          "federal_holidays": {
+            "value": 0.0018867628375583525,
+            "ci95": [
+              -0.0014712870036966178,
+              0.007021236173886084
+            ]
+          },
+          "school_breaks": {
+            "value": -6.6939224723748745e-06,
+            "ci95": [
+              -0.0025885374448067927,
+              0.003028142850854291
+            ]
+          },
+          "summer_break": {
+            "value": -0.00515270452933877,
+            "ci95": [
+              -0.007829280544082625,
+              -0.0024103165701483014
+            ]
+          }
+        }
+      },
+      "spark_trackA_ensemble": {
+        "mae_no_features": 2.77093137101643,
+        "mae_all_features": 1.3218886434803174,
+        "sum_of_values": 1.4490427279649292,
+        "efficiency_gap": 4.288165378341091e-10,
+        "values": {
+          "departure_history": {
+            "value": 0.6926016537674576,
+            "ci95": [
+              0.6586451548594153,
+              0.7268827499645868
+            ]
+          },
+          "arrival_history": {
+            "value": 0.6839913314232933,
+            "ci95": [
+              0.6528077731164292,
+              0.7166604645285324
+            ]
+          },
+          "hour": {
+            "value": 0.06254918578003292,
+            "ci95": [
+              0.05568666848931601,
+              0.06920721291457776
+            ]
+          },
+          "month": {
+            "value": 0.006891380490859878,
+            "ci95": [
+              -0.005700079456487213,
+              0.02054222336576139
+            ]
+          },
+          "weekday_and_weekend": {
+            "value": 0.006712382079709057,
+            "ci95": [
+              0.0037848916524295226,
+              0.009955298523885511
+            ]
+          },
+          "federal_holidays": {
+            "value": 0.0033759272513753844,
+            "ci95": [
+              -0.0008191785449344696,
+              0.009998481413385014
+            ]
+          },
+          "school_breaks": {
+            "value": -0.002347841832117818,
+            "ci95": [
+              -0.005850565771767569,
+              0.0016883876618969823
+            ]
+          },
+          "summer_break": {
+            "value": -0.004731290995681081,
+            "ci95": [
+              -0.00778857933822294,
+              -0.0016038430594709145
+            ]
+          }
+        }
+      },
+      "xgboost_spark_gpu": {
+        "mae_no_features": 2.771068792002763,
+        "mae_all_features": 1.3267745929031354,
+        "sum_of_values": 1.444294198744335,
+        "efficiency_gap": -3.552926841621229e-10,
+        "values": {
+          "arrival_history": {
+            "value": 0.7067299348073304,
+            "ci95": [
+              0.6745037658448375,
+              0.7404542729977053
+            ]
+          },
+          "departure_history": {
+            "value": 0.6959061433588057,
+            "ci95": [
+              0.6633370780726241,
+              0.7287325273703928
+            ]
+          },
+          "hour": {
+            "value": 0.03842364406014055,
+            "ci95": [
+              0.03521813327789271,
+              0.04144029629022298
+            ]
+          },
+          "school_breaks": {
+            "value": 0.003114536302908793,
+            "ci95": [
+              -0.005968592960828889,
+              0.012776378073846446
+            ]
+          },
+          "month": {
+            "value": 0.00234225853781874,
+            "ci95": [
+              -0.0010019098908665305,
+              0.005877540941482197
+            ]
+          },
+          "weekday_and_weekend": {
+            "value": 0.0005623978884981039,
+            "ci95": [
+              6.7124323881146184e-06,
+              0.0011884842975695975
+            ]
+          },
+          "summer_break": {
+            "value": 0.0002793237035990057,
+            "ci95": [
+              -0.0011488761489486998,
+              0.0018420553768206537
+            ]
+          },
+          "federal_holidays": {
+            "value": -0.0030640399147663557,
+            "ci95": [
+              -0.010009876467899246,
+              0.0045462548868772604
+            ]
+          }
+        }
+      }
+    }
+  },
+  "seconds": 60.6,
+  "runtime": {
+    "python": "3.14.8",
+    "pyspark": "4.3.0",
+    "torch": "2.15.0",
+    "xgboost": "3.4.1",
+    "java_home": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/tools/jdk-21.0.13.1+2-jre",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 615.78.08, 16303 MiB",
+    "spark_master": "local[4]",
+    "spark_driver_memory": "28g",
+    "spark_driver_gpu": "1"
+  }
+}

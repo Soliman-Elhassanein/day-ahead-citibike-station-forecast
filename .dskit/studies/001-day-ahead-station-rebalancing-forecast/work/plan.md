@@ -36,5 +36,6 @@ evidence.
 | W-025 | Done | W-024 | Modeling and Evaluation | Migrate full-scale modeling and evaluation to Apache Spark with GPU training | EXP-032–EXP-035; src/citibike_spark/spark_gpu.py; reports/modeling/spark_gpu/. Spark prep and statistics, TorchDistributor (GPU) networks, xgboost.spark (GPU), Spark GPU scoring. Feature reductions (PCA/SVD/ICA/AE) not migrated: EXP-010/016/017 showed no gain and none is shortlisted. |
 | W-026 | Proposed | W-025 | Modeling and Evaluation | Stabilize Track A training (spread across seeds and row orders) on the Spark GPU path, then write a new test pre-registration | EXP-034 (Track A ensemble 1.35217 vs prior 1.34738; best checkpoints at step 0.5–1.0); EXP-036 blocked |
 | W-027 | Done | W-025 | Modeling and Evaluation | Feature importance of the shortlisted Spark-trained models on validation | EXP-037; src/citibike_spark/feature_importance.py; reports/modeling/feature_importance/. |
+| W-028 | Done | W-027 | Modeling and Evaluation | Literature-guided feature-importance study: conditional permutation, drop-group retraining, ALE and interactions, SAGE, regime and stability analysis | EXP-038–EXP-042; history/043-08-evaluation.md; reports/modeling/feature_importance/ (figures, methods_survey.md). |
 
 Allowed statuses: `Proposed`, `Ready`, `In progress`, `Blocked`, `Done`, `Abandoned`.

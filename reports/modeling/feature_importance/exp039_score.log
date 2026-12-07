@@ -1,0 +1,167 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/06 23:31:32 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/06 23:31:32 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/06 23:33:17 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/06 23:33:17 WARN DAGScheduler: Broadcasting large task binary with size 1073.1 KiB
+2026-12-06 23:33:18,637 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 23:33:20,617 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 23:33:24 WARN DAGScheduler: Broadcasting large task binary with size 1081.4 KiB
+full: {'nb_seed42': 1.2696854930051864, 'nb_seed123': 1.2757478825345676, 'nb_seed_mean': 1.272716687769877, 'xgboost': 1.3541733585401303} (110.5 s)
+26/12/06 23:35:08 WARN DAGScheduler: Broadcasting large task binary with size 1071.4 KiB
+2026-12-06 23:35:10,814 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 23:35:12,855 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 23:35:15 WARN DAGScheduler: Broadcasting large task binary with size 1079.6 KiB
+is_weekend: {'nb_seed42': 1.2700874580788293, 'nb_seed123': 1.26964352180596, 'nb_seed_mean': 1.2698654899423947, 'xgboost': 1.3541512803016496} (111.2 s)
+26/12/06 23:36:58 WARN DAGScheduler: Broadcasting large task binary with size 1070.5 KiB
+2026-12-06 23:37:00,243 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 23:37:01,475 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 23:37:04 WARN DAGScheduler: Broadcasting large task binary with size 1078.3 KiB
+days_since_previous: {'nb_seed42': 1.269678120398045, 'nb_seed123': 1.2757520427914544, 'nb_seed_mean': 1.2727150815947497, 'xgboost': 1.3512914736253328} (109.0 s)
+26/12/06 23:38:47 WARN DAGScheduler: Broadcasting large task binary with size 1071.4 KiB
+2026-12-06 23:38:49,386 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 23:38:50,569 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 23:38:54 WARN DAGScheduler: Broadcasting large task binary with size 1079.4 KiB
+history_variances: {'nb_seed42': 1.272361380767143, 'nb_seed123': 1.273144509629994, 'nb_seed_mean': 1.2727529451985686, 'xgboost': 1.3562331424946386} (109.9 s)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_loco.py", line 263, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_loco.py", line 259, in main
+    print(json.dumps(stage(spark), indent=2, default=str), flush=True)
+                     ~~~~~^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_loco.py", line 202, in score
+    cells[setting] = with_seed_mean(score_cells(blank(frame, columns), chosen))
+                                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 207, in score_cells
+    [cell_errors(add_predictions(frame, part), list(part)) for part in scoring_jobs(chosen)]
+     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/Shared/Work/College/10_Fall_2026/ml/src/citibike_spark/feature_importance.py", line 175, in cell_errors
+    return {(row.pop("forecast_date_ny"), int(row.pop("_hour"))): row for row in rows}
+                                          ~~~^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/06 23:41:07 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/06 23:41:07 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/06 23:42:52 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/06 23:42:52 WARN DAGScheduler: Broadcasting large task binary with size 1073.3 KiB
+2026-12-06 23:42:54,144 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 23:42:55,343 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 23:42:59 WARN DAGScheduler: Broadcasting large task binary with size 1081.6 KiB
+full: {'nb_seed42': 1.2696854930051864, 'nb_seed123': 1.2757478825345676, 'nb_seed_mean': 1.272716687769877, 'xgboost': 1.3541733585401303} (110.4 s)
+26/12/06 23:44:44 WARN DAGScheduler: Broadcasting large task binary with size 1071.6 KiB
+2026-12-06 23:44:45,147 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 23:44:47,099 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 23:44:51 WARN DAGScheduler: Broadcasting large task binary with size 1079.8 KiB
+is_weekend: {'nb_seed42': 1.2700874580788293, 'nb_seed123': 1.26964352180596, 'nb_seed_mean': 1.2698654899423947, 'xgboost': 1.3541512803016496} (111.3 s)
+26/12/06 23:46:33 WARN DAGScheduler: Broadcasting large task binary with size 1070.7 KiB
+2026-12-06 23:46:34,918 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 23:46:36,959 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 23:46:39 WARN DAGScheduler: Broadcasting large task binary with size 1078.5 KiB
+days_since_previous: {'nb_seed42': 1.269678120398045, 'nb_seed123': 1.2757520427914544, 'nb_seed_mean': 1.2727150815947497, 'xgboost': 1.3512914736253328} (108.9 s)
+26/12/06 23:48:23 WARN DAGScheduler: Broadcasting large task binary with size 1071.5 KiB
+2026-12-06 23:48:24,940 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 23:48:27,002 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 23:48:29 WARN DAGScheduler: Broadcasting large task binary with size 1079.6 KiB
+history_variances: {'nb_seed42': 1.272361380767143, 'nb_seed123': 1.273144509629994, 'nb_seed_mean': 1.2727529451985686, 'xgboost': 1.3562331424946386} (110.0 s)
+26/12/06 23:50:14 WARN DAGScheduler: Broadcasting large task binary with size 1071.5 KiB
+2026-12-06 23:50:15,514 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 23:50:16,706 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 23:50:21 WARN DAGScheduler: Broadcasting large task binary with size 1079.8 KiB
+hour: {'nb_seed42': 1.2763448530670993, 'nb_seed123': 1.2772415200799274, 'nb_seed_mean': 1.2767931865735134, 'xgboost': 1.3606414585312745} (111.2 s)
+26/12/06 23:52:01 WARN DAGScheduler: Broadcasting large task binary with size 1071.5 KiB
+2026-12-06 23:52:03,255 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 23:52:05,325 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 23:52:08 WARN DAGScheduler: Broadcasting large task binary with size 1079.8 KiB
+month: {'nb_seed42': 1.2791900474859095, 'nb_seed123': 1.2811102956773561, 'nb_seed_mean': 1.2801501715816328, 'xgboost': 1.3548287357148454} (107.2 s)
+26/12/06 23:53:51 WARN DAGScheduler: Broadcasting large task binary with size 1071.6 KiB
+2026-12-06 23:53:52,535 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 23:53:53,699 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 23:53:57 WARN DAGScheduler: Broadcasting large task binary with size 1079.7 KiB
+weekday_and_weekend: {'nb_seed42': 1.2687006180140599, 'nb_seed123': 1.2671798598067154, 'nb_seed_mean': 1.2679402389103875, 'xgboost': 1.3540170503025784} (109.6 s)
+26/12/06 23:55:40 WARN DAGScheduler: Broadcasting large task binary with size 1069.3 KiB
+2026-12-06 23:55:42,515 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 23:55:44,646 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 23:55:47 WARN DAGScheduler: Broadcasting large task binary with size 1076.5 KiB
+all_calendar_distances: {'nb_seed42': 1.277200075495497, 'nb_seed123': 1.2762312095941633, 'nb_seed_mean': 1.2767156425448303, 'xgboost': 1.3612586773532769} (109.5 s)
+2026-12-06 23:57:27,632 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 23:57:28,875 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 23:57:33 WARN DAGScheduler: Broadcasting large task binary with size 1004.2 KiB
+all_calendar: {'nb_seed42': 1.2898707961130773, 'nb_seed123': 1.2886618465263329, 'nb_seed_mean': 1.289266321319705, 'xgboost': 1.3786387310666623} (105.5 s)
+26/12/06 23:57:52 WARN DAGScheduler: Broadcasting large task binary with size 1070.2 KiB
+2026-12-06 23:57:53,994 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+2026-12-06 23:57:55,949 INFO XGBoost-PySpark: predict_udf CUDF or Cupy is unavailable, fallback the inference on the CPUs
+26/12/06 23:57:59 WARN DAGScheduler: Broadcasting large task binary with size 1078.0 KiB
+all_history: {'nb_seed42': 2.191732073979689, 'nb_seed123': 2.190753044412796, 'nb_seed_mean': 2.1912425591962426, 'xgboost': 2.548970606629394} (26.8 s)
+{
+  "mean_mae": {
+    "full": {
+      "nb_seed42": 1.2696854930051864,
+      "nb_seed123": 1.2757478825345676,
+      "nb_seed_mean": 1.272716687769877,
+      "xgboost": 1.3541733585401303
+    },
+    "is_weekend": {
+      "nb_seed42": 1.2700874580788293,
+      "nb_seed123": 1.26964352180596,
+      "nb_seed_mean": 1.2698654899423947,
+      "xgboost": 1.3541512803016496
+    },
+    "days_since_previous": {
+      "nb_seed42": 1.269678120398045,
+      "nb_seed123": 1.2757520427914544,
+      "nb_seed_mean": 1.2727150815947497,
+      "xgboost": 1.3512914736253328
+    },
+    "history_variances": {
+      "nb_seed42": 1.272361380767143,
+      "nb_seed123": 1.273144509629994,
+      "nb_seed_mean": 1.2727529451985686,
+      "xgboost": 1.3562331424946386
+    },
+    "hour": {
+      "nb_seed42": 1.2763448530670993,
+      "nb_seed123": 1.2772415200799274,
+      "nb_seed_mean": 1.2767931865735134,
+      "xgboost": 1.3606414585312745
+    },
+    "month": {
+      "nb_seed42": 1.2791900474859095,
+      "nb_seed123": 1.2811102956773561,
+      "nb_seed_mean": 1.2801501715816328,
+      "xgboost": 1.3548287357148454
+    },
+    "weekday_and_weekend": {
+      "nb_seed42": 1.2687006180140599,
+      "nb_seed123": 1.2671798598067154,
+      "nb_seed_mean": 1.2679402389103875,
+      "xgboost": 1.3540170503025784
+    },
+    "all_calendar_distances": {
+      "nb_seed42": 1.277200075495497,
+      "nb_seed123": 1.2762312095941633,
+      "nb_seed_mean": 1.2767156425448303,
+      "xgboost": 1.3612586773532769
+    },
+    "all_calendar": {
+      "nb_seed42": 1.2898707961130773,
+      "nb_seed123": 1.2886618465263329,
+      "nb_seed_mean": 1.289266321319705,
+      "xgboost": 1.3786387310666623
+    },
+    "all_history": {
+      "nb_seed42": 2.191732073979689,
+      "nb_seed123": 2.190753044412796,
+      "nb_seed_mean": 2.1912425591962426,
+      "xgboost": 2.548970606629394
+    }
+  },
+  "seconds": 1011.3
+}
