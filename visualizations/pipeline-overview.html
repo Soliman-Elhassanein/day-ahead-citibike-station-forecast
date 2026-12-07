@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citi Bike Rebalancing Forecast — Full Pipeline &amp; Feature Map</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 22px 28px;
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    margin-bottom: 18px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .meta-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    font-size: 11.5px;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--muted, #f3f4f6);
+    color: var(--muted-foreground, #525252);
+    border: 1px solid var(--border, #e5e7eb);
+  }
+
+  /* Section filter tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border, #e5e7eb);
+    background: var(--card, #ffffff);
+    color: var(--card-foreground, #171717);
+    padding: 6px 12px;
+    border-radius: var(--radius, 8px);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  .tab-btn:hover {
+    background: var(--accent, #f3f4f6);
+    color: var(--accent-foreground, #171717);
+  }
+  .tab-btn.active {
+    background: var(--primary, #171717);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #171717);
+  }
+
+  section.card {
+    background: var(--card, #ffffff);
+    color: var(--card-foreground, #171717);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius, 10px);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  section.card.hidden { display: none; }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .sec-tag {
+    font-size: 11px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    color: var(--muted-foreground, #6b7280);
+  }
+  .sec-desc {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--muted-foreground, #525252);
+  }
+
+  .svg-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: calc(var(--radius, 8px) - 2px);
+    background: var(--background, #fafafa);
+    padding: 10px;
+  }
+  .svg-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 720px;
+  }
+
+  /* SVG text helpers */
+  svg text {
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    fill: var(--foreground, #171717);
+  }
+  svg .t-title { font-size: 12.5px; font-weight: 700; }
+  svg .t-sub { font-size: 10.5px; fill: var(--muted-foreground, #525252); }
+  svg .t-mono {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 10px;
+  }
+  svg .t-badge { font-size: 9.5px; font-weight: 700; letter-spacing: 0.03em; }
+  svg .box {
+    fill: var(--card, #ffffff);
+    stroke: var(--border, #d4d4d8);
+    stroke-width: 1.4;
+    rx: 8;
+  }
+  svg .box-muted {
+    fill: var(--muted, #f4f4f5);
+    stroke: var(--border, #d4d4d8);
+    stroke-width: 1.2;
+    rx: 8;
+  }
+  svg .box-c1 { fill: var(--card, #ffffff); stroke: var(--chart-1, #2563eb); stroke-width: 2; rx: 8; }
+  svg .box-c2 { fill: var(--card, #ffffff); stroke: var(--chart-2, #16a34a); stroke-width: 2; rx: 8; }
+  svg .box-c3 { fill: var(--card, #ffffff); stroke: var(--chart-3, #d97706); stroke-width: 2; rx: 8; }
+  svg .box-c4 { fill: var(--card, #ffffff); stroke: var(--chart-4, #7c3aed); stroke-width: 2; rx: 8; }
+  svg .box-warn { fill: var(--card, #ffffff); stroke: var(--destructive, #dc2626); stroke-width: 2; stroke-dasharray: 5 3; rx: 8; }
+  svg .arrow {
+    stroke: var(--muted-foreground, #6b7280);
+    stroke-width: 1.6;
+    fill: none;
+  }
+  svg .arrow-c1 { stroke: var(--chart-1, #2563eb); stroke-width: 1.8; fill: none; }
+  svg .arrow-c2 { stroke: var(--chart-2, #16a34a); stroke-width: 1.8; fill: none; }
+  svg .arrow-c4 { stroke: var(--chart-4, #7c3aed); stroke-width: 1.8; fill: none; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 12px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    vertical-align: top;
+  }
+  th {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted-foreground, #525252);
+    background: var(--muted, #f4f4f5);
+  }
+  code {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 11.5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--muted, #f3f4f6);
+    color: var(--foreground, #171717);
+  }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .good { color: var(--chart-2, #15803d); font-weight: 700; }
+  .muted { color: var(--muted-foreground, #6b7280); }
+  .warn { color: var(--destructive, #dc2626); font-weight: 700; }
+
+  .group-row td {
+    background: var(--muted, #f4f4f5);
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--foreground, #171717);
+    padding: 6px 10px;
+  }
+
+  /* CI plot */
+  .ci-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .note-box {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: calc(var(--radius, 8px) - 2px);
+    background: var(--muted, #f4f4f5);
+    border-left: 3px solid var(--chart-1, #2563eb);
+    font-size: 12.5px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Citi Bike Day-Ahead Forecast — Full Pipeline</h1>
+    <div class="meta-pills">
+      <span class="pill">Dataset: v006 (63.79M rows)</span>
+      <span class="pill">Apache Spark 4.3 + RTX 5070 Ti</span>
+      <span class="pill">EXP-032 .. EXP-036</span>
+      <span class="pill">Snapshot: 2026-12-05</span>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-target="all">Show All</button>
+    <button class="tab-btn" data-target="sec-data">1. Data Pipeline</button>
+    <button class="tab-btn" data-target="sec-model">2. Models &amp; GPU Training</button>
+    <button class="tab-btn" data-target="sec-val">3. Validation &amp; Test Gate</button>
+    <button class="tab-btn" data-target="sec-feat">4. Feature Meanings</button>
+  </div>
+
+  <!-- SECTION 1: DATA PIPELINE -->
+  <section id="sec-data" class="card">
+    <div class="sec-head">
+      <h2>1. Data Pipeline (Raw Files → Spark Prep → v006 Shards)</h2>
+      <span class="sec-tag">EXP-032 · spark_gpu.py prepare</span>
+    </div>
+    <p class="sec-desc">
+      Apache Spark builds every split at full scale without loading full tables into local RAM.
+      Dates are assigned as whole New York days, so no date is split across train, validation, and test.
+      A training row's four-week history can still use counts from validation or test dates, so results measure performance within 2023–2026, not forward in time.
+    </p>
+    <div class="svg-box">
+      <svg viewBox="0 0 920 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground, #6b7280)"/>
+          </marker>
+          <marker id="arr-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-1, #2563eb)"/>
+          </marker>
+          <marker id="arr-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-2, #16a34a)"/>
+          </marker>
+        </defs>
+
+        <!-- Column 1: Raw Sources -->
+        <rect x="14" y="16" width="205" height="72" class="box-muted"/>
+        <text x="26" y="38" class="t-title">Citi Bike Trip Logs</text>
+        <text x="26" y="55" class="t-sub">Hourly departures &amp; arrivals</text>
+        <text x="26" y="71" class="t-sub">per station (2023–2026)</text>
+
+        <rect x="14" y="106" width="205" height="72" class="box-muted"/>
+        <text x="26" y="128" class="t-title">Station Status Snapshots</text>
+        <text x="26" y="145" class="t-sub">Kaggle annual files, 2022–2026</text>
+        <text x="26" y="161" class="t-sub">→ was_empty / was_full flags</text>
+
+        <rect x="14" y="196" width="205" height="72" class="box-muted"/>
+        <text x="26" y="218" class="t-title">Calendar Tables</text>
+        <text x="26" y="235" class="t-sub">US federal holidays &amp;</text>
+        <text x="26" y="251" class="t-sub">NYC school break schedules</text>
+
+        <!-- Arrows to Spark Build -->
+        <path d="M 219 52 L 266 115" class="arrow" marker-end="url(#arr)"/>
+        <path d="M 219 142 L 266 142" class="arrow" marker-end="url(#arr)"/>
+        <path d="M 219 232 L 266 168" class="arrow" marker-end="url(#arr)"/>
+
+        <!-- Column 2: Spark v003 -->
+        <rect x="270" y="64" width="200" height="156" class="box-c1"/>
+        <text x="282" y="88" class="t-title">Spark Hourly Build (v003)</text>
+        <text x="282" y="108" class="t-sub">• Midnight-NY forecast cutoff</text>
+        <text x="282" y="126" class="t-sub">• Same-station, same-weekday,</text>
+        <text x="292" y="140" class="t-sub">same-hour lag at 7, 14, 21, 28d</text>
+        <text x="282" y="158" class="t-sub">• 9 holiday &amp; break distances</text>
+        <text x="282" y="176" class="t-sub">• Whole-date split assignment</text>
+        <text x="282" y="200" class="t-mono">local[12] · 28 GB driver</text>
+
+        <!-- Arrow to v006 Prep -->
+        <path d="M 470 142 L 512 142" class="arrow-c1" marker-end="url(#arr-c1)"/>
+
+        <!-- Column 3: Spark v006 Prep -->
+        <rect x="516" y="42" width="186" height="200" class="box-c1"/>
+        <text x="528" y="66" class="t-title">Spark Prep (v006)</text>
+        <text x="528" y="86" class="t-sub">1. Keep rows where both</text>
+        <text x="540" y="100" class="t-sub">targets are observed</text>
+        <text x="528" y="120" class="t-sub">2. Compute train-only</text>
+        <text x="540" y="134" class="t-sub">mean/std (no leakage)</text>
+        <text x="528" y="154" class="t-sub">3. Cast 17 inputs to float32</text>
+        <text x="540" y="168" class="t-sub">(missing → float32 NaN)</text>
+        <text x="528" y="188" class="t-sub">4. Hash-shuffle by</text>
+        <text x="540" y="202" class="t-mono">xxhash64(st,date,hr,42)</text>
+        <text x="528" y="226" class="t-sub">Parity verified vs v005</text>
+
+        <!-- Arrows to Splits -->
+        <path d="M 702 95 L 740 58" class="arrow-c2" marker-end="url(#arr-c2)"/>
+        <path d="M 702 142 L 740 142" class="arrow-c1" marker-end="url(#arr-c1)"/>
+        <path d="M 702 190 L 740 226" class="arrow" marker-end="url(#arr)"/>
+
+        <!-- Column 4: Output Shards -->
+        <rect x="744" y="16" width="162" height="76" class="box-c2"/>
+        <text x="756" y="38" class="t-title">Train Split</text>
+        <text x="756" y="55" class="t-mono">44,618,527 rows (70%)</text>
+        <text x="756" y="71" class="t-sub">956 dates · 64 shards</text>
+
+        <rect x="744" y="104" width="162" height="76" class="box-c1"/>
+        <text x="756" y="126" class="t-title">Validation Split</text>
+        <text x="756" y="143" class="t-mono">9,494,606 rows (15%)</text>
+        <text x="756" y="159" class="t-sub">204 dates · 16 shards</text>
+
+        <rect x="744" y="192" width="162" height="76" class="box-warn"/>
+        <text x="756" y="214" class="t-title">Test Split (SEALED)</text>
+        <text x="756" y="231" class="t-mono">9,674,736 rows (15%)</text>
+        <text x="756" y="247" class="t-sub">206 dates · 16 shards</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SECTION 2: MODELS & GPU TRAINING -->
+  <section id="sec-model" class="card">
+    <div class="sec-head">
+      <h2>2. Models &amp; GPU Training (Spark Launch → RTX 5070 Ti)</h2>
+      <span class="sec-tag">EXP-034 (NN) · EXP-035 (XGBoost)</span>
+    </div>
+    <p class="sec-desc">
+      All training runs on your RTX 5070 Ti (16 GB VRAM), launched from Spark. Spark MLlib was skipped because it only trains on CPU.
+      The neural net splits station history from calendar flags so rare dates cannot overfit.
+    </p>
+    <div class="svg-box">
+      <svg viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground, #6b7280)"/>
+          </marker>
+          <marker id="m2-c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-4, #7c3aed)"/>
+          </marker>
+          <marker id="m2-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-2, #16a34a)"/>
+          </marker>
+        </defs>
+
+        <!-- Left: Shards -->
+        <rect x="14" y="138" width="136" height="106" class="box-muted"/>
+        <text x="26" y="162" class="t-title">v006 Shards</text>
+        <text x="26" y="180" class="t-sub">Train (64 parts)</text>
+        <text x="26" y="196" class="t-sub">Val (16 parts)</text>
+        <text x="26" y="216" class="t-mono">17 float32 inputs</text>
+        <text x="26" y="232" class="t-mono">+ train_stats</text>
+
+        <!-- Split to NN and XGB -->
+        <path d="M 150 170 L 194 128" class="arrow-c4" marker-end="url(#m2-c4)"/>
+        <path d="M 150 212 L 194 352" class="arrow" marker-end="url(#m2)"/>
+
+        <!-- TOP CONTAINER: PyTorch TorchDistributor -->
+        <rect x="198" y="12" width="708" height="286" class="box-c4"/>
+        <text x="214" y="34" class="t-title">Path A: Neural Networks — PySpark TorchDistributor(local_mode=True, use_gpu=True)</text>
+        <text x="214" y="50" class="t-sub">Streams shards 262k rows at a time into GPU VRAM (~3.5 GB) → host RAM stays tiny. 5 epochs, batch 16,384, AdamW + Cosine LR, 2 val checks/epoch.</text>
+
+        <!-- Inside NN: 3 branches of DateSafeTwoTowerModel -->
+        <!-- Anchor -->
+        <rect x="214" y="68" width="190" height="54" class="box-muted"/>
+        <text x="226" y="88" class="t-title">1. Baseline Anchor</text>
+        <text x="226" y="106" class="t-mono">log(4w_mean + 0.05)</text>
+
+        <!-- Station Tower -->
+        <rect x="214" y="132" width="190" height="84" class="box"/>
+        <text x="226" y="152" class="t-title">2. Station Tower</text>
+        <text x="226" y="168" class="t-sub">4w stats + 4 interactions</text>
+        <text x="226" y="183" class="t-sub">+ hour/day emb + month sin/cos</text>
+        <text x="226" y="198" class="t-sub">+ missing/zero flags</text>
+
+        <!-- Calendar Tower -->
+        <rect x="214" y="226" width="190" height="56" class="box"/>
+        <text x="226" y="246" class="t-title">3. Calendar Head (5 flags)</text>
+        <text x="226" y="262" class="t-sub">Linear on 5 active-event flags</text>
+        <text x="226" y="275" class="t-mono">strong weight decay = 0.1</text>
+
+        <!-- Station Backbone -->
+        <path d="M 404 174 L 434 174" class="arrow" marker-end="url(#m2)"/>
+        <rect x="438" y="128" width="150" height="92" class="box-c1"/>
+        <text x="450" y="148" class="t-title">DCN-v2 + ResNet</text>
+        <text x="450" y="166" class="t-sub">• 3-layer CrossNet</text>
+        <text x="450" y="182" class="t-sub">• 3 PreNorm ResBlocks</text>
+        <text x="450" y="198" class="t-sub">  (width 128, drop 0.10)</text>
+        <text x="450" y="212" class="t-mono">wd = 1e-4</text>
+
+        <!-- Combine node -->
+        <circle cx="628" cy="174" r="16" fill="var(--muted, #f4f4f5)" stroke="var(--chart-4, #7c3aed)" stroke-width="2"/>
+        <text x="628" y="179" text-anchor="middle" class="t-title">+</text>
+
+        <path d="M 404 95 L 628 95 L 628 156" class="arrow" marker-end="url(#m2)"/>
+        <path d="M 588 174 L 610 174" class="arrow" marker-end="url(#m2)"/>
+        <path d="M 404 254 L 628 254 L 628 192" class="arrow" marker-end="url(#m2)"/>
+
+        <!-- Heads -->
+        <path d="M 644 166 L 680 116" class="arrow" marker-end="url(#m2)"/>
+        <path d="M 644 182 L 680 226" class="arrow-c2" marker-end="url(#m2-c2)"/>
+
+        <!-- Track A -->
+        <rect x="684" y="68" width="206" height="94" class="box-c1"/>
+        <text x="696" y="88" class="t-title">Track A — Poisson Mean</text>
+        <text x="696" y="106" class="t-sub">3 seeds (42, 123, 777)</text>
+        <text x="696" y="122" class="t-sub">Loss: Poisson NLL</text>
+        <text x="696" y="138" class="t-mono">pred = mean(exp(log_μ))</text>
+        <text x="696" y="153" class="t-sub">Avg of 3 models (~3 min)</text>
+
+        <!-- Track B -->
+        <rect x="684" y="178" width="206" height="104" class="box-c2"/>
+        <text x="696" y="198" class="t-title">Track B — NB Median ★</text>
+        <text x="696" y="216" class="t-sub">Seed 42 · Best model</text>
+        <text x="696" y="232" class="t-sub">Loss: Negative Binomial NLL</text>
+        <text x="696" y="248" class="t-mono">outputs (μ, dispersion r)</text>
+        <text x="696" y="264" class="t-sub">Decoded as exact NB median</text>
+
+        <!-- BOTTOM CONTAINER: XGBoost -->
+        <rect x="198" y="314" width="708" height="90" class="box-c3"/>
+        <text x="214" y="336" class="t-title">Path B: Boosted Trees — xgboost.spark (SparkXGBRegressor, device="cuda")</text>
+        <text x="214" y="356" class="t-sub">Reads v006 train split directly in Spark. Fits 2 separate CUDA tree models (one for departures, one for arrivals), ~40s each.</text>
+        <text x="214" y="376" class="t-mono">objective=count:poisson · tree_method=hist · max_depth=6 · lr=0.1 · n_estimators=100 · max_bin=256</text>
+        <text x="214" y="394" class="t-sub">Missing values handled natively as float32 NaN.</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SECTION 3: VALIDATION & TEST GATE -->
+  <section id="sec-val" class="card">
+    <div class="sec-head">
+      <h2>3. Validation, Date-Clustered Uncertainty &amp; Sealed Test Gate</h2>
+      <span class="sec-tag">EXP-033 · CHK-005 (Passed) · EXP-036 (Blocked)</span>
+    </div>
+    <p class="sec-desc">
+      Station-hours on the same day share weather and city-wide surges, so row-level intervals would look falsely tight.
+      Spark scores all 9.49M validation rows on GPU, groups errors by day (204 dates), and bootstraps whole days 2,000 times.
+    </p>
+    <div class="svg-box">
+      <svg viewBox="0 0 920 205" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground, #6b7280)"/>
+          </marker>
+        </defs>
+
+        <rect x="14" y="24" width="188" height="150" class="box-c1"/>
+        <text x="26" y="48" class="t-title">1. Spark GPU Scoring</text>
+        <text x="26" y="68" class="t-sub">Validation: 9.49M rows</text>
+        <text x="26" y="86" class="t-mono">predict_batch_udf</text>
+        <text x="26" y="102" class="t-sub">Batch size 65,536 on GPU</text>
+        <text x="26" y="122" class="t-sub">Runs all models + baseline</text>
+        <text x="26" y="138" class="t-sub">in one pass (~86 sec)</text>
+        <text x="26" y="158" class="t-sub">+ 9 diagnostic slices</text>
+
+        <path d="M 202 99 L 236 99" class="arrow" marker-end="url(#m3)"/>
+
+        <rect x="240" y="24" width="204" height="150" class="box"/>
+        <text x="252" y="48" class="t-title">2. Group by Date</text>
+        <text x="252" y="68" class="t-sub">Spark sums abs error, sq error,</text>
+        <text x="252" y="84" class="t-sub">bias, and row count per</text>
+        <text x="252" y="102" class="t-mono">forecast_date_ny</text>
+        <text x="252" y="124" class="t-sub">Reduces 9.49M rows to</text>
+        <text x="252" y="140" class="t-title">204 daily summary rows</text>
+        <text x="252" y="158" class="t-sub">(safe bounded collect)</text>
+
+        <path d="M 444 99 L 478 99" class="arrow" marker-end="url(#m3)"/>
+
+        <rect x="482" y="24" width="200" height="150" class="box-c2"/>
+        <text x="494" y="48" class="t-title">3. Date Bootstrap</text>
+        <text x="494" y="68" class="t-sub">Resample the 204 dates</text>
+        <text x="494" y="84" class="t-sub">with replacement</text>
+        <text x="494" y="102" class="t-mono">2,000 reps (seed 42)</text>
+        <text x="494" y="124" class="t-sub">Paired Δ vs four-week on</text>
+        <text x="494" y="140" class="t-sub">the exact same dates →</text>
+        <text x="494" y="158" class="t-sub">95% CI (closes CHK-005)</text>
+
+        <path d="M 682 99 L 716 99" class="arrow" marker-end="url(#m3)"/>
+
+        <rect x="720" y="24" width="186" height="150" class="box-warn"/>
+        <text x="732" y="48" class="t-title">4. Test-Split Gate</text>
+        <text x="732" y="68" class="t-sub">Pre-registered bar:</text>
+        <text x="732" y="86" class="t-mono">Track A ≤ 1.34938 MAE</text>
+        <text x="732" y="108" class="t-sub">Actual: 1.35217 (FAIL)</text>
+        <text x="732" y="130" class="t-title">Test stays SEALED</text>
+        <text x="732" y="148" class="t-sub">9.67M rows untouched</text>
+        <text x="732" y="162" class="t-sub">until W-026 + new bar</text>
+      </svg>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Model (Validation · 9.49M rows)</th>
+          <th class="num">Mean MAE</th>
+          <th class="num">Δ vs Four-Week</th>
+          <th>95% CI of Δ (204 dates)</th>
+          <th>Beats Baseline?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>four_week</code> (baseline)</td>
+          <td class="num">1.35886</td>
+          <td class="num">—</td>
+          <td class="muted">Reference (MAE CI: 1.3146–1.4035)</td>
+          <td class="muted">Baseline</td>
+        </tr>
+        <tr>
+          <td><code>xgboost_spark_gpu</code> (EXP-035)</td>
+          <td class="num">1.35417</td>
+          <td class="num">−0.00469</td>
+          <td>[−0.0232, +0.0112]</td>
+          <td class="muted">No (70% &lt; 0)</td>
+        </tr>
+        <tr>
+          <td><code>spark_trackA_ensemble</code> (EXP-034)</td>
+          <td class="num">1.35217</td>
+          <td class="num">−0.00670</td>
+          <td>[−0.0252, +0.0093]</td>
+          <td class="muted">No (78% &lt; 0)</td>
+        </tr>
+        <tr>
+          <td><code>spark_trackA_ensemble_poisson_median</code></td>
+          <td class="num">1.27717</td>
+          <td class="num good">−0.08169</td>
+          <td class="good">[−0.0997, −0.0661]</td>
+          <td class="good">Yes (100% &lt; 0)</td>
+        </tr>
+        <tr>
+          <td><strong><code>spark_trackB_nb_median</code> (EXP-034)</strong></td>
+          <td class="num good"><strong>1.26967</strong></td>
+          <td class="num good"><strong>−0.08919</strong></td>
+          <td class="good"><strong>[−0.1090, −0.0714]</strong></td>
+          <td class="good"><strong>Yes (100% &lt; 0)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      <strong>Why median beats mean on MAE:</strong> Hourly bike counts are right-skewed (lots of zeros and small counts, occasional bursts).
+      MAE is minimized by the distribution's <strong>median</strong>, not its mean. Track B's Negative Binomial median cuts error by ~6.6% overall and also wins on the empty-hour (<code>1.4010</code> vs <code>1.5678</code>) and full-hour (<code>1.5344</code> vs <code>1.6879</code>) slices.
+    </div>
+  </section>
+
+  <!-- SECTION 4: FEATURE DICTIONARY -->
+  <section id="sec-feat" class="card">
+    <div class="sec-head">
+      <h2>4. What Every Feature Means (v006 Schema)</h2>
+      <span class="sec-tag">17 Model Inputs · 2 Targets · 4 Non-Input Keys</span>
+    </div>
+    <p class="sec-desc">
+      Every row represents one station and one New York hour, forecast at midnight New York time the night before.
+      All 17 model inputs are stored as <code>float32</code> (missing values as <code>NaN</code>).
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 28%;">Column</th>
+          <th style="width: 42%;">Plain Meaning</th>
+          <th style="width: 30%;">Values &amp; How Models Use It</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="group-row"><td colspan="3">A. Time &amp; Seasonality (4 inputs)</td></tr>
+        <tr>
+          <td><code>target_hour_ny</code></td>
+          <td>Local New York hour of the day being forecast.</td>
+          <td><code>0</code>–<code>23</code>. NN: 8-dim embedding + sin/cos.</td>
+        </tr>
+        <tr>
+          <td><code>day_of_week</code></td>
+          <td>Day of the week in New York time.</td>
+          <td><code>1</code> = Mon … <code>7</code> = Sun. NN: 4-dim embedding + sin/cos.</td>
+        </tr>
+        <tr>
+          <td><code>is_weekend</code></td>
+          <td>Whether the forecast date is Saturday or Sunday.</td>
+          <td><code>0</code> or <code>1</code>. Fed directly as a binary flag.</td>
+        </tr>
+        <tr>
+          <td><code>month</code></td>
+          <td>Calendar month of the forecast date.</td>
+          <td><code>1</code>–<code>12</code>. NN: 1st harmonic sin/cos (<code>month_harmonics=1</code>).</td>
+        </tr>
+
+        <tr class="group-row"><td colspan="3">B. Holidays &amp; NYC School Breaks (9 inputs — all in NY calendar days)</td></tr>
+        <tr>
+          <td><code>days_since_previous_holiday</code><br><code>days_until_next_holiday</code></td>
+          <td>Days since the last US federal holiday / days until the next one. Both read <code>0</code> on the holiday itself.</td>
+          <td rowspan="5"><code>0</code> during an active event. Only <code>days_until_next_summer_break</code> can be <code>NaN</code>, when the calendar has no later summer break.<br><br><strong>XGBoost</strong> sees all 9 raw distances.<br><br><strong>Two-Tower NN</strong> (<code>linear_5flag</code>) converts only the 5 <code>days_until_next_* == 0</code> active flags into a strongly regularized linear head (<code>wd=0.1</code>) so it cannot memorize specific dates.</td>
+        </tr>
+        <tr>
+          <td><code>days_until_next_summer_break</code></td>
+          <td>Days until NYC public school summer break starts (<code>0</code> during summer break).</td>
+        </tr>
+        <tr>
+          <td><code>days_since_previous_small_break</code><br><code>days_until_next_small_break</code></td>
+          <td>Days since end / until start of a <strong>1-day</strong> NYC school break.</td>
+        </tr>
+        <tr>
+          <td><code>days_since_previous_medium_break</code><br><code>days_until_next_medium_break</code></td>
+          <td>Days since end / until start of a <strong>2–3 day</strong> NYC school break.</td>
+        </tr>
+        <tr>
+          <td><code>days_since_previous_large_break</code><br><code>days_until_next_large_break</code></td>
+          <td>Days since end / until start of a <strong>4+ day</strong> NYC school break (e.g., winter/spring recess).</td>
+        </tr>
+
+        <tr class="group-row"><td colspan="3">C. 4-Week Station History (4 inputs — same station, weekday &amp; NY hour at 7, 14, 21, 28 days earlier)</td></tr>
+        <tr>
+          <td><code>departures_mean_4w</code></td>
+          <td>Average departures at this station in the same weekday-hour over the past 4 weeks. Also serves as the four-week baseline and NN anchor.</td>
+          <td><code>≥ 0</code> or <code>NaN</code> (new station). NN: <code>log1p</code> standardized + missing &amp; zero flags.</td>
+        </tr>
+        <tr>
+          <td><code>departures_variance_4w</code></td>
+          <td>Variance of departures across those 4 past same-weekday hours (measures volatility).</td>
+          <td><code>≥ 0</code> or <code>NaN</code> (&lt;2 past obs). NN: <code>log1p</code> standardized + missing flag.</td>
+        </tr>
+        <tr>
+          <td><code>arrivals_mean_4w</code></td>
+          <td>Average arrivals at this station in the same weekday-hour over the past 4 weeks.</td>
+          <td><code>≥ 0</code> or <code>NaN</code>. NN: <code>log1p</code> standardized + missing &amp; zero flags.</td>
+        </tr>
+        <tr>
+          <td><code>arrivals_variance_4w</code></td>
+          <td>Variance of arrivals across those 4 past same-weekday hours.</td>
+          <td><code>≥ 0</code> or <code>NaN</code>. NN: <code>log1p</code> standardized + missing flag.</td>
+        </tr>
+
+        <tr class="group-row"><td colspan="3">D. Derived Inside the Neural Net (4 on-the-fly station interactions)</td></tr>
+        <tr>
+          <td>Total activity<br>Net flow imbalance<br>Departure &amp; arrival dispersion</td>
+          <td>
+            <code>log1p(dep_m + arr_m)</code> — how busy the station is overall.<br>
+            <code>log1p(dep_m) − log1p(arr_m)</code> — whether bikes tend to drain out or pile up.<br>
+            <code>log1p(dep_v / (dep_m + 1))</code> &amp; <code>log1p(arr_v / (arr_m + 1))</code> — how bursty demand is relative to its mean.
+          </td>
+          <td>Computed inside the GPU frontend and standardized using train-only stats from Spark.</td>
+        </tr>
+
+        <tr class="group-row"><td colspan="3">E. Targets (2 outputs predicted jointly)</td></tr>
+        <tr>
+          <td><code>departures</code><br><code>arrivals</code></td>
+          <td>Actual count of bikes leaving / arriving at that station during the target hour.</td>
+          <td>Non-negative integers (train means: <code>2.421</code> dep, <code>2.415</code> arr).</td>
+        </tr>
+
+        <tr class="group-row"><td colspan="3">F. Non-Input Keys &amp; Evaluation Slice Flags (4 columns — NEVER fed to models)</td></tr>
+        <tr>
+          <td><code>forecast_date_ny</code></td>
+          <td>New York calendar date (<code>YYYY-MM-DD</code>).</td>
+          <td>Used only to group validation errors by day for the 204-date bootstrap.</td>
+        </tr>
+        <tr>
+          <td><code>station_id</code></td>
+          <td>Citi Bike station identifier.</td>
+          <td>Used for joins and deterministic row shuffling (<code>xxhash64</code>).</td>
+        </tr>
+        <tr>
+          <td><code>was_empty</code><br><code>was_full</code></td>
+          <td>Whether the station hit 0 available bikes or 0 open docks during that hour (from Kaggle status snapshots).</td>
+          <td>Evaluation slices only — checks model accuracy during rebalancing stress hours.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('section.card');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.target;
+      sections.forEach((sec) => {
+        if (target === 'all' || sec.id === target) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

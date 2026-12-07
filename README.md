@@ -23,6 +23,7 @@ The whole project runs as a big-data project on **Apache Spark (PySpark)**, loca
 | `tests/` | Unit tests (`unittest`) |
 | `reports/spark_eda/` | Exploration evidence and figures; start with its [README](reports/spark_eda/README.md) |
 | `reports/modeling/` | Modeling and evaluation reports, by stage |
+| `visualizations/` | Standalone HTML pages, such as the pipeline overview; see its [README](visualizations/README.md) |
 | `.dskit/` | Study records: plan, decisions, experiments, evidence gates, artifacts, handoff |
 | `data/` | Raw, interim and processed data, models and the local Java runtime. Not in Git |
 
