@@ -25,6 +25,7 @@ The whole project runs as a big-data project on **Apache Spark (PySpark)**, loca
 | `reports/modeling/` | Modeling and evaluation reports, by stage |
 | `reports/spark_bench/` | Spark runtime benchmark reports (EXP-043, EXP-044) |
 | `visualizations/` | Standalone HTML pages, such as the pipeline overview; see its [README](visualizations/README.md) |
+| `docs/` | Discussion guides: [big-data side](docs/big-data-discussion.md), [ML side](docs/ml-discussion.md) |
 | `.dskit/` | Study records: plan, decisions, experiments, evidence gates, artifacts, handoff |
 | `data/` | Raw, interim and processed data, models and the local Java runtime. Not in Git |
 

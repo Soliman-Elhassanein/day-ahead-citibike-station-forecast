@@ -658,3 +658,8 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Spark runtime benchmarks complete (EXP-043 scalability, EXP-044 shuffle/partition behavior; history/044, reports/spark_bench/, ART-079/ART-080). Export write scales near-linearly with rows; aggregation absorbs row growth via partial aggregation; thread speedup plateaus at 8-16; shuffle-partition setting second-order with AQE coalescing; export shard count crosses the bypass-merge writer threshold at 256 (thought TH-20261210-bf20ce). Pipeline defaults confirmed; no runtime or model setting changed; test split still sealed; Track B shortlisted; Track A unstable.
+
+## 2026-12-10T09:31:14+00:00 — progress — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Added course-discussion guides: docs/big-data-discussion.md (big-data framing, data volumes, code map, design decisions, EXP-043/044 evidence and show order, expected questions) and docs/ml-discussion.md (problem framing, 17 inputs, model journey, champion numbers with CI, feature-importance story, sealed-test discipline, limitations, expected questions). Documentation only; no code, data or methodology state changed. README layout table links both.
