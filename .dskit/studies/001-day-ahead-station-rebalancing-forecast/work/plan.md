@@ -37,5 +37,7 @@ evidence.
 | W-026 | Proposed | W-025 | Modeling and Evaluation | Stabilize Track A training (spread across seeds and row orders) on the Spark GPU path, then write a new test pre-registration | EXP-034 (Track A ensemble 1.35217 vs prior 1.34738; best checkpoints at step 0.5–1.0); EXP-036 blocked |
 | W-027 | Done | W-025 | Modeling and Evaluation | Feature importance of the shortlisted Spark-trained models on validation | EXP-037; src/citibike_spark/feature_importance.py; reports/modeling/feature_importance/. |
 | W-028 | Done | W-027 | Modeling and Evaluation | Literature-guided feature-importance study: conditional permutation, drop-group retraining, ALE and interactions, SAGE, regime and stability analysis | EXP-038–EXP-042; history/043-08-evaluation.md; reports/modeling/feature_importance/ (figures, methods_survey.md). |
+| W-029 | Done | W-025 | Data Preparation | Benchmark Spark job scalability with input rows (k of 64 train shards, 0.7M–44.6M) and executor threads (4–24), with event-log stage evidence | EXP-043; reports/spark_bench/scaling.json (ART-079); src/citibike_spark/spark_bench.py; history/044-06-data-preparation.md. |
+| W-030 | Done | W-029 | Data Preparation | Benchmark shuffle and partition behavior: spark.sql.shuffle.partitions sweep, AQE on/off, export shard-count sweep | EXP-044; reports/spark_bench/shuffle_partitioning.json (ART-080); src/citibike_spark/spark_bench.py; history/044-06-data-preparation.md. |
 
 Allowed statuses: `Proposed`, `Ready`, `In progress`, `Blocked`, `Done`, `Abandoned`.

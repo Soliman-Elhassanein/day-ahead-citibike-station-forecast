@@ -643,3 +643,18 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Feature-importance study complete (EXP-037..042, history/043) and documentation audited (README, report indexes, records). Four-week history dominates by every method; hour is the only calendar input with clear unique value; other calendar inputs matter little on average but a lot on holidays. Test split still sealed; Track B shortlisted; Track A unstable.
+
+## 2026-12-10T08:23:36+00:00 — iteration — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Benchmark Spark scalability, parallelism and shuffle-partition behavior on v006 train samples; validates the big-data runtime and tunes pipeline settings (owner-requested, extends W-011)
+
+## 2026-12-10T09:23:03+00:00 — progress — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Spark runtime benchmarks complete (EXP-043, EXP-044; history/044). New spark_bench harness (src/citibike_spark/spark_bench.py) benchmarks pipeline-shaped jobs on k of the 64 hash-shuffled v006 train shards with event-log stage evidence; runtime.session gained a configs parameter. Results: export write scales near-linearly (slope 0.74; 16.7s at 44.6M rows, 4.56GB shuffle), aggregation absorbs rows via partial aggregation (slope 0.37), scans overhead-bound; threads plateau at 8-16 (efficiency 0.2-0.4); shuffle.partitions flat 12-96 with AQE coalescing 192->25; export shard n=128 slow, n=256 ~3x faster than default 64 (bypass-merge writer threshold). No spill anywhere; full-split row check passed. Reports ART-079/ART-080; thought TH-20261210-bf20ce parked the export-layout change. Ruff check+format pass; 8 new tests; full suite 51 tests OK. Machine-shared caveat noted in records; two full reruns agreed within ~5%.
+
+## 2026-12-10T09:23:11+00:00 — handoff — 06 — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Spark runtime benchmarks complete (EXP-043 scalability, EXP-044 shuffle/partition behavior; history/044, reports/spark_bench/, ART-079/ART-080). Export write scales near-linearly with rows; aggregation absorbs row growth via partial aggregation; thread speedup plateaus at 8-16; shuffle-partition setting second-order with AQE coalescing; export shard count crosses the bypass-merge writer threshold at 256 (thought TH-20261210-bf20ce). Pipeline defaults confirmed; no runtime or model setting changed; test split still sealed; Track B shortlisted; Track A unstable.

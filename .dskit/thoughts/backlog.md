@@ -20,3 +20,11 @@ evidence, tradeoffs, and decision are recorded in the appropriate IBM stage.
 - Thought: Reduced-input retraining: EXP-039 shows is_weekend, the four days_since_previous inputs and (for Track B) the variances can be dropped without measurable loss, and all 13 calendar inputs are worth only 0.017-0.025 MAE after retraining. Test a reduced set (two means, two variances, hour, month, five active-today flags) against the full model with several seeds under a pre-registered rule, before any test unseal.
 - Evidence needed: Not assessed
 - Decision: Not evaluated
+
+## TH-20261210-bf20ce — Proposed
+
+- Captured: 2026-12-10T09:20:11+00:00
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Thought: Export-shard shuffle writer: EXP-044 shows the v006 export repartition(64) uses the bypass-merge shuffle writer (n=128 even slower; n=256, above the bypassMergeThreshold of 200, is ~3x faster at 2.4s vs 4.2s for the dominant 1.14GB shuffle stage). Raising the export shard count above 200 or lowering spark.shuffle.sort.bypassMergeThreshold could cut export time, but changes the dataset layout (new v006+ version) and downstream shard consumers (GPU loader, SHARDS config). Assess only if the export step becomes a bottleneck again.
+- Evidence needed: Not assessed
+- Decision: Not evaluated

@@ -23,6 +23,7 @@ The whole project runs as a big-data project on **Apache Spark (PySpark)**, loca
 | `tests/` | Unit tests (`unittest`) |
 | `reports/spark_eda/` | Exploration evidence and figures; start with its [README](reports/spark_eda/README.md) |
 | `reports/modeling/` | Modeling and evaluation reports, by stage |
+| `reports/spark_bench/` | Spark runtime benchmark reports (EXP-043, EXP-044) |
 | `visualizations/` | Standalone HTML pages, such as the pipeline overview; see its [README](visualizations/README.md) |
 | `.dskit/` | Study records: plan, decisions, experiments, evidence gates, artifacts, handoff |
 | `data/` | Raw, interim and processed data, models and the local Java runtime. Not in Git |
@@ -150,7 +151,20 @@ PYTHONPATH=src .venv/bin/python -m citibike_spark.importance_figures            
 - `methods_survey.md` lists the methods from the literature that were considered and which were run.
 - The combined results are in [evaluation entry 043](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/043-08-evaluation.md).
 
-### 7. Earlier standalone experiments (prior evidence)
+### 7. Spark runtime benchmarks
+
+CPU-only Spark experiments that measure how the pipeline behaves as data and resources change (EXP-043, EXP-044). They read only the v006 train split — the first k of its 64 hash-shuffled shards, so every subset is a uniform row mix — and write reports to `reports/spark_bench/`.
+
+```bash
+PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_bench scaling      # EXP-043
+PYTHONPATH=src .venv/bin/python -m citibike_spark.spark_bench partitions   # EXP-044
+```
+
+- **Jobs** (mirroring the pipeline's shapes): `scan` reads the selected shards and sums the two target columns; `aggregate` is a station × hour groupBy with six aggregates; `shuffle_write` is the exact v006 export step (hash-ordered repartition, sort, Parquet write).
+- Each configuration runs one unmeasured warmup and three measured runs. Wall time comes from `perf_counter`; task counts, shuffle bytes, spill and per-task run times are parsed from the session event log (written uncompressed under the Spark cache directory, outside the repository). Reports are incremental: a rerun skips configurations already recorded.
+- Findings: the export write scales near-linearly with rows (16.7 s at the full 44.6M rows, 4.56 GB shuffle); aggregation absorbs row growth through partial aggregation; scans are overhead-bound at warm cache; 8–16 of the 24 threads capture most of the speedup. The shuffle-partition setting is second-order (flat from 12 to 96, AQE coalesces 192 to 25 tasks), while the export shard count matters: 128 shards are slower and 256 (above Spark's bypass-merge writer threshold of 200) are about three times faster than the default 64. No run spilled.
+
+### 8. Earlier standalone experiments (prior evidence)
 
 These runs used standalone PyTorch, XGBoost and scikit-learn outside Spark (EXP-010 to EXP-031). They are kept as evidence but are **not** Spark pipelines, and new full-scale work must use steps 5 and 6. The commands below are the ones that produced the committed reports, with one difference. The EXP-010 and EXP-016/017 reports also contain a standalone Poisson regression that was retired on 2026-12-04 (commit `03c6db9`, [history entry 039](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/039-08-evaluation.md)). The current `model_grid` and `full_grid` code fits XGBoost and the networks only. To reproduce those two reports exactly, check out the commit that wrote them (`16f619f` and `d0716db`).
 

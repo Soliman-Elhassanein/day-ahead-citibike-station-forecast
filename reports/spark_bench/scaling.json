@@ -1,0 +1,3251 @@
+{
+  "runs": {
+    "data:k=1": {
+      "config_id": "data:k=1",
+      "runs": {
+        "scan": [
+          {
+            "seconds": 0.139,
+            "rows": 698097,
+            "stages": [
+              {
+                "stage_id": 4,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 3,
+                "executor_run_ms_max": 3
+              },
+              {
+                "stage_id": 5,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 245,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 6,
+                "executor_run_ms_max": 20
+              },
+              {
+                "stage_id": 7,
+                "tasks": 1,
+                "shuffle_read_bytes": 245,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          },
+          {
+            "seconds": 0.142,
+            "rows": 698097,
+            "stages": [
+              {
+                "stage_id": 8,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 3,
+                "executor_run_ms_max": 3
+              },
+              {
+                "stage_id": 9,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 245,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 7,
+                "executor_run_ms_max": 19
+              },
+              {
+                "stage_id": 11,
+                "tasks": 1,
+                "shuffle_read_bytes": 245,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          },
+          {
+            "seconds": 0.123,
+            "rows": 698097,
+            "stages": [
+              {
+                "stage_id": 12,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 2,
+                "executor_run_ms_max": 2
+              },
+              {
+                "stage_id": 13,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 245,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 6,
+                "executor_run_ms_max": 11
+              },
+              {
+                "stage_id": 15,
+                "tasks": 1,
+                "shuffle_read_bytes": 245,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          }
+        ],
+        "aggregate": [
+          {
+            "seconds": 0.308,
+            "groups": 77434,
+            "stages": [
+              {
+                "stage_id": 23,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 2,
+                "executor_run_ms_max": 2
+              },
+              {
+                "stage_id": 24,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 2060446,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 5,
+                "executor_run_ms_max": 168
+              },
+              {
+                "stage_id": 26,
+                "tasks": 2,
+                "shuffle_read_bytes": 2060446,
+                "shuffle_write_bytes": 118,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 16,
+                "executor_run_ms_max": 18
+              },
+              {
+                "stage_id": 29,
+                "tasks": 1,
+                "shuffle_read_bytes": 118,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          },
+          {
+            "seconds": 0.265,
+            "groups": 77434,
+            "stages": [
+              {
+                "stage_id": 30,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 31,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 2060446,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 6,
+                "executor_run_ms_max": 146
+              },
+              {
+                "stage_id": 33,
+                "tasks": 2,
+                "shuffle_read_bytes": 2060446,
+                "shuffle_write_bytes": 118,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 12,
+                "executor_run_ms_max": 13
+              },
+              {
+                "stage_id": 36,
+                "tasks": 1,
+                "shuffle_read_bytes": 118,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          },
+          {
+            "seconds": 0.256,
+            "groups": 77434,
+            "stages": [
+              {
+                "stage_id": 37,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 38,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 2060446,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 4,
+                "executor_run_ms_max": 136
+              },
+              {
+                "stage_id": 40,
+                "tasks": 2,
+                "shuffle_read_bytes": 2060446,
+                "shuffle_write_bytes": 118,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 10,
+                "executor_run_ms_max": 12
+              },
+              {
+                "stage_id": 43,
+                "tasks": 1,
+                "shuffle_read_bytes": 118,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          }
+        ],
+        "shuffle_write": [
+          {
+            "seconds": 0.918,
+            "files": 64,
+            "bytes": 18960895,
+            "stages": [
+              {
+                "stage_id": 48,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 49,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 71321467,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 4,
+                "executor_run_ms_max": 495
+              },
+              {
+                "stage_id": 51,
+                "tasks": 64,
+                "shuffle_read_bytes": 71321467,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 66,
+                "executor_run_ms_max": 120
+              }
+            ]
+          },
+          {
+            "seconds": 0.864,
+            "files": 64,
+            "bytes": 18960895,
+            "stages": [
+              {
+                "stage_id": 52,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 53,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 71321467,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 4,
+                "executor_run_ms_max": 471
+              },
+              {
+                "stage_id": 55,
+                "tasks": 64,
+                "shuffle_read_bytes": 71321467,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 51,
+                "executor_run_ms_max": 94
+              }
+            ]
+          },
+          {
+            "seconds": 0.804,
+            "files": 64,
+            "bytes": 18960895,
+            "stages": [
+              {
+                "stage_id": 56,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 57,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 71321467,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 5,
+                "executor_run_ms_max": 471
+              },
+              {
+                "stage_id": 59,
+                "tasks": 64,
+                "shuffle_read_bytes": 71321467,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 41,
+                "executor_run_ms_max": 108
+              }
+            ]
+          }
+        ]
+      },
+      "arm": "data_scaling",
+      "input_shards": 1,
+      "threads": 24
+    },
+    "data:k=4": {
+      "config_id": "data:k=4",
+      "runs": {
+        "scan": [
+          {
+            "seconds": 0.095,
+            "rows": 2789184,
+            "stages": [
+              {
+                "stage_id": 64,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 65,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 980,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 12,
+                "executor_run_ms_max": 14
+              },
+              {
+                "stage_id": 67,
+                "tasks": 1,
+                "shuffle_read_bytes": 980,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          },
+          {
+            "seconds": 0.094,
+            "rows": 2789184,
+            "stages": [
+              {
+                "stage_id": 68,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 69,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 980,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 4,
+                "executor_run_ms_max": 8
+              },
+              {
+                "stage_id": 71,
+                "tasks": 1,
+                "shuffle_read_bytes": 980,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.097,
+            "rows": 2789184,
+            "stages": [
+              {
+                "stage_id": 72,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 73,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 980,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 4,
+                "executor_run_ms_max": 12
+              },
+              {
+                "stage_id": 75,
+                "tasks": 1,
+                "shuffle_read_bytes": 980,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          }
+        ],
+        "aggregate": [
+          {
+            "seconds": 0.338,
+            "groups": 98862,
+            "stages": [
+              {
+                "stage_id": 83,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 84,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 8240348,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 5,
+                "executor_run_ms_max": 220
+              },
+              {
+                "stage_id": 86,
+                "tasks": 8,
+                "shuffle_read_bytes": 8240348,
+                "shuffle_write_bytes": 472,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 9,
+                "executor_run_ms_max": 14
+              },
+              {
+                "stage_id": 89,
+                "tasks": 1,
+                "shuffle_read_bytes": 472,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.285,
+            "groups": 98862,
+            "stages": [
+              {
+                "stage_id": 90,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 91,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 8240348,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 5,
+                "executor_run_ms_max": 183
+              },
+              {
+                "stage_id": 93,
+                "tasks": 8,
+                "shuffle_read_bytes": 8240348,
+                "shuffle_write_bytes": 472,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 11,
+                "executor_run_ms_max": 12
+              },
+              {
+                "stage_id": 96,
+                "tasks": 1,
+                "shuffle_read_bytes": 472,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.312,
+            "groups": 98862,
+            "stages": [
+              {
+                "stage_id": 97,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 98,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 8240348,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 8,
+                "executor_run_ms_max": 198
+              },
+              {
+                "stage_id": 100,
+                "tasks": 8,
+                "shuffle_read_bytes": 8240348,
+                "shuffle_write_bytes": 472,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 8,
+                "executor_run_ms_max": 11
+              },
+              {
+                "stage_id": 103,
+                "tasks": 1,
+                "shuffle_read_bytes": 472,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          }
+        ],
+        "shuffle_write": [
+          {
+            "seconds": 1.213,
+            "files": 64,
+            "bytes": 60211798,
+            "stages": [
+              {
+                "stage_id": 108,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 2,
+                "executor_run_ms_max": 2
+              },
+              {
+                "stage_id": 109,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 284948435,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 4,
+                "executor_run_ms_max": 616
+              },
+              {
+                "stage_id": 111,
+                "tasks": 64,
+                "shuffle_read_bytes": 284948435,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 128,
+                "executor_run_ms_max": 300
+              }
+            ]
+          },
+          {
+            "seconds": 1.234,
+            "files": 64,
+            "bytes": 60211798,
+            "stages": [
+              {
+                "stage_id": 112,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 113,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 284948435,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 5,
+                "executor_run_ms_max": 622
+              },
+              {
+                "stage_id": 115,
+                "tasks": 64,
+                "shuffle_read_bytes": 284948435,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 122,
+                "executor_run_ms_max": 273
+              }
+            ]
+          },
+          {
+            "seconds": 1.263,
+            "files": 64,
+            "bytes": 60211798,
+            "stages": [
+              {
+                "stage_id": 116,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 117,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 284948435,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 5,
+                "executor_run_ms_max": 638
+              },
+              {
+                "stage_id": 119,
+                "tasks": 64,
+                "shuffle_read_bytes": 284948435,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 144,
+                "executor_run_ms_max": 318
+              }
+            ]
+          }
+        ]
+      },
+      "arm": "data_scaling",
+      "input_shards": 4,
+      "threads": 24
+    },
+    "data:k=16": {
+      "config_id": "data:k=16",
+      "runs": {
+        "scan": [
+          {
+            "seconds": 0.112,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 124,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 125,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1600,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 12,
+                "executor_run_ms_max": 18
+              },
+              {
+                "stage_id": 127,
+                "tasks": 1,
+                "shuffle_read_bytes": 1600,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          },
+          {
+            "seconds": 0.1,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 128,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 129,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1600,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 15,
+                "executor_run_ms_max": 16
+              },
+              {
+                "stage_id": 131,
+                "tasks": 1,
+                "shuffle_read_bytes": 1600,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          },
+          {
+            "seconds": 0.087,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 132,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 133,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1600,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 8,
+                "executor_run_ms_max": 14
+              },
+              {
+                "stage_id": 135,
+                "tasks": 1,
+                "shuffle_read_bytes": 1600,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          }
+        ],
+        "aggregate": [
+          {
+            "seconds": 0.815,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 143,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 144,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 32931147,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 388,
+                "executor_run_ms_max": 603
+              },
+              {
+                "stage_id": 146,
+                "tasks": 25,
+                "shuffle_read_bytes": 32931147,
+                "shuffle_write_bytes": 1475,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 60,
+                "executor_run_ms_max": 74
+              },
+              {
+                "stage_id": 149,
+                "tasks": 1,
+                "shuffle_read_bytes": 1475,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          },
+          {
+            "seconds": 0.75,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 150,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 2,
+                "executor_run_ms_max": 2
+              },
+              {
+                "stage_id": 151,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 32931147,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 483,
+                "executor_run_ms_max": 562
+              },
+              {
+                "stage_id": 153,
+                "tasks": 25,
+                "shuffle_read_bytes": 32931147,
+                "shuffle_write_bytes": 1475,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 30,
+                "executor_run_ms_max": 59
+              },
+              {
+                "stage_id": 156,
+                "tasks": 1,
+                "shuffle_read_bytes": 1475,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          },
+          {
+            "seconds": 0.698,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 157,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 158,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 32931147,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 352,
+                "executor_run_ms_max": 493
+              },
+              {
+                "stage_id": 160,
+                "tasks": 25,
+                "shuffle_read_bytes": 32931147,
+                "shuffle_write_bytes": 1475,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 44,
+                "executor_run_ms_max": 55
+              },
+              {
+                "stage_id": 163,
+                "tasks": 1,
+                "shuffle_read_bytes": 1475,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              }
+            ]
+          }
+        ],
+        "shuffle_write": [
+          {
+            "seconds": 5.484,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 168,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 169,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139558174,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 3581,
+                "executor_run_ms_max": 3768
+              },
+              {
+                "stage_id": 171,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139558174,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 470,
+                "executor_run_ms_max": 805
+              }
+            ]
+          },
+          {
+            "seconds": 5.003,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 172,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 173,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139558174,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 3520,
+                "executor_run_ms_max": 3657
+              },
+              {
+                "stage_id": 175,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139558174,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 370,
+                "executor_run_ms_max": 629
+              }
+            ]
+          },
+          {
+            "seconds": 4.744,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 176,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 177,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139558174,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 3352,
+                "executor_run_ms_max": 3525
+              },
+              {
+                "stage_id": 179,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139558174,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 356,
+                "executor_run_ms_max": 520
+              }
+            ]
+          }
+        ]
+      },
+      "arm": "data_scaling",
+      "input_shards": 16,
+      "threads": 24
+    },
+    "data:k=64": {
+      "config_id": "data:k=64",
+      "runs": {
+        "scan": [
+          {
+            "seconds": 0.159,
+            "rows": 44618527,
+            "stages": [
+              {
+                "stage_id": 185,
+                "tasks": 64,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 186,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 187,
+                "tasks": 32,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 2272,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 18,
+                "executor_run_ms_max": 27
+              },
+              {
+                "stage_id": 189,
+                "tasks": 1,
+                "shuffle_read_bytes": 2272,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.162,
+            "rows": 44618527,
+            "stages": [
+              {
+                "stage_id": 190,
+                "tasks": 64,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 191,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 2,
+                "executor_run_ms_max": 2
+              },
+              {
+                "stage_id": 192,
+                "tasks": 32,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 2272,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 16,
+                "executor_run_ms_max": 24
+              },
+              {
+                "stage_id": 194,
+                "tasks": 1,
+                "shuffle_read_bytes": 2272,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.143,
+            "rows": 44618527,
+            "stages": [
+              {
+                "stage_id": 195,
+                "tasks": 64,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 196,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 197,
+                "tasks": 32,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 2272,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 16,
+                "executor_run_ms_max": 24
+              },
+              {
+                "stage_id": 199,
+                "tasks": 1,
+                "shuffle_read_bytes": 2272,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          }
+        ],
+        "aggregate": [
+          {
+            "seconds": 1.089,
+            "groups": 103056,
+            "stages": [
+              {
+                "stage_id": 208,
+                "tasks": 64,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 209,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 210,
+                "tasks": 32,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 70379404,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 526,
+                "executor_run_ms_max": 755
+              },
+              {
+                "stage_id": 212,
+                "tasks": 26,
+                "shuffle_read_bytes": 70379404,
+                "shuffle_write_bytes": 1534,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 28,
+                "executor_run_ms_max": 43
+              },
+              {
+                "stage_id": 215,
+                "tasks": 1,
+                "shuffle_read_bytes": 1534,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 1.201,
+            "groups": 103056,
+            "stages": [
+              {
+                "stage_id": 216,
+                "tasks": 64,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 217,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 218,
+                "tasks": 32,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 70379404,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 782,
+                "executor_run_ms_max": 833
+              },
+              {
+                "stage_id": 220,
+                "tasks": 26,
+                "shuffle_read_bytes": 70379404,
+                "shuffle_write_bytes": 1534,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 21,
+                "executor_run_ms_max": 27
+              },
+              {
+                "stage_id": 223,
+                "tasks": 1,
+                "shuffle_read_bytes": 1534,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 1.093,
+            "groups": 103056,
+            "stages": [
+              {
+                "stage_id": 224,
+                "tasks": 64,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 225,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 226,
+                "tasks": 32,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 70379404,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 516,
+                "executor_run_ms_max": 738
+              },
+              {
+                "stage_id": 228,
+                "tasks": 26,
+                "shuffle_read_bytes": 70379404,
+                "shuffle_write_bytes": 1534,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 20,
+                "executor_run_ms_max": 28
+              },
+              {
+                "stage_id": 231,
+                "tasks": 1,
+                "shuffle_read_bytes": 1534,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          }
+        ],
+        "shuffle_write": [
+          {
+            "seconds": 16.576,
+            "files": 64,
+            "bytes": 900985687,
+            "stages": [
+              {
+                "stage_id": 237,
+                "tasks": 64,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 238,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 239,
+                "tasks": 32,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 4557627872,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 9778,
+                "executor_run_ms_max": 10305
+              },
+              {
+                "stage_id": 241,
+                "tasks": 64,
+                "shuffle_read_bytes": 4557627872,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1226,
+                "executor_run_ms_max": 1563
+              }
+            ]
+          },
+          {
+            "seconds": 16.697,
+            "files": 64,
+            "bytes": 900985687,
+            "stages": [
+              {
+                "stage_id": 242,
+                "tasks": 64,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 243,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 244,
+                "tasks": 32,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 4557627872,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 9908,
+                "executor_run_ms_max": 10018
+              },
+              {
+                "stage_id": 246,
+                "tasks": 64,
+                "shuffle_read_bytes": 4557627872,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1220,
+                "executor_run_ms_max": 1563
+              }
+            ]
+          },
+          {
+            "seconds": 17.547,
+            "files": 64,
+            "bytes": 900985687,
+            "stages": [
+              {
+                "stage_id": 247,
+                "tasks": 64,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 248,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 249,
+                "tasks": 32,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 4557627872,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 10892,
+                "executor_run_ms_max": 11021
+              },
+              {
+                "stage_id": 251,
+                "tasks": 64,
+                "shuffle_read_bytes": 4557627872,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1152,
+                "executor_run_ms_max": 1604
+              }
+            ]
+          }
+        ]
+      },
+      "arm": "data_scaling",
+      "input_shards": 64,
+      "threads": 24
+    },
+    "threads:t=4": {
+      "config_id": "threads:t=4",
+      "runs": {
+        "scan": [
+          {
+            "seconds": 0.141,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 4,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 5,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 284,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 75,
+                "executor_run_ms_max": 75
+              },
+              {
+                "stage_id": 7,
+                "tasks": 1,
+                "shuffle_read_bytes": 284,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.088,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 8,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 9,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 284,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 18,
+                "executor_run_ms_max": 20
+              },
+              {
+                "stage_id": 11,
+                "tasks": 1,
+                "shuffle_read_bytes": 284,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.082,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 12,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 13,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 284,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 18,
+                "executor_run_ms_max": 19
+              },
+              {
+                "stage_id": 15,
+                "tasks": 1,
+                "shuffle_read_bytes": 284,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          }
+        ],
+        "aggregate": [
+          {
+            "seconds": 0.551,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 23,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 24,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 9235618,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 442,
+                "executor_run_ms_max": 450
+              },
+              {
+                "stage_id": 26,
+                "tasks": 4,
+                "shuffle_read_bytes": 9235618,
+                "shuffle_write_bytes": 236,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 31,
+                "executor_run_ms_max": 32
+              },
+              {
+                "stage_id": 29,
+                "tasks": 1,
+                "shuffle_read_bytes": 236,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.58,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 30,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 31,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 9235618,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 485,
+                "executor_run_ms_max": 486
+              },
+              {
+                "stage_id": 33,
+                "tasks": 4,
+                "shuffle_read_bytes": 9235618,
+                "shuffle_write_bytes": 236,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 24,
+                "executor_run_ms_max": 25
+              },
+              {
+                "stage_id": 36,
+                "tasks": 1,
+                "shuffle_read_bytes": 236,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.625,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 37,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 38,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 9235618,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 488,
+                "executor_run_ms_max": 523
+              },
+              {
+                "stage_id": 40,
+                "tasks": 4,
+                "shuffle_read_bytes": 9235618,
+                "shuffle_write_bytes": 236,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 18,
+                "executor_run_ms_max": 19
+              },
+              {
+                "stage_id": 43,
+                "tasks": 1,
+                "shuffle_read_bytes": 236,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          }
+        ],
+        "shuffle_write": [
+          {
+            "seconds": 5.98,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 48,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 49,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139412830,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 2486,
+                "executor_run_ms_max": 2507
+              },
+              {
+                "stage_id": 51,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139412830,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 204,
+                "executor_run_ms_max": 218
+              }
+            ]
+          },
+          {
+            "seconds": 5.931,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 52,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 53,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139412830,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 2448,
+                "executor_run_ms_max": 2459
+              },
+              {
+                "stage_id": 55,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139412830,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 203,
+                "executor_run_ms_max": 220
+              }
+            ]
+          },
+          {
+            "seconds": 6.15,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 56,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 57,
+                "tasks": 4,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139412830,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 2634,
+                "executor_run_ms_max": 2665
+              },
+              {
+                "stage_id": 59,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139412830,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 204,
+                "executor_run_ms_max": 216
+              }
+            ]
+          }
+        ]
+      },
+      "arm": "thread_scaling",
+      "input_shards": 16,
+      "threads": 4
+    },
+    "threads:t=8": {
+      "config_id": "threads:t=8",
+      "runs": {
+        "scan": [
+          {
+            "seconds": 0.164,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 4,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 5,
+                "tasks": 8,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 568,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 106,
+                "executor_run_ms_max": 106
+              },
+              {
+                "stage_id": 7,
+                "tasks": 1,
+                "shuffle_read_bytes": 568,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.078,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 8,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 9,
+                "tasks": 8,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 568,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 10,
+                "executor_run_ms_max": 10
+              },
+              {
+                "stage_id": 11,
+                "tasks": 1,
+                "shuffle_read_bytes": 568,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.066,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 12,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 13,
+                "tasks": 8,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 568,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 9,
+                "executor_run_ms_max": 11
+              },
+              {
+                "stage_id": 15,
+                "tasks": 1,
+                "shuffle_read_bytes": 568,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          }
+        ],
+        "aggregate": [
+          {
+            "seconds": 0.415,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 23,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 24,
+                "tasks": 8,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 17594789,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 310,
+                "executor_run_ms_max": 311
+              },
+              {
+                "stage_id": 26,
+                "tasks": 8,
+                "shuffle_read_bytes": 17594789,
+                "shuffle_write_bytes": 472,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 34,
+                "executor_run_ms_max": 36
+              },
+              {
+                "stage_id": 29,
+                "tasks": 1,
+                "shuffle_read_bytes": 472,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.391,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 30,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 31,
+                "tasks": 8,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 17594789,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 284,
+                "executor_run_ms_max": 304
+              },
+              {
+                "stage_id": 33,
+                "tasks": 8,
+                "shuffle_read_bytes": 17594789,
+                "shuffle_write_bytes": 472,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 18,
+                "executor_run_ms_max": 19
+              },
+              {
+                "stage_id": 36,
+                "tasks": 1,
+                "shuffle_read_bytes": 472,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.405,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 37,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 38,
+                "tasks": 8,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 17594789,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 296,
+                "executor_run_ms_max": 314
+              },
+              {
+                "stage_id": 40,
+                "tasks": 8,
+                "shuffle_read_bytes": 17594789,
+                "shuffle_write_bytes": 472,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 14,
+                "executor_run_ms_max": 15
+              },
+              {
+                "stage_id": 43,
+                "tasks": 1,
+                "shuffle_read_bytes": 472,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          }
+        ],
+        "shuffle_write": [
+          {
+            "seconds": 4.432,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 48,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 49,
+                "tasks": 8,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139468003,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 2540,
+                "executor_run_ms_max": 2581
+              },
+              {
+                "stage_id": 51,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139468003,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 207,
+                "executor_run_ms_max": 237
+              }
+            ]
+          },
+          {
+            "seconds": 4.594,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 52,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 53,
+                "tasks": 8,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139468003,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 2669,
+                "executor_run_ms_max": 2745
+              },
+              {
+                "stage_id": 55,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139468003,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 208,
+                "executor_run_ms_max": 239
+              }
+            ]
+          },
+          {
+            "seconds": 4.497,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 56,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 57,
+                "tasks": 8,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139468003,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 2609,
+                "executor_run_ms_max": 2674
+              },
+              {
+                "stage_id": 59,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139468003,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 207,
+                "executor_run_ms_max": 228
+              }
+            ]
+          }
+        ]
+      },
+      "arm": "thread_scaling",
+      "input_shards": 16,
+      "threads": 8
+    },
+    "threads:t=16": {
+      "config_id": "threads:t=16",
+      "runs": {
+        "scan": [
+          {
+            "seconds": 0.086,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 4,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 5,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1136,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 15,
+                "executor_run_ms_max": 25
+              },
+              {
+                "stage_id": 7,
+                "tasks": 1,
+                "shuffle_read_bytes": 1136,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.063,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 8,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 9,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1136,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 6,
+                "executor_run_ms_max": 8
+              },
+              {
+                "stage_id": 11,
+                "tasks": 1,
+                "shuffle_read_bytes": 1136,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.061,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 12,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 13,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1136,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 6,
+                "executor_run_ms_max": 7
+              },
+              {
+                "stage_id": 15,
+                "tasks": 1,
+                "shuffle_read_bytes": 1136,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          }
+        ],
+        "aggregate": [
+          {
+            "seconds": 0.355,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 23,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 24,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 32931147,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 220,
+                "executor_run_ms_max": 260
+              },
+              {
+                "stage_id": 26,
+                "tasks": 17,
+                "shuffle_read_bytes": 32931147,
+                "shuffle_write_bytes": 1003,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 18,
+                "executor_run_ms_max": 21
+              },
+              {
+                "stage_id": 29,
+                "tasks": 1,
+                "shuffle_read_bytes": 1003,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.327,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 30,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 31,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 32931147,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 194,
+                "executor_run_ms_max": 232
+              },
+              {
+                "stage_id": 33,
+                "tasks": 17,
+                "shuffle_read_bytes": 32931147,
+                "shuffle_write_bytes": 1003,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 24,
+                "executor_run_ms_max": 27
+              },
+              {
+                "stage_id": 36,
+                "tasks": 1,
+                "shuffle_read_bytes": 1003,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.324,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 37,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 38,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 32931147,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 204,
+                "executor_run_ms_max": 236
+              },
+              {
+                "stage_id": 40,
+                "tasks": 17,
+                "shuffle_read_bytes": 32931147,
+                "shuffle_write_bytes": 1003,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 14,
+                "executor_run_ms_max": 16
+              },
+              {
+                "stage_id": 43,
+                "tasks": 1,
+                "shuffle_read_bytes": 1003,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          }
+        ],
+        "shuffle_write": [
+          {
+            "seconds": 5.619,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 48,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 49,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139558174,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 4284,
+                "executor_run_ms_max": 4378
+              },
+              {
+                "stage_id": 51,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139558174,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 231,
+                "executor_run_ms_max": 322
+              }
+            ]
+          },
+          {
+            "seconds": 4.906,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 52,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 53,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139558174,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 3585,
+                "executor_run_ms_max": 3680
+              },
+              {
+                "stage_id": 55,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139558174,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 232,
+                "executor_run_ms_max": 321
+              }
+            ]
+          },
+          {
+            "seconds": 4.284,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 56,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 57,
+                "tasks": 16,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139558174,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 2922,
+                "executor_run_ms_max": 3049
+              },
+              {
+                "stage_id": 59,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139558174,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 238,
+                "executor_run_ms_max": 314
+              }
+            ]
+          }
+        ]
+      },
+      "arm": "thread_scaling",
+      "input_shards": 16,
+      "threads": 16
+    },
+    "threads:t=24": {
+      "config_id": "threads:t=24",
+      "runs": {
+        "scan": [
+          {
+            "seconds": 0.087,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 4,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 5,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1600,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 23,
+                "executor_run_ms_max": 34
+              },
+              {
+                "stage_id": 7,
+                "tasks": 1,
+                "shuffle_read_bytes": 1600,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.064,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 8,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 9,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1600,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 6,
+                "executor_run_ms_max": 10
+              },
+              {
+                "stage_id": 11,
+                "tasks": 1,
+                "shuffle_read_bytes": 1600,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.061,
+            "rows": 11155170,
+            "stages": [
+              {
+                "stage_id": 12,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 13,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1600,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 6,
+                "executor_run_ms_max": 9
+              },
+              {
+                "stage_id": 15,
+                "tasks": 1,
+                "shuffle_read_bytes": 1600,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          }
+        ],
+        "aggregate": [
+          {
+            "seconds": 0.379,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 23,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 24,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 32931147,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 248,
+                "executor_run_ms_max": 284
+              },
+              {
+                "stage_id": 26,
+                "tasks": 25,
+                "shuffle_read_bytes": 32931147,
+                "shuffle_write_bytes": 1475,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 10,
+                "executor_run_ms_max": 12
+              },
+              {
+                "stage_id": 29,
+                "tasks": 1,
+                "shuffle_read_bytes": 1475,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.329,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 30,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 31,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 32931147,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 184,
+                "executor_run_ms_max": 237
+              },
+              {
+                "stage_id": 33,
+                "tasks": 25,
+                "shuffle_read_bytes": 32931147,
+                "shuffle_write_bytes": 1475,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 11,
+                "executor_run_ms_max": 13
+              },
+              {
+                "stage_id": 36,
+                "tasks": 1,
+                "shuffle_read_bytes": 1475,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          },
+          {
+            "seconds": 0.326,
+            "groups": 102990,
+            "stages": [
+              {
+                "stage_id": 37,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 38,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 32931147,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 188,
+                "executor_run_ms_max": 240
+              },
+              {
+                "stage_id": 40,
+                "tasks": 25,
+                "shuffle_read_bytes": 32931147,
+                "shuffle_write_bytes": 1475,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 9,
+                "executor_run_ms_max": 14
+              },
+              {
+                "stage_id": 43,
+                "tasks": 1,
+                "shuffle_read_bytes": 1475,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              }
+            ]
+          }
+        ],
+        "shuffle_write": [
+          {
+            "seconds": 4.164,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 48,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 1,
+                "executor_run_ms_max": 1
+              },
+              {
+                "stage_id": 49,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139558174,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 2898,
+                "executor_run_ms_max": 3098
+              },
+              {
+                "stage_id": 51,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139558174,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 314,
+                "executor_run_ms_max": 449
+              }
+            ]
+          },
+          {
+            "seconds": 4.725,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 52,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 53,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139558174,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 3482,
+                "executor_run_ms_max": 3657
+              },
+              {
+                "stage_id": 55,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139558174,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 305,
+                "executor_run_ms_max": 390
+              }
+            ]
+          },
+          {
+            "seconds": 4.935,
+            "files": 64,
+            "bytes": 226032722,
+            "stages": [
+              {
+                "stage_id": 56,
+                "tasks": 1,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 0,
+                "executor_run_ms_max": 0
+              },
+              {
+                "stage_id": 57,
+                "tasks": 24,
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 1139558174,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 3646,
+                "executor_run_ms_max": 3887
+              },
+              {
+                "stage_id": 59,
+                "tasks": 64,
+                "shuffle_read_bytes": 1139558174,
+                "shuffle_write_bytes": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0,
+                "executor_run_ms_p50": 308,
+                "executor_run_ms_max": 384
+              }
+            ]
+          }
+        ]
+      },
+      "arm": "thread_scaling",
+      "input_shards": 16,
+      "threads": 24
+    }
+  },
+  "experiment": "EXP-043",
+  "purpose": "Scalability of pipeline-shaped Spark jobs with input rows and executor threads",
+  "dataset": {
+    "path": "data/processed/training_data/v006/split=train",
+    "train_rows": 44618527,
+    "train_shards": 64,
+    "manifest_sha256": "d28b6d991a2d52fa9ff0732696ff3d03f65c8723975446b68634ce690659cb38"
+  },
+  "subset_rule": "first k of the 64 hash-shuffled v006 train shards; every subset is a uniform row mix",
+  "jobs": {
+    "scan": "read the selected shards, sum departures and arrivals (two-column scan)",
+    "aggregate": "groupBy station and hour, six aggregates, count groups",
+    "shuffle_write": "repartition to 64 hash-ordered shards, sort, write Parquet"
+  },
+  "repetitions": "one unmeasured warmup plus 3 measured runs per configuration",
+  "runtime": {
+    "python": "3.14.8",
+    "pyspark": "4.3.0",
+    "torch": "2.15.0",
+    "xgboost": "3.4.1",
+    "java_home": "/mnt/Shared/Work/College/10_Fall_2026/ml/data/tools/jdk-21.0.13.1+2-jre",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 615.78.08, 16303 MiB",
+    "spark_master": "local[24]",
+    "spark_driver_memory": "28g",
+    "spark_driver_gpu": "0"
+  },
+  "summary": {
+    "data_scaling": [
+      {
+        "config_id": "data:k=1",
+        "arm": "data_scaling",
+        "input_shards": 1,
+        "threads": 24,
+        "rows": 698097,
+        "median_seconds": {
+          "scan": 0.139,
+          "aggregate": 0.265,
+          "shuffle_write": 0.864
+        },
+        "rows_per_second": {
+          "scan": 5022280.6,
+          "aggregate": 2634328.3,
+          "shuffle_write": 807982.6
+        }
+      },
+      {
+        "config_id": "data:k=4",
+        "arm": "data_scaling",
+        "input_shards": 4,
+        "threads": 24,
+        "rows": 2789184,
+        "median_seconds": {
+          "scan": 0.095,
+          "aggregate": 0.312,
+          "shuffle_write": 1.234
+        },
+        "rows_per_second": {
+          "scan": 29359831.6,
+          "aggregate": 8939692.3,
+          "shuffle_write": 2260278.8
+        }
+      },
+      {
+        "config_id": "data:k=16",
+        "arm": "data_scaling",
+        "input_shards": 16,
+        "threads": 24,
+        "rows": 11155170,
+        "median_seconds": {
+          "scan": 0.1,
+          "aggregate": 0.75,
+          "shuffle_write": 5.003
+        },
+        "rows_per_second": {
+          "scan": 111551700.0,
+          "aggregate": 14873560.0,
+          "shuffle_write": 2229696.2
+        }
+      },
+      {
+        "config_id": "data:k=64",
+        "arm": "data_scaling",
+        "input_shards": 64,
+        "threads": 24,
+        "rows": 44618527,
+        "median_seconds": {
+          "scan": 0.159,
+          "aggregate": 1.093,
+          "shuffle_write": 16.697
+        },
+        "rows_per_second": {
+          "scan": 280619666.7,
+          "aggregate": 40822074.1,
+          "shuffle_write": 2672248.1
+        }
+      }
+    ],
+    "thread_scaling": [
+      {
+        "config_id": "threads:t=4",
+        "arm": "thread_scaling",
+        "input_shards": 16,
+        "threads": 4,
+        "median_seconds": {
+          "scan": 0.088,
+          "aggregate": 0.58,
+          "shuffle_write": 5.98
+        },
+        "speedup_vs_min_threads": {
+          "scan": 1.0,
+          "aggregate": 1.0,
+          "shuffle_write": 1.0
+        },
+        "parallel_efficiency": {
+          "scan": 1.0,
+          "aggregate": 1.0,
+          "shuffle_write": 1.0
+        }
+      },
+      {
+        "config_id": "threads:t=8",
+        "arm": "thread_scaling",
+        "input_shards": 16,
+        "threads": 8,
+        "median_seconds": {
+          "scan": 0.078,
+          "aggregate": 0.405,
+          "shuffle_write": 4.497
+        },
+        "speedup_vs_min_threads": {
+          "scan": 1.128,
+          "aggregate": 1.432,
+          "shuffle_write": 1.33
+        },
+        "parallel_efficiency": {
+          "scan": 0.564,
+          "aggregate": 0.716,
+          "shuffle_write": 0.665
+        }
+      },
+      {
+        "config_id": "threads:t=16",
+        "arm": "thread_scaling",
+        "input_shards": 16,
+        "threads": 16,
+        "median_seconds": {
+          "scan": 0.063,
+          "aggregate": 0.327,
+          "shuffle_write": 4.906
+        },
+        "speedup_vs_min_threads": {
+          "scan": 1.397,
+          "aggregate": 1.774,
+          "shuffle_write": 1.219
+        },
+        "parallel_efficiency": {
+          "scan": 0.349,
+          "aggregate": 0.444,
+          "shuffle_write": 0.305
+        }
+      },
+      {
+        "config_id": "threads:t=24",
+        "arm": "thread_scaling",
+        "input_shards": 16,
+        "threads": 24,
+        "median_seconds": {
+          "scan": 0.064,
+          "aggregate": 0.329,
+          "shuffle_write": 4.725
+        },
+        "speedup_vs_min_threads": {
+          "scan": 1.375,
+          "aggregate": 1.763,
+          "shuffle_write": 1.266
+        },
+        "parallel_efficiency": {
+          "scan": 0.229,
+          "aggregate": 0.294,
+          "shuffle_write": 0.211
+        }
+      }
+    ],
+    "seconds_vs_rows_slope": {
+      "scan": 0.033,
+      "aggregate": 0.37,
+      "shuffle_write": 0.742
+    }
+  }
+}

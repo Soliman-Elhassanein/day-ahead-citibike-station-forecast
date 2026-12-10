@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "data" / "interim" / "spark_eda"
 
 
-def session(threads=12, memory="28g", gpu=False, python_daemon=True):
+def session(threads=12, memory="28g", gpu=False, python_daemon=True, configs=None):
     """Start local Spark with explicit memory, time and shuffle settings.
 
     With ``gpu=True`` the driver advertises the local NVIDIA GPU so
@@ -22,6 +22,8 @@ def session(threads=12, memory="28g", gpu=False, python_daemon=True):
     ``python_daemon=False`` starts each Python worker as a fresh process
     instead of forking it from Spark's daemon, which avoids fork-after-thread
     deadlocks in long runs of GPU UDFs.
+    ``configs`` adds builder settings, such as ``spark.eventLog.*`` for the
+    benchmark harness.
     """
     os.environ["TZ"] = "UTC"
     time.tzset()
@@ -39,6 +41,8 @@ def session(threads=12, memory="28g", gpu=False, python_daemon=True):
     )
     scratch.mkdir(parents=True, exist_ok=True)
     builder = SparkSession.builder.master(f"local[{threads}]")
+    for key, value in (configs or {}).items():
+        builder = builder.config(key, value)
     if gpu:
         discovery = Path(__file__).with_name("gpu_discovery.sh")
         builder = (
