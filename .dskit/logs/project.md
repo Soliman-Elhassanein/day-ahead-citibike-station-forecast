@@ -668,3 +668,8 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Added notebooks/preview.ipynb: prints 10 rows of the raw trip archive (2026-09 monthly zip) and 10 rows of the v006 train split Parquet, side by side, to show the original-vs-training data contrast. Executed end-to-end (nbconvert), 10-row bounded reads only, no full scans; Ruff check and format both pass. Presentation aid only; no pipeline, dataset, or model change.
+
+## 2026-12-13T17:57:43+00:00 — progress — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Extended notebooks/preview.ipynb with a station-hour microscope section: station W 20 St & 5 Ave, 2025-07-16 12:00-12:59 NY. Shows every raw ride touching the station (14 departures, 16 arrivals), the live availability readings (0 free docks seen -> was_full=True), and the exact v006 training row, with an assertion that raw ride counts equal the training-row targets. Requested date 2025-07-18 is in the sealed test split, so the nearest train-split date was used and the sealed split was not read. Notebook re-executed end-to-end; Ruff check and format pass.
