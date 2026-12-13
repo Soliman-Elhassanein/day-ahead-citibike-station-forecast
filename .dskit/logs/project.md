@@ -683,3 +683,8 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Added visualizations/trackb-architecture.html: a self-contained HTML explainer of the Track B champion architecture (two date-safe towers, residual anchor, DCN-v2 cross network, negative-binomial head, exact-median decoding), with the five design decisions and their EXP evidence, the mean-vs-median decode comparison, training recipe, and results tables. Presentation aid only; HTML validated balanced; no pipeline, dataset, or model change.
+
+## 2026-12-13T21:49:23+00:00 — progress — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Fixed visualizations/trackb-architecture.html: the numeric-cell class collided with the decision-card badge class, rendering black discs over the numbers in sections 4 and 5. Renamed the badge class; table values now visible. Cosmetic fix only.

@@ -76,7 +76,7 @@
     border: 1px solid var(--border, #e5e7eb); border-radius: 10px; padding: 12px 14px; background: var(--card, #ffffff);
   }
   .card h3 { display: flex; align-items: center; gap: 8px; }
-  .num {
+  .badge {
     flex: none; width: 22px; height: 22px; border-radius: 50%; background: #171717; color: #fff;
     display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700;
   }
@@ -177,27 +177,27 @@
   <h2>3 &middot; The five decisions that make it win</h2>
   <div class="cards">
     <div class="card">
-      <h3><span class="num">1</span>Residual anchor</h3>
+      <h3><span class="badge">1</span>Residual anchor</h3>
       <p>The network never learns the demand level from scratch — it starts from the station&rsquo;s own four-week seasonal mean and predicts only the correction. Heads are zero-initialized, so training can only improve on the baseline.</p>
       <div class="why">Evidence: EXP-024 clean control beat every earlier fancy variant.</div>
     </div>
     <div class="card">
-      <h3><span class="num">2</span>Date-safe calendar</h3>
+      <h3><span class="badge">2</span>Date-safe calendar</h3>
       <p>Calendar features are quarantined in a tiny, heavily-regularized 5-flag path. Earlier versions used a full calendar tower — it overfit and <em>hurt</em>. The quarantine removed the failure mode.</p>
       <div class="why">Evidence: EXP-021..023 — zeroing the calendar tower improved MAE to 1.34599.</div>
     </div>
     <div class="card">
-      <h3><span class="num">3</span>DCN-v2 interactions</h3>
+      <h3><span class="badge">3</span>DCN-v2 interactions</h3>
       <p>Three cross layers learn explicit pairwise feature interactions on top of the ResNet — the model can build &ldquo;hour &times; history mean&rdquo; directly instead of hoping a plain MLP finds it.</p>
       <div class="why">Evidence: EXP-040 confirms hour &times; history is the dominant interaction pair.</div>
     </div>
     <div class="card">
-      <h3><span class="num">4</span>Negative-binomial loss</h3>
+      <h3><span class="badge">4</span>Negative-binomial loss</h3>
       <p>Poisson assumes variance = mean. Station-hour counts are burstier than that, so a learned dispersion <code>r</code> matches the data&rsquo;s real noise and stabilizes training.</p>
       <div class="why">Evidence: EXP-025/026 — NB and ZINB likelihoods beat Poisson NLL.</div>
     </div>
     <div class="card">
-      <h3><span class="num">5</span>Exact-median decoding</h3>
+      <h3><span class="badge">5</span>Exact-median decoding</h3>
       <p>Train on likelihood, but forecast the <em>median</em> of the learned distribution — computed exactly on the integer grid. MAE is minimized by the median; with skewed integer counts the gap is large.</p>
       <div class="why">Evidence: same network, mean decode 1.3523 &rarr; median decode 1.2697.</div>
     </div>
