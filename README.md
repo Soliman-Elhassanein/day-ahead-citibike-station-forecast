@@ -233,3 +233,4 @@ Review each source's current terms and credit requirements before reuse.
 - **Also checked:** [Max Halford's monthly archive](https://github.com/MaxHalford/bike-sharing-history/blob/main/ARCHIVES.md) has later 2026 data. Only an October sample was checked; it is not used.
 
 Source coverage and provenance are recorded in [data requirements](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/015-03-data-requirements.md) and [data collection](.dskit/studies/001-day-ahead-station-rebalancing-forecast/history/018-04-data-collection.md). Observed station-hour coverage has gaps; downloaded files do not mean complete history.
+
