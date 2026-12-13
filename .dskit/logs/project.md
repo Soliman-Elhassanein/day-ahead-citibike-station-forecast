@@ -673,3 +673,8 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Extended notebooks/preview.ipynb with a station-hour microscope section: station W 20 St & 5 Ave, 2025-07-16 12:00-12:59 NY. Shows every raw ride touching the station (14 departures, 16 arrivals), the live availability readings (0 free docks seen -> was_full=True), and the exact v006 training row, with an assertion that raw ride counts equal the training-row targets. Requested date 2025-07-18 is in the sealed test split, so the nearest train-split date was used and the sealed split was not read. Notebook re-executed end-to-end; Ruff check and format pass.
+
+## 2026-12-13T19:17:29+00:00 — progress — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Added notebooks/ml_presentation.ipynb for the course ML presentation: dataset/preprocessing recap, feature-engineering visualizations (hour-of-day profile, four-week-mean vs actual hexbins), a live bounded-sample training demo on the GPU (four-week baseline, XGBoost Poisson xgboost.train, Track B DCN-ResNet NB via the project train_checkpoint, exact-median decode), the recorded full-scale validation results with 95% date-clustered intervals, the paired per-date gap bootstrap (-0.0861, CI [-0.1055, -0.0694]), MAE by hour, and Track B permutation importance from EXP-037. Demo evaluated on rows with four-week history (~99.3%); sealed test split untouched. Executed end-to-end; Ruff check and format pass.
