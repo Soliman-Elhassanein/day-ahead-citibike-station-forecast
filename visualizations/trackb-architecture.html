@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track B — How the Winning Model Works</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 22px 40px;
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+
+  header {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border, #e5e7eb); margin-bottom: 20px;
+  }
+  h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted-foreground, #525252); font-size: 13px; margin-top: 4px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pill {
+    font-size: 11.5px; font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    padding: 3px 9px; border-radius: 999px; background: var(--muted, #f3f4f6);
+    color: var(--muted-foreground, #525252); border: 1px solid var(--border, #e5e7eb);
+  }
+  .pill.green { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+
+  section { margin-bottom: 30px; }
+  h2 { font-size: 16px; margin: 0 0 10px; letter-spacing: -0.01em; }
+  h3 { font-size: 13.5px; margin: 0 0 6px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted-foreground, #525252); }
+  code {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 12px; background: var(--muted, #f3f4f6); padding: 1px 5px; border-radius: 5px;
+  }
+  .note {
+    border-left: 3px solid var(--border, #e5e7eb); padding: 8px 12px; background: var(--card, #fafafa);
+    border-radius: 0 8px 8px 0; color: var(--muted-foreground, #525252); font-size: 13px;
+  }
+  .note strong { color: var(--foreground, #171717); }
+
+  /* ---------- flow diagram ---------- */
+  .flow { border: 1px solid var(--border, #e5e7eb); border-radius: 12px; padding: 18px; background: var(--card, #ffffff); }
+  .lane { display: grid; grid-template-columns: 1fr 56px 1fr; gap: 0; }
+  .tower { border: 1.5px solid; border-radius: 10px; padding: 10px 12px; }
+  .tower.blue  { border-color: #93c5fd; background: #eff6ff; }
+  .tower.orange { border-color: #fdba74; background: #fff7ed; }
+  .tower.green { border-color: #86efac; background: #f0fdf4; }
+  .tower h4 { margin: 0 0 6px; font-size: 13px; }
+  .tower .tag {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 10.5px; color: #374151; display: inline-block; margin: 2px 3px 2px 0;
+    padding: 1px 7px; border-radius: 999px; background: #ffffff; border: 1px solid var(--border, #e5e7eb);
+  }
+  .steps { margin: 6px 0; padding-left: 16px; }
+  .steps li { margin-bottom: 3px; font-size: 12.5px; }
+  .arrow-row { text-align: center; font-size: 17px; color: var(--muted-foreground, #6b7280); padding-top: 46px; }
+  .merge { text-align: center; font-size: 18px; color: var(--muted-foreground, #6b7280); margin: 8px 0; }
+  .stage {
+    border: 1.5px solid var(--border, #e5e7eb); border-radius: 10px; padding: 10px 14px;
+    margin: 0 160px; text-align: center; font-size: 13px; background: #ffffff;
+  }
+  .stage strong { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12.5px; }
+  .stage.winner { border-color: #86efac; background: #f0fdf4; }
+
+  /* ---------- decision cards ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .card {
+    border: 1px solid var(--border, #e5e7eb); border-radius: 10px; padding: 12px 14px; background: var(--card, #ffffff);
+  }
+  .card h3 { display: flex; align-items: center; gap: 8px; }
+  .num {
+    flex: none; width: 22px; height: 22px; border-radius: 50%; background: #171717; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700;
+  }
+  .card p { font-size: 13px; margin-bottom: 0; }
+  .card .why {
+    margin-top: 8px; font-size: 12px; color: #065f46; background: #ecfdf5; border-radius: 6px; padding: 5px 8px;
+  }
+
+  /* ---------- tables ---------- */
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border, #e5e7eb); }
+  th { font-size: 12px; color: var(--muted-foreground, #525252); font-weight: 600; }
+  td.num, th.num { text-align: right; font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12.5px; }
+  tr.hl td { background: #f0fdf4; font-weight: 600; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  footer { border-top: 1px solid var(--border, #e5e7eb); margin-top: 26px; padding-top: 12px; color: var(--muted-foreground, #525252); font-size: 12px; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>Track B — How the Winning Model Works</h1>
+    <div class="subtitle">Day-ahead Citi Bike station forecasts &middot; the machine-learning side, explained</div>
+  </div>
+  <div class="pills">
+    <span class="pill">DCN-ResNet</span>
+    <span class="pill">negative binomial</span>
+    <span class="pill">~109K params</span>
+    <span class="pill">44.6M train rows</span>
+    <span class="pill green">val MAE 1.2697</span>
+  </div>
+</header>
+
+<section>
+  <h2>1 &middot; What it predicts</h2>
+  <p>
+    One row = one <strong>station-hour</strong>. For each of them the model outputs a full
+    <strong>probability distribution</strong> over integer trip counts — not just a single number.
+    From that distribution we read off the <strong>median</strong>: the forecast number of
+    <code>departures</code> and <code>arrivals</code> for that station, that hour, tomorrow.
+  </p>
+  <div class="note">
+    <strong>Why a distribution?</strong> The error metric is MAE (mean absolute error). The value that minimizes
+    expected absolute error is the <em>median</em>, not the mean. Predicting a distribution and decoding its
+    median is the single biggest reason this model wins — worth <strong>0.083 MAE</strong> by itself.
+  </div>
+</section>
+
+<section>
+  <h2>2 &middot; The architecture, end to end</h2>
+  <div class="flow">
+    <div class="lane">
+      <div class="tower blue">
+        <h4>Station tower &middot; the strong one</h4>
+        <span class="tag">4-week history</span><span class="tag">hour / weekday embeddings</span><span class="tag">sin&middot;cos cycles</span><span class="tag">month harmonics</span><span class="tag">missing &amp; zero flags</span>
+        <ol class="steps">
+          <li>history means &amp; variances &rarr; <code>log1p</code> + engineered interactions</li>
+          <li>stem: <code>Linear &rarr; LayerNorm &rarr; SiLU</code> (width 128)</li>
+          <li>3&times; pre-norm residual blocks (dropout 0.10, with skip connections)</li>
+          <li><strong>DCN-v2 cross network</strong>: 3 layers of explicit feature interactions <code>x&#8320; &#8728; Wx + x</code></li>
+        </ol>
+      </div>
+      <div class="arrow-row">&rarr;</div>
+      <div class="tower orange">
+        <h4>Calendar tower &middot; the weak, &ldquo;date-safe&rdquo; one</h4>
+        <span class="tag">is-holiday</span><span class="tag">is-small-break</span><span class="tag">is-medium-break</span><span class="tag">is-large-break</span><span class="tag">is-summer-break</span>
+        <ol class="steps">
+          <li>just <strong>5 binary flags</strong> — nothing else gets through</li>
+          <li>a single zero-initialized linear map</li>
+          <li>weight decay <strong>10&times; higher</strong> (1e-1 vs 1e-4) than the station tower</li>
+          <li>cannot memorize individual dates — that is the point</li>
+        </ol>
+      </div>
+    </div>
+    <div class="merge">&#8595;&nbsp;&nbsp;&nbsp;&#8595;</div>
+    <div class="stage">
+      <strong>log &mu; = log(anchor + 0.05) + residual</strong><br>
+      <span class="muted">the <strong>anchor</strong> is the station&rsquo;s own four-week same-slot mean — the network starts from the seasonal average and learns only a <em>correction</em>. All heads are zero-initialized, so at step 0 the model <em>is</em> the baseline.</span>
+    </div>
+    <div class="merge">&#8595;</div>
+    <div class="stage">
+      <strong>Negative-Binomial head(&mu;, r)</strong><br>
+      <span class="muted">a second head learns dispersion <code>r</code> per station-hour: bike-share counts are overdispersed — burstier than Poisson assumes.</span>
+    </div>
+    <div class="merge">&#8595;</div>
+    <div class="stage winner">
+      <strong>decode: exact median of NB(&mu;, r)</strong><br>
+      <span class="muted">smallest integer k with CDF &ge; 0.5, in float64 &middot; this is the forecast</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>3 &middot; The five decisions that make it win</h2>
+  <div class="cards">
+    <div class="card">
+      <h3><span class="num">1</span>Residual anchor</h3>
+      <p>The network never learns the demand level from scratch — it starts from the station&rsquo;s own four-week seasonal mean and predicts only the correction. Heads are zero-initialized, so training can only improve on the baseline.</p>
+      <div class="why">Evidence: EXP-024 clean control beat every earlier fancy variant.</div>
+    </div>
+    <div class="card">
+      <h3><span class="num">2</span>Date-safe calendar</h3>
+      <p>Calendar features are quarantined in a tiny, heavily-regularized 5-flag path. Earlier versions used a full calendar tower — it overfit and <em>hurt</em>. The quarantine removed the failure mode.</p>
+      <div class="why">Evidence: EXP-021..023 — zeroing the calendar tower improved MAE to 1.34599.</div>
+    </div>
+    <div class="card">
+      <h3><span class="num">3</span>DCN-v2 interactions</h3>
+      <p>Three cross layers learn explicit pairwise feature interactions on top of the ResNet — the model can build &ldquo;hour &times; history mean&rdquo; directly instead of hoping a plain MLP finds it.</p>
+      <div class="why">Evidence: EXP-040 confirms hour &times; history is the dominant interaction pair.</div>
+    </div>
+    <div class="card">
+      <h3><span class="num">4</span>Negative-binomial loss</h3>
+      <p>Poisson assumes variance = mean. Station-hour counts are burstier than that, so a learned dispersion <code>r</code> matches the data&rsquo;s real noise and stabilizes training.</p>
+      <div class="why">Evidence: EXP-025/026 — NB and ZINB likelihoods beat Poisson NLL.</div>
+    </div>
+    <div class="card">
+      <h3><span class="num">5</span>Exact-median decoding</h3>
+      <p>Train on likelihood, but forecast the <em>median</em> of the learned distribution — computed exactly on the integer grid. MAE is minimized by the median; with skewed integer counts the gap is large.</p>
+      <div class="why">Evidence: same network, mean decode 1.3523 &rarr; median decode 1.2697.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>4 &middot; The same network, decoded two ways</h2>
+  <div class="grid-2">
+    <table>
+      <tr><th>Decoding of NB(&mu;, r)</th><th class="num">Validation MAE</th></tr>
+      <tr><td>mean &nbsp;<span class="muted">(what you&rsquo;d report by default)</span></td><td class="num">1.3523</td></tr>
+      <tr class="hl"><td>exact median &nbsp;<span class="muted">(the champion)</span></td><td class="num">1.2697</td></tr>
+    </table>
+    <table>
+      <tr><th>Against the other candidates</th><th class="num">Validation MAE</th></tr>
+      <tr class="hl"><td>Track B — NB median</td><td class="num">1.2697</td></tr>
+      <tr><td>Track A — Poisson NN ensemble</td><td class="num">1.3522</td></tr>
+      <tr><td>XGBoost (Poisson)</td><td class="num">1.3542</td></tr>
+      <tr><td>Four-week same-slot average</td><td class="num">1.3589</td></tr>
+    </table>
+  </div>
+  <p class="muted" style="margin-top:8px">
+    95% date-clustered interval of the paired gap vs baseline: <strong>&minus;0.109 to &minus;0.071</strong> — excludes zero (2,000 whole-date bootstrap resamples, EXP-033/034). All scores are validation; the test split stays sealed.
+  </p>
+</section>
+
+<section>
+  <h2>5 &middot; How it is trained</h2>
+  <div class="grid-2">
+    <table>
+      <tr><th>Setting</th><th class="num">Value</th></tr>
+      <tr><td>Training rows (v006)</td><td class="num">44.6M</td></tr>
+      <tr><td>Epochs / batch size</td><td class="num">5 / 16,384</td></tr>
+      <tr><td>Optimizer</td><td class="num">AdamW, cosine LR 1e-3</td></tr>
+      <tr><td>Weight decay (station / calendar)</td><td class="num">1e-4 / 1e-1</td></tr>
+      <tr><td>Gradient clipping</td><td class="num">norm 5.0</td></tr>
+      <tr><td>Checkpoint</td><td class="num">best validation loss</td></tr>
+    </table>
+    <table>
+      <tr><th>Where it runs</th><th>Detail</th></tr>
+      <tr><td>GPU</td><td>NVIDIA RTX 5070 Ti, launched through Spark&rsquo;s <code>TorchDistributor</code></td></tr>
+      <tr><td>Time</td><td>~65 s for 4 networks (EXP-034)</td></tr>
+      <tr><td>Features</td><td>17 inputs &middot; station ID never an input &middot; flags evaluation-only</td></tr>
+      <tr><td>Inputs that matter</td><td>4-week history ~95% of signal (SAGE, EXP-041); hour of day second</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>6 &middot; Read it in plain words</h2>
+  <div class="note">
+    <strong>The one-sentence version:</strong> the model looks at what this station did at this hour on the same
+    weekday over the last four weeks, learns a small correction for the calendar situation (holiday? school break?),
+    wraps the answer in a probability distribution, and reports the median of that distribution as tomorrow&rsquo;s count.
+  </div>
+</section>
+
+<footer>
+  Code: <code>src/citibike_spark/nn_models.py</code> (DateSafeTwoTowerModel) &middot; Training: <code>spark_gpu.py</code> (EXP-034) &middot;
+  Full narrative: <code>docs/ml-discussion.md</code> &middot; Live demo: <code>notebooks/ml_presentation.ipynb</code> &middot;
+  Pipeline picture: <code>visualizations/pipeline-overview.html</code>
+</footer>
+
+</div>
+</body>
+</html>

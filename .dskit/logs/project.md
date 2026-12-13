@@ -678,3 +678,8 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Added notebooks/ml_presentation.ipynb for the course ML presentation: dataset/preprocessing recap, feature-engineering visualizations (hour-of-day profile, four-week-mean vs actual hexbins), a live bounded-sample training demo on the GPU (four-week baseline, XGBoost Poisson xgboost.train, Track B DCN-ResNet NB via the project train_checkpoint, exact-median decode), the recorded full-scale validation results with 95% date-clustered intervals, the paired per-date gap bootstrap (-0.0861, CI [-0.1055, -0.0694]), MAE by hour, and Track B permutation importance from EXP-037. Demo evaluated on rows with four-week history (~99.3%); sealed test split untouched. Executed end-to-end; Ruff check and format pass.
+
+## 2026-12-13T21:16:00+00:00 — progress — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Added visualizations/trackb-architecture.html: a self-contained HTML explainer of the Track B champion architecture (two date-safe towers, residual anchor, DCN-v2 cross network, negative-binomial head, exact-median decoding), with the five design decisions and their EXP evidence, the mean-vs-median decode comparison, training recipe, and results tables. Presentation aid only; HTML validated balanced; no pipeline, dataset, or model change.
