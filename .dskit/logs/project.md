@@ -663,3 +663,8 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Added course-discussion guides: docs/big-data-discussion.md (big-data framing, data volumes, code map, design decisions, EXP-043/044 evidence and show order, expected questions) and docs/ml-discussion.md (problem framing, 17 inputs, model journey, champion numbers with CI, feature-importance story, sealed-test discipline, limitations, expected questions). Documentation only; no code, data or methodology state changed. README layout table links both.
+
+## 2026-12-13T17:51:11+00:00 — progress — Data Preparation
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Added notebooks/preview.ipynb: prints 10 rows of the raw trip archive (2026-09 monthly zip) and 10 rows of the v006 train split Parquet, side by side, to show the original-vs-training data contrast. Executed end-to-end (nbconvert), 10-row bounded reads only, no full scans; Ruff check and format both pass. Presentation aid only; no pipeline, dataset, or model change.
