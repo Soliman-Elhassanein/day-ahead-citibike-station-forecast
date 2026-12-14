@@ -688,3 +688,8 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Fixed visualizations/trackb-architecture.html: the numeric-cell class collided with the decision-card badge class, rendering black discs over the numbers in sections 4 and 5. Renamed the badge class; table values now visible. Cosmetic fix only.
+
+## 2026-12-14T09:16:49+00:00 — progress — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Exported notebooks/ml_presentation.ipynb to notebooks/ml_presentation.pdf (12 A4 pages) via nbconvert HTML + WeasyPrint, all 7 figures embedded. Presentation artifact; no pipeline, dataset, or model change.
