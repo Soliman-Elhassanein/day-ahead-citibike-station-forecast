@@ -708,3 +708,8 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Renamed the champion in the presentation materials at the owner's request: 'Track B' is now 'the champion' / 'NB network' in notebooks/ml_presentation.ipynb (labels, figure titles, variable names; the recorded candidate key is looked up dynamically instead of appearing as a literal), its PDF export, the slide deck (HTML + PDF, with all four re-titled figures re-embedded), and the architecture page, renamed trackb-architecture.html -> model-architecture.html with its title updated. Also repaired damage from the previous Track A edit: a matching bug had overwritten the notebook's intro cell with a duplicate of the honest-limits cell; the intro was restored from commit 6f875b1 and the notebook re-executed cleanly (demo numbers unchanged: 1.3484/1.3496/1.3509/1.2703). Verified zero Track B mentions across all five presentation files.
+
+## 2026-12-14T12:59:58+00:00 — progress — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Simplified the slide deck to 15 slides with bigger type and shorter text, and added a new slide using the station-hour microscope figure from notebooks/preview.ipynb (W 20 St & 5 Ave: 14 departures, 16 arrivals, was_full) showing how one hour of trips becomes one training row. Model journey condensed to a four-row results table; per-hour slide dropped in favor of the paired-gap slide; champion and NB network naming kept, no Track A/Track B anywhere. Deck re-printed to presentation.pdf (15 pages, one slide per page, no overflow, verified via WeasyPrint render).
