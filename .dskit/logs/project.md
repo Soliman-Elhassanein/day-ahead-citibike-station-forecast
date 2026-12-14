@@ -718,3 +718,8 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Expanded the winning-model section of the deck from one slide to three (now 17 slides total): 1 shape (station vs calendar streams, zero-initialized heads, ~109K params), 2 making a forecast (anchor, correction, negative-binomial distribution, median read-off), 3 why the median wins (MAE is minimized by the median; same network 1.3523 mean vs 1.2697 median; the decoding choice accounts for 0.083 of the 0.089 total improvement). presentation.pdf re-exported; 17 pages, one slide per page, verified; no banned names.
+
+## 2026-12-14T13:16:14+00:00 — progress — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Added two XGBoost slides to the deck after the 'What we tried' table (deck now 19 slides): the setup (gradient-boosted trees, Poisson objective, GPU histogram trees via Spark, same 17 inputs, role as the classical bar) and the results (1.3542 full scale and 1.3496 live demo vs the baseline 1.3589/1.3484, gap inside retraining noise ~0.006, verdict: strong but not clearly better than the baseline). Second slide trimmed after the first render overflowed; verified 19 pages, one slide per page, no banned names. presentation.pdf re-exported.
