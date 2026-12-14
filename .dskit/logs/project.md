@@ -698,3 +698,8 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Added visualizations/presentation.html: a 16-slide self-contained HTML deck for the course ML presentation (keyboard/click navigation, embedded real figures from the executed notebook, print CSS exports one slide per page). Also exported visualizations/presentation.pdf (16 landscape pages). Slides: problem, data, preprocessing, feature signal (2 figures), model journey, live demo, full-scale results, paired-gap evidence, MAE by hour, Track B architecture and median decoding, permutation importance, honest limits, big-data angle, one-sentence closer. Verified via WeasyPrint print render: 16 pages, no overflow; HTML balanced.
+
+## 2026-12-14T12:39:04+00:00 — progress — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Removed Track A mentions from the presentation-facing materials at the owner's request: notebooks/ml_presentation.ipynb (full-scale results now show baseline, XGBoost, Track B; honest-limits bullet dropped; sealed-test wording kept without naming Track A; notebook re-executed, its PDF re-exported), visualizations/trackb-architecture.html (comparison table row removed), visualizations/presentation.html and .pdf (results table row, journey rows reworded, honest-limits card removed, full-scale figure re-embedded from the re-run notebook; deck re-printed, still 16 pages, zero Track A mentions verified). The .dskit experiment records and registry still name Track A because they are the permanent study record of EXP-034/036; docs/ml-discussion.md untouched.
