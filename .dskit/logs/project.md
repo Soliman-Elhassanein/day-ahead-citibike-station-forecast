@@ -693,3 +693,8 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Exported notebooks/ml_presentation.ipynb to notebooks/ml_presentation.pdf (12 A4 pages) via nbconvert HTML + WeasyPrint, all 7 figures embedded. Presentation artifact; no pipeline, dataset, or model change.
+
+## 2026-12-14T12:16:10+00:00 — progress — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Added visualizations/presentation.html: a 16-slide self-contained HTML deck for the course ML presentation (keyboard/click navigation, embedded real figures from the executed notebook, print CSS exports one slide per page). Also exported visualizations/presentation.pdf (16 landscape pages). Slides: problem, data, preprocessing, feature signal (2 figures), model journey, live demo, full-scale results, paired-gap evidence, MAE by hour, Track B architecture and median decoding, permutation importance, honest limits, big-data angle, one-sentence closer. Verified via WeasyPrint print render: 16 pages, no overflow; HTML balanced.
