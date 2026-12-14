@@ -132,13 +132,40 @@
   <p class="gray" style="text-align:center;">Compared with the baseline on each of the 204 dates: the champion wins on average by 0.086, and the 95% interval [&minus;0.106, &minus;0.069] stays below zero.</p>
 </div>
 <div class="slide">
-  <h2>The winning model</h2>
-  <div class="arch"><b>station tower</b>  history &rarr; interactions &rarr; DCN-ResNet
-        +  <i>calendar path</i>  (5 on/off flags only, can't memorize dates)
-  &rarr;  correction on top of the station's own four-week mean
-  &rarr;  <b>negative-binomial distribution</b>(&mu;, r)
-  &rarr;  forecast = the <b>median</b> of that distribution</div>
-  <div class="green">Key insight: for mean <i>absolute</i> error, the best point forecast is the <b>median</b> — same network, 1.3523 as the mean vs <b>1.2697</b> as the median.</div>
+  <h2>The winning model &middot; 1: shape</h2>
+  <div class="arch"><b>station stream</b>   four-week means &amp; variances &rarr; DCN-ResNet interactions (width 128)
+        +   <i>calendar stream</i>   just 5 on/off flags: holiday, small / medium / large / summer break</div>
+  <div class="cols" style="margin-top:22px;">
+    <div class="card"><h3>Strong + weak streams</h3><p>The station stream does the heavy lifting. The calendar stream is tiny and heavily limited, so the network <b>cannot memorize dates</b> — a failure we saw and removed in earlier runs.</p></div>
+    <div class="card"><h3>Starts as the baseline</h3><p>All output weights begin at zero: before training, the model <b>is</b> the four-week average. Training can only improve on it. Just ~109K parameters, trained in about a minute on the GPU.</p></div>
+  </div>
+</div>
+<div class="slide">
+  <h2>The winning model &middot; 2: making a forecast</h2>
+  <div class="steps">
+    <div class="step"><div><b>Start from the anchor.</b> The starting point is the station's own four-week mean for this weekday and hour.</div></div>
+    <div class="step"><div><b>Learn a correction.</b> The network adds a small correction from the station's recent history and the calendar flags.</div></div>
+    <div class="step"><div><b>Predict a distribution.</b> The output is a <b>negative-binomial distribution</b>: an expected count &mu; plus a spread r, learned per station-hour — counts are bursty, noisier than Poisson.</div></div>
+    <div class="step"><div><b>Read off the median.</b> The forecast is the exact median of that distribution, not its mean.</div></div>
+  </div>
+</div>
+<div class="slide">
+  <h2>The winning model &middot; 3: why the median wins</h2>
+  <div class="cols">
+    <div>
+      <p>Our error metric is <b>mean absolute error</b>. The value that minimizes it is the <b>median</b>, not the mean — and station-hour counts are skewed integers (many zeros, occasional bursts), so the two differ a lot.</p>
+      <p>The distribution head matters too: learning a per-station spread <i>r</i> matches how noisy each station really is.</p>
+    </div>
+    <div class="card">
+      <h3>Same network, two forecasts</h3>
+      <table>
+        <tr><th>Forecast</th><td class="num">MAE</td></tr>
+        <tr><td>the mean of the distribution</td><td class="num">1.3523</td></tr>
+        <tr class="hl"><td>the median of the distribution</td><td class="num">1.2697</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="green">One decoding choice &mdash; read the median instead of the mean &mdash; is worth <b>0.083</b> of the model's total 0.089 improvement. It is the single biggest win in the whole study.</div>
 </div>
 <div class="slide figslide">
   <h2>Why it works</h2>

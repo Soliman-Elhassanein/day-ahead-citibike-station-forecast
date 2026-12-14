@@ -713,3 +713,8 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Simplified the slide deck to 15 slides with bigger type and shorter text, and added a new slide using the station-hour microscope figure from notebooks/preview.ipynb (W 20 St & 5 Ave: 14 departures, 16 arrivals, was_full) showing how one hour of trips becomes one training row. Model journey condensed to a four-row results table; per-hour slide dropped in favor of the paired-gap slide; champion and NB network naming kept, no Track A/Track B anywhere. Deck re-printed to presentation.pdf (15 pages, one slide per page, no overflow, verified via WeasyPrint render).
+
+## 2026-12-14T13:06:23+00:00 — progress — Modeling
+
+- Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
+- Note: Expanded the winning-model section of the deck from one slide to three (now 17 slides total): 1 shape (station vs calendar streams, zero-initialized heads, ~109K params), 2 making a forecast (anchor, correction, negative-binomial distribution, median read-off), 3 why the median wins (MAE is minimized by the median; same network 1.3523 mean vs 1.2697 median; the decoding choice accounts for 0.083 of the 0.089 total improvement). presentation.pdf re-exported; 17 pages, one slide per page, verified; no banned names.
