@@ -148,8 +148,27 @@
   </ul>
 </div>
 
+
 <div class="slide">
-  <div class="kicker">7 &middot; Guardrail</div>
+  <div class="kicker">7 &middot; The numbers</div>
+  <h2>All results, medians over 3 repetitions</h2>
+  <table style="font-size:18px;">
+    <tr><th>Model</th><th>Layout</th><th>Prep s</th><th>Train s</th><th>Eval s</th><th>Combined s</th><th>Accuracy</th><th>Bal. acc</th><th>Recall 1</th></tr>
+    <tr><td rowspan="5">Logistic reg.</td><td>baseline (7)</td><td class="num">0.19</td><td class="num">1.56</td><td class="num">0.53</td><td class="num">2.28</td><td class="num">0.942</td><td class="num">0.752</td><td class="num">0.517</td></tr>
+    <tr><td>1</td><td class="num">2.78</td><td class="num">5.61</td><td class="num">0.68</td><td class="num">9.08</td><td class="num">0.942</td><td class="num">0.752</td><td class="num">0.517</td></tr>
+    <tr><td>8</td><td class="num">1.05</td><td class="num">2.02</td><td class="num">0.11</td><td class="num">3.15</td><td class="num">0.942</td><td class="num">0.752</td><td class="num">0.517</td></tr>
+    <tr><td>16</td><td class="num">1.10</td><td class="num">1.93</td><td class="num">0.14</td><td class="num">3.17</td><td class="num">0.942</td><td class="num">0.752</td><td class="num">0.517</td></tr>
+    <tr><td>17</td><td class="num">1.18</td><td class="num">1.93</td><td class="num">0.20</td><td class="num">3.31</td><td class="num">0.942</td><td class="num">0.752</td><td class="num">0.517</td></tr>
+    <tr><td rowspan="5">Decision tree</td><td>baseline (7)</td><td class="num">0.52</td><td class="num">0.63</td><td class="num">0.59</td><td class="num">1.71</td><td class="num">0.945</td><td class="num">0.806</td><td class="num">0.634</td></tr>
+    <tr class="hl"><td>1</td><td class="num">2.35</td><td class="num">4.24</td><td class="num">0.93</td><td class="num">7.53</td><td class="num">0.946</td><td class="num">0.794</td><td class="num">0.606</td></tr>
+    <tr><td>8</td><td class="num">1.38</td><td class="num">1.21</td><td class="num">0.24</td><td class="num">2.91</td><td class="num">0.946</td><td class="num">0.807</td><td class="num">0.637</td></tr>
+    <tr><td>16</td><td class="num">1.41</td><td class="num">1.13</td><td class="num">0.34</td><td class="num">2.87</td><td class="num">0.945</td><td class="num">0.796</td><td class="num">0.613</td></tr>
+    <tr><td>17</td><td class="num">1.41</td><td class="num">1.11</td><td class="num">0.37</td><td class="num">2.89</td><td class="num">0.945</td><td class="num">0.803</td><td class="num">0.627</td></tr>
+  </table>
+</div>
+
+<div class="slide">
+  <div class="kicker">8 &middot; Guardrail</div>
   <h2>Did prediction quality move?</h2>
   <img class="fig" style="max-height:320px;" src="../reports/mllib_partition/figures/predictive_performance.png" alt="Predictive performance vs partitions">
   <ul>
@@ -158,8 +177,40 @@
   </ul>
 </div>
 
+
 <div class="slide">
-  <div class="kicker">8 &middot; Takeaways</div>
+  <div class="kicker">9 &middot; Answers</div>
+  <h2>The four questions, answered with numbers</h2>
+  <div class="cols" style="grid-template-rows:auto auto; gap:22px;">
+    <div class="card">
+      <h3>Q1 &middot; Effect on each timing phase?</h3>
+      <p style="font-size:20px;">Prep: 0.19&ndash;0.52 s (baseline) &rarr; 1.05&ndash;1.41 s (P&ge;8) &rarr; 2.35&ndash;2.78 s (P=1)<br>
+      Train: 5.61 / 4.24 s at P=1 vs 1.93 / 1.11 s at P=17<br>
+      Eval: flat (LR 0.11&ndash;0.68 s, tree 0.24&ndash;0.93 s)</p>
+    </div>
+    <div class="card">
+      <h3>Q2 &middot; Fastest, and consistent?</h3>
+      <p style="font-size:20px;">Baseline combined: 2.28 s (LR) / 1.71 s (tree)<br>
+      Among explicit: 8 &rarr; 3.15 / 2.91 s; 16 &rarr; 3.17 / 2.87 s; 17 &rarr; 3.31 / 2.89 s<br>
+      Deltas &le; 0.11 s &mdash; <b>not consistent</b>, within spread</p>
+    </div>
+    <div class="card">
+      <h3>Q3 &middot; Predictive performance stable?</h3>
+      <p style="font-size:20px;">LR: identical everywhere &mdash; acc 0.942, bal. acc 0.752, recall&#8321; 0.517<br>
+      Tree: acc 0.945&ndash;0.946, bal. acc 0.794&ndash;0.807, recall&#8321; 0.606&ndash;0.637<br>
+      Yes &mdash; stable; small tree shift explained by per-partition binning</p>
+    </div>
+    <div class="card">
+      <h3>Q4 &middot; Spark evidence?</h3>
+      <p style="font-size:20px;">P=1: 25 tasks vs 232 at baseline &mdash; 7 of 8 cores idle<br>
+      P=8&rarr;17: tasks 255 &rarr; 485, time unchanged<br>
+      Every explicit layout: ~206.5 MB prep shuffle; zero spill</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="kicker">10 &middot; Takeaways</div>
   <h2>Conclusion</h2>
   <ul>
     <li>Input partitions change <b>how work is divided, not how much work exists</b>: below C you waste cores, above C you add task and shuffle overhead.</li>

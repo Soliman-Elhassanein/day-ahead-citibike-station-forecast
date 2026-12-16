@@ -813,3 +813,13 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/002-spark-mllib-partition-experiment`
 - Note: Study 002 complete through stage 10: assignment deliverables ready - executed notebook (ART-012) and 11-slide deck (ART-013/014). All evidence gates passed (CHK-001..008). Results: 1-partition training 2.7-3.6x slower, no speedup among 8/16/17, baseline fastest via free prep, predictive metrics stable.
+
+## 2026-12-16T11:35:56+00:00 — progress
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Updated the study 002 deck at the owner's request to show the numbers explicitly for presenting: new slide 'All results' (full medians table for both models across all five layouts: prep/train/eval/combined seconds plus accuracy, balanced accuracy and recall-1) and new slide 'The four questions, answered with numbers' (one card per assignment question with its concrete numbers). Deck now 13 slides; PDF re-printed, 13 pages, one slide per page, verified.
+
+## 2026-12-16T11:35:56+00:00 — handoff — 10 — Feedback
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Study 002 complete; deck updated per owner request to display all numbers for presenting: full results table slide and per-question numbers slide added (13 slides, ART-015/016).

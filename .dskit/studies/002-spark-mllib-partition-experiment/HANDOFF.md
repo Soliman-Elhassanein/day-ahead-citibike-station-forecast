@@ -1,15 +1,15 @@
 # Handoff — 002-spark-mllib-partition-experiment
 
-- Updated: 2026-12-16T11:22:17+00:00
-- Git base commit: cf75f20009dd7a6d5a761b99840a7c04c4c8ac26
+- Updated: 2026-12-16T11:35:56+00:00
+- Git base commit: cefd138a3ea05452435d7a3b91fdf5c7af6b3d01
 - Git branch: main
 - Working tree at handoff: dirty
 - Current IBM stage: 10 — Feedback
-- Next IBM stage: Feedback
+- Next IBM stage: Feedback complete
 
 ## Current state
 
-Study 002 complete through stage 10: assignment deliverables ready - executed notebook (ART-012) and 11-slide deck (ART-013/014). All evidence gates passed (CHK-001..008). Results: 1-partition training 2.7-3.6x slower, no speedup among 8/16/17, baseline fastest via free prep, predictive metrics stable.
+Study 002 complete; deck updated per owner request to display all numbers for presenting: full results table slide and per-question numbers slide added (13 slides, ART-015/016).
 
 ## Decisions and evidence
 
@@ -30,4 +30,4 @@ EXP-002
 
 ## Exact next action
 
-Owner: confirm the submission channel and presentation slot with the instructor; update the notebook's Contributions section if presenting as a pair; submit the notebook by 24 Dec. Record instructor feedback in history/010 when received.
+Owner: confirm submission channel and presentation slot; submit the notebook by 24 Dec; present with the updated deck. Record instructor feedback in history/011 when received.
