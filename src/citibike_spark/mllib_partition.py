@@ -67,6 +67,16 @@ FEATURES = (
     "arrivals_variance_4w",
 )
 
+# Columns that carry the v006 NaN missing marker (data-understanding stage 5);
+# they are the only ones needing imputation for the mllib models.
+NAN_FEATURES = (
+    "days_until_next_summer_break",
+    "departures_mean_4w",
+    "departures_variance_4w",
+    "arrivals_mean_4w",
+    "arrivals_variance_4w",
+)
+
 
 def _read_pool():
     """The pooled v006 train and validation splits (test is never read)."""
@@ -129,19 +139,113 @@ def subsample():
     print(json.dumps(report, indent=2)[:400])
 
 
+def verify():
+    """Stage-5 checks: duplicates, label balance, feature ranges, mllib API."""
+    spark = session()
+    frame = spark.read.parquet(str(OUT / "subsample"))
+    rows = frame.count()
+    duplicates = (
+        frame.groupBy(*IDENTITY, "target_hour_ny")
+        .count()
+        .filter(F.col("count") > 1)
+        .count()
+    )
+    # NaN (distinct from null) marks "no four-week history" and
+    # "no next summer break in the data horizon" in the v006 design.
+    nan_counts = (
+        frame.select(
+            [F.sum(F.isnan(F.col(name)).cast("long")).alias(name) for name in FEATURES]
+        )
+        .first()
+        .asDict()
+    )
+    # Pre-check of the planned label rule on the whole subsample; the frozen
+    # threshold is later computed on the split's training rows only.
+    whole_threshold = frame.approxQuantile("departures", [0.9], 0.0)[0]
+    positives = frame.filter(F.col("departures") > whole_threshold).count()
+    ranges = frame.select(
+        *[
+            fn
+            for pair in (
+                (
+                    F.min(name).alias(f"{name}_min"),
+                    F.max(name).alias(f"{name}_max"),
+                )
+                for name in FEATURES
+            )
+            for fn in pair
+        ]
+    ).first()
+    range_dict = {"rows": rows}
+    for name in FEATURES:
+        range_dict[name] = [float(ranges[f"{name}_min"]), float(ranges[f"{name}_max"])]
+    report = {
+        "rows": rows,
+        "duplicate_keys": duplicates,
+        "nan_counts": nan_counts,
+        "whole_sample_p90_threshold": float(whole_threshold),
+        "whole_sample_positives": positives,
+        "whole_sample_positive_rate": positives / rows,
+        "feature_ranges": range_dict,
+    }
+    # mllib RDD API availability (the recorded stage-4 blocker).
+    from pyspark.mllib.classification import LogisticRegressionWithLBFGS
+    from pyspark.mllib.linalg import Vectors
+    from pyspark.mllib.regression import LabeledPoint
+
+    toy = spark.sparkContext.parallelize(
+        [
+            LabeledPoint(0.0, Vectors.dense([0.0, 1.0])),
+            LabeledPoint(1.0, Vectors.dense([1.0, 0.0])),
+        ]
+        * 8
+    )
+    model = LogisticRegressionWithLBFGS.train(toy)
+    report["mllib_check"] = {
+        "available": True,
+        "classes": ["LogisticRegressionWithLBFGS", "LabeledPoint", "Vectors"],
+        "toy_predictions": int(model.predict(Vectors.dense([1.0, 0.0]))) == 1
+        and int(model.predict(Vectors.dense([0.0, 1.0]))) == 0,
+    }
+    save_json(REPORTS / "data_understanding.json", report)
+    print(json.dumps(report, indent=2)[:600])
+
+
+def _train_medians(train):
+    """Median of the observed (non-NaN) values per NaN-bearing column.
+
+    Computed on training rows only; the same values are applied unchanged
+    to the test rows, per the assignment's fit-on-train rule.
+    """
+    medians = {}
+    for name in NAN_FEATURES:
+        observed = train.filter(~F.isnan(F.col(name)))
+        medians[name] = float(observed.approxQuantile(name, [0.5], 0.0)[0])
+    return medians
+
+
 def prepare():
     """Derive the label, make the one-time split, and freeze prepared rows."""
     spark = session()
     frame = spark.read.parquet(str(OUT / "subsample"))
     rows = frame.count()
-    # Threshold is computed on training rows only; the split is drawn first
-    # so the threshold never sees test rows.
+    # Threshold and imputation medians are computed on training rows only;
+    # the split is drawn first so they never see test rows.
     splits = frame.randomSplit([TRAIN_FRACTION, 1 - TRAIN_FRACTION], seed=SEED)
     train, test = splits
     train_rows = train.count()
     test_rows = test.count()
     threshold_row = train.approxQuantile("departures", [0.9], 0.0)
     threshold = float(threshold_row[0])
+    medians = _train_medians(train)
+    imputed = [
+        F.when(F.isnan(F.col(name)), F.lit(medians[name]))
+        .otherwise(F.col(name))
+        .alias(name)
+        for name in NAN_FEATURES
+    ]
+    keep = [name for name in FEATURES if name not in NAN_FEATURES]
+    features = keep + imputed
     label = (
         F.when(F.col("departures") > threshold, F.lit(1.0))
         .otherwise(F.lit(0.0))
@@ -152,14 +256,16 @@ def prepare():
     for path in (train_out, test_out):
         if path.exists():
             raise FileExistsError(f"{path} already exists; split is made once")
-    train.select(*IDENTITY, *FEATURES, label).write.mode("error").parquet(
+    train.select(*IDENTITY, *features, label).write.mode("error").parquet(
         str(train_out)
     )
-    test.select(*IDENTITY, *FEATURES, label).write.mode("error").parquet(str(test_out))
+    test.select(*IDENTITY, *features, label).write.mode("error").parquet(str(test_out))
+    prepared_train = train.select(*features, label)
+    prepared_test = test.select(*features, label)
     balance = {}
-    for name, split in (("train", train), ("test", test)):
-        got = split.select(label).groupBy("label").count().orderBy("label").collect()
-        balance[name] = {int(row.label): row.count for row in got}
+    for name, split in (("train", prepared_train), ("test", prepared_test)):
+        got = split.groupBy("label").count().orderBy("label").collect()
+        balance[name] = {int(row.label): row["count"] for row in got}
     report = {
         "seed": SEED,
         "train_fraction": TRAIN_FRACTION,
@@ -168,6 +274,10 @@ def prepare():
         "test_rows": test_rows,
         "threshold": threshold,
         "threshold_rule": "train-set 90th percentile of departures (computed on train rows only)",
+        "nan_imputation": {
+            "rule": "train-set median of observed (non-NaN) values, applied unchanged to test",
+            "medians": medians,
+        },
         "class_balance": balance,
         "train_output": str(train_out),
         "test_output": str(test_out),
@@ -176,15 +286,62 @@ def prepare():
     print(json.dumps(report, indent=2)[:400])
 
 
+def check():
+    """Verify the frozen splits: completeness, disjointness, balance, NaN-free."""
+    spark = session()
+    train = spark.read.parquet(str(OUT / "split=train"))
+    test = spark.read.parquet(str(OUT / "split=test"))
+    train_rows = train.count()
+    test_rows = test.count()
+    subsample_rows = spark.read.parquet(str(OUT / "subsample")).count()
+    train_keys = train.select(*IDENTITY, "target_hour_ny")
+    test_keys = test.select(*IDENTITY, "target_hour_ny")
+    overlap = train_keys.intersect(test_keys).count()
+    balance = {}
+    for name, split in (("train", train), ("test", test)):
+        got = split.groupBy("label").count().orderBy("label").collect()
+        balance[name] = {int(row.label): row["count"] for row in got}
+
+    def nan_total(split):
+        row = split.select(
+            [
+                F.sum((F.isnan(F.col(name)) | F.col(name).isNull()).cast("long")).alias(
+                    name
+                )
+                for name in FEATURES
+            ]
+        ).first()
+        return sum(row.asDict().values())
+
+    report = {
+        "train_rows": train_rows,
+        "test_rows": test_rows,
+        "subsample_rows": subsample_rows,
+        "rows_complete": train_rows + test_rows == subsample_rows,
+        "key_overlap_between_splits": overlap,
+        "class_balance": balance,
+        "nan_or_null_features_after_preparation": {
+            "train": nan_total(train),
+            "test": nan_total(test),
+        },
+    }
+    save_json(REPORTS / "prepared_check.json", report)
+    print(json.dumps(report, indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.partition("\n\n")[0])
-    parser.add_argument("command", choices=["subsample", "prepare"])
+    parser.add_argument("command", choices=["subsample", "verify", "prepare", "check"])
     args = parser.parse_args()
     start = perf_counter()
     if args.command == "subsample":
         subsample()
+    elif args.command == "verify":
+        verify()
     elif args.command == "prepare":
         prepare()
+    elif args.command == "check":
+        check()
     print(f"{args.command} finished in {perf_counter() - start:.1f}s")
 
 

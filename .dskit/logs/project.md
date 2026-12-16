@@ -753,3 +753,23 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/002-spark-mllib-partition-experiment`
 - Note: Stages 1-4 complete for study 002 (Spark MLlib partition coursework): business understanding, analytic approach, data requirements, and collection (EXP-001 subsample: 2,000,404 rows, seed 42, zero nulls, ART-001/ART-002). Subsample drawn once from pooled v006 train+validation; study 001's test split untouched. Label: high-demand flag at the train-set 90th-percentile departures threshold; classifiers: LogisticRegressionWithLBFGS + DecisionTree.trainClassifier; layouts: baseline + {1, 8, 16, 17} on local[8].
+
+## 2026-12-16T11:02:22+00:00 — iteration — 05 — Data Understanding
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Collection complete (EXP-001 subsample verified); verifying subsample quality, class balance, and mllib API availability.
+
+## 2026-12-16T11:03:51+00:00 — iteration — 06 — Data Preparation
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Data understanding complete: zero duplicates, usable 9.4% class balance at threshold 7, NaN pattern quantified, mllib API verified; preparing label, imputation, and the one-time split.
+
+## 2026-12-16T11:05:57+00:00 — progress
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Study 002 stages 5-6 complete. Stage 5 (reports/mllib_partition/data_understanding.json): zero duplicate keys, usable class balance (whole-sample p90 threshold 7.0, 9.36% positives), NaN quantified (20,906 / 13,417 / 30,391 rows in the five NaN-bearing columns), mllib RDD API verified working under Spark 4.3.0. Stage 6: one-time randomSplit(seed 42, 0.8/0.2) frozen to Parquet; label = departures > train-p90 (7.0); NaN imputed with train-set observed medians applied unchanged to test; verification check passed (rows complete, zero split overlap, zero NaN after preparation, train 9.34% / test 9.42% positives). ART-003/004/005 registered. Fixed two bugs found by the run: duplicated target_hour_ny column list, and Row.count resolving to the tuple method.
+
+## 2026-12-16T11:05:57+00:00 — handoff — 06 — Data Preparation
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Stages 1-6 complete for study 002: subsample (2,000,404 rows, ART-001) verified and understood; frozen one-time split written with label (train-p90 threshold 7.0) and train-fit NaN imputation (medians 99.0 / 0.75 / 0.667). Splits: train 1,600,876 rows (9.34% positive), test 399,528 (9.42%); complete, disjoint, NaN-free (ART-003/004/005). Next: implement both mllib classifiers with fixed settings and the timing harness.

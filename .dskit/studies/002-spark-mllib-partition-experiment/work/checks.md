@@ -7,7 +7,7 @@ record. `Passed` without evidence fails validation.
 |---|---|---|---|
 | CHK-001 | Business success threshold declared | Passed | history/001-01-business-understanding.md: the assignment declares its own rule — a careful experiment that finds no speedup is valid; the aim is sound implementation, fair measurement, and clear reasoning, graded by the instructor (10% + 5%). |
 | CHK-002 | Data snapshot fingerprint recorded | Passed | artifacts/manifest.md: ART-001 (subsample tree sha256:c602bc74…) sampled from the registered v006 snapshot (tree sha256:9e843c21…, study 001 ART-050 lineage); ART-002 pins the verification report. |
-| CHK-003 | Leakage audit completed | Pending | [TODO] |
+| CHK-003 | Leakage audit completed | Passed | history/005-05-data-understanding.md: all features inherited from v006's midnight-as-of construction; label threshold and imputation medians fit on training rows only after the one-time split; was_empty/was_full excluded as outcome-derived; v006 test split never read. Inherited study-001 timing caveat recorded as a limitation, out of scope for this runtime coursework. |
 | CHK-004 | Baseline evaluated | Pending | [TODO] |
 | CHK-005 | Uncertainty reported | Pending | [TODO] |
 | CHK-006 | Evaluation links experiment IDs | Pending | [TODO] |

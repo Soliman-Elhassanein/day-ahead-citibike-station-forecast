@@ -1,0 +1,106 @@
+{
+  "rows": 2000404,
+  "duplicate_keys": 0,
+  "nan_counts": {
+    "target_hour_ny": 0,
+    "day_of_week": 0,
+    "is_weekend": 0,
+    "month": 0,
+    "days_since_previous_holiday": 0,
+    "days_until_next_holiday": 0,
+    "days_until_next_summer_break": 20906,
+    "days_since_previous_small_break": 0,
+    "days_until_next_small_break": 0,
+    "days_since_previous_medium_break": 0,
+    "days_until_next_medium_break": 0,
+    "days_since_previous_large_break": 0,
+    "days_until_next_large_break": 0,
+    "departures_mean_4w": 13417,
+    "departures_variance_4w": 30391,
+    "arrivals_mean_4w": 13417,
+    "arrivals_variance_4w": 30391
+  },
+  "whole_sample_p90_threshold": 7.0,
+  "whole_sample_positives": 187144,
+  "whole_sample_positive_rate": 0.09355310227334078,
+  "feature_ranges": {
+    "rows": 2000404,
+    "target_hour_ny": [
+      0.0,
+      23.0
+    ],
+    "day_of_week": [
+      1.0,
+      7.0
+    ],
+    "is_weekend": [
+      0.0,
+      1.0
+    ],
+    "month": [
+      1.0,
+      12.0
+    ],
+    "days_since_previous_holiday": [
+      0.0,
+      97.0
+    ],
+    "days_until_next_holiday": [
+      0.0,
+      97.0
+    ],
+    "days_until_next_summer_break": [
+      0.0,
+      NaN
+    ],
+    "days_since_previous_small_break": [
+      0.0,
+      116.0
+    ],
+    "days_until_next_small_break": [
+      0.0,
+      116.0
+    ],
+    "days_since_previous_medium_break": [
+      0.0,
+      362.0
+    ],
+    "days_until_next_medium_break": [
+      0.0,
+      362.0
+    ],
+    "days_since_previous_large_break": [
+      0.0,
+      254.0
+    ],
+    "days_until_next_large_break": [
+      0.0,
+      257.0
+    ],
+    "departures_mean_4w": [
+      0.0,
+      NaN
+    ],
+    "departures_variance_4w": [
+      0.0,
+      NaN
+    ],
+    "arrivals_mean_4w": [
+      0.0,
+      NaN
+    ],
+    "arrivals_variance_4w": [
+      0.0,
+      NaN
+    ]
+  },
+  "mllib_check": {
+    "available": true,
+    "classes": [
+      "LogisticRegressionWithLBFGS",
+      "LabeledPoint",
+      "Vectors"
+    ],
+    "toy_predictions": true
+  }
+}

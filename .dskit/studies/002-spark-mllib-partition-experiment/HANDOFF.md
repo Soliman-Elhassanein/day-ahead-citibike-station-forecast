@@ -1,15 +1,15 @@
 # Handoff — 002-spark-mllib-partition-experiment
 
-- Updated: 2026-12-16T11:02:11+00:00
-- Git base commit: fe3a0822bc1abb19930f529dcecd6da40f2ff712
+- Updated: 2026-12-16T11:05:57+00:00
+- Git base commit: 85d1f485a03ab8895c9f61171872797f5b7defba
 - Git branch: main
 - Working tree at handoff: dirty
-- Current IBM stage: 04 — Data Collection
-- Next IBM stage: Data Understanding
+- Current IBM stage: 06 — Data Preparation
+- Next IBM stage: Modeling
 
 ## Current state
 
-Stages 1-4 complete for study 002 (Spark MLlib partition coursework): business understanding, analytic approach, data requirements, and collection (EXP-001 subsample: 2,000,404 rows, seed 42, zero nulls, ART-001/ART-002). Subsample drawn once from pooled v006 train+validation; study 001's test split untouched. Label: high-demand flag at the train-set 90th-percentile departures threshold; classifiers: LogisticRegressionWithLBFGS + DecisionTree.trainClassifier; layouts: baseline + {1, 8, 16, 17} on local[8].
+Stages 1-6 complete for study 002: subsample (2,000,404 rows, ART-001) verified and understood; frozen one-time split written with label (train-p90 threshold 7.0) and train-fit NaN imputation (medians 99.0 / 0.75 / 0.667). Splits: train 1,600,876 rows (9.34% positive), test 399,528 (9.42%); complete, disjoint, NaN-free (ART-003/004/005). Next: implement both mllib classifiers with fixed settings and the timing harness.
 
 ## Decisions and evidence
 
@@ -17,12 +17,12 @@ See the numbered IBM artifacts, experiment records, evidence gates, and artifact
 
 ## Blockers and unknowns
 
-mllib RDD API availability under Spark 4.3.0 to be verified before the sweep; submission channel and presentation slot unconfirmed
+Submission channel and presentation slot unconfirmed (owner); team contribution statement pending
 
 ## Open work and checks
 
-- Open work items: 7
-- Unpassed evidence gates: 6
+- Open work items: 5
+- Unpassed evidence gates: 5
 
 ## Most recent experiment
 
@@ -30,4 +30,4 @@ EXP-001
 
 ## Exact next action
 
-W-005: stage 5 data-understanding checks on the subsample (class balance at the 90th-percentile threshold, feature ranges, duplicates), then the prepare step (label + one-time seeded split) and base RDDs.
+W-007: stage 7 modeling - implement LogisticRegressionWithLBFGS and DecisionTree.trainClassifier with fixed settings on the frozen splits, build the base RDDs, untimed warm-up, verify timing boundaries; then W-008 partition sweep (baseline + {1,8,16,17}, local[8]).
