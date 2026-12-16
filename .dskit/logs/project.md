@@ -723,3 +723,33 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/001-day-ahead-station-rebalancing-forecast`
 - Note: Added two XGBoost slides to the deck after the 'What we tried' table (deck now 19 slides): the setup (gradient-boosted trees, Poisson objective, GPU histogram trees via Spark, same 17 inputs, role as the classical bar) and the results (1.3542 full scale and 1.3496 live demo vs the baseline 1.3589/1.3484, gap inside retraining noise ~0.006, verdict: strong but not clearly better than the baseline). Second slide trimmed after the first render overflowed; verified 19 pages, one slide per page, no banned names. presentation.pdf re-exported.
+
+## 2026-12-16T10:42:07+00:00 — study
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Created and activated study: spark-mllib-partition-experiment
+
+## 2026-12-16T10:42:19+00:00 — iteration — 02 — Analytic Approach
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Business understanding recorded from the assignment PDF and owner decisions; translating into the analytic approach for the partition experiment.
+
+## 2026-12-16T10:42:43+00:00 — iteration — 03 — Data Requirements
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Stages 1-2 complete; specifying data requirements for the partition experiment.
+
+## 2026-12-16T10:42:43+00:00 — iteration — 04 — Data Collection
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Data requirements being specified directly against the already-prepared station-hour dataset; collection is a one-time seeded subsample from the registered v005/v006 snapshot.
+
+## 2026-12-16T11:02:11+00:00 — progress
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Created study 002 for the Spark MLlib partition assignment: stages 1-4 complete. Business understanding and analytic approach recorded from the assignment PDF; data requirements set against the prepared v006 dataset; EXP-001 drew the one-time subsample (seed 42, fraction 0.037): 2,000,404 rows of 54,113,133 pooled train+validation rows, zero nulls, fingerprinted as ART-001/ART-002. New module src/citibike_spark/mllib_partition.py (subsample + prepare subcommands; Ruff clean). v006 test split never read; study 001's sealed test stays sealed.
+
+## 2026-12-16T11:02:11+00:00 — handoff — 04 — Data Collection
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Stages 1-4 complete for study 002 (Spark MLlib partition coursework): business understanding, analytic approach, data requirements, and collection (EXP-001 subsample: 2,000,404 rows, seed 42, zero nulls, ART-001/ART-002). Subsample drawn once from pooled v006 train+validation; study 001's test split untouched. Label: high-demand flag at the train-set 90th-percentile departures threshold; classifiers: LogisticRegressionWithLBFGS + DecisionTree.trainClassifier; layouts: baseline + {1, 8, 16, 17} on local[8].
