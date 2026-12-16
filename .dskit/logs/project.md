@@ -793,3 +793,23 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/002-spark-mllib-partition-experiment`
 - Note: Stages 1-8 complete for study 002. Sweep (EXP-002) evaluated against predeclared rules: single-partition slowdown real (LR 5.61s vs 2.02s train), no consistent winner among 8/16/17, baseline wins combined time via free prep; predictive stability holds (LR identical, tree 0.794-0.807 BA). All raw rows, summary, and required plots registered (ART-006..011).
+
+## 2026-12-16T11:18:16+00:00 — iteration — 09 — Deployment
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Evaluation passed all predeclared rules; assembling the coursework deliverables (notebook, then presentation).
+
+## 2026-12-16T11:22:07+00:00 — iteration — 10 — Feedback
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Deliverables assembled (notebook ART-012, deck); defining the feedback plan for the coursework submission.
+
+## 2026-12-16T11:22:17+00:00 — progress
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Study 002 stages 9-10 complete. Deliverables assembled: notebooks/spark_mllib_partition.ipynb (ART-012, executed end-to-end via nbconvert, 14 cells, no errors, in the assignment's required section order) and visualizations/spark-mllib-presentation.html + .pdf (ART-013/014, 11 slides, one per page verified via WeasyPrint render; two overflow slides trimmed until the page count matched the slide count). Stage 10 feedback plan recorded (instructor grade + Week-15 Q&A). All eight evidence gates now pass. Remaining owner items: submission channel, presentation slot, contribution statement if presenting as a pair.
+
+## 2026-12-16T11:22:17+00:00 — handoff — 10 — Feedback
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Study 002 complete through stage 10: assignment deliverables ready - executed notebook (ART-012) and 11-slide deck (ART-013/014). All evidence gates passed (CHK-001..008). Results: 1-partition training 2.7-3.6x slower, no speedup among 8/16/17, baseline fastest via free prep, predictive metrics stable.

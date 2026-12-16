@@ -76,7 +76,7 @@ def _event_dir():
     return event_dir
 
 
-def _sweep_session():
+def sweep_session():
     """The fixed sweep session: local[8], 16g driver, event log enabled."""
     return session(
         threads=THREADS,
@@ -89,7 +89,7 @@ def _sweep_session():
     )
 
 
-def _base_rdds(spark):
+def base_rdds(spark):
     """The persisted LabeledPoint base RDDs, built once outside the timing."""
     order = list(FEATURES)
 
@@ -145,8 +145,8 @@ def _predict_counts(model, rdd, threshold):
 
 def warmup():
     """One untimed baseline run per model; freezes the LR threshold rule."""
-    spark = _sweep_session()
-    base = _base_rdds(spark)
+    spark = sweep_session()
+    base = base_rdds(spark)
     settings = {"lr": dict(LR_SETTINGS), "tree": dict(TREE_SETTINGS)}
     # Logistic regression at the default threshold.
     lr = LogisticRegressionWithLBFGS.train(base["train"], **LR_SETTINGS)
@@ -245,8 +245,8 @@ def _run_cell(spark, base, model_name, layout, rep):
 
 def sweep():
     """The repeated partition-timing experiment (EXP-002)."""
-    spark = _sweep_session()
-    base = _base_rdds(spark)
+    spark = sweep_session()
+    base = base_rdds(spark)
     done = set()
     if RAW_FILE.exists():
         for line in RAW_FILE.read_text().splitlines():

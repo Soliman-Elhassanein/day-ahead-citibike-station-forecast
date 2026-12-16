@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spark MLlib Partition Experiment</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #101418; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  .slide { display: none; position: absolute; inset: 0; padding: 44px 70px; background: #ffffff; color: #171717; font-size: 24px; line-height: 1.45; }
+  .slide.active { display: block; }
+  h1 { font-size: 48px; letter-spacing: -0.02em; margin-bottom: 16px; }
+  h2 { font-size: 34px; letter-spacing: -0.01em; margin-bottom: 20px; border-bottom: 4px solid #16a34a; display: table; padding-bottom: 8px; }
+  h3 { font-size: 24px; margin-bottom: 8px; }
+  p { margin-bottom: 12px; }
+  ul { margin: 0 0 18px 34px; }
+  li { margin-bottom: 10px; }
+  .kicker { color: #6b7280; font-size: 20px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+  table { border-collapse: collapse; font-size: 21px; margin: 6px 0 14px; }
+  th, td { padding: 8px 16px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+  th { color: #6b7280; font-weight: 600; font-size: 20px; }
+  td.num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  tr.hl td { background: #f0fdf4; font-weight: 700; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .card { border: 1px solid #e5e7eb; border-radius: 14px; padding: 18px 22px; background: #fafafa; }
+  .card h3 { color: #16a34a; }
+  .green { background: #ecfdf5; border-left: 5px solid #16a34a; padding: 14px 20px; border-radius: 0 10px 10px 0; font-size: 23px; margin: 12px 0; }
+  .gray { color: #6b7280; font-size: 21px; }
+  img.fig { max-height: 390px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto; }
+  #hud { position: fixed; right: 24px; bottom: 20px; color: #9ca3af; font-size: 18px; z-index: 10; }
+  #bar { position: fixed; left: 0; top: 0; height: 5px; background: #16a34a; width: 0; z-index: 10; }
+  @media print {
+    body { overflow: visible; background: #fff; }
+    .slide { display: block !important; page-break-after: always; position: relative; inset: auto; width: 1280px; height: 720px; }
+    #hud, #bar { display: none; }
+    @page { size: 1280px 720px; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<div class="slide" style="background:#0f172a;color:#fff;display:flex;flex-direction:column;justify-content:center;">
+  <div class="kicker" style="color:#4ade80;">Course project &middot; Spark MLlib partition experiment</div>
+  <h1 style="color:#fff;">Does the number of input partitions<br>change how fast Spark MLlib learns?</h1>
+  <p style="color:#cbd5e1;font-size:30px;margin-top:18px;">A controlled experiment: two classifiers, five partition layouts, repeated measurements, Spark execution evidence.</p>
+  <p style="color:#94a3b8;margin-top:26px;">Spark 4.3.0 &middot; local[8] &middot; RDD-based pyspark.mllib &middot; 2M station-hour rows</p>
+</div>
+
+<div class="slide">
+  <div class="kicker">1 &middot; Question</div>
+  <h2>What we asked</h2>
+  <ul>
+    <li>How does the <b>input partition count</b> affect preparation, training, evaluation, and combined measured time?</li>
+    <li>Which layout is <b>fastest</b> for each model &mdash; and is the advantage consistent across repetitions?</li>
+    <li>Does <b>predictive performance</b> stay similar across layouts, including recall for each class?</li>
+    <li>What does <b>Spark execution evidence</b> say about the patterns we observe?</li>
+  </ul>
+  <div class="green">Rule of the game: a careful experiment that finds no speedup is a valid result. Sound implementation, fair measurement, clear reasoning.</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">2 &middot; Data</div>
+  <h2>The dataset and the label</h2>
+  <div class="cols">
+    <div>
+      <p>We reused the station-hour dataset prepared for our project: one row per (station, date, hour) from public Citi Bike data.</p>
+      <ul>
+        <li>One-time subsample: <b>2,000,404 rows</b> (Bernoulli, seed 42) of 54.1M</li>
+        <li><b>17 shared features</b>: hour, calendar, holiday distances, 4-week history stats</li>
+        <li>Zero duplicate keys; NaN ("no history") imputed with <b>train-set medians</b>, applied unchanged to test</li>
+      </ul>
+    </div>
+    <div>
+      <p><b>Binary label.</b> <span class="gray">high_demand = 1 if departures &gt; 7</span></p>
+      <p>Threshold 7 is the <b>90th percentile of departures on training rows only</b>. Task: flag unusually busy station-hours one day ahead.</p>
+      <div class="card">
+        <h3>Class balance</h3>
+        <p>Train: 9.34% positive &middot; Test: 9.42% positive</p>
+        <p class="gray">So we report balanced accuracy and per-class recall, not accuracy alone.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="kicker">3 &middot; Controls</div>
+  <h2>A fair comparison</h2>
+  <div class="cols">
+    <div>
+      <h3>Two different classifiers</h3>
+      <ul>
+        <li><b>Logistic regression</b> (LBFGS): 20 iterations, reg 0.01, threshold 0.5</li>
+        <li><b>Decision tree</b>: depth 6, 32 bins, categorical hour / weekday / weekend / month</li>
+      </ul>
+      <p class="gray">Settings chosen on training data only, then frozen.</p>
+    </div>
+    <div>
+      <h3>Five layouts, C = 8 cores</h3>
+      <ul>
+        <li><b>Baseline</b>: unchanged input partitions (7) &mdash; reported separately</li>
+        <li>Explicit repartitions of train and test: <b>1, 8 (= C), 16 (= 2C), 17 (= 2C+1)</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="green">Held constant everywhere: records, split membership, features, model settings, local[8] + 16g driver, MEMORY_ONLY storage, timing boundaries. Partitions change how work is divided &mdash; not the CPUs, not the data.</div>
+</div>
+
+<div class="slide">
+  <div class="kicker">4 &middot; Measurement</div>
+  <h2>Measuring completed work</h2>
+  <ul>
+    <li>Spark is <b>lazy</b>: timing <code>repartition()</code> or <code>map()</code> alone measures nothing. Every timed phase ends after a <b>completed action</b>.</li>
+    <li><b>Preparation</b> = repartition + materialize the cell's train/test RDDs (baseline: the persisted base RDDs, as-is).</li>
+    <li><b>Training</b> = the mllib train call. <b>Evaluation</b> = predict over test + count metrics.</li>
+    <li>Base RDDs are built and persisted <b>once, untimed</b> &mdash; excluded from combined time.</li>
+    <li>One <b>untimed warm-up</b> per model, then <b>3 timed repetitions</b> per (model, layout): 30 timed runs, plus raw per-repetition rows.</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <div class="kicker">5 &middot; Results</div>
+  <h2>Training time vs input partitions</h2>
+  <img class="fig" src="../reports/mllib_partition/figures/train_time.png" alt="Training time vs partitions">
+  <p class="gray" style="text-align:center;">Medians of 3 repetitions; bars show the full min&ndash;max spread.</p>
+</div>
+
+<div class="slide">
+  <div class="kicker">5 &middot; Results</div>
+  <h2>Combined measured time vs input partitions</h2>
+  <img class="fig" src="../reports/mllib_partition/figures/combined_time.png" alt="Combined time vs partitions">
+  <p class="gray" style="text-align:center;">Baseline (7 parts) is fastest &mdash; but only because its preparation is free.</p>
+</div>
+
+<div class="slide">
+  <div class="kicker">6 &middot; What happened</div>
+  <h2>Three findings</h2>
+  <table>
+    <tr><th>Layout</th><th>LR train</th><th>Tree train</th><th>What the event log shows</th></tr>
+    <tr><td>Baseline (7 parts)</td><td class="num">1.56 s</td><td class="num">0.63 s</td><td>No prep shuffle: base RDDs already persisted</td></tr>
+    <tr class="hl"><td>1 partition</td><td class="num">5.61 s</td><td class="num">4.24 s</td><td><b>25 tasks vs 232</b>: one core works, seven idle</td></tr>
+    <tr><td>8 / 16 / 17 parts</td><td class="num">2.02 / 1.93 / 1.93 s</td><td class="num">1.21 / 1.13 / 1.11 s</td><td>Doubling tasks (255 &rarr; 485) buys nothing</td></tr>
+  </table>
+  <ul>
+    <li><b>Too few partitions starves cores</b> &mdash; the only big effect (2.7&ndash;3.6&times; slower).</li>
+    <li><b>No speedup from finer partitioning</b>: 8, 16, 17 differ by &le; 0.11 s, inside their spreads.</li>
+    <li>Every explicit layout pays a <b>~206.5 MB repartition shuffle</b> in preparation; the baseline pays none.</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <div class="kicker">7 &middot; Guardrail</div>
+  <h2>Did prediction quality move?</h2>
+  <img class="fig" style="max-height:320px;" src="../reports/mllib_partition/figures/predictive_performance.png" alt="Predictive performance vs partitions">
+  <ul>
+    <li><b>LR: identical in every layout</b> &mdash; same records + same LBFGS = same model (BA 0.752).</li>
+    <li><b>Tree: BA 0.794&ndash;0.807</b> &mdash; per-partition binning summaries can shift bin edges slightly.</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <div class="kicker">8 &middot; Takeaways</div>
+  <h2>Conclusion</h2>
+  <ul>
+    <li>Input partitions change <b>how work is divided, not how much work exists</b>: below C you waste cores, above C you add task and shuffle overhead.</li>
+    <li>The default layout was already adequate &mdash; a clean <b>"no speedup"</b> result, backed by task counts, shuffle bytes, and repetition spreads.</li>
+  </ul>
+  <div class="card">
+    <h3>Limitations</h3>
+    <p class="gray">local[8] only; one dataset, two learners; proxy label (~9.4% positives); row-level split. No claim beyond this controlled setting.</p>
+  </div>
+</div>
+
+<div class="slide" style="display:flex;flex-direction:column;justify-content:center;">
+  <h2 style="border-bottom:none;">Thank you</h2>
+  <p style="font-size:30px;">Spark MLlib partition experiment</p>
+  <p class="gray" style="margin-top:24px;">Notebook: <code>notebooks/spark_mllib_partition.ipynb</code> &middot; Raw results: <code>reports/mllib_partition/sweep_raw.jsonl</code> &middot; Figures: <code>reports/mllib_partition/figures/</code></p>
+  <p class="gray" style="margin-top:24px;">Questions?</p>
+</div>
+
+<div id="hud"></div>
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let i = 0;
+  function show() {
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    document.getElementById('bar').style.width = ((i + 1) / slides.length * 100) + '%';
+    document.getElementById('hud').textContent = (i + 1) + ' / ' + slides.length;
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { i = Math.min(i + 1, slides.length - 1); show(); }
+    if (e.key === 'ArrowLeft') { i = Math.max(i - 1, 0); show(); }
+  });
+  show();
+</script>
+</body>
+</html>

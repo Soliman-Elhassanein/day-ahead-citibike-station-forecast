@@ -11,8 +11,8 @@ record. `Passed` without evidence fails validation.
 | CHK-004 | Baseline evaluated | Passed | history/007-07-modeling.md and EXP-002: the unchanged baseline layout (7 partitions) is evaluated per model with 3 timed repetitions in every comparison (ART-007/008). |
 | CHK-005 | Uncertainty reported | Passed | EXP-002: 3 timed repetitions per cell after untimed warm-up; per-cell median/min/max in ART-008, spreads visible in plots ART-009/010/011; event-log task/shuffle/spill evidence per timed window. |
 | CHK-006 | Evaluation links experiment IDs | Passed | history/008-08-evaluation.md links EXP-002 and ART-006 through ART-011; the raw results table (ART-007) carries one row per model, layout, and repetition with actual partition counts and all required timings and metrics. |
-| CHK-007 | Deployment owner named | Pending | [TODO] |
-| CHK-008 | Feedback plan defined | Pending | [TODO] |
+| CHK-007 | Deployment owner named | Passed | history/009-09-deployment.md: the deliverable owner is the project owner (student), who approves submission to the course instructor; no external publication without owner approval. |
+| CHK-008 | Feedback plan defined | Passed | history/010-10-feedback.md: feedback comes from the instructor's grade (notebook due 24 Dec) and the Week-15 presentation Q&A (from 26 Dec), to be recorded in stage 10 when received; anticipated question areas pre-addressed. |
 
 Allowed statuses: `Pending`, `Blocked`, `Failed`, `Passed`, `Not applicable`.
 `Not applicable` requires a reason and approving owner in Evidence.
