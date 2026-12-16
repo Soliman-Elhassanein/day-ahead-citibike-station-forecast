@@ -1,0 +1,20 @@
+{
+  "lr": {
+    "iterations": 20,
+    "regParam": 0.01,
+    "intercept": true,
+    "threshold": 0.5
+  },
+  "tree": {
+    "numClasses": 2,
+    "categoricalFeaturesInfo": {
+      "0": 24,
+      "1": 8,
+      "2": 2,
+      "3": 13
+    },
+    "impurity": "gini",
+    "maxDepth": 6,
+    "maxBins": 32
+  }
+}

@@ -1,0 +1,888 @@
+{
+  "grid": {
+    "models": [
+      "lr",
+      "tree"
+    ],
+    "layouts": [
+      "baseline",
+      1,
+      8,
+      16,
+      17
+    ],
+    "reps": 3
+  },
+  "cells": [
+    {
+      "model": "lr",
+      "layout": "baseline",
+      "train_partitions": 7,
+      "test_partitions": 7,
+      "train_rows": 1600876,
+      "test_rows": 399528,
+      "reps": 3,
+      "prep_s": {
+        "median": 0.194,
+        "min": 0.19,
+        "max": 0.213
+      },
+      "train_s": {
+        "median": 1.557,
+        "min": 1.363,
+        "max": 2.771
+      },
+      "eval_s": {
+        "median": 0.53,
+        "min": 0.526,
+        "max": 0.53
+      },
+      "combined_s": {
+        "median": 2.277,
+        "min": 2.083,
+        "max": 3.514
+      },
+      "accuracy": {
+        "median": 0.942,
+        "min": 0.942,
+        "max": 0.942
+      },
+      "balanced_accuracy": {
+        "median": 0.752,
+        "min": 0.752,
+        "max": 0.752
+      },
+      "recall_0": {
+        "median": 0.987,
+        "min": 0.987,
+        "max": 0.987
+      },
+      "recall_1": {
+        "median": 0.517,
+        "min": 0.517,
+        "max": 0.517
+      },
+      "spark_stages": {
+        "prep": {
+          "tasks": {
+            "median": 14,
+            "min": 14,
+            "max": 14
+          },
+          "shuffle_bytes": {
+            "median": 0,
+            "min": 0,
+            "max": 393206
+          }
+        },
+        "train": {
+          "tasks": {
+            "median": 232,
+            "min": 232,
+            "max": 232
+          },
+          "shuffle_bytes": {
+            "median": 1777564,
+            "min": 444166,
+            "max": 4553342
+          }
+        },
+        "eval": {
+          "tasks": {
+            "median": 7,
+            "min": 7,
+            "max": 7
+          },
+          "shuffle_bytes": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "model": "lr",
+      "layout": 1,
+      "train_partitions": 1,
+      "test_partitions": 1,
+      "train_rows": 1600876,
+      "test_rows": 399528,
+      "reps": 3,
+      "prep_s": {
+        "median": 2.783,
+        "min": 2.405,
+        "max": 2.899
+      },
+      "train_s": {
+        "median": 5.611,
+        "min": 5.563,
+        "max": 5.682
+      },
+      "eval_s": {
+        "median": 0.68,
+        "min": 0.669,
+        "max": 0.69
+      },
+      "combined_s": {
+        "median": 9.083,
+        "min": 8.637,
+        "max": 9.262
+      },
+      "accuracy": {
+        "median": 0.942,
+        "min": 0.942,
+        "max": 0.942
+      },
+      "balanced_accuracy": {
+        "median": 0.752,
+        "min": 0.752,
+        "max": 0.752
+      },
+      "recall_0": {
+        "median": 0.987,
+        "min": 0.987,
+        "max": 0.987
+      },
+      "recall_1": {
+        "median": 0.517,
+        "min": 0.517,
+        "max": 0.517
+      },
+      "spark_stages": {
+        "prep": {
+          "tasks": {
+            "median": 16,
+            "min": 16,
+            "max": 16
+          },
+          "shuffle_bytes": {
+            "median": 206530522,
+            "min": 206530522,
+            "max": 206530522
+          }
+        },
+        "train": {
+          "tasks": {
+            "median": 25,
+            "min": 25,
+            "max": 25
+          },
+          "shuffle_bytes": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "eval": {
+          "tasks": {
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "shuffle_bytes": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "model": "lr",
+      "layout": 8,
+      "train_partitions": 8,
+      "test_partitions": 8,
+      "train_rows": 1600876,
+      "test_rows": 399528,
+      "reps": 3,
+      "prep_s": {
+        "median": 1.046,
+        "min": 1.022,
+        "max": 1.816
+      },
+      "train_s": {
+        "median": 2.016,
+        "min": 1.968,
+        "max": 2.022
+      },
+      "eval_s": {
+        "median": 0.109,
+        "min": 0.109,
+        "max": 0.114
+      },
+      "combined_s": {
+        "median": 3.153,
+        "min": 3.122,
+        "max": 3.946
+      },
+      "accuracy": {
+        "median": 0.942,
+        "min": 0.942,
+        "max": 0.942
+      },
+      "balanced_accuracy": {
+        "median": 0.752,
+        "min": 0.752,
+        "max": 0.752
+      },
+      "recall_0": {
+        "median": 0.987,
+        "min": 0.987,
+        "max": 0.987
+      },
+      "recall_1": {
+        "median": 0.517,
+        "min": 0.517,
+        "max": 0.517
+      },
+      "spark_stages": {
+        "prep": {
+          "tasks": {
+            "median": 30,
+            "min": 30,
+            "max": 30
+          },
+          "shuffle_bytes": {
+            "median": 206511372,
+            "min": 206511372,
+            "max": 206511372
+          }
+        },
+        "train": {
+          "tasks": {
+            "median": 255,
+            "min": 255,
+            "max": 255
+          },
+          "shuffle_bytes": {
+            "median": 493818,
+            "min": 493622,
+            "max": 493822
+          }
+        },
+        "eval": {
+          "tasks": {
+            "median": 8,
+            "min": 8,
+            "max": 8
+          },
+          "shuffle_bytes": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "model": "lr",
+      "layout": 16,
+      "train_partitions": 16,
+      "test_partitions": 16,
+      "train_rows": 1600876,
+      "test_rows": 399528,
+      "reps": 3,
+      "prep_s": {
+        "median": 1.102,
+        "min": 1.093,
+        "max": 1.107
+      },
+      "train_s": {
+        "median": 1.934,
+        "min": 1.931,
+        "max": 1.99
+      },
+      "eval_s": {
+        "median": 0.138,
+        "min": 0.138,
+        "max": 0.148
+      },
+      "combined_s": {
+        "median": 3.174,
+        "min": 3.161,
+        "max": 3.245
+      },
+      "accuracy": {
+        "median": 0.942,
+        "min": 0.942,
+        "max": 0.942
+      },
+      "balanced_accuracy": {
+        "median": 0.752,
+        "min": 0.752,
+        "max": 0.752
+      },
+      "recall_0": {
+        "median": 0.987,
+        "min": 0.987,
+        "max": 0.987
+      },
+      "recall_1": {
+        "median": 0.517,
+        "min": 0.517,
+        "max": 0.517
+      },
+      "spark_stages": {
+        "prep": {
+          "tasks": {
+            "median": 46,
+            "min": 46,
+            "max": 46
+          },
+          "shuffle_bytes": {
+            "median": 206468210,
+            "min": 206468210,
+            "max": 206468210
+          }
+        },
+        "train": {
+          "tasks": {
+            "median": 485,
+            "min": 485,
+            "max": 485
+          },
+          "shuffle_bytes": {
+            "median": 988562,
+            "min": 988542,
+            "max": 988912
+          }
+        },
+        "eval": {
+          "tasks": {
+            "median": 16,
+            "min": 16,
+            "max": 16
+          },
+          "shuffle_bytes": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "model": "lr",
+      "layout": 17,
+      "train_partitions": 17,
+      "test_partitions": 17,
+      "train_rows": 1600876,
+      "test_rows": 399528,
+      "reps": 3,
+      "prep_s": {
+        "median": 1.177,
+        "min": 1.172,
+        "max": 1.206
+      },
+      "train_s": {
+        "median": 1.931,
+        "min": 1.929,
+        "max": 1.962
+      },
+      "eval_s": {
+        "median": 0.203,
+        "min": 0.202,
+        "max": 0.204
+      },
+      "combined_s": {
+        "median": 3.308,
+        "min": 3.307,
+        "max": 3.371
+      },
+      "accuracy": {
+        "median": 0.942,
+        "min": 0.942,
+        "max": 0.942
+      },
+      "balanced_accuracy": {
+        "median": 0.752,
+        "min": 0.752,
+        "max": 0.752
+      },
+      "recall_0": {
+        "median": 0.987,
+        "min": 0.987,
+        "max": 0.987
+      },
+      "recall_1": {
+        "median": 0.517,
+        "min": 0.517,
+        "max": 0.517
+      },
+      "spark_stages": {
+        "prep": {
+          "tasks": {
+            "median": 48,
+            "min": 48,
+            "max": 48
+          },
+          "shuffle_bytes": {
+            "median": 206301346,
+            "min": 206301346,
+            "max": 206301346
+          }
+        },
+        "train": {
+          "tasks": {
+            "median": 485,
+            "min": 485,
+            "max": 485
+          },
+          "shuffle_bytes": {
+            "median": 988208,
+            "min": 988202,
+            "max": 989008
+          }
+        },
+        "eval": {
+          "tasks": {
+            "median": 17,
+            "min": 17,
+            "max": 17
+          },
+          "shuffle_bytes": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "model": "tree",
+      "layout": "baseline",
+      "train_partitions": 7,
+      "test_partitions": 7,
+      "train_rows": 1600876,
+      "test_rows": 399528,
+      "reps": 3,
+      "prep_s": {
+        "median": 0.517,
+        "min": 0.19,
+        "max": 0.525
+      },
+      "train_s": {
+        "median": 0.625,
+        "min": 0.611,
+        "max": 0.789
+      },
+      "eval_s": {
+        "median": 0.592,
+        "min": 0.582,
+        "max": 0.707
+      },
+      "combined_s": {
+        "median": 1.71,
+        "min": 1.687,
+        "max": 1.742
+      },
+      "accuracy": {
+        "median": 0.945,
+        "min": 0.945,
+        "max": 0.945
+      },
+      "balanced_accuracy": {
+        "median": 0.806,
+        "min": 0.806,
+        "max": 0.806
+      },
+      "recall_0": {
+        "median": 0.977,
+        "min": 0.977,
+        "max": 0.977
+      },
+      "recall_1": {
+        "median": 0.634,
+        "min": 0.634,
+        "max": 0.634
+      },
+      "spark_stages": {
+        "prep": {
+          "tasks": {
+            "median": 14,
+            "min": 14,
+            "max": 14
+          },
+          "shuffle_bytes": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "train": {
+          "tasks": {
+            "median": 107,
+            "min": 107,
+            "max": 107
+          },
+          "shuffle_bytes": {
+            "median": 4108946,
+            "min": 4108946,
+            "max": 4108946
+          }
+        },
+        "eval": {
+          "tasks": {
+            "median": 7,
+            "min": 7,
+            "max": 7
+          },
+          "shuffle_bytes": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "model": "tree",
+      "layout": 1,
+      "train_partitions": 1,
+      "test_partitions": 1,
+      "train_rows": 1600876,
+      "test_rows": 399528,
+      "reps": 3,
+      "prep_s": {
+        "median": 2.354,
+        "min": 2.297,
+        "max": 2.368
+      },
+      "train_s": {
+        "median": 4.238,
+        "min": 4.227,
+        "max": 4.581
+      },
+      "eval_s": {
+        "median": 0.931,
+        "min": 0.895,
+        "max": 0.938
+      },
+      "combined_s": {
+        "median": 7.533,
+        "min": 7.488,
+        "max": 7.808
+      },
+      "accuracy": {
+        "median": 0.946,
+        "min": 0.946,
+        "max": 0.946
+      },
+      "balanced_accuracy": {
+        "median": 0.794,
+        "min": 0.794,
+        "max": 0.794
+      },
+      "recall_0": {
+        "median": 0.981,
+        "min": 0.981,
+        "max": 0.981
+      },
+      "recall_1": {
+        "median": 0.606,
+        "min": 0.606,
+        "max": 0.606
+      },
+      "spark_stages": {
+        "prep": {
+          "tasks": {
+            "median": 16,
+            "min": 16,
+            "max": 16
+          },
+          "shuffle_bytes": {
+            "median": 206530522,
+            "min": 206530522,
+            "max": 206530522
+          }
+        },
+        "train": {
+          "tasks": {
+            "median": 17,
+            "min": 17,
+            "max": 17
+          },
+          "shuffle_bytes": {
+            "median": 593758,
+            "min": 593758,
+            "max": 593758
+          }
+        },
+        "eval": {
+          "tasks": {
+            "median": 1,
+            "min": 1,
+            "max": 1
+          },
+          "shuffle_bytes": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "model": "tree",
+      "layout": 8,
+      "train_partitions": 8,
+      "test_partitions": 8,
+      "train_rows": 1600876,
+      "test_rows": 399528,
+      "reps": 3,
+      "prep_s": {
+        "median": 1.376,
+        "min": 1.062,
+        "max": 1.415
+      },
+      "train_s": {
+        "median": 1.214,
+        "min": 1.188,
+        "max": 1.566
+      },
+      "eval_s": {
+        "median": 0.236,
+        "min": 0.236,
+        "max": 0.631
+      },
+      "combined_s": {
+        "median": 2.907,
+        "min": 2.8,
+        "max": 3.216
+      },
+      "accuracy": {
+        "median": 0.946,
+        "min": 0.946,
+        "max": 0.946
+      },
+      "balanced_accuracy": {
+        "median": 0.807,
+        "min": 0.807,
+        "max": 0.807
+      },
+      "recall_0": {
+        "median": 0.978,
+        "min": 0.978,
+        "max": 0.978
+      },
+      "recall_1": {
+        "median": 0.637,
+        "min": 0.637,
+        "max": 0.637
+      },
+      "spark_stages": {
+        "prep": {
+          "tasks": {
+            "median": 30,
+            "min": 30,
+            "max": 30
+          },
+          "shuffle_bytes": {
+            "median": 206511372,
+            "min": 206511372,
+            "max": 206511372
+          }
+        },
+        "train": {
+          "tasks": {
+            "median": 122,
+            "min": 122,
+            "max": 122
+          },
+          "shuffle_bytes": {
+            "median": 4902970,
+            "min": 4902970,
+            "max": 4902970
+          }
+        },
+        "eval": {
+          "tasks": {
+            "median": 8,
+            "min": 8,
+            "max": 8
+          },
+          "shuffle_bytes": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "model": "tree",
+      "layout": 16,
+      "train_partitions": 16,
+      "test_partitions": 16,
+      "train_rows": 1600876,
+      "test_rows": 399528,
+      "reps": 3,
+      "prep_s": {
+        "median": 1.406,
+        "min": 1.091,
+        "max": 1.425
+      },
+      "train_s": {
+        "median": 1.126,
+        "min": 1.124,
+        "max": 1.138
+      },
+      "eval_s": {
+        "median": 0.344,
+        "min": 0.338,
+        "max": 0.616
+      },
+      "combined_s": {
+        "median": 2.868,
+        "min": 2.561,
+        "max": 3.178
+      },
+      "accuracy": {
+        "median": 0.945,
+        "min": 0.945,
+        "max": 0.945
+      },
+      "balanced_accuracy": {
+        "median": 0.796,
+        "min": 0.796,
+        "max": 0.796
+      },
+      "recall_0": {
+        "median": 0.98,
+        "min": 0.98,
+        "max": 0.98
+      },
+      "recall_1": {
+        "median": 0.613,
+        "min": 0.613,
+        "max": 0.613
+      },
+      "spark_stages": {
+        "prep": {
+          "tasks": {
+            "median": 46,
+            "min": 46,
+            "max": 46
+          },
+          "shuffle_bytes": {
+            "median": 206468210,
+            "min": 206468210,
+            "max": 206468210
+          }
+        },
+        "train": {
+          "tasks": {
+            "median": 239,
+            "min": 239,
+            "max": 239
+          },
+          "shuffle_bytes": {
+            "median": 10037438,
+            "min": 10037438,
+            "max": 10037438
+          }
+        },
+        "eval": {
+          "tasks": {
+            "median": 16,
+            "min": 16,
+            "max": 16
+          },
+          "shuffle_bytes": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    },
+    {
+      "model": "tree",
+      "layout": 17,
+      "train_partitions": 17,
+      "test_partitions": 17,
+      "train_rows": 1600876,
+      "test_rows": 399528,
+      "reps": 3,
+      "prep_s": {
+        "median": 1.408,
+        "min": 1.405,
+        "max": 1.503
+      },
+      "train_s": {
+        "median": 1.109,
+        "min": 1.092,
+        "max": 1.118
+      },
+      "eval_s": {
+        "median": 0.368,
+        "min": 0.352,
+        "max": 0.369
+      },
+      "combined_s": {
+        "median": 2.886,
+        "min": 2.874,
+        "max": 2.963
+      },
+      "accuracy": {
+        "median": 0.945,
+        "min": 0.945,
+        "max": 0.945
+      },
+      "balanced_accuracy": {
+        "median": 0.803,
+        "min": 0.803,
+        "max": 0.803
+      },
+      "recall_0": {
+        "median": 0.978,
+        "min": 0.978,
+        "max": 0.978
+      },
+      "recall_1": {
+        "median": 0.627,
+        "min": 0.627,
+        "max": 0.627
+      },
+      "spark_stages": {
+        "prep": {
+          "tasks": {
+            "median": 48,
+            "min": 48,
+            "max": 48
+          },
+          "shuffle_bytes": {
+            "median": 206301346,
+            "min": 206301346,
+            "max": 206301346
+          }
+        },
+        "train": {
+          "tasks": {
+            "median": 253,
+            "min": 253,
+            "max": 253
+          },
+          "shuffle_bytes": {
+            "median": 11189754,
+            "min": 11189754,
+            "max": 11189754
+          }
+        },
+        "eval": {
+          "tasks": {
+            "median": 17,
+            "min": 17,
+            "max": 17
+          },
+          "shuffle_bytes": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -773,3 +773,23 @@ and handoffs across agents and sessions. Use `dskit log` to add entries.
 
 - Study: `.dskit/studies/002-spark-mllib-partition-experiment`
 - Note: Stages 1-6 complete for study 002: subsample (2,000,404 rows, ART-001) verified and understood; frozen one-time split written with label (train-p90 threshold 7.0) and train-fit NaN imputation (medians 99.0 / 0.75 / 0.667). Splits: train 1,600,876 rows (9.34% positive), test 399,528 (9.42%); complete, disjoint, NaN-free (ART-003/004/005). Next: implement both mllib classifiers with fixed settings and the timing harness.
+
+## 2026-12-16T11:06:20+00:00 — iteration — 07 — Modeling
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Preparation complete with frozen splits (ART-003/004/005); planning the mllib modeling and timing experiment before running it.
+
+## 2026-12-16T11:17:34+00:00 — iteration — 08 — Evaluation
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: EXP-002 completed: 30 timed cells, no failures; evaluating against the predeclared acceptance rules before assembling deliverables.
+
+## 2026-12-16T11:18:00+00:00 — progress
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Study 002 stages 7-8 complete. EXP-002 ran the full partition sweep: 30/30 timed cells (2 models x baseline + {1,8,16,17} x 3 reps) on local[8] with event-log evidence. Findings: 1-partition training is 2.7-3.6x slower (25 tasks vs 232 at baseline); 8 vs 16 vs 17 partitions within spread, no speedup from finer partitioning; unchanged baseline fastest by combined time only because its prep avoids the ~206.5MB repartition shuffle; LR metrics identical across layouts, tree balanced accuracy 0.794-0.807 (explained by per-partition binning). Raw table ART-007, summary ART-008, three required plots ART-009/010/011. Warm-up fixes before timing: event dir pre-created, setThreshold used, categoricalFeaturesInfo corrected for 1-based encodings.
+
+## 2026-12-16T11:18:00+00:00 — handoff — 08 — Evaluation
+
+- Study: `.dskit/studies/002-spark-mllib-partition-experiment`
+- Note: Stages 1-8 complete for study 002. Sweep (EXP-002) evaluated against predeclared rules: single-partition slowdown real (LR 5.61s vs 2.02s train), no consistent winner among 8/16/17, baseline wins combined time via free prep; predictive stability holds (LR identical, tree 0.794-0.807 BA). All raw rows, summary, and required plots registered (ART-006..011).

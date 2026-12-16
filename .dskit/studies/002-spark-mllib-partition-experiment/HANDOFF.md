@@ -1,15 +1,15 @@
 # Handoff — 002-spark-mllib-partition-experiment
 
-- Updated: 2026-12-16T11:05:57+00:00
-- Git base commit: 85d1f485a03ab8895c9f61171872797f5b7defba
+- Updated: 2026-12-16T11:18:00+00:00
+- Git base commit: 493e272550dae8aa145ff3a53b092b2fdb1f3ea1
 - Git branch: main
 - Working tree at handoff: dirty
-- Current IBM stage: 06 — Data Preparation
-- Next IBM stage: Modeling
+- Current IBM stage: 08 — Evaluation
+- Next IBM stage: Deployment
 
 ## Current state
 
-Stages 1-6 complete for study 002: subsample (2,000,404 rows, ART-001) verified and understood; frozen one-time split written with label (train-p90 threshold 7.0) and train-fit NaN imputation (medians 99.0 / 0.75 / 0.667). Splits: train 1,600,876 rows (9.34% positive), test 399,528 (9.42%); complete, disjoint, NaN-free (ART-003/004/005). Next: implement both mllib classifiers with fixed settings and the timing harness.
+Stages 1-8 complete for study 002. Sweep (EXP-002) evaluated against predeclared rules: single-partition slowdown real (LR 5.61s vs 2.02s train), no consistent winner among 8/16/17, baseline wins combined time via free prep; predictive stability holds (LR identical, tree 0.794-0.807 BA). All raw rows, summary, and required plots registered (ART-006..011).
 
 ## Decisions and evidence
 
@@ -21,13 +21,13 @@ Submission channel and presentation slot unconfirmed (owner); team contribution 
 
 ## Open work and checks
 
-- Open work items: 5
-- Unpassed evidence gates: 5
+- Open work items: 2
+- Unpassed evidence gates: 2
 
 ## Most recent experiment
 
-EXP-001
+EXP-002
 
 ## Exact next action
 
-W-007: stage 7 modeling - implement LogisticRegressionWithLBFGS and DecisionTree.trainClassifier with fixed settings on the frozen splits, build the base RDDs, untimed warm-up, verify timing boundaries; then W-008 partition sweep (baseline + {1,8,16,17}, local[8]).
+W-010: stage 9 - assemble the reproducible notebook in the assignment's required section order (question, environment, data prep, experiment, discussion). Then W-011 presentation.
