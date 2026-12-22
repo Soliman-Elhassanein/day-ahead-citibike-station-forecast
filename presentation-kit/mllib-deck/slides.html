@@ -66,21 +66,90 @@
 .col-card { padding:21px 23px; }
 .slide .subtitle { margin-bottom:24px; }
 .slide .callout { padding-top:15px; padding-bottom:15px; }
+.slide.cover { position:relative; }
+.cover-topline { display:flex; align-items:center; gap:11px; color:var(--gray-dim); font:700 11px var(--mono); letter-spacing:1.8px; text-transform:uppercase; margin:2px 0 6px; }
+.cover-live { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 45%,transparent); animation:livePulse 1.8s infinite; }
+@keyframes livePulse { 65% { box-shadow:0 0 0 9px transparent; } 100% { box-shadow:0 0 0 0 transparent; } }
+.cover-main { display:grid; grid-template-columns:1.12fr .88fr; align-items:center; gap:24px; flex:1; min-height:0; }
+.cover-copy { min-width:0; }
+.slide.cover h1 { font-size:51px; line-height:1.08; letter-spacing:-1.6px; margin:8px 0 14px; }
+.slide.cover h1::after { width:110px; height:4px; margin-top:17px; }
+.cover h1 .hero-line { color:var(--accent); }
+.cover .subtitle { max-width:650px; font-size:18px; line-height:1.55; margin-bottom:0; }
+.cover-visual { min-height:280px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); border-radius:22px; background:radial-gradient(ellipse at 50% 48%,var(--accent-16),transparent 68%),var(--card); overflow:hidden; }
+.cover-flow { width:100%; max-width:430px; height:auto; }
+.cover-flow .wire { fill:none; stroke:var(--accent-45); stroke-width:2; stroke-dasharray:5 7; }
+.cover-flow .node { fill:var(--card); stroke:var(--accent); stroke-width:2; }
+.cover-flow .node-core { fill:var(--accent-16); stroke:var(--blue); stroke-width:2; }
+.cover-flow .flow-dot { fill:var(--green); filter:drop-shadow(0 0 5px var(--green)); }
+.cover-flow .ring { fill:none; stroke:var(--accent-45); stroke-width:1; stroke-dasharray:3 7; transform-origin:205px 148px; animation:orbit 18s linear infinite; }
+@keyframes orbit { to { transform:rotate(360deg); } }
+.cover-flow .pulse-node { transform-box:fill-box; transform-origin:center; animation:nodePulse 2.2s ease-in-out infinite; }
+.cover-flow .pulse-node:nth-of-type(2) { animation-delay:.5s; }
+.cover-flow .pulse-node:nth-of-type(3) { animation-delay:1s; }
+@keyframes nodePulse { 50% { opacity:.55; transform:scale(1.13); } }
+.cover-stats { gap:10px; margin:11px 0 0; }
+.cover-stats .stat { padding:12px 16px; border-radius:12px; }
+.cover-stats .stat .n { font-size:27px; }
+.cover-stats .stat .d { font-size:10.5px; margin-top:2px; }
+.cover-foot { margin:11px 0 0; padding-top:9px; border-top:1px solid var(--border); }
+.motion-svg { width:66px; height:40px; margin-left:auto; flex:0 0 66px; overflow:visible; color:var(--accent); }
+.motion-svg .m-line { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; opacity:.7; }
+.motion-svg .m-dot { fill:var(--green); }
+.motion-svg .m-node { fill:var(--card); stroke:currentColor; stroke-width:2; }
+.motion-svg .m-fill { fill:var(--accent-16); stroke:currentColor; stroke-width:1.5; }
+.slide.active .motion-svg .move-dot { animation:floatAlong 2.4s ease-in-out infinite alternate; }
+.slide.active .motion-svg .move-dot:nth-of-type(2) { animation-delay:.6s; }
+.slide.active .motion-svg .blink { animation:softBlink 1.8s ease-in-out infinite; }
+.slide.active .motion-svg .blink:nth-of-type(2) { animation-delay:.45s; }
+@keyframes floatAlong { to { transform:translate(20px,-5px); } }
+@keyframes softBlink { 50% { opacity:.3; } }
+.chart-svg .bar-grow { transform-box:fill-box; transform-origin:left center; }
+.slide.active .chart-svg .bar-grow { animation:barGrow .9s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes barGrow { from { transform:scaleX(.05); opacity:.45; } to { transform:scaleX(1); opacity:1; } }
+.chart-svg .draw-line { stroke-dasharray:1200; stroke-dashoffset:1200; }
+.slide.active .chart-svg .draw-line { animation:drawLine 2.4s ease-out forwards; }
+@keyframes drawLine { to { stroke-dashoffset:0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+}
 </style>
 
 <section class="slide cover">
-  <h1>What does Spark buy<br>at this data scale?</h1>
-  <p class="subtitle">A Citi Bike pipeline across billions of station records — then a controlled MLlib experiment to see how partitions change the work.</p>
-  <div class="stats">
+  <div class="cover-topline"><span class="cover-live"></span><span>Citi Bike · big data study</span><span style="margin-left:auto;">NYC · Spark · forecasting</span></div>
+  <div class="cover-main">
+    <div class="cover-copy">
+      <div class="breadcrumb" style="margin:0 0 10px;">A pipeline built to move data at scale</div>
+      <h1>Billions of records.<br><span class="hero-line">One Spark pipeline.</span></h1>
+      <p class="subtitle">From station history to station-hour forecasts. Then a controlled MLlib experiment asks where partitions help—and where they don’t.</p>
+    </div>
+    <div class="cover-visual" aria-hidden="true">
+      <svg class="cover-flow" viewBox="0 0 430 300" role="img" aria-label="Trip and station data flow through Spark into forecast rows">
+        <circle class="ring" cx="205" cy="148" r="94"/>
+        <path id="route-a" class="wire" d="M54 68 C120 68 130 112 180 132"/><path id="route-b" class="wire" d="M54 148 C115 148 135 148 180 148"/><path id="route-c" class="wire" d="M54 228 C120 228 130 185 180 164"/>
+        <path class="wire" d="M230 148 C280 148 290 92 342 92"/><path class="wire" d="M230 148 C280 148 290 204 342 204"/>
+        <circle class="node pulse-node" cx="50" cy="68" r="17"/><circle class="node pulse-node" cx="50" cy="148" r="17"/><circle class="node pulse-node" cx="50" cy="228" r="17"/>
+        <text x="50" y="72" text-anchor="middle" fill="var(--white)" font-size="10" font-family="var(--mono)">TRIP</text><text x="50" y="152" text-anchor="middle" fill="var(--white)" font-size="9" font-family="var(--mono)">GBFS</text><text x="50" y="232" text-anchor="middle" fill="var(--white)" font-size="9" font-family="var(--mono)">ARCH</text>
+        <circle class="node-core" cx="205" cy="148" r="35"/><path d="M188 148h34M205 131v34M193 136l24 24M217 136l-24 24" stroke="var(--blue)" stroke-width="2" opacity=".8"/>
+        <rect class="node" x="342" y="73" width="66" height="38" rx="9"/><rect class="node" x="342" y="185" width="66" height="38" rx="9"/>
+        <text x="375" y="97" text-anchor="middle" fill="var(--white)" font-size="10" font-family="var(--mono)">HOUR</text><text x="375" y="209" text-anchor="middle" fill="var(--white)" font-size="10" font-family="var(--mono)">FORECAST</text>
+        <circle class="flow-dot" r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#route-a"/></animateMotion></circle>
+        <circle class="flow-dot" r="4"><animateMotion dur="2.2s" begin="-.8s" repeatCount="indefinite"><mpath href="#route-b"/></animateMotion></circle>
+        <circle class="flow-dot" r="4"><animateMotion dur="2.9s" begin="-1.4s" repeatCount="indefinite"><mpath href="#route-c"/></animateMotion></circle>
+        <text x="205" y="208" text-anchor="middle" fill="var(--gray)" font-size="10" font-family="var(--mono)">SPARK</text>
+      </svg>
+    </div>
+  </div>
+  <div class="stats cover-stats">
     <div class="stat"><div class="n blue" data-count="3.9" data-dec="1" data-suffix="B">3.9B</div><div class="d">station-status<br>records scanned</div></div>
     <div class="stat"><div class="n pink" data-count="340.9" data-dec="1" data-suffix="M">340.9M</div><div class="d">trip rows<br>normalized</div></div>
     <div class="stat"><div class="n green" data-count="44.6" data-dec="1" data-suffix="M">44.6M</div><div class="d">training rows<br>in current split</div></div>
   </div>
-  <div class="meta-row push-down"><span class="label">presented by</span><span class="txt"><b>Soliman Elhassanein · Kareen Yasser</b> &nbsp;·&nbsp; Big-data pipeline first, MLlib experiment second</span></div>
+  <div class="meta-row cover-foot"><span class="label">presented by</span><span class="txt"><b>Soliman Elhassanein · Kareen Yasser</b></span><span class="txt" style="margin-left:auto;">Spark data pipeline · MLlib partition study</span></div>
 </section>
 
 <section class="slide" data-accent="#60a5fa">
-  <div class="breadcrumb">Scale <span class="pill">why Spark</span></div>
+  <div class="breadcrumb">Scale <span class="pill">why Spark</span><svg class="motion-svg" viewBox="0 0 66 40" aria-hidden="true"><path class="m-line" d="M5 30h56M8 25V15h12v10M26 25V9h12v16M44 25V4h12v21"/><circle class="m-dot move-dot" cx="11" cy="11" r="3"/></svg></div>
   <h1>The challenge is moving and shaping the data</h1>
   <p class="subtitle">The project joins years of trip archives with station-status history, then builds station-hour rows and four-week history features.</p>
   <div class="big-grid" style="grid-template-columns:repeat(4,1fr);">
@@ -106,7 +175,7 @@
 </section>
 
 <section class="slide">
-  <div class="breadcrumb">Architecture <span class="pill">end to end</span></div>
+  <div class="breadcrumb">Architecture <span class="pill">end to end</span><svg class="motion-svg" viewBox="0 0 66 40" aria-hidden="true"><path class="m-line" d="M4 20h14m8 0h14m8 0h14"/><rect class="m-node blink" x="4" y="12" width="14" height="16" rx="3"/><rect class="m-node blink" x="26" y="12" width="14" height="16" rx="3"/><rect class="m-node blink" x="48" y="12" width="14" height="16" rx="3"/><circle class="m-dot move-dot" cx="6" cy="20" r="3"/></svg></div>
   <h1>One engine carries the work from archives to scores</h1>
   <p class="subtitle">Raw files stay unchanged; Spark builds typed Parquet stages, and Spark remains in charge when models use the GPU.</p>
   <div class="arch-lane">
@@ -128,7 +197,7 @@
 </section>
 
 <section class="slide" data-accent="#4ade80">
-  <div class="breadcrumb">Measured scaling <span class="pill">EXP-043</span></div>
+  <div class="breadcrumb">Measured scaling <span class="pill">EXP-043</span><svg class="motion-svg" viewBox="0 0 66 40" aria-hidden="true"><path class="m-line" d="M5 33h56M8 30l14-4 13-8 13-3 12-10"/><circle class="m-dot move-dot" cx="8" cy="30" r="3"/><circle class="m-node blink" cx="60" cy="5" r="3"/></svg></div>
   <h1>The export shuffle is where row growth shows up</h1>
   <p class="subtitle">Three pipeline-shaped jobs on uniform subsets of the 44.6M-row training split; local[24], one warm-up and three measured runs.</p>
   <div class="chart-card" style="margin-bottom:12px;">
@@ -137,10 +206,10 @@
       <line class="axis" x1="90" y1="225" x2="970" y2="225"/><line class="axis" x1="90" y1="25" x2="90" y2="225"/>
       <text x="18" y="31">18s</text><text x="30" y="126">9s</text><text x="38" y="229">0</text>
       <line class="axis" x1="90" y1="125" x2="970" y2="125" opacity=".45"/><line class="axis" x1="90" y1="25" x2="970" y2="25" opacity=".45"/>
-      <polyline points="160,215 410,211 660,169 910,39" fill="none" stroke="var(--blue)" stroke-width="4"/>
+      <polyline class="draw-line" points="160,215 410,211 660,169 910,39" fill="none" stroke="var(--blue)" stroke-width="4"/>
       <circle cx="160" cy="215" r="5" fill="var(--blue)"/><circle cx="410" cy="211" r="5" fill="var(--blue)"/><circle cx="660" cy="169" r="5" fill="var(--blue)"/><circle cx="910" cy="39" r="6" fill="var(--blue)"/>
-      <polyline points="160,222 410,222 660,221 910,220" fill="none" stroke="var(--green)" stroke-width="3"/>
-      <polyline points="160,222 410,221 660,217 910,213" fill="none" stroke="var(--purple)" stroke-width="3"/>
+      <polyline class="draw-line" points="160,222 410,222 660,221 910,220" fill="none" stroke="var(--green)" stroke-width="3"/>
+      <polyline class="draw-line" points="160,222 410,221 660,217 910,213" fill="none" stroke="var(--purple)" stroke-width="3"/>
       <text x="160" y="248" text-anchor="middle">0.70M</text><text x="410" y="248" text-anchor="middle">2.79M</text><text x="660" y="248" text-anchor="middle">11.16M</text><text x="910" y="248" text-anchor="middle">44.62M</text>
       <text class="strong" x="930" y="39">16.7s</text><text x="930" y="208">aggregate 1.09s</text><text x="930" y="223">scan 0.16s</text>
       <text x="90" y="270">rows processed →</text>
@@ -153,7 +222,7 @@
 </section>
 
 <section class="slide" data-accent="#fbbf24">
-  <div class="breadcrumb">Shuffle behavior <span class="pill">EXP-044</span></div>
+  <div class="breadcrumb">Shuffle behavior <span class="pill">EXP-044</span><svg class="motion-svg" viewBox="0 0 66 40" aria-hidden="true"><path class="m-line" d="M5 8c20 0 20 24 42 24h13M5 32c20 0 20-24 42-24h13"/><circle class="m-dot move-dot" cx="8" cy="8" r="3"/><circle class="m-dot move-dot" cx="8" cy="32" r="3"/></svg></div>
   <h1>128 shards took longer than 64; 256 took less</h1>
   <p class="subtitle">Same export workload and about 1.14 GB of repartition shuffle write in each case. The file count changed the writer behavior.</p>
   <div class="two-col" style="grid-template-columns:1.25fr .9fr;">
@@ -162,7 +231,7 @@
       <svg class="chart-svg" viewBox="0 0 650 295" role="img" aria-label="64 shards 4.2 seconds, 128 shards 6.9 seconds, 256 shards 2.4 seconds">
         <line class="axis" x1="95" y1="245" x2="620" y2="245"/><text x="45" y="50">7s</text><text x="45" y="150">3.5s</text><text x="58" y="249">0</text>
         <line class="axis" x1="95" y1="145" x2="620" y2="145" opacity=".5"/>
-        <rect class="bar-a" x="145" y="125" width="92" height="120" rx="8"/><rect class="bar-warn" x="310" y="48" width="92" height="197" rx="8"/><rect class="bar-c" x="475" y="176" width="92" height="69" rx="8"/>
+        <rect class="bar-a bar-grow" x="145" y="125" width="92" height="120" rx="8"/><rect class="bar-warn bar-grow" x="310" y="48" width="92" height="197" rx="8"/><rect class="bar-c bar-grow" x="475" y="176" width="92" height="69" rx="8"/>
         <text class="strong" x="191" y="113" text-anchor="middle">4.2 s</text><text class="strong" x="356" y="37" text-anchor="middle">6.9 s</text><text class="strong" x="521" y="164" text-anchor="middle">2.4 s</text>
         <text x="191" y="267" text-anchor="middle">64 shards</text><text x="356" y="267" text-anchor="middle">128 shards</text><text x="521" y="267" text-anchor="middle">256 shards</text>
         <text x="356" y="289" text-anchor="middle">default writer threshold = 200</text>
@@ -182,7 +251,7 @@
 </section>
 
 <section class="slide" data-accent="#60a5fa">
-  <div class="breadcrumb">MLlib case study <span class="pill">partition experiment</span></div>
+  <div class="breadcrumb">MLlib case study <span class="pill">partition experiment</span><svg class="motion-svg" viewBox="0 0 66 40" aria-hidden="true"><g class="m-line"><path d="M4 8h58M4 16h58M4 24h58M4 32h58"/></g><circle class="m-dot move-dot" cx="8" cy="8" r="3"/><circle class="m-dot move-dot" cx="8" cy="24" r="3"/></svg></div>
   <h1>A smaller controlled test asks what input partitions change</h1>
   <p class="subtitle">This study isolates one setting while keeping the records, feature vectors, model settings, storage and machine fixed.</p>
   <div class="flow">
@@ -199,7 +268,7 @@
 </section>
 
 <section class="slide" data-accent="#a78bfa">
-  <div class="breadcrumb">Execution model <span class="pill">partition ≠ core ≠ task</span></div>
+  <div class="breadcrumb">Execution model <span class="pill">partition ≠ core ≠ task</span><svg class="motion-svg" viewBox="0 0 66 40" aria-hidden="true"><path class="m-line" d="M5 8h27M5 20h27M5 32h27M34 8l10 12-10 12M44 20h17"/><circle class="m-node blink" cx="8" cy="8" r="3"/><circle class="m-node blink" cx="8" cy="20" r="3"/><circle class="m-node blink" cx="8" cy="32" r="3"/><circle class="m-dot move-dot" cx="47" cy="20" r="3"/></svg></div>
   <h1>Partitions create parallel work; cores execute tasks</h1>
   <p class="subtitle">In local[8], eight tasks can run concurrently. The RDD partition count is an input layout; an algorithm may create additional internal stages and tasks.</p>
   <div class="two-col" style="grid-template-columns:1.1fr .9fr;">
@@ -225,24 +294,24 @@
 </section>
 
 <section class="slide" data-accent="#f87171">
-  <div class="breadcrumb">MLlib results <span class="pill">runtime</span></div>
+  <div class="breadcrumb">MLlib results <span class="pill">runtime</span><svg class="motion-svg" viewBox="0 0 66 40" aria-hidden="true"><path class="m-line" d="M5 34h56M10 34V21h9v13M26 34V12h9v22M42 34V5h9v29"/><rect class="m-fill blink" x="55" y="26" width="5" height="8" rx="1"/></svg></div>
   <h1>One partition is slow; finer layouts don’t pay back</h1>
   <p class="subtitle">Median training and combined seconds over three repetitions. Baseline is the unchanged 7-partition layout.</p>
   <div class="two-col" style="grid-template-columns:1fr 1fr;">
     <div class="chart-card"><div class="chart-title">Training time · seconds</div>
       <svg class="chart-svg" viewBox="0 0 560 310" role="img" aria-label="Training time by layout for logistic regression and decision tree">
         <text class="strong" x="3" y="20">LR</text>
-        <text x="3" y="42">P=1</text><rect class="bar-a" x="55" y="31" width="235" height="14" rx="4"/><text class="strong" x="299" y="43">5.61</text>
-        <text x="3" y="68">P=8</text><rect class="bar-a" x="55" y="57" width="85" height="14" rx="4"/><text x="149" y="69">2.02</text>
-        <text x="3" y="94">P=16</text><rect class="bar-a" x="55" y="83" width="81" height="14" rx="4"/><text x="145" y="95">1.93</text>
-        <text x="3" y="120">P=17</text><rect class="bar-a" x="55" y="109" width="81" height="14" rx="4"/><text x="145" y="121">1.93</text>
-        <text x="3" y="146">base</text><rect class="bar-c" x="55" y="135" width="65" height="14" rx="4"/><text x="129" y="147">1.56</text>
+        <text x="3" y="42">P=1</text><rect class="bar-a bar-grow" x="55" y="31" width="235" height="14" rx="4"/><text class="strong" x="299" y="43">5.61</text>
+        <text x="3" y="68">P=8</text><rect class="bar-a bar-grow" x="55" y="57" width="85" height="14" rx="4"/><text x="149" y="69">2.02</text>
+        <text x="3" y="94">P=16</text><rect class="bar-a bar-grow" x="55" y="83" width="81" height="14" rx="4"/><text x="145" y="95">1.93</text>
+        <text x="3" y="120">P=17</text><rect class="bar-a bar-grow" x="55" y="109" width="81" height="14" rx="4"/><text x="145" y="121">1.93</text>
+        <text x="3" y="146">base</text><rect class="bar-c bar-grow" x="55" y="135" width="65" height="14" rx="4"/><text x="129" y="147">1.56</text>
         <text class="strong" x="3" y="178">Tree</text>
-        <text x="3" y="200">P=1</text><rect class="bar-b" x="55" y="189" width="178" height="14" rx="4"/><text class="strong" x="242" y="201">4.24</text>
-        <text x="3" y="226">P=8</text><rect class="bar-b" x="55" y="215" width="51" height="14" rx="4"/><text x="115" y="227">1.21</text>
-        <text x="3" y="252">P=16</text><rect class="bar-b" x="55" y="241" width="47" height="14" rx="4"/><text x="111" y="253">1.13</text>
-        <text x="3" y="278">P=17</text><rect class="bar-b" x="55" y="267" width="46" height="14" rx="4"/><text x="110" y="279">1.11</text>
-        <text x="3" y="304">base</text><rect class="bar-c" x="55" y="293" width="26" height="14" rx="4"/><text x="90" y="305">0.63</text>
+        <text x="3" y="200">P=1</text><rect class="bar-b bar-grow" x="55" y="189" width="178" height="14" rx="4"/><text class="strong" x="242" y="201">4.24</text>
+        <text x="3" y="226">P=8</text><rect class="bar-b bar-grow" x="55" y="215" width="51" height="14" rx="4"/><text x="115" y="227">1.21</text>
+        <text x="3" y="252">P=16</text><rect class="bar-b bar-grow" x="55" y="241" width="47" height="14" rx="4"/><text x="111" y="253">1.13</text>
+        <text x="3" y="278">P=17</text><rect class="bar-b bar-grow" x="55" y="267" width="46" height="14" rx="4"/><text x="110" y="279">1.11</text>
+        <text x="3" y="304">base</text><rect class="bar-c bar-grow" x="55" y="293" width="26" height="14" rx="4"/><text x="90" y="305">0.63</text>
       </svg>
       <div class="legend"><span><i style="background:var(--blue)"></i>logistic regression</span><span><i style="background:var(--pink)"></i>decision tree</span></div>
     </div>
@@ -255,7 +324,7 @@
 </section>
 
 <section class="slide" data-accent="#4ade80">
-  <div class="breadcrumb">Prediction guardrail <span class="pill">class-level metrics</span></div>
+  <div class="breadcrumb">Prediction guardrail <span class="pill">class-level metrics</span><svg class="motion-svg" viewBox="0 0 66 40" aria-hidden="true"><circle class="m-line" cx="20" cy="20" r="13"/><path class="m-line" d="M20 7a13 13 0 0 1 12 8" stroke="var(--green)" stroke-width="4"/><circle class="m-line" cx="48" cy="20" r="13"/><path class="m-line" d="M48 7a13 13 0 0 1 11 7" stroke="var(--pink)" stroke-width="4"/><circle class="m-dot blink" cx="20" cy="20" r="3"/><circle class="m-dot blink" cx="48" cy="20" r="3"/></svg></div>
   <h1>More partitions changed runtime more than model quality</h1>
   <p class="subtitle">Validation metrics over the fixed 399,528-row test set. Class 1 is rare, so accuracy alone is not enough.</p>
   <div class="two-col" style="grid-template-columns:1fr 1fr;">
@@ -274,7 +343,7 @@
 </section>
 
 <section class="slide" data-accent="#4ade80">
-  <div class="breadcrumb">Takeaways <span class="pill">evidence → conclusion</span></div>
+  <div class="breadcrumb">Takeaways <span class="pill">evidence → conclusion</span><svg class="motion-svg" viewBox="0 0 66 40" aria-hidden="true"><path class="m-line" d="M8 20h46m-9-9 9 9-9 9"/><circle class="m-node blink" cx="8" cy="20" r="5"/><circle class="m-node blink" cx="31" cy="20" r="5"/><circle class="m-dot blink" cx="54" cy="20" r="4"/></svg></div>
   <h1>Three measured lessons from the project</h1>
   <div class="flow" style="margin-top:15px;">
     <div class="card"><div class="k">scale</div><div class="v">Export is the expensive stage</div><div class="sub">44.6M rows · 4.56 GB shuffled · 16.7 s median</div></div><div class="arrow">→</div>
@@ -289,7 +358,7 @@
 </section>
 
 <section class="slide">
-  <div class="breadcrumb">References <span class="pill">sources + artifacts</span></div>
+  <div class="breadcrumb">References <span class="pill">sources + artifacts</span><svg class="motion-svg" viewBox="0 0 66 40" aria-hidden="true"><path class="m-line" d="M14 6h28l10 10v19H14zM42 6v10h10M21 23h22M21 29h17"/><path class="m-line blink" d="M42 6v10h10"/><circle class="m-dot blink" cx="52" cy="33" r="3"/></svg></div>
   <h1>Sources and reproducibility</h1>
   <p class="subtitle">Core public sources, benchmark reports, and the executed coursework notebook.</p>
   <div class="source-grid">
