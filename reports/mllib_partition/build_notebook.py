@@ -311,10 +311,16 @@ speedup" conclusion.
 
 ### References
 
-- Course assignment: *Spark MLlib partition experiment* (project brief).
-- Citi Bike system data: https://citibikenyc.com/system-data
-- Station-status archives: https://www.kaggle.com/datasets/rosenthal/citi-bike-stations
-- Apache Spark 4.3.0 `pyspark.mllib` API documentation.
+- Course project brief. *Spark MLlib partition experiment* (provided assignment PDF, `Spark_MLlib_Project.pdf`).
+- Citi Bike. *System Data* (trip archives). https://citibikenyc.com/system-data
+- Citi Bike trip archive index (source used by the project downloader). https://s3.amazonaws.com/tripdata/index.html
+- Rosenthal, E. *Citi Bike Stations* (historical station-status archives, Kaggle; CC BY 4.0). https://www.kaggle.com/datasets/rosenthal/citi-bike-stations
+- The Open Bus. *Raw Data: New York City Bike Share Data* (supplemental station snapshots). https://www.theopenbus.com/raw-data.html
+- Apache Spark. *PySpark 4.3.0: LogisticRegressionWithLBFGS*. https://spark.apache.org/docs/4.3.0/api/python/reference/api/pyspark.mllib.classification.LogisticRegressionWithLBFGS.html
+- Apache Spark. *PySpark 4.3.0: DecisionTree*. https://spark.apache.org/docs/4.3.0/api/python/reference/api/pyspark.mllib.tree.DecisionTree.html
+- Apache Spark. *PySpark 4.3.0: RDD-based Decision Trees*. https://spark.apache.org/docs/4.3.0/mllib-decision-tree.html
+
+Web sources accessed 23 December 2026. The assignment requests a UCI dataset; this study instead uses the Citi Bike sources listed above, as described in the dataset section.
 
 ### Contributions
 

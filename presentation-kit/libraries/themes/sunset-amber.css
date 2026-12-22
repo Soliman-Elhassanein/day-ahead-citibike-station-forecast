@@ -1,0 +1,24 @@
+/* sunset-amber — warm dark brown + amber/orange accent. Energetic. */
+.tablet.sunset-amber {
+  --bg: #1f1712;
+  --card: #2a201a;
+  --card-hover: #362a20;
+  --border: rgba(255, 255, 255, 0.08);
+  --bar: rgba(15, 10, 6, 0.95);
+  --white: #f7f1ea;
+  --gray: #a8988a;
+  --gray-dim: #6f6156;
+  --btn: #251c15;
+  --track: #1c140e;
+  --dot: rgba(255, 255, 255, 0.06);
+  --accent: #fb923c;
+  --accent-45: rgba(251, 146, 60, 0.5);
+  --accent-16: rgba(251, 146, 60, 0.14);
+  --pink: #f472b6;
+  --yellow: #fcd34d;
+  --green: #86efac;
+  --blue: #7dd3fc;
+  --orange: #fdba74;
+  --purple: #c4b5fd;
+  --teal: #5eead4;
+}

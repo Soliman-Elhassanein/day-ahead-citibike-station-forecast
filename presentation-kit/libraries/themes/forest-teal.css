@@ -1,0 +1,24 @@
+/* forest-teal — dark green-black night + teal/mint accent. Cool and calm. */
+.tablet.forest-teal {
+  --bg: #10201c;
+  --card: #16292a;
+  --card-hover: #1d3435;
+  --border: rgba(255, 255, 255, 0.07);
+  --bar: rgba(6, 14, 12, 0.95);
+  --white: #eef4f2;
+  --gray: #8ba39d;
+  --gray-dim: #5c7370;
+  --btn: #142526;
+  --track: #0e1d1c;
+  --dot: rgba(255, 255, 255, 0.06);
+  --accent: #2dd4bf;
+  --accent-45: rgba(45, 212, 191, 0.5);
+  --accent-16: rgba(45, 212, 191, 0.14);
+  --pink: #f472b6;
+  --yellow: #fde68a;
+  --green: #86efac;
+  --blue: #7dd3fc;
+  --orange: #fdba74;
+  --purple: #c4b5fd;
+  --teal: #5eead4;
+}

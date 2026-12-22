@@ -1,0 +1,95 @@
+<!-- ============ 1 · COVER ============ -->
+<section class="slide cover">
+  <h1>presentation-kit<br>one base, many looks</h1>
+  <p class="subtitle">A deck shell you can drop into any project — pick a background, a theme, a transition, write slides, build one file.</p>
+  <div class="stats">
+    <div class="stat"><div class="n blue" data-count="7">7</div><div class="d">backgrounds<br>swappable</div></div>
+    <div class="stat"><div class="n" data-count="4">4</div><div class="d">themes<br>dark palettes</div></div>
+    <div class="stat"><div class="n pink" data-count="3">3</div><div class="d">transitions<br>entrance styles</div></div>
+    <div class="stat"><div class="n green" data-count="1" data-suffix=" file">1 file</div><div class="d">build output<br>no dependencies</div></div>
+  </div>
+  <div class="meta-row push-down"><span class="label">how to use</span><span class="txt"><b>config.json picks the options · slides.html holds the content · build.py fuses them</b></span></div>
+</section>
+
+<!-- ============ 2 · HOW IT FITS TOGETHER ============ -->
+<section class="slide" data-accent="#60a5fa">
+  <div class="breadcrumb">architecture <span class="pill">base + libraries</span></div>
+  <h1>Base shell plus a library of looks</h1>
+  <p class="subtitle">The base owns the chrome; the libraries own the flavor.</p>
+  <div class="flow">
+    <div class="card"><div class="k">base</div><div class="v mono">template · css · deck.js</div><div class="sub">dotted grid, control bar, navigation</div></div>
+    <div class="arrow">+</div>
+    <div class="card"><div class="k">libraries</div><div class="v mono">bg · theme · transition</div><div class="sub">picked in config.json</div></div>
+    <div class="arrow">+</div>
+    <div class="card"><div class="k">your content</div><div class="v mono">slides.html</div><div class="sub">sections from the pattern book</div></div>
+    <div class="arrow">→</div>
+    <div class="card green"><div class="k">build.py</div><div class="v mono">dist/presentation.html</div><div class="sub">✓ one self-contained file</div></div>
+  </div>
+  <div class="callout" style="margin-bottom:0;"><span class="lead">note →</span> this slide set data-accent="#60a5fa" — the whole deck recolors per slide, background included</div>
+</section>
+
+<!-- ============ 3 · SWAP THE BACKGROUND ============ -->
+<section class="slide" data-accent="#4ade80">
+  <div class="breadcrumb">library <span class="pill">backgrounds</span></div>
+  <h1>One line in config.json swaps the moving layer</h1>
+  <p class="subtitle">Same slides, seven moods. The background follows the accent color automatically.</p>
+  <div class="two-col">
+    <div class="col-card">
+      <div class="ct">options</div>
+      <div class="hbar"><span class="hl">constellation</span><div class="track"><div class="fill" style="width:100%; background:var(--green);"><span class="inbar">this deck</span></div></div><span class="hv">✓</span></div>
+      <div class="hbar"><span class="hl">transliteration</span><div class="track"><div class="fill" style="width:80%; background:var(--pink);"><span class="inbar">the original</span></div></div><span class="hv"></span></div>
+      <div class="hbar"><span class="hl">rain-code</span><div class="track"><div class="fill" style="width:65%; background:var(--purple);"></div></div><span class="hv"></span></div>
+      <div class="hbar"><span class="hl">aurora · waves</span><div class="track"><div class="fill" style="width:50%; background:var(--blue);"></div></div><span class="hv"></span></div>
+      <div class="hbar"><span class="hl">starfield · dot-pulse</span><div class="track"><div class="fill" style="width:35%; background:var(--teal);"></div></div><span class="hv"></span></div>
+    </div>
+    <div class="col-card">
+      <div class="ct">when to pick which</div>
+      <table class="mini">
+        <tr><th>topic</th><th>background</th></tr>
+        <tr><td class="d">language / NLP</td><td class="mono">transliteration-field</td></tr>
+        <tr><td class="d">tech / security</td><td class="mono">rain-code · constellation</td></tr>
+        <tr><td class="d">business / calm</td><td class="mono">waves · aurora</td></tr>
+        <tr><td class="d">space / science</td><td class="mono">starfield</td></tr>
+        <tr><td class="d">this kit's look</td><td class="mono">dot-pulse</td></tr>
+      </table>
+      <div class="pillsrow" style="margin:12px 0 0;"><span class="note">all options stay subtle — they never fight the slides</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · BEFORE / AFTER ============ -->
+<section class="slide" data-accent="#fb923c">
+  <div class="breadcrumb">why a kit <span class="pill">before → after</span></div>
+  <h1>From one hand-made deck to a reusable system</h1>
+  <p class="subtitle">The NLP presentation became the base; everything cool about it became a library.</p>
+  <div class="ba" style="flex:1;">
+    <div class="row"><div class="was"><b>93 KB monolith</b> — one HTML file, style, slides and animation in one blob</div><div class="arr">→</div><div class="now"><b>base + libraries</b> — shell separated from options, each swappable</div></div>
+    <div class="row"><div class="was"><b>Hard-coded background</b> — the particle field glued into the page</div><div class="arr">→</div><div class="now"><b>BGKit plug-ins</b> — seven backgrounds, one contract: init + tick</div></div>
+    <div class="row"><div class="was"><b>One palette</b> — pink-only, tuned by hand</div><div class="arr">→</div><div class="now"><b>Four themes</b> — CSS variable sets, picked in config</div></div>
+    <div class="row"><div class="was"><b>Copy-paste to reuse</b> — rebuild the look from scratch each time</div><div class="arr">→</div><div class="now"><b>Any agent can do it</b> — AGENTS.md documents the whole workflow</div></div>
+  </div>
+  <div class="callout" style="margin-bottom:0;"><span class="lead">kept →</span> the dotted grid, the shimmer headline, the control bar, the count-up numbers — the base is the original deck's DNA</div>
+</section>
+
+<!-- ============ 5 · END ============ -->
+<section class="slide" data-accent="#a78bfa">
+  <div class="breadcrumb">use it <span class="pill">copy · config · build</span></div>
+  <h1>Take the folder, make it yours</h1>
+  <p class="subtitle">Copy this kit into any project and point your agent at AGENTS.md.</p>
+  <div class="arch" style="margin-bottom:18px;">
+    <div class="box"><div class="t">1 · copy</div><div class="s">presentation-kit/ into the project</div></div>
+    <div class="varr">→</div>
+    <div class="box"><div class="t">2 · write</div><div class="s">slides.html + config.json</div></div>
+    <div class="varr">→</div>
+    <div class="box tagbox"><div class="t" style="color:var(--accent);">3 · build</div><div class="s">python3 build.py mydeck</div></div>
+    <div class="varr">→</div>
+    <div class="box"><div class="t">4 · present</div><div class="s">dist/presentation.html</div></div>
+  </div>
+  <div class="refs">
+    <div class="ref"><b>Base</b> — <span class="mono">base/template.html · base.css · deck.js · bg-kit.js</span></div>
+    <div class="ref"><b>Libraries</b> — <span class="mono">libraries/backgrounds · themes · transitions · slide-patterns</span></div>
+    <div class="ref"><b>Example</b> — <span class="mono">example/ (this deck, built with the kit)</span></div>
+    <div class="ref"><b>Docs</b> — <span class="mono">AGENTS.md (full workflow) · README.md (quick start)</span></div>
+  </div>
+  <div class="meta-row push-down"><span class="label">shortcuts</span><span class="txt"><b>← → navigate · L light/dark · F fullscreen</b></span></div>
+</section>

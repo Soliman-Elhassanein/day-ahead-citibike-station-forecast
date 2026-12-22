@@ -1,0 +1,8 @@
+/* slide-left — slide content enters from the left, child by child. */
+.slide.active > * { animation: pk-slideL 0.5s ease both; }
+.slide.active > *:nth-child(2) { animation-delay: 0.08s; }
+.slide.active > *:nth-child(3) { animation-delay: 0.16s; }
+.slide.active > *:nth-child(4) { animation-delay: 0.24s; }
+.slide.active > *:nth-child(5) { animation-delay: 0.32s; }
+.slide.active > *:nth-child(6) { animation-delay: 0.40s; }
+@keyframes pk-slideL { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: none; } }

@@ -1,0 +1,305 @@
+<style>
+.deck-note { color: var(--gray); font-size: 12px; line-height: 1.5; }
+.big-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 12px 0 16px; }
+.big-stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+.big-stat .value { font: 800 30px var(--mono); color: var(--blue); }
+.big-stat:nth-child(2) .value { color: var(--purple); }
+.big-stat:nth-child(3) .value { color: var(--green); }
+.big-stat .label { color: var(--gray); font-size: 12px; line-height: 1.5; margin-top: 6px; }
+.arch-lane { display: grid; grid-template-columns: 1fr 28px 1.2fr 28px 1fr 28px 1.1fr; align-items: stretch; gap: 7px; margin: 14px 0; }
+.arch-box { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 15px 14px; min-width: 0; }
+.arch-box.accent { border-color: var(--accent-45); background: var(--accent-16); }
+.arch-box .ak { color: var(--gray-dim); font: 700 10px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 9px; }
+.arch-box .av { color: var(--white); font-size: 14px; line-height: 1.45; font-weight: 650; }
+.arch-box .as { color: var(--gray); font-size: 11px; line-height: 1.55; margin-top: 7px; }
+.arch-arrow { align-self: center; color: var(--accent); font-size: 23px; text-align: center; }
+.chart-card { flex: 1; min-width: 0; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px 18px; }
+.chart-title { font: 700 11px var(--mono); letter-spacing: 1px; color: var(--gray-dim); text-transform: uppercase; margin-bottom: 8px; }
+.chart-svg { width: 100%; height: auto; display: block; }
+.chart-svg text { font-family: var(--mono); fill: var(--gray); font-size: 11px; }
+.chart-svg .axis { stroke: var(--border); stroke-width: 1; }
+.chart-svg .bar-a { fill: var(--blue); }
+.chart-svg .bar-b { fill: var(--pink); }
+.chart-svg .bar-c { fill: var(--green); }
+.chart-svg .bar-warn { fill: var(--yellow); }
+.chart-svg .strong { fill: var(--white); font-weight: 700; }
+.metric-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 10px 0 14px; }
+.metric { border: 1px solid var(--border); background: var(--card); border-radius: 12px; padding: 12px 14px; }
+.metric b { display: block; font: 750 20px var(--mono); color: var(--green); }
+.metric span { display: block; color: var(--gray); font-size: 11px; margin-top: 5px; }
+.source-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; margin: 8px 0 12px; }
+.source-item { color: var(--gray); font-size: 11px; line-height: 1.5; padding-left: 12px; position: relative; overflow-wrap: anywhere; }
+.source-item:before { content: "·"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+.source-item b { color: var(--white); }
+.warning-note { border-left: 3px solid var(--yellow); background: color-mix(in srgb, var(--yellow) 7%, transparent); padding: 9px 13px; border-radius: 6px; color: var(--gray); font-size: 11.5px; line-height: 1.5; margin-top: 10px; }
+.timeline { display: flex; align-items: center; gap: 8px; margin: 18px 0; }
+.timeline .step { flex: 1; min-height: 92px; padding: 13px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.timeline .step b { display: block; color: var(--white); font-size: 12px; margin-bottom: 7px; }
+.timeline .step span { color: var(--gray); font-size: 11px; line-height: 1.5; }
+.timeline .arr { color: var(--accent); font-size: 20px; }
+.legend { display:flex; gap:15px; color:var(--gray); font:11px var(--mono); margin:6px 0 0 50px; }
+.legend i { width:9px; height:9px; display:inline-block; border-radius:2px; margin-right:5px; }
+.small-foot { margin-top:auto; padding-top:7px; color:var(--gray-dim); font:10px var(--mono); }
+.bd-lane { border:1px dashed var(--border); border-radius:12px; padding:12px 14px; margin:10px 0; }
+.bd-lane .lt { color:var(--accent); font:700 10px var(--mono); letter-spacing:1.2px; text-transform:uppercase; margin-bottom:10px; }
+.bd-lane .ls { color:var(--gray); font-size:11px; line-height:1.5; margin-top:8px; }
+.bd-gradrow { display:flex; align-items:center; gap:5px; }
+.bd-g { min-width:34px; height:30px; padding:0 5px; display:flex; align-items:center; justify-content:center; border:1px solid var(--accent-45); border-radius:6px; background:var(--accent-16); color:var(--gray); font:700 9px var(--mono); }
+.bd-gsum { border:1px solid var(--border); border-radius:6px; background:var(--card); color:var(--white); padding:6px 8px; font:700 10px var(--mono); white-space:nowrap; }
+.bd-garrow { color:var(--accent); font-size:16px; font-weight:700; }
+.bd-iters { display:flex; align-items:center; justify-content:center; gap:5px; }
+.bd-it { flex:1; text-align:center; padding:7px 5px; border:1px solid var(--border); border-radius:6px; background:var(--card); color:var(--white); font:700 10px var(--mono); }
+.bd-it.hot { border-color:var(--pink); background:var(--accent-16); }
+.bd-taskline { display:flex; align-items:center; gap:8px; margin-top:5px; }
+.bd-taskline .tl { flex:0 0 42px; text-align:right; color:var(--gray-dim); font:700 10px var(--mono); }
+.bd-tasks { flex:1; display:flex; gap:3px; }
+.bd-task { height:17px; border-radius:3px; background:var(--accent-45); }
+.bd-taskline .tw { flex:0 0 94px; color:var(--gray); font:10px var(--mono); }
+#counter { display:none; }
+.slide.active > .callout:last-child { margin-top:auto; }
+.big-stat { padding:21px 22px; min-height:130px; display:flex; flex-direction:column; justify-content:center; }
+.big-stat .value { font-size:32px; }
+.arch-box { padding:19px 16px; min-height:178px; display:flex; flex-direction:column; justify-content:center; }
+.timeline .step { min-height:112px; padding:16px; display:flex; flex-direction:column; justify-content:center; }
+.chart-card { padding:18px 21px; }
+.metric { min-height:75px; display:flex; flex-direction:column; justify-content:center; }
+.col-card { padding:21px 23px; }
+.slide .subtitle { margin-bottom:24px; }
+.slide .callout { padding-top:15px; padding-bottom:15px; }
+</style>
+
+<section class="slide cover">
+  <h1>What does Spark buy<br>at this data scale?</h1>
+  <p class="subtitle">A Citi Bike pipeline across billions of station records — then a controlled MLlib experiment to see how partitions change the work.</p>
+  <div class="stats">
+    <div class="stat"><div class="n blue" data-count="3.9" data-dec="1" data-suffix="B">3.9B</div><div class="d">station-status<br>records scanned</div></div>
+    <div class="stat"><div class="n pink" data-count="340.9" data-dec="1" data-suffix="M">340.9M</div><div class="d">trip rows<br>normalized</div></div>
+    <div class="stat"><div class="n green" data-count="44.6" data-dec="1" data-suffix="M">44.6M</div><div class="d">training rows<br>in current split</div></div>
+  </div>
+  <div class="meta-row push-down"><span class="label">presented by</span><span class="txt"><b>Soliman Elhassanein · Kareen Yasser</b> &nbsp;·&nbsp; Big-data pipeline first, MLlib experiment second</span></div>
+</section>
+
+<section class="slide" data-accent="#60a5fa">
+  <div class="breadcrumb">Scale <span class="pill">why Spark</span></div>
+  <h1>The challenge is moving and shaping the data</h1>
+  <p class="subtitle">The project joins years of trip archives with station-status history, then builds station-hour rows and four-week history features.</p>
+  <div class="big-grid" style="grid-template-columns:repeat(4,1fr);">
+    <div class="big-stat"><div class="value">3.90B</div><div class="label">raw station records scanned across annual files</div></div>
+    <div class="big-stat"><div class="value">340.9M</div><div class="label">trip rows normalized from 178 NYC and Jersey City archives</div></div>
+    <div class="big-stat"><div class="value">63.8M</div><div class="label">station-hour rows with known targets; 44.6M in training</div></div>
+    <div class="big-stat"><div class="value">18.32GB</div><div class="label">station archive volume across 2021–2026 files</div></div>
+  </div>
+  <div class="two-col" style="flex:0 0 auto;">
+    <div class="col-card">
+      <div class="ct">input scale</div>
+      <div class="flow" style="margin:0;">
+        <div class="card"><div class="k">trip history</div><div class="v mono">2013–2026</div><div class="sub">178 archive files · 340.9M rides</div></div>
+        <div class="card"><div class="k">station history</div><div class="v mono">2016–2026</div><div class="sub">11 annual files · 3.9B records scanned</div></div>
+      </div>
+    </div>
+    <div class="col-card">
+      <div class="ct">what Spark gives us</div>
+      <table class="mini"><tr><td class="d">full data processing</td><td class="mono">distributed reads + joins</td></tr><tr><td class="d">repeatable stages</td><td class="mono">Parquet + fingerprints</td></tr><tr><td class="d">execution evidence</td><td class="mono">tasks · shuffle · spill</td></tr></table>
+    </div>
+  </div>
+  <div class="callout"><span class="lead">scope →</span> single-machine Spark: local[24] for pipeline benchmarks. The scale claim is about data volume and Spark execution, not a multi-node cluster.</div>
+</section>
+
+<section class="slide">
+  <div class="breadcrumb">Architecture <span class="pill">end to end</span></div>
+  <h1>One engine carries the work from archives to scores</h1>
+  <p class="subtitle">Raw files stay unchanged; Spark builds typed Parquet stages, and Spark remains in charge when models use the GPU.</p>
+  <div class="arch-lane">
+    <div class="arch-box"><div class="ak">sources</div><div class="av">Citi Bike trips<br>Station snapshots</div><div class="as">S3 · Kaggle · Open Bus<br>raw inputs retained</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box"><div class="ak">Spark data pipeline</div><div class="av">normalize → join<br>aggregate → features</div><div class="as">station-hours, calendars, four-week history<br>bounded driver output</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box accent"><div class="ak">Parquet snapshot</div><div class="av">v006 · 63.8M rows</div><div class="as">train / validation / test<br>split manifests + hashes</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box"><div class="ak">Spark ML + GPU</div><div class="av">TorchDistributor<br>XGBoost Spark</div><div class="as">GPU training · Spark batch scoring<br>validation + feature analysis</div></div>
+  </div>
+  <div class="timeline">
+    <div class="step"><b>1 · ingest</b><span>explicit schemas and source-year lineage</span></div><div class="arr">›</div>
+    <div class="step"><b>2 · prepare</b><span>station × hour aggregates and features</span></div><div class="arr">›</div>
+    <div class="step"><b>3 · train / score</b><span>distributed Spark stages; GPU for selected models</span></div><div class="arr">›</div>
+    <div class="step"><b>4 · verify</b><span>row totals, fingerprints, event logs and reports</span></div>
+  </div>
+  <div class="callout"><span class="lead">design choice →</span> the GPU is a compute device inside the Spark workflow; it does not replace Spark’s full-scale data preparation or scoring.</div>
+</section>
+
+<section class="slide" data-accent="#4ade80">
+  <div class="breadcrumb">Measured scaling <span class="pill">EXP-043</span></div>
+  <h1>The export shuffle is where row growth shows up</h1>
+  <p class="subtitle">Three pipeline-shaped jobs on uniform subsets of the 44.6M-row training split; local[24], one warm-up and three measured runs.</p>
+  <div class="chart-card" style="margin-bottom:12px;">
+    <div class="chart-title">Median wall time · seconds · subset size on x-axis</div>
+    <svg class="chart-svg" viewBox="0 0 1020 275" role="img" aria-label="Scan, aggregate, and shuffle write runtimes increase as rows scale from 0.7 million to 44.6 million">
+      <line class="axis" x1="90" y1="225" x2="970" y2="225"/><line class="axis" x1="90" y1="25" x2="90" y2="225"/>
+      <text x="18" y="31">18s</text><text x="30" y="126">9s</text><text x="38" y="229">0</text>
+      <line class="axis" x1="90" y1="125" x2="970" y2="125" opacity=".45"/><line class="axis" x1="90" y1="25" x2="970" y2="25" opacity=".45"/>
+      <polyline points="160,215 410,211 660,169 910,39" fill="none" stroke="var(--blue)" stroke-width="4"/>
+      <circle cx="160" cy="215" r="5" fill="var(--blue)"/><circle cx="410" cy="211" r="5" fill="var(--blue)"/><circle cx="660" cy="169" r="5" fill="var(--blue)"/><circle cx="910" cy="39" r="6" fill="var(--blue)"/>
+      <polyline points="160,222 410,222 660,221 910,220" fill="none" stroke="var(--green)" stroke-width="3"/>
+      <polyline points="160,222 410,221 660,217 910,213" fill="none" stroke="var(--purple)" stroke-width="3"/>
+      <text x="160" y="248" text-anchor="middle">0.70M</text><text x="410" y="248" text-anchor="middle">2.79M</text><text x="660" y="248" text-anchor="middle">11.16M</text><text x="910" y="248" text-anchor="middle">44.62M</text>
+      <text class="strong" x="930" y="39">16.7s</text><text x="930" y="208">aggregate 1.09s</text><text x="930" y="223">scan 0.16s</text>
+      <text x="90" y="270">rows processed →</text>
+    </svg>
+    <div class="legend"><span><i style="background:var(--blue)"></i>shuffle write</span><span><i style="background:var(--purple)"></i>aggregate</span><span><i style="background:var(--green)"></i>scan</span></div>
+  </div>
+  <div class="metric-strip"><div class="metric"><b>19×</b><span>shuffle-write time growth: 0.86 → 16.70 s</span></div><div class="metric"><b>4.1×</b><span>aggregate time growth: 0.27 → 1.09 s</span></div><div class="metric"><b>1.1×</b><span>warm scan stays nearly flat: 0.14 → 0.16 s</span></div></div>
+  <p class="deck-note">At the full 44.6M rows, the export moves 4.56 GB through shuffle and writes 901 MB of Parquet; measured log-log slope = 0.74.</p>
+  <div class="callout"><span class="lead">why it matters →</span> aggregation stays comparatively small because partial aggregation reduces rows before shuffle; the export moves the full dataset.</div>
+</section>
+
+<section class="slide" data-accent="#fbbf24">
+  <div class="breadcrumb">Shuffle behavior <span class="pill">EXP-044</span></div>
+  <h1>128 shards took longer than 64; 256 took less</h1>
+  <p class="subtitle">Same export workload and about 1.14 GB of repartition shuffle write in each case. The file count changed the writer behavior.</p>
+  <div class="two-col" style="grid-template-columns:1.25fr .9fr;">
+    <div class="chart-card">
+      <div class="chart-title">Export wall time · seconds · three measured repetitions</div>
+      <svg class="chart-svg" viewBox="0 0 650 295" role="img" aria-label="64 shards 4.2 seconds, 128 shards 6.9 seconds, 256 shards 2.4 seconds">
+        <line class="axis" x1="95" y1="245" x2="620" y2="245"/><text x="45" y="50">7s</text><text x="45" y="150">3.5s</text><text x="58" y="249">0</text>
+        <line class="axis" x1="95" y1="145" x2="620" y2="145" opacity=".5"/>
+        <rect class="bar-a" x="145" y="125" width="92" height="120" rx="8"/><rect class="bar-warn" x="310" y="48" width="92" height="197" rx="8"/><rect class="bar-c" x="475" y="176" width="92" height="69" rx="8"/>
+        <text class="strong" x="191" y="113" text-anchor="middle">4.2 s</text><text class="strong" x="356" y="37" text-anchor="middle">6.9 s</text><text class="strong" x="521" y="164" text-anchor="middle">2.4 s</text>
+        <text x="191" y="267" text-anchor="middle">64 shards</text><text x="356" y="267" text-anchor="middle">128 shards</text><text x="521" y="267" text-anchor="middle">256 shards</text>
+        <text x="356" y="289" text-anchor="middle">default writer threshold = 200</text>
+      </svg>
+    </div>
+    <div class="col-card">
+      <div class="ct">event-log explanation</div>
+      <div class="metric-strip" style="grid-template-columns:1fr;">
+        <div class="metric"><b>1.14 GB</b><span>shuffle write stage, each shard setting</span></div>
+        <div class="metric"><b>192 → 25</b><span>AQE coalesced shuffle tasks at the default setting</span></div>
+        <div class="metric"><b>0 bytes</b><span>spilled in these benchmark runs</span></div>
+      </div>
+      <p class="deck-note">Observed: 256 is about 2.9× faster than 128, repeatably. Interpretation: crossing Spark’s bypass-merge threshold changes the shuffle writer path; the event log locates the time in shuffle write.</p>
+    </div>
+  </div>
+  <div class="callout"><span class="lead">engineering lesson →</span> more partitions are not automatically faster; the writer implementation and number of concurrently opened shuffle files matter.</div>
+</section>
+
+<section class="slide" data-accent="#60a5fa">
+  <div class="breadcrumb">MLlib case study <span class="pill">partition experiment</span></div>
+  <h1>A smaller controlled test asks what input partitions change</h1>
+  <p class="subtitle">This study isolates one setting while keeping the records, feature vectors, model settings, storage and machine fixed.</p>
+  <div class="flow">
+    <div class="card"><div class="k">frozen sample</div><div class="v mono">2,000,404 rows</div><div class="sub">seed 42 · 80/20 split · 17 features</div></div><div class="arrow">→</div>
+    <div class="card"><div class="k">same base RDDs</div><div class="v mono">1.60M train · 0.40M test</div><div class="sub">persisted and materialized before sweep</div></div><div class="arrow">→</div>
+    <div class="card"><div class="k">two RDD learners</div><div class="v mono">LBFGS · decision tree</div><div class="sub">fixed settings, Spark MLlib API</div></div><div class="arrow">→</div>
+    <div class="card green"><div class="k">five layouts</div><div class="v mono">7 · 1 · 8 · 16 · 17</div><div class="sub">baseline + C, 2C, 2C+1 (C=8)</div></div>
+  </div>
+  <div class="two-col" style="flex:0 0 auto;">
+    <div class="col-card"><div class="ct">fixed environment and models</div><table class="mini"><tr><td class="d">Spark resources</td><td class="mono">local[8] · 16 GB driver</td></tr><tr><td class="d">Logistic regression</td><td class="mono">LBFGS · 20 iterations · reg 0.01</td></tr><tr><td class="d">Decision tree</td><td class="mono">gini · depth 6 · 32 bins</td></tr><tr><td class="d">measurement</td><td class="mono">warm-up + 3 reps per cell</td></tr></table></div>
+    <div class="col-card"><div class="ct">target</div><div class="big-stat" style="padding:14px;"><div class="value" style="font-size:24px;">high_demand = 1</div><div class="label">departures above training-only 90th percentile (7 trips); 9.4% positives</div></div><p class="deck-note" style="margin-top:12px;">Same fixed split and feature encoding for both classifiers. Preparation, training and evaluation each end after completed Spark work.</p></div>
+  </div>
+  <div class="warning-note">Assignment fit note: the brief requests a UCI dataset. This project uses a Citi Bike-derived dataset; confirm this substitution with the instructor and describe it plainly.</div>
+</section>
+
+<section class="slide" data-accent="#a78bfa">
+  <div class="breadcrumb">Execution model <span class="pill">partition ≠ core ≠ task</span></div>
+  <h1>Partitions create parallel work; cores execute tasks</h1>
+  <p class="subtitle">In local[8], eight tasks can run concurrently. The RDD partition count is an input layout; an algorithm may create additional internal stages and tasks.</p>
+  <div class="two-col" style="grid-template-columns:1.1fr .9fr;">
+    <div class="col-card">
+      <div class="ct">one LBFGS iteration · partial gradients run in parallel</div>
+      <div class="bd-lane" style="margin:0 0 14px;">
+        <div class="bd-gradrow" style="justify-content:center; flex-wrap:wrap;">
+          <div class="bd-g">RDD P1</div><div class="bd-g">P2</div><div class="bd-g">P3</div><div class="bd-g">P4</div><div class="bd-g">P5</div><div class="bd-g">P6</div><div class="bd-g">P7</div><div class="bd-g">P8</div><div class="bd-garrow">→</div><div class="bd-gsum">aggregate gradients</div><div class="bd-garrow">→</div><div class="bd-gsum">driver update</div>
+        </div>
+      </div>
+      <div class="chart-title">Core slots · conceptual view of input parallelism</div>
+      <div class="bd-taskline"><span class="tl">P = 1</span><div class="bd-tasks"><div class="bd-task" style="width:12.5%;background:var(--pink);"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div></div><span class="tw">few slots busy</span></div>
+      <div class="bd-taskline" style="margin-top:9px;"><span class="tl">P = 8</span><div class="bd-tasks"><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div></div><span class="tw">8 cores available</span></div>
+    </div>
+    <div class="col-card">
+      <div class="ct">what the event log showed</div>
+      <div class="metric-strip" style="grid-template-columns:1fr 1fr;"><div class="metric"><b>25</b><span>LR train tasks in P=1 window</span></div><div class="metric"><b>232</b><span>LR train tasks at baseline P=7</span></div></div>
+      <div class="bd-lane"><div class="lt">between iterations — sequential</div><div class="bd-iters"><div class="bd-it hot">1</div><div class="bd-garrow">→</div><div class="bd-it hot">2</div><div class="bd-garrow">→</div><div class="bd-it">…</div><div class="bd-garrow">→</div><div class="bd-it">20</div></div><div class="ls">each update needs the previous gradient; more partitions do not run iterations concurrently.</div></div>
+      <p class="deck-note">The task count is summed across the training window’s Spark stages, so it can exceed the RDD partition count.</p>
+    </div>
+  </div>
+  <div class="callout"><span class="lead">core distinction →</span> partitions divide input; cores limit simultaneous task execution; Spark stages determine the actual task schedule.</div>
+</section>
+
+<section class="slide" data-accent="#f87171">
+  <div class="breadcrumb">MLlib results <span class="pill">runtime</span></div>
+  <h1>One partition is slow; finer layouts don’t pay back</h1>
+  <p class="subtitle">Median training and combined seconds over three repetitions. Baseline is the unchanged 7-partition layout.</p>
+  <div class="two-col" style="grid-template-columns:1fr 1fr;">
+    <div class="chart-card"><div class="chart-title">Training time · seconds</div>
+      <svg class="chart-svg" viewBox="0 0 560 310" role="img" aria-label="Training time by layout for logistic regression and decision tree">
+        <text class="strong" x="3" y="20">LR</text>
+        <text x="3" y="42">P=1</text><rect class="bar-a" x="55" y="31" width="235" height="14" rx="4"/><text class="strong" x="299" y="43">5.61</text>
+        <text x="3" y="68">P=8</text><rect class="bar-a" x="55" y="57" width="85" height="14" rx="4"/><text x="149" y="69">2.02</text>
+        <text x="3" y="94">P=16</text><rect class="bar-a" x="55" y="83" width="81" height="14" rx="4"/><text x="145" y="95">1.93</text>
+        <text x="3" y="120">P=17</text><rect class="bar-a" x="55" y="109" width="81" height="14" rx="4"/><text x="145" y="121">1.93</text>
+        <text x="3" y="146">base</text><rect class="bar-c" x="55" y="135" width="65" height="14" rx="4"/><text x="129" y="147">1.56</text>
+        <text class="strong" x="3" y="178">Tree</text>
+        <text x="3" y="200">P=1</text><rect class="bar-b" x="55" y="189" width="178" height="14" rx="4"/><text class="strong" x="242" y="201">4.24</text>
+        <text x="3" y="226">P=8</text><rect class="bar-b" x="55" y="215" width="51" height="14" rx="4"/><text x="115" y="227">1.21</text>
+        <text x="3" y="252">P=16</text><rect class="bar-b" x="55" y="241" width="47" height="14" rx="4"/><text x="111" y="253">1.13</text>
+        <text x="3" y="278">P=17</text><rect class="bar-b" x="55" y="267" width="46" height="14" rx="4"/><text x="110" y="279">1.11</text>
+        <text x="3" y="304">base</text><rect class="bar-c" x="55" y="293" width="26" height="14" rx="4"/><text x="90" y="305">0.63</text>
+      </svg>
+      <div class="legend"><span><i style="background:var(--blue)"></i>logistic regression</span><span><i style="background:var(--pink)"></i>decision tree</span></div>
+    </div>
+    <div class="col-card"><div class="ct">combined time includes preparation + training + evaluation</div>
+      <table class="res"><tr><th>layout</th><th>LR</th><th>tree</th></tr><tr><td class="d">baseline (7)</td><td class="mono">2.28 s</td><td class="mono">1.71 s</td></tr><tr><td class="d">1</td><td class="mono">9.08 s</td><td class="mono">7.53 s</td></tr><tr><td class="d">8</td><td class="mono">3.15 s</td><td class="mono">2.91 s</td></tr><tr><td class="d">16</td><td class="mono">3.17 s</td><td class="mono">2.87 s</td></tr><tr><td class="d">17</td><td class="mono">3.31 s</td><td class="mono">2.89 s</td></tr></table>
+      <p class="deck-note">Baseline preparation still takes time to materialize/check the cached RDD, but avoids the explicit repartition shuffle. Its total is lowest for that reason.</p>
+    </div>
+  </div>
+  <div class="callout"><span class="lead">result →</span> P=1 starves parallel work. At P=8–17, training times are in the same band; the repartition cost adds time without a training payoff.</div>
+</section>
+
+<section class="slide" data-accent="#4ade80">
+  <div class="breadcrumb">Prediction guardrail <span class="pill">class-level metrics</span></div>
+  <h1>More partitions changed runtime more than model quality</h1>
+  <p class="subtitle">Validation metrics over the fixed 399,528-row test set. Class 1 is rare, so accuracy alone is not enough.</p>
+  <div class="two-col" style="grid-template-columns:1fr 1fr;">
+    <div class="col-card"><div class="ct">logistic regression · identical across layouts</div>
+      <div class="metric-strip"><div class="metric"><b>0.942</b><span>accuracy</span></div><div class="metric"><b>0.752</b><span>balanced accuracy</span></div><div class="metric"><b>0.987</b><span>class 0 recall</span></div></div>
+      <div class="hbar"><span class="hl">class 1 recall</span><div class="track"><div class="fill" style="width:51.7%;background:var(--pink);"></div></div><span class="hv">0.517</span></div>
+      <p class="deck-note">The model catches about 52% of high-demand station-hours at the fixed threshold.</p>
+    </div>
+    <div class="col-card"><div class="ct">decision tree · small layout-to-layout range</div>
+      <div class="metric-strip"><div class="metric"><b>0.945</b><span>accuracy (median)</span></div><div class="metric"><b>0.794–.807</b><span>balanced accuracy</span></div><div class="metric"><b>.977–.981</b><span>class 0 recall</span></div></div>
+      <div class="hbar"><span class="hl">class 1 recall</span><div class="track"><div class="fill" style="width:63.7%;background:var(--purple);"></div></div><span class="hv">.606–.637</span></div>
+      <p class="deck-note">Small changes are consistent with the tree’s partition-sensitive bin summaries; they are not a meaningful runtime-layout win.</p>
+    </div>
+  </div>
+  <div class="callout"><span class="lead">interpretation →</span> layout is the experiment variable, not the prediction target. Quality stayed broadly stable; report both class recalls because the positive class is only 9.4%.</div>
+</section>
+
+<section class="slide" data-accent="#4ade80">
+  <div class="breadcrumb">Takeaways <span class="pill">evidence → conclusion</span></div>
+  <h1>Three measured lessons from the project</h1>
+  <div class="flow" style="margin-top:15px;">
+    <div class="card"><div class="k">scale</div><div class="v">Export is the expensive stage</div><div class="sub">44.6M rows · 4.56 GB shuffled · 16.7 s median</div></div><div class="arrow">→</div>
+    <div class="card"><div class="k">Spark tuning</div><div class="v">More partitions can cost more</div><div class="sub">128 shards slower than 64; 256 crossed writer threshold</div></div><div class="arrow">→</div>
+    <div class="card green"><div class="k">MLlib case</div><div class="v">Parallelism has a useful range</div><div class="sub">P=1 is slow; 8–17 did not speed training further</div></div>
+  </div>
+  <div class="two-col" style="grid-template-columns:1fr 1fr;">
+    <div class="col-card"><div class="ct">limits</div><p class="deck-note">Benchmarks ran on one local machine and one dataset snapshot. The MLlib timing result is specific to local[8], about 2M sampled rows, 17 features, and these two learners; it is not a cluster-wide tuning rule.</p><p class="deck-note" style="margin-top:10px;">No benchmark run spilled to disk. That describes these runs only, not all future workloads.</p></div>
+    <div class="col-card"><div class="ct">what we can defend</div><p class="deck-note">The pipeline volume, repeated measurements, wall times, task counts and shuffle bytes are recorded in versioned reports. The null result for finer MLlib partitioning is valid: this study found no reliable speedup above the core count.</p></div>
+  </div>
+  <div class="callout"><span class="lead">close →</span> Spark’s value here is not “more partitions = faster.” It is processing large stages reproducibly, exposing where data moves, and letting us test those choices with execution evidence.</div>
+</section>
+
+<section class="slide">
+  <div class="breadcrumb">References <span class="pill">sources + artifacts</span></div>
+  <h1>Sources and reproducibility</h1>
+  <p class="subtitle">Core public sources, benchmark reports, and the executed coursework notebook.</p>
+  <div class="source-grid">
+    <div class="source-item"><b>Citi Bike System Data</b><br>citibikenyc.com/system-data · trip archive index: s3.amazonaws.com/tripdata</div>
+    <div class="source-item"><b>Rosenthal, Citi Bike Stations</b><br>kaggle.com/datasets/rosenthal/citi-bike-stations · CC BY 4.0</div>
+    <div class="source-item"><b>The Open Bus</b><br>theopenbus.com/raw-data.html · supplemental station snapshots</div>
+    <div class="source-item"><b>Apache Spark 4.3.0</b><br>pyspark.mllib API documentation · spark.apache.org/docs/4.3.0</div>
+    <div class="source-item"><b>EXP-043 / EXP-044</b><br>reports/spark_bench/scaling.json · shuffle_partitioning.json</div>
+    <div class="source-item"><b>MLlib sweep</b><br>reports/mllib_partition/sweep_raw.jsonl · sweep_summary.json</div>
+  </div>
+  <div class="warning-note">Assignment fit: the course brief requests a UCI dataset, while this study uses the project’s Citi Bike-derived station-hour data. This substitution is disclosed and should be confirmed with the instructor.</div>
+  <div class="meta-row push-down"><span class="label">thanks</span><span class="txt"><b>Questions?</b> · notebook: notebooks/spark_mllib_partition.ipynb · studies and pipeline reports in this repository</span></div>
+</section>

@@ -1,0 +1,136 @@
+<!-- ============================================================
+     presentation-kit · slide patterns (copy-paste blocks for agents)
+     Every block is a ready-made slide or slide part. Copy the markup,
+     replace the ALL-CAPS placeholder text with topic content.
+     Rules that always apply:
+       - every slide is  <section class="slide"> ... </section>
+       - first slide: add class "cover"
+       - optional per-slide accent: <section class="slide" data-accent="#60a5fa">
+       - counting numbers: add data-count="88.4" data-dec="1" data-suffix="%"
+       - keep content within ~6 direct children per slide (stagger anim)
+     ============================================================ -->
+
+<!-- ---------- COVER ---------- -->
+<section class="slide cover">
+  <h1>DECK TITLE<br>SECOND LINE</h1>
+  <p class="subtitle">One-sentence pitch of the whole deck.</p>
+  <div class="stats">
+    <div class="stat"><div class="n blue" data-count="4">4</div><div class="d">thing one<br>short note</div></div>
+    <div class="stat"><div class="n" data-count="56" data-comma="1">56</div><div class="d">thing two<br>short note</div></div>
+    <div class="stat"><div class="n pink" data-count="0.92" data-dec="2">0.92</div><div class="d">thing three<br>short note</div></div>
+    <div class="stat"><div class="n green" data-count="88.4" data-dec="1" data-suffix="%">88.4%</div><div class="d">thing four<br>short note</div></div>
+  </div>
+  <div class="meta-row push-down"><span class="label">presented by</span><span class="txt"><b>NAMES · DATE · COURSE</b></span></div>
+</section>
+
+<!-- ---------- STANDARD CONTENT SLIDE (header + two columns + callout) ---------- -->
+<section class="slide">
+  <div class="breadcrumb">section name <span class="pill">tag</span></div>
+  <h1>Slide headline in one line</h1>
+  <p class="subtitle">One supporting sentence.</p>
+  <div class="two-col">
+    <div class="col-card">
+      <div class="ct">left column title</div>
+      <!-- any pattern below: bars, table, chat, flow, arch... -->
+      <table class="mini">
+        <tr><th>column</th><th>column</th></tr>
+        <tr><td class="d">row label</td><td class="mono">value</td></tr>
+        <tr><td class="d">row label</td><td class="mono">value</td></tr>
+      </table>
+    </div>
+    <div class="col-card">
+      <div class="ct">right column title</div>
+      <div class="pillsrow" style="margin:0;">
+        <span class="label">chips:</span>
+        <span class="np">chip one</span><span class="np">chip two</span><span class="np">chip three</span>
+        <span class="note">short note in gray</span>
+      </div>
+    </div>
+  </div>
+  <div class="callout"><span class="lead">takeaway →</span> the one thing the audience must remember from this slide</div>
+</section>
+
+<!-- ---------- STATS ROW ---------- -->
+<div class="stats">
+  <div class="stat"><div class="n" data-count="433">433</div><div class="d">label<br>sub-label</div></div>
+  <div class="stat"><div class="n yellow" data-count="18" data-suffix="%">18%</div><div class="d">label<br>sub-label</div></div>
+  <div class="stat"><div class="n pink" data-count="8" data-suffix="/36">8/36</div><div class="d">label<br>sub-label</div></div>
+  <div class="stat"><div class="n teal" data-count="120">120</div><div class="d">label<br>sub-label</div></div>
+</div>
+
+<!-- ---------- HORIZONTAL BARS (composition / results) ----------
+     width % is relative to the longest bar; colors: var(--pink), var(--green),
+     var(--blue), var(--purple), var(--teal), var(--yellow), var(--gray-dim) -->
+<div class="hbar"><span class="hl">series A</span><div class="track"><div class="fill" style="width:100%; background:var(--pink);"><span class="inbar">label inside</span></div></div><span class="hv">30,744</span></div>
+<div class="hbar"><span class="hl">series B</span><div class="track"><div class="fill" style="width:45%; background:var(--blue);"><span class="inbar">label inside</span></div></div><span class="hv">13,952</span></div>
+<div class="hbar"><span class="hl">series C</span><div class="track"><div class="fill" style="width:39%; background:var(--purple);"></div></div><span class="hv">11,951</span></div>
+
+<!-- ---------- RESULTS TABLE ---------- -->
+<table class="res">
+  <tr><th>name</th><th>metric 1</th><th>metric 2</th><th>n</th></tr>
+  <tr><td><b>row one</b></td><td class="mono" style="color:var(--green); font-weight:700;">0.041</td><td style="color:var(--green); font-weight:700;">88.4%</td><td class="d">43</td></tr>
+  <tr><td>row two</td><td class="mono">0.141</td><td>19.8%</td><td class="d">587</td></tr>
+  <tr><td><b>all</b></td><td class="mono" style="color:var(--accent); font-weight:700;">0.242</td><td>9.5%</td><td class="d">3,400</td></tr>
+</table>
+
+<!-- ---------- CHAT BUBBLES (input → output, or dialogue) ---------- -->
+<div class="chat">
+  <div class="bubble in">input or message one</div>
+  <div class="bubble out"><span class="tag">[TAG]</span>output or message two</div>
+</div>
+
+<!-- ---------- BEFORE / AFTER ---------- -->
+<div class="ba">
+  <div class="row"><div class="was"><b>old way</b> — what it was</div><div class="arr">→</div><div class="now"><b>new way</b> — what it is now</div></div>
+  <div class="row"><div class="was"><b>old way</b> — what it was</div><div class="arr">→</div><div class="now"><b>new way</b> — what it is now</div></div>
+</div>
+
+<!-- ---------- FLOW / PIPELINE CARDS ---------- -->
+<div class="flow">
+  <div class="card"><div class="k">step 1</div><div class="v">what happens</div><div class="sub">one-line detail</div></div>
+  <div class="arrow">→</div>
+  <div class="card"><div class="k">step 2</div><div class="v mono">technical detail</div><div class="sub">one-line detail</div></div>
+  <div class="arrow">→</div>
+  <div class="card green"><div class="k">output</div><div class="v mono">the result</div><div class="sub">✓ why it is good</div></div>
+</div>
+
+<!-- ---------- ARCHITECTURE BOXES ---------- -->
+<div class="arch">
+  <div class="box"><div class="t">component</div><div class="s">detail in mono</div></div>
+  <div class="varr">→</div>
+  <div class="box tagbox"><div class="t" style="color:var(--accent);">highlighted</div><div class="s">detail in mono</div></div>
+  <div class="varr">→</div>
+  <div class="box"><div class="t">component</div><div class="s">detail in mono</div></div>
+</div>
+
+<!-- ---------- CALLOUT (one-line takeaway, goes at the bottom of a slide) ---------- -->
+<div class="callout" style="margin-bottom:0;"><span class="lead">label →</span> the takeaway sentence, monospace, dashed accent border</div>
+
+<!-- ---------- PILLS ROW ---------- -->
+<div class="pillsrow">
+  <span class="label">label:</span>
+  <span class="np">chip</span><span class="np">chip</span><span class="np">chip</span>
+  <span class="note">a short gray note</span>
+</div>
+
+<!-- ---------- REFERENCES SLIDE ---------- -->
+<section class="slide">
+  <div class="breadcrumb">references <span class="pill">thank you</span></div>
+  <h1>Sources &amp; credits</h1>
+  <p class="subtitle">Everything is public.</p>
+  <div class="refs">
+    <div class="ref"><b>Category</b> — <span class="mono">source/one</span> · <span class="mono">source/two</span></div>
+    <div class="ref"><b>Paper</b> — Author et al., <i>"Title."</i> Venue Year.</div>
+    <div class="ref"><b>Tool</b> — <span class="mono">tool/name</span></div>
+    <div class="ref"><b>Artifacts</b> — <span class="mono">repo/path</span></div>
+  </div>
+  <div class="meta-row push-down"><span class="label">thanks</span><span class="txt"><b>Questions?</b> — closing line</span></div>
+</section>
+
+<!-- ---------- ANIMATED SVG LINE (decorative flow, marching dashes) ---------- -->
+<svg viewBox="0 0 400 30" style="width:100%; height:26px; display:block;">
+  <line x1="8" y1="15" x2="392" y2="15" stroke="var(--gray-dim)" stroke-width="2" class="flowline"/>
+  <circle r="3.5" fill="var(--accent)">
+    <animateMotion dur="3.6s" repeatCount="indefinite" path="M 8,15 L 392,15"/>
+  </circle>
+</svg>

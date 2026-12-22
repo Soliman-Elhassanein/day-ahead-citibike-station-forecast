@@ -1,0 +1,24 @@
+/* midnight-pink — the original deck's palette: deep navy night + pink accent. */
+.tablet.midnight-pink {
+  --bg: #151b29;
+  --card: #1e2436;
+  --card-hover: #262d44;
+  --border: rgba(255, 255, 255, 0.07);
+  --bar: rgba(9, 9, 15, 0.95);
+  --white: #f0f1f5;
+  --gray: #8b91a6;
+  --gray-dim: #5b6076;
+  --btn: #1a2033;
+  --track: #12172a;
+  --dot: rgba(255, 255, 255, 0.07);
+  --accent: #e8689c;
+  --accent-45: rgba(204, 95, 135, 0.55);
+  --accent-16: rgba(204, 95, 135, 0.16);
+  --pink: #e8689c;
+  --yellow: #f9dc79;
+  --green: #4ade80;
+  --blue: #60a5fa;
+  --orange: #fb923c;
+  --purple: #a78bfa;
+  --teal: #2dd4bf;
+}

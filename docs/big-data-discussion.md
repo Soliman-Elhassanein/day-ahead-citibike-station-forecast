@@ -89,7 +89,25 @@ Reports: `reports/spark_bench/scaling.json` and `shuffle_partitioning.json`. Met
 5. The bypass-merge finding — a real performance cliff inside the pipeline, found by benchmarking.
 6. Close with the discipline: pinned runtime, fingerprinted datasets, bounded driver extracts, event-log evidence instead of anecdotes.
 
-## 6. Questions to expect (with answers)
+## 6. How the MLlib training actually ran — parallel vs sequential (study 002)
+
+The course-assignment study (`002-spark-mllib-partition-experiment`) is the place where the **parallel/sequential structure of distributed training** is visible and measured. This is the part a big-data instructor enjoys most, so know it cold.
+
+**What was parallel.** Everything Spark does *within* a step, across the 8 cores of `local[8]`:
+- The repartition shuffle (measured: ~206.5 MB shuffle bytes for every explicit layout).
+- The predict pass over the test RDD (evaluation time, ~0.11 s LR / ~0.55 s tree, flat across layouts).
+- The per-partition work **inside** training: for `LogisticRegressionWithLBFGS`, each of the 8 cores computes a partial gradient over its partition of the 1.6M-row training RDD; Spark `treeAggregate`s the partials. For `DecisionTree.trainClassifier`, per-partition split statistics are gathered in parallel the same way. Event-log proof: LR training runs 232 tasks at the baseline layout but only 25 at 1 partition — 7 of 8 cores idle in that cell.
+
+**What was sequential.** The control flow between steps, at the driver:
+- The **LBFGS loop**: 20 iterations, one after another. Iteration *k+1* needs the gradient from iteration *k*, so no amount of partitioning can overlap them. Partitions buy data-parallelism *inside* a step; the loop *between* steps is inherently sequential (bulk-synchronous parallel).
+- The **tree's node decisions**: level-by-level split decisions made sequentially at the driver as the tree grows; parallelism is in gathering the stats, not in deciding.
+- The **sweep itself**: cells and their 3 timed repetitions run one at a time, on purpose, so one cell cannot steal another's cores.
+
+**How partitions entered training.** Both RDD learners consume `RDD[LabeledPoint]`, so the input partitioning *is* the unit of parallel work. Only that changed across the grid: repartition to P ∈ {1, 8, 16, 17} plus the unchanged baseline (7 partitions as persisted), on the same frozen rows (seed-42 split made before any repartition), same 17 features, same fixed model settings. The 2C and 2C+1 layouts come from the old MapReduce-era sizing trick: an odd (near-prime) reducer count like 17 keeps hash-partitioned groups from aligning with the core count and piling onto the same cores.
+
+**Two model families, on purpose.** LR (iterative, gradient-based: parallelism pays per iteration, 20 times over) vs decision tree (non-iterative: parallelism pays once, in stats gathering). The partition effects turned out the same for both, which is a stronger result than one family alone.
+
+## 7. Questions to expect (with answers)
 
 - **Why Spark on one machine instead of a cluster?** Owner decision: local execution unless approved otherwise. The volumes (billions of raw records, 44.6M-row training table) exceed single-node pandas regardless; Spark also gives the partitioning, shuffle and UDF machinery the GPU path needs. The thread-scaling benchmark shows what one node can and cannot do.
 - **Why Parquet?** Column pruning (the scan job shows it), splittable partitions, typed schemas, partitioned by split so the sealed test set is physically separate. CSV would be several times larger and slower.

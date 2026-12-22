@@ -1,0 +1,6 @@
+{
+  "title": "Spark at scale — Citi Bike big data pipeline and MLlib partition experiment",
+  "background": "shuffle-flow",
+  "theme": "ocean-blue",
+  "transition": "slide-left"
+}
