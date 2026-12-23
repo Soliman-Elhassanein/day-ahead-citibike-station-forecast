@@ -45,10 +45,14 @@ From a pool of 54,113,133 prepared rows we drew a one-time Bernoulli subsample
 **training rows only** — else `0`. The task: predict whether a station-hour
 will see unusually high demand, one day ahead.
 
-**Features (17).** Target hour, day of week, weekend flag, month, seven
+**Features (17).** Target hour, day of week, weekend flag, month, nine
 holiday/break distance features, and four four-week history statistics
 (departures/arrivals mean and variance). Both classifiers receive exactly the
-same records, feature vectors, label encoding, and train/test membership."""
+same records, feature vectors, label encoding, and train/test membership.
+
+**Feature types.** Four calendar codes (hour 0–23, day of week 1–7, weekend
+0/1, month 1–12), nine day-count distances to holidays and school breaks, and
+four numeric history statistics. The final feature vector has length 17."""
     )
 )
 
@@ -137,7 +141,11 @@ with open("reports/mllib_partition/prepared_split.json") as handle:
     split_report = json.load(handle)
 print("label threshold:", split_report["threshold"], "(train-set 90th percentile of departures)")
 print("imputation medians:", split_report["nan_imputation"]["medians"])
-display(split_report["class_balance"])"""
+balance = pd.DataFrame(split_report["class_balance"]).T
+balance["rows"] = balance.sum(axis=1)
+for label in ("0", "1"):
+    balance[f"class {label} %"] = (100 * balance[label] / balance["rows"]).round(2)
+display(balance.rename(columns={"0": "class 0", "1": "class 1"}))"""
     )
 )
 
@@ -161,6 +169,19 @@ for name, rdd in base.items():
 cells.append(
     md(
         """## 4. Two classifiers, the repeated timing experiment, and Spark evidence
+
+**Why these two.** Both learn a binary label from dense numeric features
+through the RDD API, and they work differently. Logistic regression is a linear
+model fitted by 20 rounds of gradient steps over all the data. A decision tree
+is a non-linear model that gathers split statistics level by level and can use
+the calendar codes as categories. So partitioning is tested on two different
+communication patterns.
+
+**Encoding and unseen categories.** Both models get the same 17 numbers, with
+no scaling. Logistic regression reads the calendar codes as ordered numbers,
+which limits what it can learn from them. The tree treats them as categories,
+with one slot for every possible calendar value, so a value missing from
+training cannot fall outside the encoding.
 
 **Models (fixed settings, chosen on training data only).**
 - **Logistic regression** — `LogisticRegressionWithLBFGS`, 20 iterations,
@@ -219,17 +240,20 @@ display(raw[columns].style.format({"accuracy": "{:.4f}", "recall_0": "{:.4f}", "
 
 cells.append(
     code(
-        """# Summarized results: per-cell medians over the 3 repetitions.
+        """# Same records in every layout: each run counted the same train and test rows.
+print(raw[["train_rows", "test_rows"]].drop_duplicates().to_string(index=False))
+
+# Summarized results: per-cell medians over the 3 repetitions.
 mp.summarize()
 with open("reports/mllib_partition/sweep_summary.json") as handle:
     summary = pd.DataFrame(json.load(handle)["cells"])
 display(
-    summary[["model", "layout", "train_partitions", "train_s", "combined_s", "balanced_accuracy", "recall_1"]]
+    summary[["model", "layout", "train_partitions", "test_partitions", "prep_s", "train_s", "eval_s", "combined_s", "accuracy", "balanced_accuracy", "recall_0", "recall_1"]]
     .assign(
-        train_s=summary["train_s"].map(lambda s: s["median"]),
-        combined_s=summary["combined_s"].map(lambda s: s["median"]),
-        balanced_accuracy=summary["balanced_accuracy"].map(lambda s: round(s["median"], 4)),
-        recall_1=summary["recall_1"].map(lambda s: round(s["median"], 4)),
+        **{
+            key: summary[key].map(lambda s: round(s["median"], 4))
+            for key in ["prep_s", "train_s", "eval_s", "combined_s", "accuracy", "balanced_accuracy", "recall_0", "recall_1"]
+        }
     )
 )"""
     )
@@ -248,10 +272,10 @@ cells.append(
         """**Supporting Spark evidence** (from the session event log, per timed window):
 
 - At **1 partition**, logistic-regression training runs **25 tasks** versus
-  **232** at the baseline: with C = 8 cores, seven sit idle — training is
-  single-threaded, which is exactly the 2.7x–3.6x slowdown we measure.
-- Every explicit layout pays a **~206.5 MB shuffle** (repartition read +
-  write of train and test) in the preparation phase; the baseline pays none.
+  **232** at the baseline. With one partition only one core can work on the
+  data, so training is 2.8x (LR) and 3.5x (tree) slower than at 8 partitions.
+- Every explicit layout moves about **206.5 MB** of shuffle (read plus write,
+  train and test) in the preparation phase. The baseline moves almost none.
 - At 16–17 partitions the task count roughly doubles (LR: 255 -> 485)
   without any time benefit: per-task work is already large enough at this data
   size, so the extra tasks only add overhead. No stage spilled to disk in any
@@ -266,18 +290,21 @@ cells.append(
 
 ### Findings
 
-1. **Under-parallelization is the only large effect.** One input partition is
-   clearly slowest for both models (LR train 5.61 s vs <= 2.02 s; tree 4.24 s
-   vs <= 1.21 s), consistent across repetitions, and explained by the event
-   log: a single training task cannot use the other 7 cores.
-2. **No speedup from finer partitioning.** Training medians at 8, 16, and 17
-   partitions differ by <= 0.11 s and overlap their spreads; doubling the
-   task count buys nothing at ~1.6M rows x 17 features. A careful experiment
-   that finds no speedup is a valid result — this is one.
-3. **The unchanged baseline is fastest overall, but only because its
-   preparation is free.** Its training time sits in the same band as the
-   parallel explicit layouts; it avoids the 206.5 MB repartition shuffle that
-   every explicit layout pays in preparation.
+1. **One partition is clearly the worst.** Median training time is 5.61 s (LR)
+   and 4.24 s (tree), against 2.02 s and 1.21 s at 8 partitions. Preparation
+   and evaluation are also slowest there. The event log shows the cause: one
+   partition means one task at a time on the data.
+2. **Little gain above 8 partitions.** Training medians at 8, 16 and 17 differ
+   by about 0.1 s or less (LR 2.02 / 1.93 / 1.93 s, tree 1.21 / 1.13 / 1.11 s).
+   The small drop does not repay the extra preparation or evaluation work in
+   combined time.
+3. **The unchanged baseline is fastest for both models.** Median combined time
+   is 2.28 s (LR) and 1.71 s (tree), against at least 2.91 s and 2.87 s for any
+   explicit layout. It skips the repartition shuffle, and it also **trains**
+   faster (LR 1.56 s, tree 0.63 s). A likely reason, not tested here: PySpark's
+   `repartition` rewrites the records in batches of 10, which makes them costlier
+   to read back. The tree result holds in all three runs. The LR result is less
+   firm: its first baseline run took 3.51 s, slower than some explicit layouts.
 4. **Predictive performance is stable across layouts.** Logistic regression
    produces bit-identical metrics in every layout (same records + same LBFGS
    = same model). The decision tree moves slightly (balanced accuracy
@@ -285,6 +312,15 @@ cells.append(
    summaries, so repartitioning can shift bin boundaries. The tree beats LR on
    balanced accuracy (0.80 vs 0.75) and recall for the positive class — a
    model observation, not a layout effect.
+
+### Effect on each phase
+
+- **Preparation:** near zero for the baseline (cached data is only counted);
+  about 1–2.8 s for explicit layouts, worst at one partition.
+- **Training:** worst at one partition, best at the baseline, flat from 8 to 17.
+- **Evaluation:** worst at one partition (about 0.7–0.9 s). For explicit
+  layouts of 8 or more the medians are about 0.1–0.4 s. The baseline
+  (about 0.5–0.6 s) is slower than these.
 
 ### Limitations
 
@@ -302,12 +338,10 @@ cells.append(
 
 ### Conclusion
 
-Input partitions change **how work is divided, not how much work exists**:
-too few partitions starve cores (clear slowdown at 1 partition), and too many
-add task and shuffle overhead without benefit at this scale. For this dataset
-and machine, the default layout is already adequate; the measured evidence —
-task counts, shuffle bytes, and repetition spread — supports the "no
-speedup" conclusion.
+Input partitions change **how work is divided, not how much work exists**. One
+partition leaves cores idle and is clearly slowest. Going past the 8 cores adds
+tasks but no useful speedup. At this size the unchanged layout is the best
+choice: repartitioning costs a shuffle and did not pay it back.
 
 ### References
 
@@ -324,7 +358,8 @@ Web sources accessed 23 December 2026. The assignment requests a UCI dataset; th
 
 ### Contributions
 
-Single-author project. (Update this section if presenting as a pair.)"""
+- **Soliman Elhassanein:** [TO FILL BEFORE SUBMITTING]
+- **Kareen Yasser:** [TO FILL BEFORE SUBMITTING]"""
     )
 )
 

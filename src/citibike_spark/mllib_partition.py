@@ -657,28 +657,29 @@ def summarize():
     def time_plot(key, title, path):
         fig, ax = plt.subplots(figsize=(7, 4.2))
         for model, marker in (("lr", "o"), ("tree", "s")):
-            x, y, lo, _ = series(model, key, "median")
-            ax.errorbar(
-                x,
-                y,
-                yerr=[max(0.0, y[i] - lo[i]) for i in range(len(y))],
-                fmt=marker + "-",
-                capsize=3,
-                label=names[model],
-            )
-        ax.set_xlabel("Input partitions (test + train)")
-        ax.set_ylabel("Seconds")
+            x, y, lo, hi = series(model, key, "median")
+            # series() follows LAYOUTS order, so index 0 is the baseline:
+            # draw it unconnected, then join the explicit layouts only.
+            line = None
+            for part, fmt, fill in ((slice(1, None), marker + "-", None), (slice(0, 1), marker, "none")):
+                bars = ax.errorbar(
+                    x[part],
+                    y[part],
+                    yerr=[
+                        [m - low for m, low in zip(y[part], lo[part], strict=True)],
+                        [high - m for m, high in zip(y[part], hi[part], strict=True)],
+                    ],
+                    fmt=fmt,
+                    capsize=3,
+                    ms=8 if fill else 6,
+                    color=line,
+                    markerfacecolor=fill,
+                    label=names[model] + (", baseline" if fill else ""),
+                )
+                line = bars[0].get_color()
+        ax.set_xlabel("Input partitions (hollow marker = unchanged baseline, 7)")
+        ax.set_ylabel("Seconds (median, min to max)")
         ax.set_title(title)
-        ax.axvline(7, color="gray", ls=":", lw=1)
-        ax.annotate(
-            "baseline\n(unchanged, 7 parts)",
-            (7, ax.get_ylim()[1] * 0.95),
-            fontsize=8,
-            ha="left",
-            va="top",
-            xytext=(7.5, 0.95),
-            textcoords="axes fraction",
-        )
         ax.legend()
         fig.tight_layout()
         fig.savefig(path, dpi=150)
@@ -701,15 +702,16 @@ def summarize():
             ("recall_1", ":"),
         ):
             x, y, _, _ = series(model, key, "median")
-            ax.plot(
-                x,
-                y,
+            (line,) = ax.plot(
+                x[1:],
+                y[1:],
                 style,
                 marker=marker,
                 ms=4,
                 label=f"{names[model]} {key.replace('_', ' ')}",
             )
-    ax.set_xlabel("Input partitions (test + train)")
+            ax.plot(x[0], y[0], marker, ms=9, mfc="none", color=line.get_color())
+    ax.set_xlabel("Input partitions (hollow marker = unchanged baseline, 7)")
     ax.set_ylabel("Score")
     ax.set_title("Predictive performance vs input partitions")
     ax.set_ylim(0.4, 1.0)

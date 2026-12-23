@@ -65,7 +65,10 @@
 .metric { min-height:75px; display:flex; flex-direction:column; justify-content:center; }
 .col-card { padding:21px 23px; }
 .slide .subtitle { margin-bottom:24px; }
-.slide .callout { padding-top:15px; padding-bottom:15px; }
+.slide .callout { padding-top:15px; padding-bottom:15px; display:block; flex-shrink:0; }
+.chart-card.fit ~ p { margin-bottom:10px; flex-shrink:0; }
+.chart-card.fit { min-height:0; display:flex; flex-direction:column; }
+.chart-card.fit .chart-svg { flex:1 1 0; min-height:0; }
 .slide.cover { position:relative; }
 .cover-topline { display:flex; align-items:center; gap:11px; color:var(--gray-dim); font:700 11px var(--mono); letter-spacing:1.8px; text-transform:uppercase; margin:2px 0 6px; }
 .cover-live { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 45%,transparent); animation:livePulse 1.8s infinite; }
@@ -113,6 +116,34 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
 }
+
+/* midnight run: base state is the final frame, animations replay on each visit */
+.chart-svg text.mn-clock { font-size:28px; font-weight:800; fill:var(--white); }
+.mn-btn { fill:var(--accent-16); stroke:var(--accent); stroke-width:2; }
+.chart-svg text.mn-label { fill:var(--white); font-weight:700; font-size:13px; }
+.mn-t1,.mn-t2,.mn-l1,.mn-l2,.mn-ripple { opacity:0; }
+.mn-bar { transform-box:fill-box; transform-origin:bottom; }
+.slide.active .mn-t1 { animation:mnShow .7s; }
+.slide.active .mn-t2 { animation:mnShow .7s .7s; }
+.slide.active .mn-t3 { animation:mnIn .1s 1.4s both; }
+.slide.active .mn-l1 { animation:mnShow 2.6s; }
+.slide.active .mn-l2 { animation:mnShow 3s 2.6s; }
+.slide.active .mn-l3 { animation:mnIn .2s 5.6s both; }
+.slide.active .mn-cursor { animation:mnMove 2.4s ease-in-out both; }
+.slide.active .mn-ripple { fill:none; stroke:var(--white); stroke-width:3; transform-box:fill-box; transform-origin:center; animation:mnRipple .7s ease-out 2.5s; }
+.slide.active .mn-bar { animation:mnGrow .45s cubic-bezier(.2,.7,.3,1) both; }
+.slide.active .mn-late { animation:mnIn .6s 6s both; }
+@keyframes mnShow { from,to { opacity:1; } }
+@keyframes mnIn { from { opacity:0; } to { opacity:1; } }
+@keyframes mnMove { 0%,30% { transform:translate(-460px,210px); } 100% { transform:none; } }
+@keyframes mnRipple { from { opacity:1; transform:scale(.4); } to { opacity:0; transform:scale(3.2); } }
+@keyframes mnGrow { from { transform:scaleY(0); opacity:0; } }
+.slide > .breadcrumb, .slide > h1, .slide > .subtitle { flex-shrink:0; }
+.slide.scaling .subtitle { margin-bottom:12px; }
+.slide.scaling .metric { min-height:0; padding:8px 12px; }
+.slide.scaling .chart-svg text { font-size:15px; }
+.slide.scaling .chart-card { padding:12px 18px; }
+.slide.scaling .callout { padding-top:9px; padding-bottom:9px; margin-bottom:0; }
 </style>
 
 <section class="slide cover">
@@ -121,7 +152,7 @@
     <div class="cover-copy">
       <div class="breadcrumb" style="margin:0 0 10px;">A pipeline built to move data at scale</div>
       <h1>Billions of records.<br><span class="hero-line">One Spark pipeline.</span></h1>
-      <p class="subtitle">From station history to station-hour forecasts. Then a controlled MLlib experiment asks where partitions help—and where they don’t.</p>
+      <p class="subtitle">From trip history to station-hour forecasts. Then a controlled MLlib experiment asks where partitions help—and where they don’t.</p>
     </div>
     <div class="cover-visual" aria-hidden="true">
       <svg class="cover-flow" viewBox="0 0 430 300" role="img" aria-label="Trip and station data flow through Spark into forecast rows">
@@ -151,7 +182,7 @@
 <section class="slide" data-accent="#60a5fa">
   <div class="breadcrumb">Scale <span class="pill">why Spark</span><svg class="motion-svg" viewBox="0 0 66 40" aria-hidden="true"><path class="m-line" d="M5 30h56M8 25V15h12v10M26 25V9h12v16M44 25V4h12v21"/><circle class="m-dot move-dot" cx="11" cy="11" r="3"/></svg></div>
   <h1>The challenge is moving and shaping the data</h1>
-  <p class="subtitle">The project joins years of trip archives with station-status history, then builds station-hour rows and four-week history features.</p>
+  <p class="subtitle">Spark turns years of trips into station-hour rows with four-week history. Station-status records check the forecasts; they are not model inputs.</p>
   <div class="big-grid" style="grid-template-columns:repeat(4,1fr);">
     <div class="big-stat"><div class="value">3.90B</div><div class="label">raw station records scanned across annual files</div></div>
     <div class="big-stat"><div class="value">340.9M</div><div class="label">trip rows normalized from 178 NYC and Jersey City archives</div></div>
@@ -196,13 +227,32 @@
   <div class="callout"><span class="lead">design choice →</span> the GPU is a compute device inside the Spark workflow; it does not replace Spark’s full-scale data preparation or scoring.</div>
 </section>
 
-<section class="slide" data-accent="#4ade80">
+<section class="slide midnight" data-accent="#60a5fa">
+  <div class="breadcrumb">The forecast <span class="pill">replay of a validation day</span></div>
+  <h1>At midnight, one run forecasts the next 24 hours</h1>
+  <p class="subtitle">Departures for each hour at W 21 St &amp; 6 Ave, Thursday 31 August 2023.</p>
+  <div class="chart-card" style="flex:0 0 auto;margin-bottom:12px;">
+    <svg class="chart-svg" viewBox="0 0 1020 280" role="img" aria-label="An operator clicks run at midnight and predicted departures appear for all 24 hours">
+      <line class="axis" x1="45" x2="1000" y1="232" y2="232"/>
+      <text class="mn-clock mn-t1" x="45" y="42">23:59:58</text><text class="mn-clock mn-t2" x="45" y="42">23:59:59</text><text class="mn-clock mn-t3" x="45" y="42">00:00:00</text>
+      <rect class="mn-btn" x="810" y="14" width="190" height="40" rx="10"/>
+      <circle class="mn-ripple" cx="905" cy="34" r="18"/>
+      <text class="mn-label mn-l1" x="905" y="39" text-anchor="middle">▶ RUN FORECAST</text><text class="mn-label mn-l2" x="905" y="39" text-anchor="middle">RUNNING…</text><text class="mn-label mn-l3" x="905" y="39" text-anchor="middle">✓ 24 HOURS READY</text>
+      <g class="mn-bar" style="animation-delay:3.00s"><rect x="52.0" y="227.0" width="26" height="5.0" rx="4" fill="var(--blue)"/><text x="65.0" y="252" text-anchor="middle">2</text></g><circle class="mn-late" cx="65.0" cy="227.0" r="4" fill="var(--yellow)"/><text x="65.0" y="276" text-anchor="middle">00:00</text><g class="mn-bar" style="animation-delay:3.11s"><rect x="91.5" y="229.5" width="26" height="2.5" rx="4" fill="var(--blue)"/><text x="104.5" y="252" text-anchor="middle">1</text></g><circle class="mn-late" cx="104.5" cy="232.0" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:3.22s"><rect x="131.0" y="232.0" width="26" height="0.0" rx="4" fill="var(--blue)"/><text x="144.0" y="252" text-anchor="middle">0</text></g><circle class="mn-late" cx="144.0" cy="229.5" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:3.33s"><rect x="170.5" y="232.0" width="26" height="0.0" rx="4" fill="var(--blue)"/><text x="183.5" y="252" text-anchor="middle">0</text></g><circle class="mn-late" cx="183.5" cy="232.0" r="4" fill="var(--yellow)"/><text x="183.5" y="276" text-anchor="middle">03:00</text><g class="mn-bar" style="animation-delay:3.44s"><rect x="210.0" y="232.0" width="26" height="0.0" rx="4" fill="var(--blue)"/><text x="223.0" y="252" text-anchor="middle">0</text></g><circle class="mn-late" cx="223.0" cy="232.0" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:3.55s"><rect x="249.5" y="227.0" width="26" height="5.0" rx="4" fill="var(--blue)"/><text x="262.5" y="252" text-anchor="middle">2</text></g><circle class="mn-late" cx="262.5" cy="227.0" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:3.66s"><rect x="289.0" y="209.5" width="26" height="22.5" rx="4" fill="var(--blue)"/><text x="302.0" y="252" text-anchor="middle">9</text></g><circle class="mn-late" cx="302.0" cy="207.0" r="4" fill="var(--yellow)"/><text x="302.0" y="276" text-anchor="middle">06:00</text><g class="mn-bar" style="animation-delay:3.77s"><rect x="328.5" y="197.0" width="26" height="35.0" rx="4" fill="var(--blue)"/><text x="341.5" y="252" text-anchor="middle">14</text></g><circle class="mn-late" cx="341.5" cy="202.0" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:3.88s"><rect x="368.0" y="164.5" width="26" height="67.5" rx="4" fill="var(--blue)"/><text x="381.0" y="252" text-anchor="middle">27</text></g><circle class="mn-late" cx="381.0" cy="162.0" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:3.99s"><rect x="407.5" y="169.5" width="26" height="62.5" rx="4" fill="var(--blue)"/><text x="420.5" y="252" text-anchor="middle">25</text></g><circle class="mn-late" cx="420.5" cy="174.5" r="4" fill="var(--yellow)"/><text x="420.5" y="276" text-anchor="middle">09:00</text><g class="mn-bar" style="animation-delay:4.10s"><rect x="447.0" y="189.5" width="26" height="42.5" rx="4" fill="var(--blue)"/><text x="460.0" y="252" text-anchor="middle">17</text></g><circle class="mn-late" cx="460.0" cy="164.5" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:4.21s"><rect x="486.5" y="187.0" width="26" height="45.0" rx="4" fill="var(--blue)"/><text x="499.5" y="252" text-anchor="middle">18</text></g><circle class="mn-late" cx="499.5" cy="189.5" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:4.32s"><rect x="526.0" y="177.0" width="26" height="55.0" rx="4" fill="var(--blue)"/><text x="539.0" y="252" text-anchor="middle">22</text></g><circle class="mn-late" cx="539.0" cy="192.0" r="4" fill="var(--yellow)"/><text x="539.0" y="276" text-anchor="middle">12:00</text><g class="mn-bar" style="animation-delay:4.43s"><rect x="565.5" y="179.5" width="26" height="52.5" rx="4" fill="var(--blue)"/><text x="578.5" y="252" text-anchor="middle">21</text></g><circle class="mn-late" cx="578.5" cy="142.0" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:4.54s"><rect x="605.0" y="177.0" width="26" height="55.0" rx="4" fill="var(--blue)"/><text x="618.0" y="252" text-anchor="middle">22</text></g><circle class="mn-late" cx="618.0" cy="159.5" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:4.65s"><rect x="644.5" y="179.5" width="26" height="52.5" rx="4" fill="var(--blue)"/><text x="657.5" y="252" text-anchor="middle">21</text></g><circle class="mn-late" cx="657.5" cy="144.5" r="4" fill="var(--yellow)"/><text x="657.5" y="276" text-anchor="middle">15:00</text><g class="mn-bar" style="animation-delay:4.76s"><rect x="684.0" y="167.0" width="26" height="65.0" rx="4" fill="var(--blue)"/><text x="697.0" y="252" text-anchor="middle">26</text></g><circle class="mn-late" cx="697.0" cy="152.0" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:4.87s"><rect x="723.5" y="134.5" width="26" height="97.5" rx="4" fill="var(--blue)"/><text x="736.5" y="252" text-anchor="middle">39</text></g><circle class="mn-late" cx="736.5" cy="82.0" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:4.98s"><rect x="763.0" y="114.5" width="26" height="117.5" rx="4" fill="var(--blue)"/><text x="776.0" y="252" text-anchor="middle">47</text></g><circle class="mn-late" cx="776.0" cy="104.5" r="4" fill="var(--yellow)"/><text x="776.0" y="276" text-anchor="middle">18:00</text><g class="mn-bar" style="animation-delay:5.09s"><rect x="802.5" y="159.5" width="26" height="72.5" rx="4" fill="var(--blue)"/><text x="815.5" y="252" text-anchor="middle">29</text></g><circle class="mn-late" cx="815.5" cy="119.5" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:5.20s"><rect x="842.0" y="172.0" width="26" height="60.0" rx="4" fill="var(--blue)"/><text x="855.0" y="252" text-anchor="middle">24</text></g><circle class="mn-late" cx="855.0" cy="147.0" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:5.31s"><rect x="881.5" y="212.0" width="26" height="20.0" rx="4" fill="var(--blue)"/><text x="894.5" y="252" text-anchor="middle">8</text></g><circle class="mn-late" cx="894.5" cy="199.5" r="4" fill="var(--yellow)"/><text x="894.5" y="276" text-anchor="middle">21:00</text><g class="mn-bar" style="animation-delay:5.42s"><rect x="921.0" y="214.5" width="26" height="17.5" rx="4" fill="var(--blue)"/><text x="934.0" y="252" text-anchor="middle">7</text></g><circle class="mn-late" cx="934.0" cy="222.0" r="4" fill="var(--yellow)"/><g class="mn-bar" style="animation-delay:5.53s"><rect x="960.5" y="224.5" width="26" height="7.5" rx="4" fill="var(--blue)"/><text x="973.5" y="252" text-anchor="middle">3</text></g><circle class="mn-late" cx="973.5" cy="209.5" r="4" fill="var(--yellow)"/>
+      <g class="mn-cursor"><path d="M955 40l0 26 7-6 5 11 6-3-5-10 9-1z" fill="var(--white)" stroke="#000" stroke-width="1.5"/></g>
+    </svg>
+    <div class="legend"><span><i style="background:var(--blue)"></i>predicted at midnight</span><span><i style="background:var(--yellow)"></i>what actually happened</span></div>
+  </div>
+  <div class="metric-strip mn-late" style="margin:0 0 10px;"><div class="metric"><b>1.27</b><span>average error in trips per station-hour, all validation data</span></div><div class="metric"><b>1.36</b><span>same error for the four-week average</span></div><div class="metric"><b>5.5</b><span>error on this busy station-day (four-week average: 5.1)</span></div></div>
+</section>
+
+<section class="slide scaling" data-accent="#4ade80">
   <div class="breadcrumb">Measured scaling <span class="pill">EXP-043</span><svg class="motion-svg" viewBox="0 0 66 40" aria-hidden="true"><path class="m-line" d="M5 33h56M8 30l14-4 13-8 13-3 12-10"/><circle class="m-dot move-dot" cx="8" cy="30" r="3"/><circle class="m-node blink" cx="60" cy="5" r="3"/></svg></div>
   <h1>The export shuffle is where row growth shows up</h1>
   <p class="subtitle">Three pipeline-shaped jobs on uniform subsets of the 44.6M-row training split; local[24], one warm-up and three measured runs.</p>
-  <div class="chart-card" style="margin-bottom:12px;">
+  <div class="chart-card fit" style="margin-bottom:12px;">
     <div class="chart-title">Median wall time · seconds · subset size on x-axis</div>
-    <svg class="chart-svg" viewBox="0 0 1020 275" role="img" aria-label="Scan, aggregate, and shuffle write runtimes increase as rows scale from 0.7 million to 44.6 million">
+    <svg class="chart-svg" viewBox="0 0 1095 275" role="img" aria-label="Scan, aggregate, and shuffle write runtimes increase as rows scale from 0.7 million to 44.6 million">
       <line class="axis" x1="90" y1="225" x2="970" y2="225"/><line class="axis" x1="90" y1="25" x2="90" y2="225"/>
       <text x="18" y="31">18s</text><text x="30" y="126">9s</text><text x="38" y="229">0</text>
       <line class="axis" x1="90" y1="125" x2="970" y2="125" opacity=".45"/><line class="axis" x1="90" y1="25" x2="970" y2="25" opacity=".45"/>
@@ -216,9 +266,8 @@
     </svg>
     <div class="legend"><span><i style="background:var(--blue)"></i>shuffle write</span><span><i style="background:var(--purple)"></i>aggregate</span><span><i style="background:var(--green)"></i>scan</span></div>
   </div>
-  <div class="metric-strip"><div class="metric"><b>19×</b><span>shuffle-write time growth: 0.86 → 16.70 s</span></div><div class="metric"><b>4.1×</b><span>aggregate time growth: 0.27 → 1.09 s</span></div><div class="metric"><b>1.1×</b><span>warm scan stays nearly flat: 0.14 → 0.16 s</span></div></div>
-  <p class="deck-note">At the full 44.6M rows, the export moves 4.56 GB through shuffle and writes 901 MB of Parquet; measured log-log slope = 0.74.</p>
-  <div class="callout"><span class="lead">why it matters →</span> aggregation stays comparatively small because partial aggregation reduces rows before shuffle; the export moves the full dataset.</div>
+  <div class="metric-strip" style="grid-template-columns:repeat(4,1fr);"><div class="metric"><b>19×</b><span>shuffle-write time growth: 0.86 → 16.70 s</span></div><div class="metric"><b>4.1×</b><span>aggregate time growth: 0.27 → 1.09 s</span></div><div class="metric"><b>1.1×</b><span>warm scan stays nearly flat: 0.14 → 0.16 s</span></div><div class="metric"><b>1.8× · 1.3×</b><span>best thread speedup over 4 threads (aggregate · write), at 8–16 of 24; 11.16M rows</span></div></div>
+  <div class="callout"><span class="lead">why it matters →</span> the export moves all 44.6M rows (4.56 GB shuffled); aggregation stays small because it shrinks rows before the shuffle.</div>
 </section>
 
 <section class="slide" data-accent="#fbbf24">
@@ -251,6 +300,22 @@
 </section>
 
 <section class="slide" data-accent="#60a5fa">
+  <div class="breadcrumb">MLlib case study <span class="pill">dataset + preparation</span></div>
+  <h1>One frozen dataset for both classifiers</h1>
+  <p class="subtitle">Question: will this station see unusually many departures in this hour?</p>
+  <div class="flow">
+    <div class="card"><div class="k">sample</div><div class="v mono">54.1M → 2.00M rows</div><div class="sub">drawn once, seed 42 · 0 duplicate keys</div></div><div class="arrow">→</div>
+    <div class="card"><div class="k">17 features</div><div class="v mono">4 + 9 + 4</div><div class="sub">calendar codes · holiday and break distances · four-week history</div></div><div class="arrow">→</div>
+    <div class="card"><div class="k">cleaning</div><div class="v mono">NaN → median</div><div class="sub">5 columns; medians from training rows only</div></div><div class="arrow">→</div>
+    <div class="card green"><div class="k">label</div><div class="v mono">departures &gt; 7</div><div class="sub">90th percentile of training rows</div></div>
+  </div>
+  <div class="col-card" style="margin-bottom:16px;"><div class="ct">fixed 80/20 split, made before any repartition</div>
+    <table class="res"><tr><th>split</th><th>rows</th><th>class 0</th><th>class 1</th></tr><tr><td class="d">train</td><td class="mono">1,600,876</td><td class="mono">1,451,377 · 90.66%</td><td class="mono">149,499 · 9.34%</td></tr><tr><td class="d">test</td><td class="mono">399,528</td><td class="mono">361,883 · 90.58%</td><td class="mono">37,645 · 9.42%</td></tr></table>
+  </div>
+  <div class="callout"><span class="lead">same input →</span> no scaling; the tree reads the four calendar codes as categories, logistic regression as ordered numbers.</div>
+</section>
+
+<section class="slide" data-accent="#60a5fa">
   <div class="breadcrumb">MLlib case study <span class="pill">partition experiment</span><svg class="motion-svg" viewBox="0 0 66 40" aria-hidden="true"><g class="m-line"><path d="M4 8h58M4 16h58M4 24h58M4 32h58"/></g><circle class="m-dot move-dot" cx="8" cy="8" r="3"/><circle class="m-dot move-dot" cx="8" cy="24" r="3"/></svg></div>
   <h1>A smaller controlled test asks what input partitions change</h1>
   <p class="subtitle">This study isolates one setting while keeping the records, feature vectors, model settings, storage and machine fixed.</p>
@@ -264,7 +329,7 @@
     <div class="col-card"><div class="ct">fixed environment and models</div><table class="mini"><tr><td class="d">Spark resources</td><td class="mono">local[8] · 16 GB driver</td></tr><tr><td class="d">Logistic regression</td><td class="mono">LBFGS · 20 iterations · reg 0.01</td></tr><tr><td class="d">Decision tree</td><td class="mono">gini · depth 6 · 32 bins</td></tr><tr><td class="d">measurement</td><td class="mono">warm-up + 3 reps per cell</td></tr></table></div>
     <div class="col-card"><div class="ct">target</div><div class="big-stat" style="padding:14px;"><div class="value" style="font-size:24px;">high_demand = 1</div><div class="label">departures above training-only 90th percentile (7 trips); 9.4% positives</div></div><p class="deck-note" style="margin-top:12px;">Same fixed split and feature encoding for both classifiers. Preparation, training and evaluation each end after completed Spark work.</p></div>
   </div>
-  <div class="warning-note">Assignment fit note: the brief requests a UCI dataset. This project uses a Citi Bike-derived dataset; confirm this substitution with the instructor and describe it plainly.</div>
+  <div class="callout"><span class="lead">fair test →</span> only the partition layout changes; rows, features, model settings and cores stay fixed.</div>
 </section>
 
 <section class="slide" data-accent="#a78bfa">
@@ -273,21 +338,15 @@
   <p class="subtitle">In local[8], eight tasks can run concurrently. The RDD partition count is an input layout; an algorithm may create additional internal stages and tasks.</p>
   <div class="two-col" style="grid-template-columns:1.1fr .9fr;">
     <div class="col-card">
-      <div class="ct">one LBFGS iteration · partial gradients run in parallel</div>
-      <div class="bd-lane" style="margin:0 0 14px;">
-        <div class="bd-gradrow" style="justify-content:center; flex-wrap:wrap;">
-          <div class="bd-g">RDD P1</div><div class="bd-g">P2</div><div class="bd-g">P3</div><div class="bd-g">P4</div><div class="bd-g">P5</div><div class="bd-g">P6</div><div class="bd-g">P7</div><div class="bd-g">P8</div><div class="bd-garrow">→</div><div class="bd-gsum">aggregate gradients</div><div class="bd-garrow">→</div><div class="bd-gsum">driver update</div>
-        </div>
-      </div>
-      <div class="chart-title">Core slots · conceptual view of input parallelism</div>
-      <div class="bd-taskline"><span class="tl">P = 1</span><div class="bd-tasks"><div class="bd-task" style="width:12.5%;background:var(--pink);"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div></div><span class="tw">few slots busy</span></div>
-      <div class="bd-taskline" style="margin-top:9px;"><span class="tl">P = 8</span><div class="bd-tasks"><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div></div><span class="tw">8 cores available</span></div>
+      <div class="ct">core slots · conceptual view</div>
+      <div class="bd-taskline"><span class="tl">P = 1</span><div class="bd-tasks"><div class="bd-task" style="width:12.5%;background:var(--pink);"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div><div class="bd-task" style="width:12.5%;opacity:.18"></div></div><span class="tw">1 slot busy</span></div>
+      <div class="bd-taskline" style="margin-top:12px;"><span class="tl">P = 8</span><div class="bd-tasks"><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div><div class="bd-task" style="width:12.5%"></div></div><span class="tw">8 slots busy</span></div>
+      <p class="deck-note" style="margin-top:18px;">LBFGS runs 20 iterations one after another. Partitions add parallel work inside an iteration, not between them.</p>
     </div>
     <div class="col-card">
       <div class="ct">what the event log showed</div>
-      <div class="metric-strip" style="grid-template-columns:1fr 1fr;"><div class="metric"><b>25</b><span>LR train tasks in P=1 window</span></div><div class="metric"><b>232</b><span>LR train tasks at baseline P=7</span></div></div>
-      <div class="bd-lane"><div class="lt">between iterations — sequential</div><div class="bd-iters"><div class="bd-it hot">1</div><div class="bd-garrow">→</div><div class="bd-it hot">2</div><div class="bd-garrow">→</div><div class="bd-it">…</div><div class="bd-garrow">→</div><div class="bd-it">20</div></div><div class="ls">each update needs the previous gradient; more partitions do not run iterations concurrently.</div></div>
-      <p class="deck-note">The task count is summed across the training window’s Spark stages, so it can exceed the RDD partition count.</p>
+      <div class="metric-strip" style="grid-template-columns:1fr 1fr;"><div class="metric"><b>25</b><span>LR train tasks at P=1</span></div><div class="metric"><b>232</b><span>LR train tasks at baseline P=7</span></div></div>
+      <div class="metric-strip" style="grid-template-columns:1fr;margin-bottom:0;"><div class="metric"><b>206.5 MB</b><span>shuffle read + write for every repartitioned layout; baseline almost none</span></div></div>
     </div>
   </div>
   <div class="callout"><span class="lead">core distinction →</span> partitions divide input; cores limit simultaneous task execution; Spark stages determine the actual task schedule.</div>
@@ -298,47 +357,27 @@
   <h1>One partition is slow; finer layouts don’t pay back</h1>
   <p class="subtitle">Median training and combined seconds over three repetitions. Baseline is the unchanged 7-partition layout.</p>
   <div class="two-col" style="grid-template-columns:1fr 1fr;">
-    <div class="chart-card"><div class="chart-title">Training time · seconds</div>
-      <svg class="chart-svg" viewBox="0 0 560 310" role="img" aria-label="Training time by layout for logistic regression and decision tree">
-        <text class="strong" x="3" y="20">LR</text>
-        <text x="3" y="42">P=1</text><rect class="bar-a bar-grow" x="55" y="31" width="235" height="14" rx="4"/><text class="strong" x="299" y="43">5.61</text>
-        <text x="3" y="68">P=8</text><rect class="bar-a bar-grow" x="55" y="57" width="85" height="14" rx="4"/><text x="149" y="69">2.02</text>
-        <text x="3" y="94">P=16</text><rect class="bar-a bar-grow" x="55" y="83" width="81" height="14" rx="4"/><text x="145" y="95">1.93</text>
-        <text x="3" y="120">P=17</text><rect class="bar-a bar-grow" x="55" y="109" width="81" height="14" rx="4"/><text x="145" y="121">1.93</text>
-        <text x="3" y="146">base</text><rect class="bar-c bar-grow" x="55" y="135" width="65" height="14" rx="4"/><text x="129" y="147">1.56</text>
-        <text class="strong" x="3" y="178">Tree</text>
-        <text x="3" y="200">P=1</text><rect class="bar-b bar-grow" x="55" y="189" width="178" height="14" rx="4"/><text class="strong" x="242" y="201">4.24</text>
-        <text x="3" y="226">P=8</text><rect class="bar-b bar-grow" x="55" y="215" width="51" height="14" rx="4"/><text x="115" y="227">1.21</text>
-        <text x="3" y="252">P=16</text><rect class="bar-b bar-grow" x="55" y="241" width="47" height="14" rx="4"/><text x="111" y="253">1.13</text>
-        <text x="3" y="278">P=17</text><rect class="bar-b bar-grow" x="55" y="267" width="46" height="14" rx="4"/><text x="110" y="279">1.11</text>
-        <text x="3" y="304">base</text><rect class="bar-c bar-grow" x="55" y="293" width="26" height="14" rx="4"/><text x="90" y="305">0.63</text>
-      </svg>
+    <div class="chart-card"><div class="chart-title">Training time · median, min to max · hollow = baseline</div>
+      <svg class="chart-svg" viewBox="0 0 560 300" role="img" aria-label="Median training time by partition count with min to max bars"><line class="axis" x1="55" x2="540" y1="255" y2="255" opacity=".45"/><text x="10" y="259">0s</text><line class="axis" x1="55" x2="540" y1="177" y2="177" opacity=".45"/><text x="10" y="181">2s</text><line class="axis" x1="55" x2="540" y1="98" y2="98" opacity=".45"/><text x="10" y="102">4s</text><line class="axis" x1="55" x2="540" y1="20" y2="20" opacity=".45"/><text x="10" y="24">6s</text><text x="82" y="275" text-anchor="middle">1</text><text x="232" y="275" text-anchor="middle">base</text><text x="276" y="275" text-anchor="middle">8</text><text x="476" y="275" text-anchor="middle">16</text><text x="514" y="275" text-anchor="middle">17</text><text x="300" y="295" text-anchor="middle">input partitions</text><polyline points="82,35 268,176 482,179 508,179" fill="none" stroke="var(--blue)" stroke-width="3" stroke-dasharray=""/><path d="M82 37V32M77 37h10M77 32h10" stroke="var(--blue)" stroke-width="1.5"/><circle cx="82" cy="35" r="4" fill="var(--blue)" stroke="var(--blue)" stroke-width="2"/><path d="M268 178V176M263 178h10M263 176h10" stroke="var(--blue)" stroke-width="1.5"/><circle cx="268" cy="176" r="4" fill="var(--blue)" stroke="var(--blue)" stroke-width="2"/><path d="M482 179V177M477 179h10M477 177h10" stroke="var(--blue)" stroke-width="1.5"/><circle cx="482" cy="179" r="4" fill="var(--blue)" stroke="var(--blue)" stroke-width="2"/><path d="M508 179V178M503 179h10M503 178h10" stroke="var(--blue)" stroke-width="1.5"/><circle cx="508" cy="179" r="4" fill="var(--blue)" stroke="var(--blue)" stroke-width="2"/><path d="M242 202V146M237 202h10M237 146h10" stroke="var(--blue)" stroke-width="1.5"/><circle cx="242" cy="194" r="6" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/><polyline points="82,89 268,207 482,211 508,212" fill="none" stroke="var(--pink)" stroke-width="3" stroke-dasharray=""/><path d="M82 89V76M77 89h10M77 76h10" stroke="var(--pink)" stroke-width="1.5"/><circle cx="82" cy="89" r="4" fill="var(--pink)" stroke="var(--pink)" stroke-width="2"/><path d="M268 208V194M263 208h10M263 194h10" stroke="var(--pink)" stroke-width="1.5"/><circle cx="268" cy="207" r="4" fill="var(--pink)" stroke="var(--pink)" stroke-width="2"/><path d="M482 211V210M477 211h10M477 210h10" stroke="var(--pink)" stroke-width="1.5"/><circle cx="482" cy="211" r="4" fill="var(--pink)" stroke="var(--pink)" stroke-width="2"/><path d="M508 212V211M503 212h10M503 211h10" stroke="var(--pink)" stroke-width="1.5"/><circle cx="508" cy="212" r="4" fill="var(--pink)" stroke="var(--pink)" stroke-width="2"/><path d="M242 231V224M237 231h10M237 224h10" stroke="var(--pink)" stroke-width="1.5"/><circle cx="242" cy="231" r="6" fill="var(--card)" stroke="var(--pink)" stroke-width="2"/></svg>
       <div class="legend"><span><i style="background:var(--blue)"></i>logistic regression</span><span><i style="background:var(--pink)"></i>decision tree</span></div>
     </div>
     <div class="col-card"><div class="ct">combined time includes preparation + training + evaluation</div>
       <table class="res"><tr><th>layout</th><th>LR</th><th>tree</th></tr><tr><td class="d">baseline (7)</td><td class="mono">2.28 s</td><td class="mono">1.71 s</td></tr><tr><td class="d">1</td><td class="mono">9.08 s</td><td class="mono">7.53 s</td></tr><tr><td class="d">8</td><td class="mono">3.15 s</td><td class="mono">2.91 s</td></tr><tr><td class="d">16</td><td class="mono">3.17 s</td><td class="mono">2.87 s</td></tr><tr><td class="d">17</td><td class="mono">3.31 s</td><td class="mono">2.89 s</td></tr></table>
-      <p class="deck-note">Baseline preparation still takes time to materialize/check the cached RDD, but avoids the explicit repartition shuffle. Its total is lowest for that reason.</p>
+      <p class="deck-note">The baseline skips the repartition shuffle and also trains faster: tree 0.63 s against 1.11 s or more, LR 1.56 s against 1.93 s or more. A likely cause, not tested: PySpark’s repartition rewrites records in batches of 10.</p>
     </div>
   </div>
-  <div class="callout"><span class="lead">result →</span> P=1 starves parallel work. At P=8–17, training times are in the same band; the repartition cost adds time without a training payoff.</div>
+  <div class="callout"><span class="lead">result →</span> one partition is slowest; 8–17 gain little; the unchanged baseline is fastest in median total time for both models.</div>
 </section>
 
 <section class="slide" data-accent="#4ade80">
   <div class="breadcrumb">Prediction guardrail <span class="pill">class-level metrics</span><svg class="motion-svg" viewBox="0 0 66 40" aria-hidden="true"><circle class="m-line" cx="20" cy="20" r="13"/><path class="m-line" d="M20 7a13 13 0 0 1 12 8" stroke="var(--green)" stroke-width="4"/><circle class="m-line" cx="48" cy="20" r="13"/><path class="m-line" d="M48 7a13 13 0 0 1 11 7" stroke="var(--pink)" stroke-width="4"/><circle class="m-dot blink" cx="20" cy="20" r="3"/><circle class="m-dot blink" cx="48" cy="20" r="3"/></svg></div>
   <h1>More partitions changed runtime more than model quality</h1>
   <p class="subtitle">Validation metrics over the fixed 399,528-row test set. Class 1 is rare, so accuracy alone is not enough.</p>
-  <div class="two-col" style="grid-template-columns:1fr 1fr;">
-    <div class="col-card"><div class="ct">logistic regression · identical across layouts</div>
-      <div class="metric-strip"><div class="metric"><b>0.942</b><span>accuracy</span></div><div class="metric"><b>0.752</b><span>balanced accuracy</span></div><div class="metric"><b>0.987</b><span>class 0 recall</span></div></div>
-      <div class="hbar"><span class="hl">class 1 recall</span><div class="track"><div class="fill" style="width:51.7%;background:var(--pink);"></div></div><span class="hv">0.517</span></div>
-      <p class="deck-note">The model catches about 52% of high-demand station-hours at the fixed threshold.</p>
-    </div>
-    <div class="col-card"><div class="ct">decision tree · small layout-to-layout range</div>
-      <div class="metric-strip"><div class="metric"><b>0.945</b><span>accuracy (median)</span></div><div class="metric"><b>0.794–.807</b><span>balanced accuracy</span></div><div class="metric"><b>.977–.981</b><span>class 0 recall</span></div></div>
-      <div class="hbar"><span class="hl">class 1 recall</span><div class="track"><div class="fill" style="width:63.7%;background:var(--purple);"></div></div><span class="hv">.606–.637</span></div>
-      <p class="deck-note">Small changes are consistent with the tree’s partition-sensitive bin summaries; they are not a meaningful runtime-layout win.</p>
-    </div>
+  <div class="two-col" style="grid-template-columns:1fr 1fr;flex:0 0 auto;">
+    <div class="chart-card"><div class="chart-title">Logistic regression · identical across layouts</div><svg class="chart-svg" viewBox="0 0 560 260" role="img" aria-label="Logistic regression · identical across layouts scores by partition count"><line class="axis" x1="55" x2="540" y1="215" y2="215" opacity=".45"/><text x="10" y="219">0.4</text><line class="axis" x1="55" x2="540" y1="150" y2="150" opacity=".45"/><text x="10" y="154">0.6</text><line class="axis" x1="55" x2="540" y1="85" y2="85" opacity=".45"/><text x="10" y="89">0.8</text><line class="axis" x1="55" x2="540" y1="20" y2="20" opacity=".45"/><text x="10" y="24">1.0</text><text x="82" y="235" text-anchor="middle">1</text><text x="232" y="235" text-anchor="middle">base</text><text x="276" y="235" text-anchor="middle">8</text><text x="476" y="235" text-anchor="middle">16</text><text x="514" y="235" text-anchor="middle">17</text><text x="300" y="255" text-anchor="middle">input partitions</text><polyline points="82,24 268,24 482,24 508,24" fill="none" stroke="var(--green)" stroke-width="3" stroke-dasharray="6 4"/><circle cx="82" cy="24" r="4" fill="var(--green)" stroke="var(--green)" stroke-width="2"/><circle cx="268" cy="24" r="4" fill="var(--green)" stroke="var(--green)" stroke-width="2"/><circle cx="482" cy="24" r="4" fill="var(--green)" stroke="var(--green)" stroke-width="2"/><circle cx="508" cy="24" r="4" fill="var(--green)" stroke="var(--green)" stroke-width="2"/><circle cx="242" cy="24" r="6" fill="var(--card)" stroke="var(--green)" stroke-width="2"/><polyline points="82,101 268,101 482,101 508,101" fill="none" stroke="var(--blue)" stroke-width="3" stroke-dasharray=""/><circle cx="82" cy="101" r="4" fill="var(--blue)" stroke="var(--blue)" stroke-width="2"/><circle cx="268" cy="101" r="4" fill="var(--blue)" stroke="var(--blue)" stroke-width="2"/><circle cx="482" cy="101" r="4" fill="var(--blue)" stroke="var(--blue)" stroke-width="2"/><circle cx="508" cy="101" r="4" fill="var(--blue)" stroke="var(--blue)" stroke-width="2"/><circle cx="242" cy="101" r="6" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/><polyline points="82,177 268,177 482,177 508,177" fill="none" stroke="var(--pink)" stroke-width="3" stroke-dasharray="2 4"/><circle cx="82" cy="177" r="4" fill="var(--pink)" stroke="var(--pink)" stroke-width="2"/><circle cx="268" cy="177" r="4" fill="var(--pink)" stroke="var(--pink)" stroke-width="2"/><circle cx="482" cy="177" r="4" fill="var(--pink)" stroke="var(--pink)" stroke-width="2"/><circle cx="508" cy="177" r="4" fill="var(--pink)" stroke="var(--pink)" stroke-width="2"/><circle cx="242" cy="177" r="6" fill="var(--card)" stroke="var(--pink)" stroke-width="2"/></svg></div>
+    <div class="chart-card"><div class="chart-title">Decision tree · moves slightly</div><svg class="chart-svg" viewBox="0 0 560 260" role="img" aria-label="Decision tree · moves slightly scores by partition count"><line class="axis" x1="55" x2="540" y1="215" y2="215" opacity=".45"/><text x="10" y="219">0.4</text><line class="axis" x1="55" x2="540" y1="150" y2="150" opacity=".45"/><text x="10" y="154">0.6</text><line class="axis" x1="55" x2="540" y1="85" y2="85" opacity=".45"/><text x="10" y="89">0.8</text><line class="axis" x1="55" x2="540" y1="20" y2="20" opacity=".45"/><text x="10" y="24">1.0</text><text x="82" y="235" text-anchor="middle">1</text><text x="232" y="235" text-anchor="middle">base</text><text x="276" y="235" text-anchor="middle">8</text><text x="476" y="235" text-anchor="middle">16</text><text x="514" y="235" text-anchor="middle">17</text><text x="300" y="255" text-anchor="middle">input partitions</text><polyline points="82,26 268,27 482,26 508,27" fill="none" stroke="var(--green)" stroke-width="3" stroke-dasharray="6 4"/><circle cx="82" cy="26" r="4" fill="var(--green)" stroke="var(--green)" stroke-width="2"/><circle cx="268" cy="27" r="4" fill="var(--green)" stroke="var(--green)" stroke-width="2"/><circle cx="482" cy="26" r="4" fill="var(--green)" stroke="var(--green)" stroke-width="2"/><circle cx="508" cy="27" r="4" fill="var(--green)" stroke="var(--green)" stroke-width="2"/><circle cx="242" cy="27" r="6" fill="var(--card)" stroke="var(--green)" stroke-width="2"/><polyline points="82,87 268,83 482,86 508,84" fill="none" stroke="var(--blue)" stroke-width="3" stroke-dasharray=""/><circle cx="82" cy="87" r="4" fill="var(--blue)" stroke="var(--blue)" stroke-width="2"/><circle cx="268" cy="83" r="4" fill="var(--blue)" stroke="var(--blue)" stroke-width="2"/><circle cx="482" cy="86" r="4" fill="var(--blue)" stroke="var(--blue)" stroke-width="2"/><circle cx="508" cy="84" r="4" fill="var(--blue)" stroke="var(--blue)" stroke-width="2"/><circle cx="242" cy="83" r="6" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/><polyline points="82,148 268,138 482,146 508,141" fill="none" stroke="var(--pink)" stroke-width="3" stroke-dasharray="2 4"/><circle cx="82" cy="148" r="4" fill="var(--pink)" stroke="var(--pink)" stroke-width="2"/><circle cx="268" cy="138" r="4" fill="var(--pink)" stroke="var(--pink)" stroke-width="2"/><circle cx="482" cy="146" r="4" fill="var(--pink)" stroke="var(--pink)" stroke-width="2"/><circle cx="508" cy="141" r="4" fill="var(--pink)" stroke="var(--pink)" stroke-width="2"/><circle cx="242" cy="139" r="6" fill="var(--card)" stroke="var(--pink)" stroke-width="2"/></svg></div>
   </div>
+  <div class="legend" style="margin:0 0 10px;"><span><i style="background:var(--green)"></i>class 0 recall (LR .987 · tree .977–.981)</span><span><i style="background:var(--blue)"></i>balanced accuracy (LR .752 · tree .794–.807)</span><span><i style="background:var(--pink)"></i>class 1 recall (LR .517 · tree .606–.637)</span></div>
   <div class="callout"><span class="lead">interpretation →</span> layout is the experiment variable, not the prediction target. Quality stayed broadly stable; report both class recalls because the positive class is only 9.4%.</div>
 </section>
 
@@ -348,7 +387,7 @@
   <div class="flow" style="margin-top:15px;">
     <div class="card"><div class="k">scale</div><div class="v">Export is the expensive stage</div><div class="sub">44.6M rows · 4.56 GB shuffled · 16.7 s median</div></div><div class="arrow">→</div>
     <div class="card"><div class="k">Spark tuning</div><div class="v">More partitions can cost more</div><div class="sub">128 shards slower than 64; 256 crossed writer threshold</div></div><div class="arrow">→</div>
-    <div class="card green"><div class="k">MLlib case</div><div class="v">Parallelism has a useful range</div><div class="sub">P=1 is slow; 8–17 did not speed training further</div></div>
+    <div class="card green"><div class="k">MLlib case</div><div class="v">Parallelism has a useful range</div><div class="sub">P=1 is slow; 8–17 gain little; the baseline is fastest</div></div>
   </div>
   <div class="two-col" style="grid-template-columns:1fr 1fr;">
     <div class="col-card"><div class="ct">limits</div><p class="deck-note">Benchmarks ran on one local machine and one dataset snapshot. The MLlib timing result is specific to local[8], about 2M sampled rows, 17 features, and these two learners; it is not a cluster-wide tuning rule.</p><p class="deck-note" style="margin-top:10px;">No benchmark run spilled to disk. That describes these runs only, not all future workloads.</p></div>
@@ -369,6 +408,5 @@
     <div class="source-item"><b>EXP-043 / EXP-044</b><br>reports/spark_bench/scaling.json · shuffle_partitioning.json</div>
     <div class="source-item"><b>MLlib sweep</b><br>reports/mllib_partition/sweep_raw.jsonl · sweep_summary.json</div>
   </div>
-  <div class="warning-note">Assignment fit: the course brief requests a UCI dataset, while this study uses the project’s Citi Bike-derived station-hour data. This substitution is disclosed and should be confirmed with the instructor.</div>
   <div class="meta-row push-down"><span class="label">thanks</span><span class="txt"><b>Questions?</b> · notebook: notebooks/spark_mllib_partition.ipynb · studies and pipeline reports in this repository</span></div>
 </section>
