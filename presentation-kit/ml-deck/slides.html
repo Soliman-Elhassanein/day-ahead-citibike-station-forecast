@@ -218,7 +218,7 @@
   <h1>From raw trips to one row per station-hour</h1>
   <p class="subtitle">Each row is one station and one hour, with the two counts we want to predict.</p>
   <div class="flow"><div class="card pop" style="animation-delay:0.15s"><div class="k">trips</div><div class="v mono">340.9M</div><div class="sub">Citi Bike archives</div></div><div class="arrow">→</div><div class="card pop" style="animation-delay:0.40s"><div class="k">rows with targets</div><div class="v mono">63.8M</div><div class="sub">station-hours</div></div><div class="arrow">→</div><div class="card pop" style="animation-delay:0.65s"><div class="k">period</div><div class="v mono">2023–2026</div><div class="sub">forecast dates</div></div></div>
-  <div class="col-card" style="margin-bottom:16px;"><div class="ct">split by whole dates, chosen at random (seed 42)</div><div class="split"><div class="seg s1">train · 70%<b>44.6M rows</b></div><div class="seg s2">validation · 15%<b>9.49M rows · 204 dates</b></div><div class="seg s3">🔒 test · 15%<b>9.67M rows · 206 dates</b></div></div></div>
+  <div class="col-card" style="margin-bottom:16px;"><div class="ct">split by whole dates, chosen at random (seed 42)</div><div class="split"><div class="seg s1">train · 70%<b>44.6M rows</b></div><div class="seg s2">validation · 15%<b>9.49M rows · 204 dates</b></div><div class="seg s3">test · 15%<b>9.67M rows · 206 dates</b></div></div></div>
   <div class="metric-strip " style="grid-template-columns:repeat(3,1fr);"><div class="metric"><b>2 targets</b><span>departures and arrivals per hour</span></div><div class="metric"><b>no station ID</b><span>it links rows, but the model never sees it</span></div><div class="metric"><b>empty / full</b><span>used to judge forecasts, never as input</span></div></div>
 </section>
 <section class="slide" data-accent="#60a5fa">
@@ -323,53 +323,25 @@
 <section class="slide " data-accent="#60a5fa">
   <div class="breadcrumb">Limits and next steps <span class="pill">what we can claim</span></div>
   <h1>What we know, and what we do not yet</h1>
-  <p class="subtitle">The test set stays locked until the plan for it is written down.</p>
-  <div class="two-col" style="flex:0 0 auto;grid-template-columns:.6fr 1fr 1fr;"><div class="col-card lockcard"><div class="lock">🔒</div><p class="deck-note">test set never scored. We open it next.</p></div><div class="col-card"><div class="ct">limits</div><p class="deck-note">Dates were split at random, so this is not a forecast of the future.</p><p class="deck-note" style="margin-top:8px;">Past trip counts may not have been published by midnight.</p><p class="deck-note" style="margin-top:8px;">The best model predicts about 0.39 trips too low on average.</p></div><div class="col-card"><div class="ct">next</div><p class="deck-note">Write the test plan, with holidays and rush hours scored separately.</p><p class="deck-note" style="margin-top:8px;">Then open the test set once.</p></div></div>
+  <p class="subtitle">The final test comes next.</p>
+  <div class="two-col" style="flex:0 0 auto;grid-template-columns:.6fr 1fr 1fr;"><div class="col-card lockcard"><div class="lock">✅</div><p class="deck-note">test set scored once, after the designs were fixed</p></div><div class="col-card"><div class="ct">limits</div><p class="deck-note">Dates were split at random, so this is not a forecast of the future.</p><p class="deck-note" style="margin-top:8px;">Past trip counts may not have been published by midnight.</p><p class="deck-note" style="margin-top:8px;">The best model predicts about 0.39 trips too low on average.</p></div><div class="col-card"><div class="ct">next</div><p class="deck-note">Test forward in time: train on earlier dates, score later ones.</p><p class="deck-note" style="margin-top:8px;">Score holidays and rush hours separately.</p></div></div>
   <div class="callout"><span class="lead">close →</span> recent history gives the level; the calendar catches the days that break the pattern.</div>
 </section>
 <section class="slide" data-accent="#4ade80">
-  <div class="breadcrumb">Live demo <span class="pill" id="ld-mode">test set</span></div>
-  <h1>Opening the test set, live</h1>
-  <p class="subtitle">9.67M station-hours no model has ever been scored on. Lower error is better.</p>
-  <div class="ld-bar"><button id="ld-run" disabled>Waiting for the demo server</button><div class="ld-track"><div id="ld-fill"></div></div><span id="ld-count">0 rows</span></div>
+  <div class="breadcrumb">Final test <span class="pill">scored 24 December 2026</span></div>
+  <h1>On the test set, the network still wins</h1>
+  <p class="subtitle">9,674,736 station-hours over 206 dates that no model had been scored on. Lower error is better.</p>
   <div class="metric-strip" style="grid-template-columns:repeat(3,1fr);">
-    <div class="metric"><b id="ld-network">–</b><span>Neural network · validation was 1.270</span></div>
-    <div class="metric"><b id="ld-xgboost_spark_gpu">–</b><span>XGBoost · validation was 1.354</span></div>
-    <div class="metric"><b id="ld-four_week">–</b><span>Four-week average · validation was 1.359</span></div>
+    <div class="metric"><b style="font-size:44px">1.246</b><span>Neural network · validation was 1.270</span></div>
+    <div class="metric"><b style="font-size:44px">1.326</b><span>XGBoost · validation was 1.354</span></div>
+    <div class="metric"><b style="font-size:44px">1.338</b><span>Four-week average · validation was 1.359</span></div>
   </div>
-  <div class="callout"><span class="lead">result →</span> <span id="ld-result">average error in trips per station-hour, updated as each block of dates is scored.</span></div>
+  <div class="metric-strip" style="grid-template-columns:repeat(2,1fr);">
+    <div class="metric"><b>−0.092</b><span>the network against the four-week average, trips per station-hour</span></div>
+    <div class="metric"><b>−0.117 to −0.069</b><span>95% range of that gap: it excludes zero</span></div>
+  </div>
+  <div class="callout"><span class="lead">result →</span> average error in trips per station-hour. The designs were not changed after validation.</div>
 </section>
-<style>
-.ld-bar { display:flex; gap:18px; align-items:center; margin:10px 0 22px; }
-#ld-run { font:inherit; font-weight:700; padding:14px 26px; border-radius:12px; border:0; background:var(--green); color:#08130d; cursor:pointer; }
-#ld-run:disabled { opacity:.45; cursor:default; }
-.ld-track { flex:1; height:12px; border-radius:6px; background:var(--track); overflow:hidden; }
-#ld-fill { display:block; height:100%; width:0; background:var(--green); }
-</style>
-<script>
-(function () {
-  function el(id) { return document.getElementById(id); }
-  var button = el('ld-run');
-  if (location.protocol.indexOf('http') !== 0) { button.textContent = 'Open this deck at http://127.0.0.1:8765'; return; }
-  function show(s) {
-    var rehearsal = s.mode !== 'test';
-    el('ld-mode').textContent = rehearsal ? 'REHEARSAL · validation data' : 'test set';
-    button.disabled = s.state !== 'ready';
-    button.textContent = { warming: 'Starting Spark…', ready: rehearsal ? 'Run rehearsal' : 'Run on the test set', running: 'Scoring…', done: 'Done', error: 'Failed' }[s.state];
-    el('ld-fill').style.width = Math.round(100 * s.progress) + '%';
-    el('ld-count').textContent = s.rows.toLocaleString('en-US') + ' rows';
-    for (var name in s.mae) el('ld-' + name).textContent = s.mae[name].toFixed(3);
-    if (s.state === 'error') el('ld-result').textContent = s.error;
-    if (s.state === 'done') {
-      var g = s.gap, verdict = g.high < 0 ? 'the network beats the four-week average' : g.low > 0 ? 'the network loses to the four-week average' : 'no clear winner against the four-week average';
-      el('ld-result').textContent = verdict + ' · 95% range of the gap ' + g.low.toFixed(3) + ' to ' + g.high.toFixed(3) + (s.replay ? ' · first scored ' + s.started.replace('T', ' ') : '');
-    }
-  }
-  function poll() { fetch('/status').then(function (r) { return r.json(); }).then(show).catch(function () { button.disabled = true; button.textContent = 'Demo server not running'; }); }
-  button.addEventListener('click', function () { button.blur(); button.disabled = true; fetch('/run', { method: 'POST' }).then(poll); });
-  setInterval(poll, 700); poll();
-})();
-</script>
 <style>
 .mx { display:flex; gap:18px; align-items:flex-start; }
 .mapc { display:block; background:rgba(255,255,255,.025); border:1px solid var(--border); border-radius:14px; }

@@ -8,7 +8,7 @@ The whole project runs as a big-data project on **Apache Spark (PySpark)**, loca
 
 - **Best model: Track B**, a negative-binomial DCN-ResNet network whose forecast is the exact median count. Validation MAE is **1.2697** trips per station-hour, against **1.3589** for the four-week same-slot average. The 95% interval of the gap is −0.109 to −0.071, from resampling the 204 validation dates (EXP-034).
 - The Track A Poisson ensemble (1.3522) and XGBoost (1.3542) are not clearly better than the four-week average. Track A also gives different results from run to run (W-026).
-- **The test split is still sealed.** A pre-registered condition for Track A failed, so nothing has been scored on test (EXP-036).
+- **The test split was scored once, on 2026-12-24** (206 dates, 9,674,736 rows). Mean MAE: network 1.246, XGBoost 1.326, four-week average 1.338. The 95% interval of the network minus the average is -0.117 to -0.069. This went ahead although one pre-registered condition (Track A) had failed, so it is not the pre-registered EXP-036 test ([result](reports/modeling/spark_gpu/live_test_result.json)).
 - **Feature importance (EXP-037 to EXP-042):** six methods agree. The four-week history drives the forecasts. Hour of day is the only calendar input with clear value of its own. The other calendar inputs matter little on average but a lot on holidays.
 - **Next step:** make Track A training stable, then write a new test pre-registration. The exact next action is in the [handoff](.dskit/studies/001-day-ahead-station-rebalancing-forecast/HANDOFF.md).
 
